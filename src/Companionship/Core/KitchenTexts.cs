@@ -11,7 +11,7 @@ public static class KitchenTexts
     // Cooking. {2} and {0} in the first two are the Dishes tag's name.
     public static readonly Phrase DishesLow = new("Storage tagged {2} has {0} of {1} dishes.", "贴着「{2}」标签的储物家具里有 {0}/{1} 份菜。");
     public static readonly Phrase NoDishStorage = new("No storage is tagged {0}.", "没有贴着「{0}」标签的储物家具。");
-    public static readonly Phrase NothingToCook = new("Nothing she knows can be cooked with what's in tagged food storage.", "用有标签的食物储物家具里的东西，她会做的菜一道也做不了。");
+    public static readonly Phrase NothingToCook = new("She can't make any dish she knows from the food in tagged storage.", "用有标签的储物家具里的食物，她会做的菜一道也做不了。");
     public static readonly Phrase NoStove = new("Every stove is busy.", "灶台都在用。");
     public static readonly Phrase NoHeat = new("The stove has no fuel or power.", "灶台没有燃料，也没有电。");
     public static readonly Phrase Cooks = new("She cooks {0} on {1}.", "她在{1}上做{0}。");
@@ -41,7 +41,7 @@ public static class KitchenTexts
     // Disinfect. {0} in NoSpray is the spray's name.
     public static readonly Phrase Moldy = new("{0} has mold.", "{0}长霉了。");
     public static readonly Phrase NoSpray = new("She needs {0}.", "她需要{0}。");
-    public static readonly Phrase MoldyFoodOnly = new("{0} has moldy food, and she leaves food alone.", "{0}里有发霉的食物，她不碰食物。");
+    public static readonly Phrase MoldyFoodOnly = new("{0} has moldy food. Turn on Clean moldy food too if you want her to clean it.", "{0}里有发霉的食物。想让她清理的话，打开「也清理发霉的食物」。");
     public static readonly Phrase Sprays = new("She sprays {0}.", "她给{0}消毒。");
     public static readonly Phrase NotSprayed = new("She couldn't spray it.", "她没能消毒。");
 

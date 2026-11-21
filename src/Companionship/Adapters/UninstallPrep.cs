@@ -93,6 +93,7 @@ internal sealed class UninstallPrep
         if (her != null)
         {
             Try("stopping her chore", JobRunner.Cancel);
+            Try("stopping her meal or sleep", JobRunner.StopNeed);
 
             var bag = Try("emptying her bag", () => EmptyBag(world, her), null);
 

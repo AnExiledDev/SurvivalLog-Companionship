@@ -45,6 +45,14 @@ public sealed class Plugin : BasePlugin
         HerClick.Apply(hooks, log);
         FarmHooks.Use(storage);
         FarmHooks.Apply(hooks, log);
+        SharedBed.Apply(hooks, log);
+
+        var kitchen = new GameKitchen(storage, settings, log.Write);
+        var eating = new Eating(kitchen, settings, log.Write);
+        var sleep = new Sleep(settings, log.Write);
+
+        HerBrain.Eat = eating.TryStart;
+        HerBrain.Sleep = sleep.TryStart;
 
         var went = new WentLog();
         var home = new HomeStorage(storage, settings, went);
@@ -60,9 +68,17 @@ public sealed class Plugin : BasePlugin
             new CompanionToasts(settings, log.Write),
             disk,
             went,
-            Jobs(storage, fixtures, craft, log),
+            Jobs(storage, kitchen, fixtures, craft, log),
             ports);
-        var parts = new PanelParts { Fixes = fixtures.Fixes, Places = new ItemPlaces(storage).For };
+        var parts = new PanelParts
+        {
+            Cook = kitchen.Options,
+            CookLevel = kitchen.Level,
+            DishesTo = kitchen.DishesTo,
+            NextMeal = eating.NextMeal,
+            Fixes = fixtures.Fixes,
+            Places = new ItemPlaces(storage).For,
+        };
 
         session = new CompanionSession(page, work, new PanelData(work, home, settings, parts, log), settings);
         work.Hook();
@@ -76,11 +92,12 @@ public sealed class Plugin : BasePlugin
     }
 
     /// <summary>Every chore, tab by tab. Jobs that move things share the one tagged storage the panel reads.</summary>
-    private static IChoreJob[] Jobs(TaggedStorage storage, RepairFixtures fixtures, Craft craft, ModLog log) =>
+    private static IChoreJob[] Jobs(TaggedStorage storage, GameKitchen kitchen, RepairFixtures fixtures, Craft craft, ModLog log) =>
         new IChoreJob[]
         {
             new Water(storage), new RemoveWeeds(storage), new RemovePests(storage), new Harvest(storage),
             new Plant(storage), new Fertilize(storage), new TillSoil(storage), new Compost(storage), craft,
+            new Cooking(kitchen), new CookHotPot(kitchen), new Brewing(storage, kitchen, log.Write), new Disinfect(storage, kitchen, log.Write),
             new FixDoor(), new RepairWindow(), new Repair(), new AdvancedRepair(), fixtures,
             new ReinforceDoor(), new ReinforceWindow(),
             new OrganizeBags(storage), new TidyMagazines(), new LightStove(storage), new FuelGenerators(storage),
