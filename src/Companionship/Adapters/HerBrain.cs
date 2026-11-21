@@ -12,13 +12,13 @@ namespace Companionship.Adapters;
 /// <summary>
 /// How she thinks. The game picks an NPC's behavior tree by its Config_Player TargetDecision, from the trees
 /// BtThinkingManager.LoadConfigs builds out of its HandMadeConfigRegistry. We add our own tree to that registry
-/// before LoadConfigs runs: the stock neighbor tree's hunger and sleep branches plus the player's toilet branch,
-/// without the wandering, moping and self-care ones, so she is free whenever her needs are met. If the tree can't be
-/// made, her row keeps the stock neighbor tree.
+/// before LoadConfigs runs. It holds only the player's toilet branch, so she doesn't wander, mope or eat and sleep
+/// the stock neighbor's way. If the tree can't be made, her row keeps the stock neighbor tree.
 ///
-/// Chores don't come from the tree. After each of her thinks (DecideComponent.TriggerThink, on the game's think
-/// timer) she takes the next job from NextJob when her queue is empty, and the JobRunner queues it through her
-/// ActionCacheComponent. LoadConfigs and TriggerThink pass the Dobby rule.
+/// Eating, sleep and chores don't come from the tree. After each of her thinks (DecideComponent.TriggerThink, on the
+/// game's think timer) she checks, with her queue empty, whether she should eat (Eat), then sleep (Sleep), then
+/// takes the next job from NextJob. The JobRunner queues each through her ActionCacheComponent. Taking a break
+/// only stops NextJob, so she still eats and sleeps. LoadConfigs and TriggerThink pass the Dobby rule.
 /// </summary>
 internal static class HerBrain
 {
@@ -32,6 +32,12 @@ internal static class HerBrain
 
     /// <summary>The job she does next, or null when nothing is due. Set by whoever sorts Up next.</summary>
     public static Func<(IChoreJob Job, JobCheck Check)?>? NextJob { get; set; }
+
+    /// <summary>Starts a meal when she is hungry. True when it started, so she doesn't also pick a chore.</summary>
+    public static Func<bool>? Eat { get; set; }
+
+    /// <summary>Puts her to bed or down for a nap when it is time. True when it started.</summary>
+    public static Func<bool>? Sleep { get; set; }
 
     /// <summary>She thought, outside a siege. Raised before NextJob is asked, busy or not, so Up next can be checked again first.</summary>
     public static event Action? Thought;
@@ -136,7 +142,9 @@ internal static class HerBrain
             JobRunner.CheckStillQueued(world);
             Thought?.Invoke();
 
-            if (JobRunner.Current != null || !IsFree(world) || NextJob?.Invoke() is not { } next) return;
+            if (JobRunner.Current != null || JobRunner.IsNeedRunning || !IsFree(world)) return;
+
+            if (Eat?.Invoke() == true || Sleep?.Invoke() == true || NextJob?.Invoke() is not { } next) return;
 
             JobRunner.Start(next.Job, next.Check);
         }
@@ -161,10 +169,10 @@ internal static class HerBrain
 }
 
 /// <summary>
-/// Her behavior tree, a class the game builds like the stock trees (BaseBtHandMadeConfig.GetConfig calls Build). The
-/// branches are the game's: the stock neighbor tree's (T_Default_DynamicNpcAI) hunger and sleep, and the player's
-/// (T_Default_LeadingRoleAI) toilet. Those branch builders only add nodes under the parent they get, so any instance
-/// of their class can build them into our tree.
+/// Her behavior tree, a class the game builds like the stock trees (BaseBtHandMadeConfig.GetConfig calls Build). Its
+/// one branch is the player's toilet (T_Default_LeadingRoleAI.BuildBranch_Diarrhea). That builder only adds nodes
+/// under the parent it gets, so any instance of its class can build it into our tree. Her eating and sleep are ours
+/// (Eating, Sleep), so the stock neighbor's hunger and sleep branches are left out.
 /// </summary>
 public sealed class HerBrainConfig : BaseBtThinkingHandMadeConfig
 {
@@ -185,10 +193,7 @@ public sealed class HerBrainConfig : BaseBtThinkingHandMadeConfig
         try
         {
             var needs = OnEvent(CalculateTarget, ((BtCalculateTargetEventMsg)CalculateTarget).ToString()).AddSequence();
-            var neighbor = new T_Default_DynamicNpcAI();
 
-            neighbor.BuildBranch_Hungry(needs);
-            neighbor.BuildBranch_Tired(needs);
             new T_Default_LeadingRoleAI().BuildBranch_Diarrhea(needs);
             HerBrain.Built();
         }
