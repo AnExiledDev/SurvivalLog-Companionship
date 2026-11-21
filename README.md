@@ -22,4 +22,4 @@ Turn on `[Uninstall] UninstallPrep` in the Mod Manager's Mods screen or the cfg 
 
 - Survival Log 1.1.21671.
 - BepInEx for Survival Log.
-- Exiled's Toolkit. Companionship does not load without it.
+- Exiled's Toolkit 0.31.0 or newer. Companionship does not load without it.

@@ -15,7 +15,7 @@ public sealed class Plugin : BasePlugin
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.30.2";
+    private const string ToolkitVersion = ">=0.31.0";
 
     private const string LogFileName = "companionship.log";
 
