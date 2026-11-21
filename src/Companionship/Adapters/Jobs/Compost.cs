@@ -108,7 +108,7 @@ internal sealed class Compost : IChoreJob
 
         if (!button.IsLocked) return new JobCheck(Button, key, JobState.Due, what, where, why.Pick(scene.IsChinese));
 
-        var lockWhy = string.IsNullOrWhiteSpace(button.LockTip) ? FarmTexts.Locked.Pick(scene.IsChinese) : button.LockTip;
+        var lockWhy = string.IsNullOrWhiteSpace(button.LockText) ? FarmTexts.Locked.Pick(scene.IsChinese) : button.LockText;
 
         return new JobCheck(Button, key, JobState.Waiting, what, where, lockWhy);
     }

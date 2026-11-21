@@ -122,7 +122,7 @@ internal abstract class ConfirmPotJob : IChoreJob
 
         if (button.IsLocked)
         {
-            var lockWhy = string.IsNullOrWhiteSpace(button.LockTip) ? FarmTexts.Locked.Pick(isChinese) : button.LockTip;
+            var lockWhy = string.IsNullOrWhiteSpace(button.LockText) ? FarmTexts.Locked.Pick(isChinese) : button.LockText;
 
             return new JobCheck(_button, key, JobState.Waiting, what, pot.Where, lockWhy);
         }

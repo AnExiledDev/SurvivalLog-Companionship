@@ -13,9 +13,6 @@ namespace Companionship.Adapters;
 /// <summary>The game objects one Check, Plan or OnArrive reads, taken once.</summary>
 internal sealed record HomeScene(BattleLogicWorld World, ConfigManager Config, AgentManager Agents, ItemManager Items, WorldStateType Chapter, int Now, bool IsChinese);
 
-/// <summary>A furniture button as its menu would show it: whether it can be pressed now and the game's reason when not.</summary>
-internal sealed record ButtonState(bool IsLocked, string LockText);
-
 /// <summary>
 /// The home reads every Repairs and Housework job shares: the furniture in the home with a button, how that button
 /// stands, names, what a storage holds, and what a tagged storage move says about where things went.

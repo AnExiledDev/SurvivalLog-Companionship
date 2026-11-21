@@ -20,9 +20,6 @@ internal sealed record Pot(Furniture Furniture, PlantComponent Plant, int Capaci
     public long Id => Furniture.InstanceId;
 }
 
-/// <summary>A furniture button the way the game's menu builds it: locked or not, and the game's reason when it is.</summary>
-internal sealed record ButtonState(bool IsLocked, string LockTip);
-
 /// <summary>
 /// The game reads the Farm and Workshop jobs share. Planters are found the way the game's plant HUD finds them
 /// (FarmHub's GameFarm does the same). Items count only when they sit in a storage tagged for them, so she never

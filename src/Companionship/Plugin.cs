@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
@@ -38,28 +37,31 @@ public sealed class Plugin : BasePlugin
         log.Write($"===== Companionship {Version} started");
 
         var hooks = new PatchKit(new Harmony(Guid), log.Write);
+        var storage = new TaggedStorage(log.Write);
 
         GameCompanion.Apply(hooks, log, settings);
         HerBrain.Apply(hooks, log);
         Danger.Apply(hooks, log);
         HerClick.Apply(hooks, log);
+        FarmHooks.Use(storage);
+        FarmHooks.Apply(hooks, log);
 
         var went = new WentLog();
-        var storage = new TaggedStorage(log.Write);
         var home = new HomeStorage(storage, settings, went);
         var fixtures = new RepairFixtures();
+        var craft = new Craft(storage, settings, log.Write);
         var page = new CompanionPage(log.Write);
         CompanionSession? session = null;
-        var ports = new WorkPorts(GameLooks.JobIcon, home.Stuck, home.Full, () => Array.Empty<ItemCount>(), home.BagCount, tab => session?.Open(tab));
+        var ports = new WorkPorts(GameLooks.JobIcon, home.Stuck, home.Full, craft.Low, home.BagCount, tab => session?.Open(tab));
         var work = new CompanionWork(
             settings,
             log,
             new CompanionToasts(settings, log.Write),
             new WentLogOnDisk(Path.Combine(Paths.ConfigPath, SaveFolder), log.Write),
             went,
-            Jobs(storage, fixtures, log),
+            Jobs(storage, fixtures, craft, log),
             ports);
-        var parts = new PanelParts { Fixes = fixtures.Fixes };
+        var parts = new PanelParts { Fixes = fixtures.Fixes, Places = new ItemPlaces(storage).For };
 
         session = new CompanionSession(page, work, new PanelData(work, home, settings, parts, log), settings);
         work.Hook();
@@ -72,9 +74,11 @@ public sealed class Plugin : BasePlugin
     }
 
     /// <summary>Every chore, tab by tab. Jobs that move things share the one tagged storage the panel reads.</summary>
-    private static IChoreJob[] Jobs(TaggedStorage storage, RepairFixtures fixtures, ModLog log) =>
+    private static IChoreJob[] Jobs(TaggedStorage storage, RepairFixtures fixtures, Craft craft, ModLog log) =>
         new IChoreJob[]
         {
+            new Water(storage), new RemoveWeeds(storage), new RemovePests(storage), new Harvest(storage),
+            new Plant(storage), new Fertilize(storage), new TillSoil(storage), new Compost(storage), craft,
             new FixDoor(), new RepairWindow(), new Repair(), new AdvancedRepair(), fixtures,
             new ReinforceDoor(), new ReinforceWindow(),
             new OrganizeBags(storage), new TidyMagazines(), new LightStove(storage), new FuelGenerators(storage),
