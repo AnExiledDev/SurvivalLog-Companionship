@@ -5,33 +5,61 @@ using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
+using Vector3 = UnityEngine.Vector3;
 
 namespace Companionship.Adapters;
 
 /// <summary>
-/// Runs one chore. It queues the walk to the furniture and the button's actions in her queue in one batch, the way
-/// a click on a furniture button does (Vital Signs' ActionQueue), and follows them as they end:
+/// What she does for one of her needs (a meal, sleep). FurnitureId is where she walks first, 0 or less to do it where
+/// she stands. Button is the furniture's Config_FurnitureFunc id whose actions she runs; Work replaces them with exact
+/// actions and targets (the item she eats). Offset moves the spot she stands on. OnEnd gets true when it ran to the end.
+/// </summary>
+internal sealed record NeedPlan(string Label, long FurnitureId, int Button)
+{
+    public IReadOnlyList<(int ActionId, long TargetId)>? Work { get; init; }
+
+    public Vector3 Offset { get; init; }
+
+    /// <summary>Called when she arrives; false cancels.</summary>
+    public Func<bool>? OnArrive { get; init; }
+
+    public Action<bool>? OnEnd { get; init; }
+}
+
+/// <summary>
+/// Runs one chore and one need. It queues the walk to the furniture and the button's actions in her queue in one
+/// batch, the way a click on a furniture button does (Vital Signs' ActionQueue), and follows them as they end:
 /// ActionManager.RemoveAction tells whether an action finished or was broken off (forceBroken), and
 /// BtThinkingManager.RemoveParentList, which every way of ending a list goes through, says the list is gone. The game
 /// gives the button's reward and counts its daily use itself. Both targets pass the Dobby rule.
+///
+/// A job that does its work in OnArrive (cooking, brewing, the spray) skips the button's screen actions, since those
+/// open a panel for the player and do nothing for her. Then the walk is the whole list. Taking a break (Cancel) stops
+/// only the chore, so a meal or sleep keeps going.
 /// </summary>
 internal static class JobRunner
 {
     private const string IfMissed = "her chores may never end";
 
+    /// <summary>Open_CookingPanel, Open_BrewPanel and Default_OpenBag: they only open a screen.</summary>
+    private static readonly HashSet<int> ScreenActions = new() { 1702, 9070, 3 };
+
     private static PatchKit? _hooks;
     private static ModLog? _log;
-    private static HerRun? _run;
-    private static JobPlan? _plan;
-    private static Phrase? _stopWhy;
+    private static Running? _chore;
+    private static Running? _need;
+    private static NeedPlan? _needPlan;
 
     /// <summary>The chore she is on, or null.</summary>
     public static (IChoreJob Job, JobCheck Check)? Current { get; private set; }
 
+    /// <summary>True while she eats or sleeps for herself.</summary>
+    public static bool IsNeedRunning => _needPlan != null;
+
     /// <summary>A chore ended, done or not. The outcome's FailWhy says why not.</summary>
     public static event Action<IChoreJob, JobCheck, JobOutcome>? Ended;
 
-    /// <summary>Stops her chore now. Ended is raised with Stopped.</summary>
+    /// <summary>Stops her chore now. Ended is raised with Stopped. A meal or sleep keeps going.</summary>
     public static void Cancel() => Stop(HerTexts.Stopped);
 
     internal static void Apply(PatchKit hooks, ModLog log)
@@ -47,23 +75,23 @@ internal static class JobRunner
     /// <summary>Queues the job, or raises Ended right away with why it couldn't start.</summary>
     internal static void Start(IChoreJob job, JobCheck check)
     {
-        if (Current != null || GameCompanion.Settings is not { } settings) return;
+        if (Current != null || IsNeedRunning || GameCompanion.Settings is not { } settings) return;
 
         Current = (job, check);
 
         try
         {
             var plan = job.Plan(check, settings);
+            var run = plan == null ? null : Queue(plan.FurnitureId, plan.FurnitureActionId, null, default, plan.OnArrive != null);
 
-            if (plan == null || Queue(plan) is not { } run)
+            if (plan == null || run == null)
             {
                 End(false, HerTexts.CouldNotStart);
 
                 return;
             }
 
-            _plan = plan;
-            _run = run;
+            _chore = new Running(run, plan.OnArrive);
             _log?.Write($"she started {check.Key}");
         }
         catch (Exception ex)
@@ -73,26 +101,82 @@ internal static class JobRunner
         }
     }
 
-    internal static void StopForSiege() => Stop(HerTexts.Siege);
+    /// <summary>Queues a meal or sleep. False when it couldn't start, so she can try something else.</summary>
+    internal static bool StartNeed(NeedPlan plan)
+    {
+        if (Current != null || IsNeedRunning) return false;
 
-    /// <summary>Ends the chore if its list left her queue without our hooks seeing it.</summary>
+        try
+        {
+            var run = Queue(plan.FurnitureId, plan.Button, plan.Work, plan.Offset, plan.OnArrive != null);
+
+            if (run == null)
+            {
+                _log?.Write($"she couldn't start {plan.Label}");
+
+                return false;
+            }
+
+            _need = new Running(run, plan.OnArrive);
+            _needPlan = plan;
+            _log?.Write($"she started {plan.Label}");
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail($"starting {plan.Label}", ex);
+
+            return false;
+        }
+    }
+
+    /// <summary>Stops her meal or sleep now.</summary>
+    internal static void StopNeed()
+    {
+        if (_need is not { } need) return;
+
+        RemoveList(need, "stopping her meal or sleep");
+
+        // The list hook ends it; this covers a list the game had already dropped.
+        EndNeed(false);
+    }
+
+    internal static void StopForSiege()
+    {
+        Stop(HerTexts.Siege);
+        StopNeed();
+    }
+
+    /// <summary>Ends the chore or need if its list left her queue without our hooks seeing it.</summary>
     internal static void CheckStillQueued(BattleLogicWorld world)
     {
-        if (_run == null) return;
+        if (_chore == null && _need == null) return;
 
         var lists = world._ActionManager?.GetActionSource(GameCompanion.HerId)?.ParentList;
 
         if (lists == null) return;
 
-        for (var i = 0; i < lists.Count; i++)
-        {
-            if (lists[i]?.ListId == _run.ListId) return;
-        }
+        if (_chore is { } chore && !IsQueued(lists, chore.Run.ListId)) End(chore.IsDone, HerTexts.Interrupted);
 
-        End(_run.RanToEnd, HerTexts.Interrupted);
+        if (_need is { } need && !IsQueued(lists, need.Run.ListId)) EndNeed(need.IsDone);
     }
 
-    private static HerRun? Queue(JobPlan plan)
+    private static bool IsQueued(Il2CppSystem.Collections.Generic.List<ParentAction> lists, long listId)
+    {
+        for (var i = 0; i < lists.Count; i++)
+        {
+            if (lists[i]?.ListId == listId) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Queues the walk to the furniture (or nothing, to stay where she stands) and then the work: the button's
+    /// actions on the furniture, or the exact actions given. Null when there is nothing to queue.
+    /// </summary>
+    private static HerRun? Queue(long furnitureId, int button, IReadOnlyList<(int ActionId, long TargetId)>? exact, Vector3 offset, bool dropScreens)
     {
         var world = GameSingleton.Existing<BattleLogicWorld>();
         var config = GameSingleton.Existing<ConfigManager>();
@@ -100,36 +184,36 @@ internal static class JobRunner
         var her = agents?.GetAgent(GameCompanion.HerId);
         var cache = her == null ? null : AgentTools.GetAgentComponent<ActionCacheComponent>(her);
 
-        if (world == null || config == null || agents == null || cache == null) return null;
+        if (world == null || config == null || agents == null || her == null || cache == null) return null;
 
-        if (agents.GetAgent(plan.FurnitureId) is not { } furniture || !config._Config_Furniture_Dict.ContainsKey(furniture.AgentConfigId)) return null;
+        if (Spot(world, config, agents, her, furnitureId) is not { } spot) return null;
 
-        if (!config._Config_FurnitureFunc_Dict.ContainsKey(plan.FurnitureActionId) || config._Config_FurnitureFunc_Dict[plan.FurnitureActionId]?.ActionIds is not { } actionIds) return null;
+        var work = exact != null ? new List<(int ActionId, long TargetId)>(exact) : ButtonWork(config, button, furnitureId);
 
-        var row = config._Config_Furniture_Dict[furniture.AgentConfigId];
-        var work = new List<int>();
+        if (work == null) return null;
 
-        for (var i = 0; i < actionIds.Count; i++) work.Add(actionIds[i]);
+        if (dropScreens) work.RemoveAll(step => ScreenActions.Contains(step.ActionId));
 
-        if (work.Count == 0) return null;
+        if (work.Count == 0 && spot.Approach <= 0) return null;
 
-        SmartRecommendManager.ResolveFurnitureActionPos(world, plan.FurnitureId, row, out var position, out var rotation);
-
+        var position = spot.Position + offset;
         var mode = cache.Mode;
 
         try
         {
             cache.ClearActionCache();
             cache.InitMode(ActionMode.Default);
-            cache.PendingClickedFuncId = plan.FurnitureActionId;
 
-            if (row.ActionId > 0) cache.AddAction(row.ActionId, plan.FurnitureId, position, rotation);
+            if (button > 0) cache.PendingClickedFuncId = button;
 
-            foreach (var actionId in work) cache.AddAction(actionId, plan.FurnitureId, position, rotation);
+            if (spot.Approach > 0) cache.AddAction(spot.Approach, furnitureId, position, spot.Rotation);
+
+            foreach (var step in work) cache.AddAction(step.ActionId, step.TargetId, position, spot.Rotation);
 
             var listId = cache.DoActionCache(ActionSourceType.AIDriven);
+            var workIds = work.ConvertAll(step => step.ActionId);
 
-            return listId > 0 ? new HerRun(listId, row.ActionId, work) : null;
+            return listId > 0 ? new HerRun(listId, spot.Approach, workIds) : null;
         }
         catch (Exception)
         {
@@ -143,48 +227,88 @@ internal static class JobRunner
         }
     }
 
+    /// <summary>Where she stands and the walk that gets her there. No furniture means where she is now, with no walk.</summary>
+    private static (Vector3 Position, UnityEngine.Quaternion Rotation, int Approach)? Spot(
+        BattleLogicWorld world, ConfigManager config, AgentManager agents, BaseAgent her, long furnitureId)
+    {
+        if (furnitureId <= 0)
+        {
+            var place = AgentTools.GetAgentComponent<TransformComponent>(her);
+
+            return place == null ? null : (place.Position, place.Rotation, 0);
+        }
+
+        if (agents.GetAgent(furnitureId) is not { } furniture || !config._Config_Furniture_Dict.ContainsKey(furniture.AgentConfigId)) return null;
+
+        var row = config._Config_Furniture_Dict[furniture.AgentConfigId];
+
+        SmartRecommendManager.ResolveFurnitureActionPos(world, furnitureId, row, out var position, out var rotation);
+
+        return (position, rotation, row.ActionId);
+    }
+
+    private static List<(int ActionId, long TargetId)>? ButtonWork(ConfigManager config, int button, long furnitureId)
+    {
+        if (!config._Config_FurnitureFunc_Dict.ContainsKey(button) || config._Config_FurnitureFunc_Dict[button]?.ActionIds is not { } actionIds) return null;
+
+        var work = new List<(int ActionId, long TargetId)>();
+
+        for (var i = 0; i < actionIds.Count; i++) work.Add((actionIds[i], furnitureId));
+
+        return work;
+    }
+
     private static void Stop(Phrase why)
     {
         if (Current == null) return;
 
-        _stopWhy = why;
-
-        try
+        if (_chore is { } chore)
         {
-            if (_run != null && GameSingleton.Existing<BattleLogicWorld>()?._ActionManager is { } actions) actions.RemoveParentList(GameCompanion.HerId, _run.ListId, true);
-        }
-        catch (Exception ex)
-        {
-            _hooks?.Fail("stopping her chore", ex);
+            chore.StopWhy = why;
+            RemoveList(chore, "stopping her chore");
         }
 
         // The list hook ends it; this covers a list the game had already dropped.
         if (Current != null) End(false, why);
     }
 
-    /// <summary>
-    /// What the action being removed means for her chore. It is counted before the game removes it, because the game
-    /// ends the list inside RemoveAction when that was its last action, and the list hook must see it as done.
-    /// </summary>
-    private static RunStep _step;
+    private static void RemoveList(Running running, string doing)
+    {
+        try
+        {
+            if (GameSingleton.Existing<BattleLogicWorld>()?._ActionManager is { } actions) actions.RemoveParentList(GameCompanion.HerId, running.Run.ListId, true);
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail(doing, ex);
+        }
+    }
 
+    /// <summary>
+    /// Works out what the action being removed means before the game removes it, because the game ends the list
+    /// inside RemoveAction when that was its last action, and the list hook must see it.
+    /// </summary>
     private static void BeforeActionEnds(ActionManager __instance, long __0, long __1, bool __2)
     {
         try
         {
-            _step = RunStep.None;
+            if (_chore != null) _chore.Step = RunStep.None;
 
-            if (_run == null || __0 != GameCompanion.HerId) return;
+            if (_need != null) _need.Step = RunStep.None;
+
+            if (__0 != GameCompanion.HerId || (_chore == null && _need == null)) return;
 
             var source = __instance.GetActionSource(__0);
 
             if (source == null || source.CurrentTaskBt != __1 || source.CurrentAction is not { } action) return;
 
-            _step = _run.OnActionEnded(action.ParentId, action.ActionId, __2);
+            if (_chore != null) _chore.Step = _chore.Run.OnActionEnded(action.ParentId, action.ActionId, __2);
+
+            if (_need != null) _need.Step = _need.Run.OnActionEnded(action.ParentId, action.ActionId, __2);
         }
         catch (Exception ex)
         {
-            _hooks?.Fail("reading her chore's action", ex);
+            _hooks?.Fail("reading her action", ex);
         }
     }
 
@@ -192,24 +316,27 @@ internal static class JobRunner
     {
         try
         {
-            var step = _step;
+            if (__0 != GameCompanion.HerId) return;
 
-            _step = RunStep.None;
-
-            if (step == RunStep.None || _plan == null || __0 != GameCompanion.HerId) return;
-
-            if (step == RunStep.Arrived && _plan.OnArrive is { } onArrive && !onArrive())
+            if (_chore is { } chore)
             {
-                Stop(HerTexts.NotNeeded);
+                var step = TakeStep(chore);
 
-                return;
+                if (step == RunStep.Arrived && !Arrive(chore)) Stop(HerTexts.NotNeeded);
+                else if (step == RunStep.WorkDone) End(true, HerTexts.Interrupted);
             }
 
-            if (step == RunStep.WorkDone) End(true, HerTexts.Interrupted);
+            if (_need is { } need)
+            {
+                var step = TakeStep(need);
+
+                if (step == RunStep.Arrived && !Arrive(need)) StopNeed();
+                else if (step == RunStep.WorkDone) EndNeed(true);
+            }
         }
         catch (Exception ex)
         {
-            _hooks?.Fail("following her chore", ex);
+            _hooks?.Fail("following her action", ex);
         }
     }
 
@@ -217,14 +344,52 @@ internal static class JobRunner
     {
         try
         {
-            if (_run == null || __0 != GameCompanion.HerId || __1 != _run.ListId) return;
+            if (__0 != GameCompanion.HerId) return;
 
-            End(_run.RanToEnd, _stopWhy ?? HerTexts.Interrupted);
+            if (_chore is { } chore && __1 == chore.Run.ListId)
+            {
+                var hasArrived = TakeStep(chore) != RunStep.Arrived || Arrive(chore);
+
+                End(chore.IsDone, chore.StopWhy ?? (hasArrived ? HerTexts.Interrupted : HerTexts.NotNeeded));
+            }
+
+            if (_need is { } need && __1 == need.Run.ListId)
+            {
+                if (TakeStep(need) == RunStep.Arrived) Arrive(need);
+
+                EndNeed(need.IsDone);
+            }
         }
         catch (Exception ex)
         {
             _hooks?.Fail("ending her chore", ex);
         }
+    }
+
+    private static RunStep TakeStep(Running running)
+    {
+        var step = running.Step;
+
+        running.Step = RunStep.None;
+
+        return step;
+    }
+
+    /// <summary>Runs the plan's OnArrive. False when it says no or throws, and then the run can't count as done.</summary>
+    private static bool Arrive(Running running)
+    {
+        try
+        {
+            if (running.OnArrive == null || running.OnArrive()) return true;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("doing her work at the furniture", ex);
+        }
+
+        running.ArriveFailed = true;
+
+        return false;
     }
 
     /// <summary>Lets the job finish up and tells everyone. Why is used when it didn't run to the end and the job gave no reason.</summary>
@@ -233,14 +398,32 @@ internal static class JobRunner
         if (Current is not { } current) return;
 
         Current = null;
-        _run = null;
-        _plan = null;
-        _stopWhy = null;
+        _chore = null;
 
         var outcome = Finish(current.Job, current.Check, ranToEnd, why);
 
         _log?.Write(outcome.IsDone ? $"she finished {current.Check.Key}" : $"she didn't finish {current.Check.Key}: {outcome.FailWhy}");
         Ended?.Invoke(current.Job, current.Check, outcome);
+    }
+
+    private static void EndNeed(bool ranToEnd)
+    {
+        if (_needPlan is not { } plan) return;
+
+        _need = null;
+        _needPlan = null;
+
+        try
+        {
+            plan.OnEnd?.Invoke(ranToEnd);
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail($"ending {plan.Label}", ex);
+        }
+
+        _log?.Write(ranToEnd ? $"she finished {plan.Label}" : $"she stopped {plan.Label}");
+        HerBrain.ThinkSoon();
     }
 
     private static JobOutcome Finish(IChoreJob job, JobCheck check, bool ranToEnd, Phrase why)
@@ -261,5 +444,27 @@ internal static class JobRunner
 
             return new JobOutcome(false, Array.Empty<WentEntry>(), HerTexts.Error.Pick(isChinese));
         }
+    }
+
+    /// <summary>One queued list we follow: its run, the plan's OnArrive and what the last action meant.</summary>
+    private sealed class Running
+    {
+        public Running(HerRun run, Func<bool>? onArrive)
+        {
+            Run = run;
+            OnArrive = onArrive;
+        }
+
+        public HerRun Run { get; }
+
+        public Func<bool>? OnArrive { get; }
+
+        public bool ArriveFailed { get; set; }
+
+        public Phrase? StopWhy { get; set; }
+
+        public RunStep Step { get; set; }
+
+        public bool IsDone => Run.HasArrived && Run.RanToEnd && !ArriveFailed;
     }
 }

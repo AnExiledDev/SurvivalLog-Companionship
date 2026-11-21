@@ -1,0 +1,164 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Companionship.Core;
+using ExiledToolkit.Game;
+using GameCore.HotUpdate;
+using GameCore.HotUpdate.Battle.Logic;
+using Vector3 = UnityEngine.Vector3;
+
+namespace Companionship.Adapters;
+
+/// <summary>
+/// Her sleep, from the [Sleep] settings. HerBrain asks after her meal check. She goes to bed once a night and naps
+/// when her Stamina drops under NapBelow (SleepRule). A bed is used through its own Sleep or Nap button, the way a
+/// click on it works. On a double bed she lies on one side and SharedBed moves you to the other. With no bed for it
+/// she sleeps where she stands, the bed's sleep action queued with no furniture. Main thread only. Fails soft: a
+/// failure is logged once and she doesn't sleep that think.
+/// </summary>
+internal sealed class Sleep
+{
+    /// <summary>Action 5 (Sleep, Action/Sleep_6Hour) and action 7 (Nap, Action/Sleep_1Hour), the plain bed's.</summary>
+    private const int SleepAction = 5;
+    private const int NapAction = 7;
+
+    private readonly ISettings _settings;
+    private readonly Action<string> _log;
+    private readonly HashSet<string> _reported = new();
+
+    private long? _sleptNight;
+
+    public Sleep(ISettings settings, Action<string> log)
+    {
+        _settings = settings;
+        _log = log;
+    }
+
+    /// <summary>One bed at home with its Sleep and Nap buttons, 0 when it has none of that kind.</summary>
+    private sealed record Bed(BedSpot Spot, int SleepButton, int NapButton)
+    {
+        public int Button(SleepKind kind) => kind == SleepKind.Nap ? NapButton : SleepButton;
+    }
+
+    /// <summary>Puts her to bed or down for a nap when it is time. True when it started.</summary>
+    public bool TryStart()
+    {
+        try
+        {
+            var world = GameSingleton.Existing<BattleLogicWorld>();
+            var config = GameSingleton.Existing<ConfigManager>();
+            var agents = world?._AgentManager;
+            var her = GameCompanion.HerId == 0 ? null : agents?.GetAgent(GameCompanion.HerId);
+
+            if (world == null || config == null || agents == null || her == null) return false;
+
+            if (HerStats.Read(her) is not { } stats || GameTime.Read() is not { } time) return false;
+
+            var kind = SleepRule.Want(time.Now, stats.Stamina, _sleptNight, _settings);
+
+            if (kind == SleepKind.None) return false;
+
+            var beds = Beds(world, config, agents).Where(bed => bed.Button(kind) > 0).ToList();
+            var spot = SleepRule.Bed(beds.Select(bed => bed.Spot).ToList(), _settings);
+            var plan = spot == null ? WhereSheStands(kind) : InBed(world, config, agents, beds.First(bed => bed.Spot == spot), kind);
+
+            if (!JobRunner.StartNeed(plan)) return false;
+
+            if (kind == SleepKind.Sleep) _sleptNight = SleepRule.NightOf(time.Now);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            if (_reported.Add("sleep")) _log($"her sleep failed: {ex}");
+
+            return false;
+        }
+    }
+
+    private static NeedPlan WhereSheStands(SleepKind kind)
+    {
+        var action = kind == SleepKind.Nap ? NapAction : SleepAction;
+
+        return new NeedPlan(Label(kind) + " where she stands", 0, 0) { Work = new[] { (action, 0L) } };
+    }
+
+    /// <summary>The bed's button. On a double bed she lies to one side of the spot the game gives a sleeper.</summary>
+    private static NeedPlan InBed(BattleLogicWorld world, ConfigManager config, AgentManager agents, Bed bed, SleepKind kind)
+    {
+        var plan = new NeedPlan(Label(kind) + " in bed " + bed.Spot.Id, bed.Spot.Id, bed.Button(kind));
+
+        if (!bed.Spot.IsDouble || agents.GetAgent(bed.Spot.Id) is not { } furniture) return plan;
+
+        if (!config._Config_Furniture_Dict.TryGetValue(furniture.AgentConfigId, out var row) || row == null) return plan;
+
+        SmartRecommendManager.ResolveFurnitureActionPos(world, bed.Spot.Id, row, out _, out var rotation);
+
+        return plan with { Offset = SharedBed.Side(rotation) };
+    }
+
+    /// <summary>
+    /// The beds at home: shown furniture on the home map with a Sleep or Nap button. A bed isn't free while your
+    /// action is on it.
+    /// </summary>
+    private static List<Bed> Beds(BattleLogicWorld world, ConfigManager config, AgentManager agents)
+    {
+        var beds = new List<Bed>();
+        var all = agents.GetAllFurnitures();
+        var herFloor = agents.GetAgentFloor(GameCompanion.HerId);
+        var yoursId = YourTarget(world, agents);
+
+        for (var i = 0; all != null && i < all.Count; i++)
+        {
+            if (all[i] is not { } furniture || !furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
+
+            if (!config._Config_Furniture_Dict.TryGetValue(furniture.AgentConfigId, out var row) || row?.FurnitureFunc is not { Count: > 0 } funcs) continue;
+
+            var (sleepButton, napButton) = Buttons(config, funcs);
+
+            if (sleepButton == 0 && napButton == 0) continue;
+
+            var id = furniture.InstanceId;
+            var spot = new BedSpot(id, SharedBed.IsDouble(furniture.AgentConfigId), id != yoursId, agents.GetAgentFloor(id) == herFloor);
+
+            beds.Add(new Bed(spot, sleepButton, napButton));
+        }
+
+        return beds;
+    }
+
+    /// <summary>The first Sleep and the first Nap button of a bed, by the effect of each button's first action.</summary>
+    private static (int Sleep, int Nap) Buttons(ConfigManager config, Il2CppSystem.Collections.Generic.List<int> funcs)
+    {
+        var (sleep, nap) = (0, 0);
+
+        for (var i = 0; i < funcs.Count; i++)
+        {
+            var kind = SleepRule.KindOf(EffectName(config, funcs[i]));
+
+            if (kind == SleepKind.Sleep && sleep == 0) sleep = funcs[i];
+            else if (kind == SleepKind.Nap && nap == 0) nap = funcs[i];
+        }
+
+        return (sleep, nap);
+    }
+
+    private static string? EffectName(ConfigManager config, int funcId)
+    {
+        if (!config._Config_FurnitureFunc_Dict.TryGetValue(funcId, out var func) || func?.ActionIds is not { Count: > 0 } actionIds) return null;
+
+        if (!config._Config_Action_Dict.TryGetValue(actionIds[0], out var action) || action == null) return null;
+
+        return config._Config_Effect_Dict.TryGetValue(action.EffectConfigID, out var effect) ? effect?.ConfigName : null;
+    }
+
+    /// <summary>What your current action is on, 0 for nothing.</summary>
+    private static long YourTarget(BattleLogicWorld world, AgentManager agents)
+    {
+        var you = agents.GetLeadingRole();
+
+        return you == null ? 0 : world._ActionManager?.GetActionSource(you.InstanceId)?.CurrentAction?.TargetId ?? 0;
+    }
+
+    private static string Label(SleepKind kind) => kind == SleepKind.Nap ? "a nap" : "her sleep";
+}
