@@ -6,17 +6,24 @@ Press the heart button in the tool column on the left of the screen to open her 
 
 ## Features
 
-- **She lives with you**: she walks around the home, eats when she's hungry, sleeps in a bed, naps when she's tired and uses the toilet. She can't be hurt, and zombies and disasters leave her alone.
+- **She lives with you**: she walks around the home, eats when she's hungry, naps when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.
+- **She eats what you let her**: she only takes food from storage with the tags you pick, Ready-to-Eat and Snacks at first. She never eats a food you tell her not to, and she leaves as many dishes for you as you set. When there's nothing she may eat, she cooks for herself.
 - **Chores on her own**: five tabs of chores, each with its own on/off and priority. Every job on a tab has its own on/off and settings. Jobs that use things up or can't be undone start off.
+- **Click her for quick jobs**: Cook a Meal shows the best dish she can make right now for Satiety, Stamina, Morale and Life. Repair now, Harvest now, Craft what's low and Put the shopping bags away show up when there's something to do.
+- **Pause chores**: Take a break on her click menu, or Pause chores in her panel for 2 hours, until tomorrow or until you say. She still eats and sleeps.
 - **Up next**: what she'll do next, in order. Move a job to the front with Do it next, or skip it for the rest of the day.
 - **Needs you**: what she's waiting on that only you can fix, like no planks for a repair or a full storage. The heart button shows how many.
 - **Where things went**: what she made, picked or moved today, and which storage it went to.
 - **Tagged storage only**: she only puts things in storage tagged for them. When none has room, she leaves it in a shopping bag by the front door or waits for room, as you set.
-- **Her model**: she starts as your partner from the ending. You can change her model in the panel.
+- **Her model**: she looks like your partner from the ending, or your character's neighbor when she moves in from the start. You can pick another model in her panel.
 
 ## Uninstall
 
-Turn on `[Uninstall] UninstallPrep` in the Mod Manager's Mods screen or the cfg file, with your save loaded. She moves out of the save. Save the game, quit, then delete `Companionship.dll` from the `BepInEx\plugins` folder.
+1. With your save loaded, turn on `[Uninstall] UninstallPrep`. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the cfg file. She leaves the house and is taken out of the save.
+2. Save the game, then quit to the menu.
+3. Delete `Companionship.dll` from the `BepInEx\plugins` folder.
+
+Anything she made stays in your storage.
 
 ## Requirements
 

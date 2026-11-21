@@ -1,5 +1,5 @@
 Name: Companionship
-Summary: A companion moves into your home after you reach an ending, or from the start of a run if you set it. She eats, sleeps and does the chores on her own: the farm, repairs, housework, cooking and crafting. Her panel turns each chore on or off and sets how she does it, and everything she makes goes into the storage tagged for it.
+Summary: A companion moves into your home after you reach an ending, or from the start of a run if you set it. She eats, sleeps and does the chores on her own: the farm, repairs, housework, cooking and crafting. Click her for quick jobs like Cook a Meal. Her panel turns each chore on or off, and everything she makes goes into the storage tagged for it.
 
 Description (BBCode):
 A companion moves into your home after you reach an ending and keep playing. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
@@ -8,13 +8,16 @@ Press the heart button in the tool column on the left of the screen to open her 
 
 [size=5]Main features[/size]
 [list]
-[*][b]She lives with you[/b]: she walks around the home, eats when she's hungry, sleeps in a bed, naps when she's tired and uses the toilet. She can't be hurt, and zombies and disasters leave her alone.[/*]
+[*][b]She lives with you[/b]: she walks around the home, eats when she's hungry, naps when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.[/*]
+[*][b]She eats what you let her[/b]: she only takes food from storage with the tags you pick, Ready-to-Eat and Snacks at first. She never eats a food you tell her not to, and she leaves as many dishes for you as you set. When there's nothing she may eat, she cooks for herself.[/*]
 [*][b]Chores on her own[/b]: five tabs of chores, each with its own on/off and priority. Every job on a tab has its own on/off and settings. Jobs that use things up or can't be undone start off.[/*]
+[*][b]Click her for quick jobs[/b]: Cook a Meal shows the best dish she can make right now for Satiety, Stamina, Morale and Life. Repair now, Harvest now, Craft what's low and Put the shopping bags away show up when there's something to do.[/*]
+[*][b]Pause chores[/b]: Take a break on her click menu, or Pause chores in her panel for 2 hours, until tomorrow or until you say. She still eats and sleeps.[/*]
 [*][b]Up next[/b]: what she'll do next, in order. Move a job to the front with Do it next, or skip it for the rest of the day.[/*]
 [*][b]Needs you[/b]: what she's waiting on that only you can fix, like no planks for a repair or a full storage. The heart button shows how many.[/*]
 [*][b]Where things went[/b]: what she made, picked or moved today, and which storage it went to.[/*]
 [*][b]Tagged storage only[/b]: she only puts things in storage tagged for them. When none has room, she leaves it in a shopping bag by the front door or waits for room, as you set.[/*]
-[*][b]Her model[/b]: she starts as your partner from the ending. You can change her model in the panel.[/*]
+[*][b]Her model[/b]: she looks like your partner from the ending, or your character's neighbor when she moves in from the start. You can pick another model in her panel.[/*]
 [/list]
 
 Works in English and Chinese.
@@ -43,7 +46,12 @@ None known.
 [/list]
 
 [size=5]Uninstall[/size]
-With your save loaded, turn on [font=Courier New]UninstallPrep[/font] in the Mod Manager's Mods screen or the config file. She moves out of the save. Save the game, quit, then delete [font=Courier New]Companionship.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder.
+[list=1]
+[*]With your save loaded, turn on [font=Courier New]UninstallPrep[/font]. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the config file. She leaves the house and is taken out of the save.[/*]
+[*]Save the game, then quit to the menu.[/*]
+[*]Delete [font=Courier New]Companionship.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder.[/*]
+[/list]
+Anything she made stays in your storage.
 
 [size=5]Configuration[/size]
 Every setting is in her panel, and also in [font=Courier New]BepInEx\config\com.dev.survivallog.companionship.cfg[/font] and the Mod Manager's Mods screen. [url=https://github.com/AnExiledDev/SurvivalLog-Companionship/blob/main/CONFIG.md]CONFIG.md[/url] lists every setting, and the cfg file explains each one in English and Chinese.
@@ -64,13 +72,16 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 
 [size=5]主要功能[/size]
 [list]
-[*][b]和你一起生活[/b]：她会在家里走动，饿了吃饭，在床上睡觉，累了小睡，也会上厕所。她不会受伤，丧尸和灾害也不会找她麻烦。[/*]
+[*][b]和你一起生活[/b]：她会在家里走动，饿了吃饭，累了小睡，也会上厕所。晚上她和你睡同一张双人床，没有的话就睡空着的床。她不会受伤，丧尸和灾害也不会找她麻烦。[/*]
+[*][b]只吃你允许的[/b]：她只从贴着你选的标签的储物柜里拿吃的，一开始是「即食」和「零食」。你不让她吃的食物她绝不吃，还会按你设的数量给你留菜。没有能吃的东西时，她会自己做饭。[/*]
 [*][b]自己做家务[/b]：家务分五个页面，每个页面都有自己的开关和优先级。页面里的每项工作也有自己的开关和设置。会消耗物品或无法撤销的工作默认关闭。[/*]
+[*][b]点击她马上做事[/b]：「做一顿饭」会列出她现在能做的、对饱腹、精力、心态和生命各自最好的菜。有事可做时，还会出现「马上维修」「马上收获」「补做缺的东西」和「把购物袋收好」。[/*]
+[*][b]暂停家务[/b]：点击她选「休息一下」，或在面板里用「暂停家务」暂停 2 小时、到明天，或直到你让她继续。她照常吃饭睡觉。[/*]
 [*][b]接下来[/b]：按顺序列出她接下来要做的事。用「下一个做」把一项工作提到最前，或用「今天跳过」跳过它到明天。[/*]
-[*][b]需要你[/b]：她在等只有你能解决的事，比如维修缺木板，或储物柜满了。爱心按钮上的数字就是这些事的数量。[/*]
+[*][b]需要你处理[/b]：她在等只有你能解决的事，比如维修缺木板，或储物柜满了。爱心按钮上的数字就是这些事的数量。[/*]
 [*][b]东西去哪了[/b]：今天她做了、收获或搬动了什么，放进了哪个储物柜。[/*]
 [*][b]只放进有标签的储物柜[/b]：她只把东西放进标签对得上的储物柜。都没有空位时，按你的设置放进门口的购物袋，或等有空位再放。[/*]
-[*][b]她的模型[/b]：她一开始是结局里你的伴侣。你可以在面板里换她的模型。[/*]
+[*][b]她的模型[/b]：她的样子是结局里你的伴侣；如果从开局就搬进来，就是你角色的邻居。你可以在面板里换成别的模型。[/*]
 [/list]
 
 支持英文和中文。
@@ -96,7 +107,12 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [/list]
 
 [size=5]卸载[/size]
-载入存档后，在 Mod Manager 的「模组」界面或配置文件中打开 [font=Courier New]UninstallPrep[/font]。她会从存档中搬走。保存游戏并退出，然后从 [font=Courier New]BepInEx\plugins[/font] 文件夹删除 [font=Courier New]Companionship.dll[/font]。
+[list=1]
+[*]载入存档后，打开 [font=Courier New]UninstallPrep[/font]。它在她面板的「设置」页里，Mod Manager 的「模组」界面和配置文件里也有。她会离开家，并从存档中移除。[/*]
+[*]存档，然后退回主菜单。[/*]
+[*]从 [font=Courier New]BepInEx\plugins[/font] 文件夹删除 [font=Courier New]Companionship.dll[/font]。[/*]
+[/list]
+她做的东西都会留在你的储物柜里。
 
 [size=5]配置[/size]
 每项设置都在她的面板里，也在 [font=Courier New]BepInEx\config\com.dev.survivallog.companionship.cfg[/font] 和 Mod Manager 的「模组」界面中。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-Companionship/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。

@@ -2,5 +2,12 @@
 
 ## 0.1.0
 
-- First version.
+- First release.
+- A companion moves into your home when you keep playing after the Girl Next Door or Companionship ending. To have her move in on day 1 of every run, set `[MoveIn] When` to `FromStart`.
+- She eats, sleeps, naps and uses the toilet on her own. At night she shares the double bed you use. She can't be hurt, and zombies and disasters leave her alone.
+- She does chores on her own across five tabs: Farm, Repairs, Housework, Kitchen and Workshop. Each tab and each job has its own on/off and settings, and jobs that use things up or can't be undone start off.
+- Her panel opens from the heart button in the tool column. It shows what she's doing, what's up next, what she needs from you and where everything she made went.
+- Click her for quick jobs: Cook a Meal, Take a break, and Repair now, Harvest now, Craft what's low or Put the shopping bags away when there's something to do.
+- She only puts things in storage tagged for them. When none has room, they go in a shopping bag by the front door, or she waits for room, as you set.
+- `[Uninstall] UninstallPrep` takes her out of the save so you can remove the mod.
 - Made for Survival Log 1.1.21671.

@@ -2,6 +2,173 @@
 
 Settings live in `BepInEx\config\com.dev.survivallog.companionship.cfg`, created the first time the game starts with the mod. Edit it while the game is closed, or change the settings in game on the Mod Manager's Mods screen or in her panel. Every setting applies right away. Delete the file to get the defaults back.
 
+Lists of items are item ids split by commas, like `15026,15030`. Lists with amounts put a colon between the id and the amount, like `20302:4,2400:5`. In her panel, the + Add buttons pick items by name, so you don't need the ids there.
+
+## MoveIn
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `When` | `AfterEnding` | When she moves in. `AfterEnding`: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. `FromStart`: she moves in on day 1 of every new run, as your character's neighbor. |
+
+## Model
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Model` | `Auto` | Which model she uses. `Auto`: the partner from the ending she moved in after, or your character's neighbor when she moves in from the start. `GirlNextDoor` and `WageSlave` are made for people who live at home. `Student`, `WarehouseManager` and `Veteran` are the player models. `Town1` to `Town12` are people you meet outside, and they might be missing some animations at home. |
+
+## Eating
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Below` | `40` | She eats when her Satiety drops below this number. |
+| `Order` | `CheapestFirst` | Which food she eats first. `CheapestFirst`: the food with the lowest trade value. `SpoilsSoonestFirst`: the food that will spoil first. `MostFillingFirst`: the food that gives the most Satiety. |
+| `Tags` | `1020,1027` | The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. `1020` is Ready-to-Eat and `1027` is Snacks. |
+| `Never` | `2526,2156` | Foods she never eats, even when they are in storage she may eat from. The default is Coffee and Dry Red Wine. |
+| `LeaveDishes` | `2` | How many dishes she leaves for you. She won't eat a dish from storage when it would leave fewer than this. |
+| `HotPot` | `true` | When `true`, she eats from the hot pot first when it has food in it. |
+| `CookForHerself` | `true` | When `true`, she cooks something for herself when there is nothing she may eat. When `false`, she waits until there is. |
+
+## Sleep
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `ShareBed` | `true` | When `true`, she sleeps on the other side of the double bed you use. With no double bed, she sleeps in any free bed, or wherever she can. |
+| `NapBelow` | `30` | She takes a nap when her Stamina drops below this number. |
+
+## Storage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `NoRoom` | `ShoppingBag` | What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. `ShoppingBag`: it goes in a shopping bag by the front door. `WaitForRoom`: she leaves that job until a tagged storage has room. |
+
+## Toasts
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Bag` | `true` | When `true`, a toast tells you when something she made or picked goes in a shopping bag, and why. |
+| `NeedsYou` | `true` | When `true`, a toast tells you when she needs something from you, once for each thing. |
+| `JobDone` | `false` | When `true`, a toast tells you each time she finishes a job. |
+
+## Panel
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Hotkey` | `None` | Opens and closes the Companionship panel. Unbound by default: the heart button in the HUD's tool column opens it. Set a key here to open it from the keyboard too. The key does nothing while you type. |
+| `ShowButton` | `true` | When `true`, the heart button that opens the panel is in the HUD's tool column. Turn it off and set a `Hotkey` to open the panel with a key only. |
+| `ShowBadge` | `true` | When `true`, the heart button shows a count when she needs something from you. |
+
+## Chore tabs
+
+Each tab in her panel has its own section: `Farm`, `Repairs`, `Housework`, `Kitchen` and `Workshop`. Every one starts with the same two settings:
+
+- `Enabled`: when `true`, she does the tab's jobs that are turned on. When `false`, she does none of them unless you ask for one.
+- `Priority`: how soon the tab's jobs go, against the other tabs. `High` tabs go first, then `Normal` ones. `Low` tabs wait while `High` and `Normal` tabs have work.
+
+Then each job has its own `Enabled` and settings. Jobs that use things up or can't be undone start off.
+
+## Farm
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | Turns the Farm tab on or off. |
+| `Priority` | `Normal` | How soon Farm jobs go against the other tabs. |
+| `Water.Enabled` | `true` | When `true`, she waters every planter that hasn't been watered today. The game allows one watering a day for each planter. |
+| `Water.When` | `Morning` | When she waters the planters: `Morning`, `Noon` or `Evening`. |
+| `RemoveWeeds.Enabled` | `true` | When `true`, she pulls the weeds out of a planter. |
+| `RemoveWeeds.When` | `AsSoonAsTheyShowUp` | When she pulls weeds. `AsSoonAsTheyShowUp`: right away. `OnceADay`: once a day, for every planter at once. |
+| `RemovePests.Enabled` | `true` | When `true`, she gets rid of the pests on a plant. |
+| `RemovePests.When` | `AsSoonAsTheyShowUp` | When she gets rid of pests. `AsSoonAsTheyShowUp`: right away. `OnceADay`: once a day, for every planter at once. |
+| `Harvest.Enabled` | `true` | When `true`, she picks ripe crops. What she picks goes to storage tagged for it. |
+| `Harvest.When` | `AsSoonAsItsRipe` | When she picks crops. `AsSoonAsItsRipe`: right away. `OnceADay`: once a day, for every ripe planter at once. |
+| `Plant.Enabled` | `true` | When `true`, she plants a seed in an empty planter. She takes seeds from storage tagged for them. |
+| `Plant.What` | `SameCropAgain` | What she plants. `SameCropAgain`: the crop the planter had last. `FromMyList`: the first seed from `Plant.List` that she has. |
+| `Plant.List` | `15026,15030` | The seeds she plants when `Plant.What` is `FromMyList`, in order. The default is Tomato Seeds, then Corn Seeds. |
+| `Plant.KeepAtLeast` | `1` | She doesn't plant a seed when it would leave fewer than this many of it in storage. |
+| `Fertilize.Enabled` | `true` | When `true`, she puts fertilizer on a planter. She takes fertilizer from storage tagged for it. |
+| `Fertilize.Which` | `CheapestFirst` | Which fertilizer she uses. `CheapestFirst`: the one with the lowest trade value. `BestFirst`: the best one she has. |
+| `Fertilize.KeepAtLeast` | `2` | She doesn't use a fertilizer when it would leave fewer than this many of it in storage. |
+| `TillSoil.Enabled` | `false` | When `true`, she resets a planter's soil. Off by default because it can't be undone. |
+| `TillSoil.Which` | `OnlyEmptyOnes` | Which planters she resets. `OnlyEmptyOnes`: planters with nothing growing. `OnlyOnesIPick`: only the planters you pick in her panel. |
+| `Compost.Enabled` | `true` | When `true`, she fills the Compost Bin and takes out the fertilizer. The fertilizer goes to storage tagged for it. |
+| `Compost.UseSpoiled` | `true` | When `true`, she puts spoiled food in the Compost Bin. |
+| `Compost.UseFresh` | `false` | When `true`, she puts fresh produce in the Compost Bin too. |
+
+## Repairs
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | Turns the Repairs tab on or off. |
+| `Priority` | `High` | How soon Repairs jobs go against the other tabs. |
+| `FixDoor.Enabled` | `true` | When `true`, she fixes doors, using her Stamina. |
+| `FixDoor.Below` | `60` | She fixes a door when its durability drops below this percent. |
+| `RepairWindow.Enabled` | `true` | When `true`, she repairs windows. She takes the materials from storage tagged for them. |
+| `RepairWindow.Below` | `60` | She repairs a window when its durability drops below this percent. |
+| `Repair.Enabled` | `true` | When `true`, she repairs traps and barriers, like the Electric Trap, Mechanical Chainsaw, Sandbags and Spike Barrier. She takes the materials from storage tagged for them. |
+| `Repair.Below` | `50` | She repairs a trap or barrier when its durability drops below this percent. |
+| `AdvancedRepair.Enabled` | `true` | When `true`, she uses Advanced Repair on badly damaged things. It uses Repair Parts from storage tagged for them. |
+| `AdvancedRepair.Below` | `30` | She uses Advanced Repair when the durability drops below this percent. |
+| `AdvancedRepair.KeepAtLeast` | `2` | She doesn't use Advanced Repair when it would leave fewer than this many Repair Parts in storage. |
+| `RepairFixtures.Enabled` | `true` | When `true`, she fixes the workbench, the stairs and the entrance, once each, when she has what each fix needs. |
+| `ReinforceDoor.Enabled` | `false` | When `true`, she reinforces doors, using 1 Sheet Metal for +50 max durability on a door. Off by default because it uses up Sheet Metal. |
+| `ReinforceDoor.KeepAtLeast` | `4` | She doesn't reinforce a door when it would leave fewer than this many Sheet Metal in storage. |
+| `ReinforceWindow.Enabled` | `false` | When `true`, she reinforces windows, using 1 Broken Glass for +50 max durability on a window. Off by default because it uses up Broken Glass. |
+| `ReinforceWindow.KeepAtLeast` | `2` | She doesn't reinforce a window when it would leave fewer than this much Broken Glass in storage. |
+
+## Housework
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | Turns the Housework tab on or off. |
+| `Priority` | `Low` | How soon Housework jobs go against the other tabs. |
+| `OrganizeBags.Enabled` | `true` | When `true`, she puts what's in the shopping bags by the front door into storage. She only uses storage tagged for each item, so anything with no tagged storage stays in the bag. |
+| `OrganizeBags.When` | `EveryEvening` | When she puts the bags away. `EveryEvening`: once every evening. `AsSoonAsABagShowsUp`: right away. |
+| `TidyMagazines.Enabled` | `true` | When `true`, she tidies the Pile of Books. The game allows it once a day. |
+| `LightStove.Enabled` | `true` | When `true`, she lights the Heating Stove when the room gets cold. |
+| `LightStove.KeepAtLeast` | `Warm` | She lights the stove when the room is colder than this. These are the words the game shows for a room, from cold to warm: `SlightChill`, `Warm`, `Comfortable`. |
+| `FuelGenerators.Enabled` | `false` | When `true`, she adds fuel to each generator that's running low. She only takes fuel from storage tagged Fuel, so books and notes never get burned. Off by default because fuel in a generator burns whenever it runs. |
+| `FuelGenerators.HoursLeft` | `4` | She adds fuel when a generator has less than this many hours left. |
+| `FuelGenerators.Which` | `CheapestFirst` | Which fuel she uses. `CheapestFirst`: the one with the lowest trade value. `MostHeatFirst`: the one that burns longest. |
+| `ManualPower.Enabled` | `false` | When `true`, she makes power on the manual generator. Off by default because it costs her Stamina and Satiety. |
+| `ManualPower.Below` | `10` | She only makes power by hand when the stored power is below this percent. |
+| `FeedRatCages.Enabled` | `false` | When `true`, she keeps food in every rat cage so the rats keep making power. Off by default because it uses up food. |
+| `FeedRatCages.Days` | `2` | She adds food when a cage has food for fewer days of power than this. The cage panel shows the days. |
+| `FeedRatCages.Food` | `SpoilsSoonestFirst` | Which food she puts in the cages. `SpoilsSoonestFirst`: the food that will spoil first. `CheapestFirst`: the food with the lowest trade value. |
+| `FeedRatCages.AddRats` | `true` | When `true`, she puts live rats in a cage's empty spots. |
+| `UnloadDrones.Enabled` | `true` | When `true`, she empties the Drone Control Hub's cargo bay into tagged storage. A drone back from a trip only unloads into the bay when its load fits, and it can't trade again until it has. |
+| `UnloadDrones.When` | `AsSoonAsADroneIsBack` | When she empties the cargo bay. `AsSoonAsADroneIsBack`: right away. `EveryEvening`: once every evening. |
+
+## Kitchen
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | Turns the Kitchen tab on or off. |
+| `Priority` | `Normal` | How soon Kitchen jobs go against the other tabs. |
+| `Cooking.Enabled` | `true` | When `true`, she cooks on a stove whenever storage tagged Dishes has fewer dishes than you set. She takes the ingredients from tagged food storage, and the dish goes to storage tagged Dishes. |
+| `Cooking.KeepReady` | `2` | How many dishes she keeps ready in storage tagged Dishes. |
+| `Cooking.BestFor` | `Satiety` | Which dish she cooks: the best one she can make for this stat. `Satiety`, `Stamina`, `Morale` or `Life`. |
+| `Cooking.SpoilsSoonestFirst` | `true` | When `true`, she uses the ingredients that will spoil soonest first. |
+| `CookHotPot.Enabled` | `false` | When `true`, she cooks a hot pot in the Electric Hot Pot. You both eat from it, a serving at a time, until it's empty. Off by default because it uses a lot of ingredients. |
+| `CookHotPot.When` | `AsSoonAsItsEmpty` | When she cooks a hot pot. `AsSoonAsItsEmpty`: as soon as the pot is empty. `Every3Days`: every 3 days. `OnceAWeek`: once a week. |
+| `Brewing.Enabled` | `false` | When `true`, she starts a brew in the Brewing Barrel. Off by default because it uses up ingredients for days. |
+| `Brewing.BottleWhenDone` | `true` | When `true`, she bottles a brew as soon as it's done. What she bottles goes to storage tagged for it. |
+| `Disinfect.Enabled` | `false` | When `true`, during the mold crisis she moves clean food off moldy spots and sprays the spots with Disinfectant Spray. Off by default because it uses up Disinfectant Spray. |
+| `Disinfect.CleanFood` | `true` | When `true`, she cleans the moldy food too and moves it to storage with no mold. |
+
+## Workshop
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | Turns the Workshop tab on or off. |
+| `Priority` | `Low` | How soon Workshop jobs go against the other tabs. |
+| `Craft.Enabled` | `true` | When `true`, she crafts at the Workbench or Tool Bench to keep things in stock. She takes the materials from storage tagged for them, and each thing she makes goes to storage tagged for it. |
+| `Craft.KeepInStock` | `20302:4,2400:5,20330:1` | What she keeps in stock and how many of each. She crafts one when storage has fewer than that. The default is 4 Repair Parts, 5 Bandages and 1 Crowbar. |
+
+## Uninstall
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `UninstallPrep` | `false` | Turn this on before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete `Companionship.dll` from `BepInEx\plugins`. |
+
 ## Diagnostics
 
 | Setting | Default | What it does |
