@@ -23,7 +23,7 @@ public sealed record WentEntry(int Day, string Time, int ActionId, int ItemId, i
 public sealed record NeedItem(string Title, string Text, string Icon, string Tab, string Button);
 
 /// <summary>One home storage for the Settings tab: its name, icon, tags and how full it is.</summary>
-public sealed record StorageView(int Id, string Name, string Icon, IReadOnlyList<int> Tags, int Used, int Cap);
+public sealed record StorageView(long Id, string Name, string Icon, IReadOnlyList<int> Tags, int Used, int Cap);
 
 /// <summary>One item in a shopping bag by the front door, and why it's there.</summary>
 public sealed record BagItem(int Box, int ItemId, int Count, string Why);

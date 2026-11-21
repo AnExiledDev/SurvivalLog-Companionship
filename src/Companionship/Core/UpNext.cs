@@ -24,6 +24,9 @@ public enum JobState
 public sealed record JobCheck(int ActionId, string Key, JobState State, string What, string Where, string Why)
 {
     public bool NeedsYou { get; init; }
+
+    /// <summary>The click menu's small text for this check ("Corn in planter 6 is ripe"). "" means use Why.</summary>
+    public string MenuText { get; init; } = "";
 }
 
 /// <summary>Where a row sits in Up next. The numbers are the sort order.</summary>

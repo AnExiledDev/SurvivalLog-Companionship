@@ -36,6 +36,9 @@ public sealed class WentLog
         Version++;
     }
 
+    /// <summary>Why the last of an item she put in a shopping bag went there, "" when she never did (you put it there).</summary>
+    public string BagWhy(int itemId) => _entries.LastOrDefault(entry => entry.ItemId == itemId && entry.Storage.Length == 0)?.BagWhy ?? "";
+
     /// <summary>That day's lines, the newest first.</summary>
     public IReadOnlyList<WentEntry> Today(int day) => _entries.Where(entry => entry.Day == day).Reverse().ToList();
 
@@ -93,9 +96,9 @@ public sealed class WentLog
     private static bool TryNumber(string text, out int value) =>
         int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out value);
 
-    private static string Escape(string text) => text.Replace("\\", "\\\\").Replace("\t", "\\t").Replace("\n", "\\n").Replace("\r", "\\r");
+    internal static string Escape(string text) => text.Replace("\\", "\\\\").Replace("\t", "\\t").Replace("\n", "\\n").Replace("\r", "\\r");
 
-    private static string? Unescape(string text)
+    internal static string? Unescape(string text)
     {
         var result = new StringBuilder(text.Length);
 

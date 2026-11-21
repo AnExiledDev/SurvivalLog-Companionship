@@ -33,6 +33,9 @@ internal static class HerBrain
     /// <summary>The job she does next, or null when nothing is due. Set by whoever sorts Up next.</summary>
     public static Func<(IChoreJob Job, JobCheck Check)?>? NextJob { get; set; }
 
+    /// <summary>She thought, outside a siege. Raised before NextJob is asked, busy or not, so Up next can be checked again first.</summary>
+    public static event Action? Thought;
+
     /// <summary>True once our tree was built in this game start.</summary>
     public static bool IsReady { get; private set; }
 
@@ -48,6 +51,25 @@ internal static class HerBrain
         hooks.Patch(typeof(HerBrain), typeof(BtThinkingManager), nameof(BtThinkingManager.LoadConfigs), prefix: nameof(AddTree), consequence: "she thinks like the stock neighbor");
         hooks.Patch(typeof(HerBrain), typeof(DecideComponent), nameof(DecideComponent.TriggerThink), postfix: nameof(AfterThink), consequence: IfMissed);
         JobRunner.Apply(hooks, log);
+    }
+
+    /// <summary>
+    /// Makes her think on the next frame. An NPC thinks once per AIThinkTime (one game hour), so without this she
+    /// would stand around for up to an hour after a chore ends or after you ask her for one.
+    /// </summary>
+    public static void ThinkSoon()
+    {
+        try
+        {
+            var her = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(GameCompanion.HerId);
+            var brain = her == null ? null : AgentTools.GetAgentComponent<DecideComponent>(her);
+
+            if (brain != null) brain.CurTime = brain.ThinkTime;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("asking her to think", ex);
+        }
     }
 
     internal static void Built() => IsReady = true;
@@ -112,6 +134,7 @@ internal static class HerBrain
             }
 
             JobRunner.CheckStillQueued(world);
+            Thought?.Invoke();
 
             if (JobRunner.Current != null || !IsFree(world) || NextJob?.Invoke() is not { } next) return;
 

@@ -11,8 +11,8 @@ namespace Companionship.Core;
 public sealed record StuckInBag(int ItemId, string Name, string Icon, string TagName);
 
 /// <summary>
-/// A storage tag whose storages are all full. Storages are their names, Who is what puts that tag's items there (job
-/// or her names, in the game's language), and Icon is the first storage's picture.
+/// A storage tag whose storages are at least 90% full, counted together. Storages are their names, Who is the jobs
+/// that put that tag's items there (in the game's language), and Icon is the first storage's picture.
 /// </summary>
 public sealed record FullTag(int TagId, string TagName, IReadOnlyList<string> Storages, string Icon, int Used, int Cap, IReadOnlyList<string> Who);
 

@@ -29,4 +29,11 @@ public sealed record JobPlan(long FurnitureId, int FurnitureActionId)
 }
 
 /// <summary>How a job ended. Went is what went where; FailWhy is "" when it is done, else why not, in the game's language.</summary>
-public sealed record JobOutcome(bool IsDone, IReadOnlyList<WentEntry> Went, string FailWhy);
+public sealed record JobOutcome(bool IsDone, IReadOnlyList<WentEntry> Went, string FailWhy)
+{
+    /// <summary>
+    /// What the "Last:" line on the job's card says after the time ("Front Door 54% to 100%"), in the game's
+    /// language. "" lists what went where instead.
+    /// </summary>
+    public string Detail { get; init; } = "";
+}

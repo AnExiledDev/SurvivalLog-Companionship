@@ -96,5 +96,18 @@ public sealed class WentLogTests
         Assert.Equal("Organize Plastic Bags: 4 items to Pantry", WentLog.Line(moved, "Organize Plastic Bags", false));
     }
 
+    [Fact]
+    public void ABaggedItemSaysWhyHerLastTripPutItInTheBag()
+    {
+        var log = new WentLog();
+
+        log.Add(new WentEntry(1, "08:00", 1617, 15026, 3, "Corn", "", "", "no storage tagged Produce"));
+        log.Add(new WentEntry(1, "09:00", 1617, 15026, 2, "Corn", "", "", "Pantry is full"));
+        log.Add(new WentEntry(1, "10:00", 1617, 15026, 1, "Corn", "", "Pantry", ""));
+
+        Assert.Equal("Pantry is full", log.BagWhy(15026));
+        Assert.Equal("", log.BagWhy(2115));
+    }
+
     private static WentEntry Entry(int day, string what) => new(day, "08:00", 1617, 15026, 1, what, "", "Fridge", "");
 }
