@@ -101,18 +101,18 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 | `Priority` | `High` | How soon Repairs jobs go against the other tabs. |
 | `FixDoor.Enabled` | `true` | When `true`, she fixes doors, using her Stamina. |
 | `FixDoor.Below` | `60` | She fixes a door when its durability drops below this percent. |
-| `RepairWindow.Enabled` | `true` | When `true`, she repairs windows. She takes the materials from storage tagged for them. |
+| `RepairWindow.Enabled` | `true` | When `true`, she repairs windows. It costs her Stamina. |
 | `RepairWindow.Below` | `60` | She repairs a window when its durability drops below this percent. |
-| `Repair.Enabled` | `true` | When `true`, she repairs traps and barriers, like the Electric Trap, Mechanical Chainsaw, Sandbags and Spike Barrier. She takes the materials from storage tagged for them. |
+| `Repair.Enabled` | `true` | When `true`, she repairs traps and barriers, like the Electric Trap, Mechanical Chainsaw, Sandbags and Spike Barrier. The game takes the materials from your home, the same as when you repair it. |
 | `Repair.Below` | `50` | She repairs a trap or barrier when its durability drops below this percent. |
-| `AdvancedRepair.Enabled` | `true` | When `true`, she uses Advanced Repair on badly damaged things. It uses Repair Parts from storage tagged for them. |
+| `AdvancedRepair.Enabled` | `true` | When `true`, she uses Advanced Repair on badly damaged doors and windows. It uses a Door Repair Kit or a Window Repair Kit from your home. |
 | `AdvancedRepair.Below` | `30` | She uses Advanced Repair when the durability drops below this percent. |
-| `AdvancedRepair.KeepAtLeast` | `2` | She doesn't use Advanced Repair when it would leave fewer than this many Repair Parts in storage. |
+| `AdvancedRepair.KeepAtLeast` | `2` | She doesn't use Advanced Repair when it would leave your home with fewer than this many of that repair kit. |
 | `RepairFixtures.Enabled` | `true` | When `true`, she fixes the workbench, the stairs and the entrance, once each, when she has what each fix needs. |
-| `ReinforceDoor.Enabled` | `false` | When `true`, she reinforces doors, using 1 Sheet Metal for +50 max durability on a door. Off by default because it uses up Sheet Metal. |
-| `ReinforceDoor.KeepAtLeast` | `4` | She doesn't reinforce a door when it would leave fewer than this many Sheet Metal in storage. |
+| `ReinforceDoor.Enabled` | `false` | When `true`, she reinforces doors, using 1 Scrap Metal for +50 max durability on a door. Off by default because it uses up Scrap Metal. |
+| `ReinforceDoor.KeepAtLeast` | `4` | She doesn't reinforce a door when it would leave your home with fewer than this much Scrap Metal. |
 | `ReinforceWindow.Enabled` | `false` | When `true`, she reinforces windows, using 1 Broken Glass for +50 max durability on a window. Off by default because it uses up Broken Glass. |
-| `ReinforceWindow.KeepAtLeast` | `2` | She doesn't reinforce a window when it would leave fewer than this much Broken Glass in storage. |
+| `ReinforceWindow.KeepAtLeast` | `2` | She doesn't reinforce a window when it would leave your home with fewer than this much Broken Glass. |
 
 ## Housework
 

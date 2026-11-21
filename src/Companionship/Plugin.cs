@@ -45,7 +45,9 @@ public sealed class Plugin : BasePlugin
         HerClick.Apply(hooks, log);
 
         var went = new WentLog();
-        var home = new HomeStorage(new TaggedStorage(log.Write), settings, went);
+        var storage = new TaggedStorage(log.Write);
+        var home = new HomeStorage(storage, settings, went);
+        var fixtures = new RepairFixtures();
         var page = new CompanionPage(log.Write);
         CompanionSession? session = null;
         var ports = new WorkPorts(GameLooks.JobIcon, home.Stuck, home.Full, () => Array.Empty<ItemCount>(), home.BagCount, tab => session?.Open(tab));
@@ -55,10 +57,11 @@ public sealed class Plugin : BasePlugin
             new CompanionToasts(settings, log.Write),
             new WentLogOnDisk(Path.Combine(Paths.ConfigPath, SaveFolder), log.Write),
             went,
-            new IChoreJob[] { new TidyMagazines() },
+            Jobs(storage, fixtures, log),
             ports);
+        var parts = new PanelParts { Fixes = fixtures.Fixes };
 
-        session = new CompanionSession(page, work, new PanelData(work, home, settings, new PanelParts(), log), settings);
+        session = new CompanionSession(page, work, new PanelData(work, home, settings, parts, log), settings);
         work.Hook();
         session.Hook();
         page.Install();
@@ -67,4 +70,14 @@ public sealed class Plugin : BasePlugin
         CompanionTicker.Log = log.Write;
         AddComponent<CompanionTicker>();
     }
+
+    /// <summary>Every chore, tab by tab. Jobs that move things share the one tagged storage the panel reads.</summary>
+    private static IChoreJob[] Jobs(TaggedStorage storage, RepairFixtures fixtures, ModLog log) =>
+        new IChoreJob[]
+        {
+            new FixDoor(), new RepairWindow(), new Repair(), new AdvancedRepair(), fixtures,
+            new ReinforceDoor(), new ReinforceWindow(),
+            new OrganizeBags(storage), new TidyMagazines(), new LightStove(storage), new FuelGenerators(storage),
+            new ManualPower(), new FeedRatCages(storage), new UnloadDrones(storage, log.Write),
+        };
 }

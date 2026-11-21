@@ -51,7 +51,8 @@ internal sealed class TidyMagazines : IChoreJob
 
         if (agents == null || config == null || !TryPileId(check.Key, out var pileId)) return null;
 
-        if (agents.GetAgent(pileId) is not Furniture pile || !IsHomePile(pile, agents, config)) return null;
+        // GetAgent's wrapper is a BaseAgent, so a C# type test never sees a Furniture; the cast has to go through IL2CPP.
+        if (agents.GetAgent(pileId)?.TryCast<Furniture>() is not { } pile || !IsHomePile(pile, agents, config)) return null;
 
         return new JobPlan(pileId, Button);
     }

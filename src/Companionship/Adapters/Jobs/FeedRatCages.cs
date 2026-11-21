@@ -135,13 +135,28 @@ internal sealed class FeedRatCages : IChoreJob
 
         foreach (var stack in HouseDue.PickFood(FoodFor(scene, cage), short_, order))
         {
-            if (!scene.Items.TryQuickMoveItem(stack.ItemId, stack.OwnerId, cage.InstanceId, true)) continue;
+            var count = MoveIntoCage(scene, stack, cage);
+
+            if (count == 0) continue;
 
             moved++;
-            _went.Add(Went(stack.ItemConfigId, stack.Count));
+            _went.Add(Went(stack.ItemConfigId, count));
         }
 
         if (moved > 0) cage.OnRatCageFoodChanged();
+    }
+
+    /// <summary>
+    /// The quick move tops up stacks first and packs the rest, and keeps what went even when the rest has no room, so
+    /// what moved is read from the stack left behind, whatever it returns.
+    /// </summary>
+    private static int MoveIntoCage(HomeScene scene, RatFood stack, Furniture cage)
+    {
+        var before = CountLeft(scene, stack.ItemId, stack.OwnerId);
+
+        scene.Items.TryQuickMoveItem(stack.ItemId, stack.OwnerId, cage.InstanceId, true);
+
+        return before - CountLeft(scene, stack.ItemId, stack.OwnerId);
     }
 
     /// <summary>Fills empty slots with intact live rats, one at a time, until the cage is full or the rats run out.</summary>
@@ -218,8 +233,10 @@ internal sealed class FeedRatCages : IChoreJob
     }
 
     /// <summary>Whether the stack is still in its storage. A used up stack can stay in the item pool with its old id.</summary>
-    private static bool IsStillThere(HomeScene scene, long itemId, long ownerId) =>
-        scene.Items.GetItemData(itemId) is { } item && item.OwnerId == ownerId && item.ItemCount > 0;
+    private static bool IsStillThere(HomeScene scene, long itemId, long ownerId) => CountLeft(scene, itemId, ownerId) > 0;
+
+    private static int CountLeft(HomeScene scene, long itemId, long ownerId) =>
+        scene.Items.GetItemData(itemId) is { } item && item.OwnerId == ownerId ? item.ItemCount : 0;
 
     private static RatCageComponent? CageOf(Furniture cage) => AgentTools.GetAgentComponent<RatCageComponent>(cage);
 

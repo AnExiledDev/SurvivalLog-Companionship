@@ -161,41 +161,41 @@ public static class SettingText
             "She fixes a door when its durability drops below this percent.",
             "房门耐久低于这个百分比时，她去修补。");
         Add(Settings.RepairWindowEnabled,
-            "When true, she repairs windows. She takes the materials from storage tagged for them.",
-            "设为 true 时，她会修复窗户。材料从贴着对应标签的储物家具里拿。");
+            "When true, she repairs windows. It costs her Stamina.",
+            "设为 true 时，她会修复窗户。会消耗她的精力。");
         Add(Settings.RepairWindowBelow,
             "She repairs a window when its durability drops below this percent.",
             "窗户耐久低于这个百分比时，她去修复。");
         Add(Settings.RepairEnabled,
-            "When true, she repairs traps and barriers, like the Electric Trap, Mechanical Chainsaw, Sandbags and Spike Barrier. She takes the materials from storage tagged for them.",
-            "设为 true 时，她会修理陷阱和路障，比如电击陷阱、机械电锯、沙袋和尖刺路障。材料从贴着对应标签的储物家具里拿。");
+            "When true, she repairs traps and barriers, like the Electric Trap, Mechanical Chainsaw, Sandbags and Spike Barrier. The game takes the materials from your home, the same as when you repair it.",
+            "设为 true 时，她会修理陷阱和路障，比如电击陷阱、机械电锯、沙袋和尖刺路障。游戏会从家里拿材料，和你自己修的时候一样。");
         Add(Settings.RepairBelow,
             "She repairs a trap or barrier when its durability drops below this percent.",
             "陷阱或路障耐久低于这个百分比时，她去修理。");
         Add(Settings.AdvancedRepairEnabled,
-            "When true, she uses Advanced Repair on badly damaged things. It uses Repair Parts from storage tagged for them.",
-            "设为 true 时，她会对损坏严重的东西进行高级修理。会用掉贴着对应标签的储物家具里的维修零件。");
+            "When true, she uses Advanced Repair on badly damaged doors and windows. It uses a Door Repair Kit or a Window Repair Kit from your home.",
+            "设为 true 时，她会对损坏严重的门窗进行高级修理。会用掉家里的门板修补材料或窗户修补材料。");
         Add(Settings.AdvancedRepairBelow,
             "She uses Advanced Repair when the durability drops below this percent.",
             "耐久低于这个百分比时，她进行高级修理。");
         Add(Settings.AdvancedRepairKeepAtLeast,
-            "She doesn't use Advanced Repair when it would leave fewer than this many Repair Parts in storage.",
-            "如果修理会让储物里的维修零件少于这个数，她就不进行高级修理。");
+            "She doesn't use Advanced Repair when it would leave your home with fewer than this many of that repair kit.",
+            "如果修理会让家里的这种修补材料少于这个数，她就不进行高级修理。");
         Add(Settings.RepairFixturesEnabled,
             "When true, she fixes the workbench, the stairs and the entrance, once each, when she has what each fix needs.",
             "设为 true 时，她会修好工作台、楼梯和入口，每样修一次，前提是她有修理需要的东西。");
         Add(Settings.ReinforceDoorEnabled,
-            "When true, she reinforces doors, using 1 Sheet Metal for +50 max durability on a door. Off by default because it uses up Sheet Metal.",
+            "When true, she reinforces doors, using 1 Scrap Metal for +50 max durability on a door. Off by default because it uses up Scrap Metal.",
             "设为 true 时，她会加固房门，每次用 1 块铁皮让房门最大耐久 +50。默认关闭，因为会用掉铁皮。");
         Add(Settings.ReinforceDoorKeepAtLeast,
-            "She doesn't reinforce a door when it would leave fewer than this many Sheet Metal in storage.",
-            "如果加固会让储物里的铁皮少于这个数，她就不加固房门。");
+            "She doesn't reinforce a door when it would leave your home with fewer than this much Scrap Metal.",
+            "如果加固会让家里的铁皮少于这个数，她就不加固房门。");
         Add(Settings.ReinforceWindowEnabled,
             "When true, she reinforces windows, using 1 Broken Glass for +50 max durability on a window. Off by default because it uses up Broken Glass.",
             "设为 true 时，她会加固窗户，每次用 1 块碎玻璃让窗户最大耐久 +50。默认关闭，因为会用掉碎玻璃。");
         Add(Settings.ReinforceWindowKeepAtLeast,
-            "She doesn't reinforce a window when it would leave fewer than this much Broken Glass in storage.",
-            "如果加固会让储物里的碎玻璃少于这个数，她就不加固窗户。");
+            "She doesn't reinforce a window when it would leave your home with fewer than this much Broken Glass.",
+            "如果加固会让家里的碎玻璃少于这个数，她就不加固窗户。");
 
         AddTab(Add, Chores.Housework, "家务");
 
