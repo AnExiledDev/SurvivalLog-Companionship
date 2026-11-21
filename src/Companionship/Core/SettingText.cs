@@ -94,7 +94,7 @@ public static class SettingText
             "When true, she waters every planter that hasn't been watered today. The game allows one watering a day for each planter.",
             "设为 true 时，她会给今天还没浇水的种植盆浇水。游戏里每个种植盆每天只能浇一次水。");
         Add(Settings.WaterWhen,
-            "When she waters the planters. Morning, Noon or Evening.",
+            "When she waters the planters: Morning, Noon or Evening.",
             "她什么时候浇水。Morning：早上。Noon：中午。Evening：傍晚。");
         Add(Settings.WeedsEnabled,
             "When true, she pulls the weeds out of a planter.",
@@ -118,7 +118,7 @@ public static class SettingText
             "When true, she plants a seed in an empty planter. She takes seeds from storage tagged for them.",
             "设为 true 时，她会在空的种植盆里种下种子。种子从贴着对应标签的储物家具里拿。");
         Add(Settings.PlantWhat,
-            "What she plants. SameCropAgain: the crop the planter had last. FromMyList: the seeds in Plant.List, the first one she has.",
+            "What she plants. SameCropAgain: the crop the planter had last. FromMyList: the first seed from Plant.List that she has.",
             "她种什么。SameCropAgain：种植盆上次种的作物。FromMyList：从 Plant.List 里按顺序种她有的第一种种子。");
         Add(Settings.PlantList,
             "The seeds she plants when Plant.What is FromMyList, in order.",
@@ -139,7 +139,7 @@ public static class SettingText
             "When true, she resets a planter's soil. Off by default because it can't be undone.",
             "设为 true 时，她会给种植盆翻土重置。默认关闭，因为翻土后不能撤销。");
         Add(Settings.TillWhich,
-            "Which planters she resets. OnlyEmptyOnes: planters with nothing growing. OnlyOnesIPick: only the planters you pick on her panel.",
+            "Which planters she resets. OnlyEmptyOnes: planters with nothing growing. OnlyOnesIPick: only the planters you pick in her panel.",
             "她给哪些种植盆翻土。OnlyEmptyOnes：没有种东西的种植盆。OnlyOnesIPick：只翻你在她的面板上选的种植盆。");
         Add(Settings.CompostEnabled,
             "When true, she fills the Compost Bin and takes out the fertilizer. The fertilizer goes to storage tagged for it.",
