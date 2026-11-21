@@ -40,12 +40,13 @@ internal sealed class CompanionWork
     private AskBook _asks = new();
     private string? _saveKey;
 
-    public CompanionWork(SettingsBinding settings, ModLog log, CompanionToasts toasts, WentLogOnDisk disk, IEnumerable<IChoreJob> jobs, WorkPorts ports)
+    public CompanionWork(SettingsBinding settings, ModLog log, CompanionToasts toasts, WentLogOnDisk disk, WentLog went, IEnumerable<IChoreJob> jobs, WorkPorts ports)
     {
         _settings = settings;
         _log = log;
         _toasts = toasts;
         _disk = disk;
+        Went = went;
         _jobs = jobs.ToDictionary(job => job.ActionId);
         _ports = ports;
     }
@@ -53,7 +54,7 @@ internal sealed class CompanionWork
     /// <summary>Raised after Up next, Needs you or the logs change, for the panel.</summary>
     public event Action? Changed;
 
-    public WentLog Went { get; } = new();
+    public WentLog Went { get; }
 
     public LastDone Last { get; } = new();
 
@@ -256,8 +257,8 @@ internal sealed class CompanionWork
     }
 
     /// <summary>
-    /// Uses up the ask, notes what went where and when it was last done, and tells you. A chore that failed is passed
-    /// over for a game hour, unless it was stopped on purpose (you, a pause, a setting) or for a siege.
+    /// Uses up the ask, notes what went where and when it was last done, and tells you. A chore that failed is skipped
+    /// for a game hour, unless it was stopped on purpose (you, a pause, a setting) or for a siege.
     /// </summary>
     private void Record(IChoreJob job, JobCheck check, JobOutcome outcome)
     {

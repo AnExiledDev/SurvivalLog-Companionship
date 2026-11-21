@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Companionship.Core;
 using ExiledToolkit.Game;
-using ExiledToolkit.Web;
 using GameCore.HotUpdate;
 
 namespace Companionship.Adapters;
@@ -33,7 +32,7 @@ internal static class ItemCatalog
 
         foreach (var id in ids.Distinct())
         {
-            if (Look(config, id) is { } item) found.Add(item);
+            if (Look(id) is { } item) found.Add(item);
         }
 
         return found.OrderBy(item => item.Name, StringComparer.CurrentCulture).ToList();
@@ -68,13 +67,5 @@ internal static class ItemCatalog
         return ids;
     }
 
-    private static PickItem? Look(ConfigManager config, int id)
-    {
-        if (config._Config_Item_Dict is not { } items || !items.TryGetValue(id, out var item) || item == null) return null;
-
-        var name = GameNames.ItemName(config, item);
-        var icon = WebIcons.Icons.Resolve(GameNames.NonEmpty(item.WebIcon) ?? GameNames.NonEmpty(item.Icon)) ?? "";
-
-        return name == null ? null : new PickItem(id, name, icon);
-    }
+    private static PickItem? Look(int id) => GameLooks.Item(id) is { } item ? new PickItem(id, item.Name, item.Icon) : null;
 }

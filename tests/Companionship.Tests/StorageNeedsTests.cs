@@ -142,6 +142,17 @@ public sealed class StorageNeedsTests
     }
 
     [Fact]
+    public void TheTagTableListsTagsByIdWithEachJobOnce()
+    {
+        var users = new[] { new TagUser(Produce, "Harvest"), new TagUser(Dish, "Cooking"), new TagUser(Produce, "Compost"), new TagUser(Produce, "Harvest") };
+
+        var uses = StorageNeeds.Uses(users);
+
+        Assert.Equal(new[] { Dish, Produce }, uses.Select(use => use.Tag));
+        Assert.Equal(new[] { "Harvest", "Compost" }, uses[1].Who);
+    }
+
+    [Fact]
     public void ATagNoStorageHasIsNeverFull()
     {
         var users = new[] { new TagUser(Tool, "Craft") };

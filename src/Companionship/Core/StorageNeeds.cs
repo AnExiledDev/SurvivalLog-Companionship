@@ -102,6 +102,16 @@ public static class StorageNeeds
         return full;
     }
 
+    /// <summary>
+    /// The Settings tab's tag table: each tag her jobs put things under, by tag id, with each job that does once, in
+    /// the order users came in.
+    /// </summary>
+    public static IReadOnlyList<TagUse> Uses(IReadOnlyList<TagUser> users) =>
+        users.GroupBy(user => user.TagId)
+            .OrderBy(group => group.Key)
+            .Select(group => new TagUse(group.Key, group.Select(user => user.Who).Distinct().ToList()))
+            .ToList();
+
     private static int? MissingTag(IReadOnlyList<int> itemTags, IReadOnlyList<StorageView> storages) =>
         FirstWantedOrFirst(Named(itemTags), tag => !HasStorage(tag, storages));
 

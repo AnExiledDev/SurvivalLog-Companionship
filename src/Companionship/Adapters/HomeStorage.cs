@@ -38,10 +38,18 @@ internal sealed class HomeStorage
     public IReadOnlyList<FullTag> Full()
     {
         var storages = Storages();
-        var stockTags = _settings.Counts(Settings.CraftKeepInStock).Select(stock => _storage.TagsOf(stock.Id)).ToList();
-        var users = StorageNeeds.Users(PanelJson.ResultTags, stockTags, storages, GameLooks.JobName);
 
-        return StorageNeeds.Full(users, storages, _storage.TagName);
+        return StorageNeeds.Full(Users(storages), storages, _storage.TagName);
+    }
+
+    /// <summary>The Settings tab's tag table: which jobs fill each tag.</summary>
+    public IReadOnlyList<TagUse> Uses() => StorageNeeds.Uses(Users(Storages()));
+
+    private IReadOnlyList<TagUser> Users(IReadOnlyList<StorageView> storages)
+    {
+        var stockTags = _settings.Counts(Settings.CraftKeepInStock).Select(stock => _storage.TagsOf(stock.Id)).ToList();
+
+        return StorageNeeds.Users(PanelJson.ResultTags, stockTags, storages, GameLooks.JobName);
     }
 
     public string TagName(int tagId) => _storage.TagName(tagId);

@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Companionship.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Web;
@@ -37,6 +39,37 @@ internal static class GameLooks
     }
 
     public static string JobIcon(int actionId) => Icon(GameNames.NonEmpty(Button(actionId)?.BtnIcon));
+
+    /// <summary>A job's button: its name, icon and the game's tooltip, "" for a tooltip it doesn't have.</summary>
+    public static JobLook Job(int actionId)
+    {
+        var tip = Button(actionId) is { } button && Config() is { } config ? GameNames.Translate(config, button.BtnTips) ?? "" : "";
+
+        return new JobLook(JobName(actionId), JobIcon(actionId), tip);
+    }
+
+    /// <summary>Every storage tag in the game's tag table, by id, with its CSS color. Empty while the tables aren't loaded.</summary>
+    public static IReadOnlyDictionary<int, TagLook> Tags(Func<int, string> tagName)
+    {
+        var tags = new Dictionary<int, TagLook>();
+
+        if (Config() is not { } config || config._Config_FurnitureTag_Dict is not { } rows) return tags;
+
+        foreach (var row in rows.Values)
+        {
+            if (row != null) tags[row.ID] = new TagLook(tagName(row.ID), GameNames.NonEmpty(row.Color) ?? "");
+        }
+
+        return tags;
+    }
+
+    /// <summary>A Config_Player row's name in the game's language, null when the row or its name is missing.</summary>
+    public static string? PlayerName(int row)
+    {
+        if (Config() is not { } config || config._Config_Player_Dict is not { } players || !players.ContainsKey(row) || players[row] is not { } player) return null;
+
+        return GameNames.Translate(config, player._Name_k__BackingField);
+    }
 
     private static Config_FurnitureFunc? Button(int actionId)
     {

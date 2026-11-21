@@ -33,7 +33,7 @@ public sealed class SettingsBinding : ISettings
     public event Action<Setting>? Changed;
 
     /// <summary>[Diagnostics] LogToFile, for the log's file copy.</summary>
-    public ConfigEntry<bool> LogToFile { get; private set; } = null!;
+    public ConfigEntry<bool> LogToFile => (ConfigEntry<bool>)_entries[Settings.LogToFile.Name];
 
     public static SettingsBinding Bind(ConfigFile config, ModLog log)
     {
@@ -41,7 +41,6 @@ public sealed class SettingsBinding : ISettings
 
         foreach (var setting in Settings.All) binding.Add(config, setting);
 
-        binding.LogToFile = (ConfigEntry<bool>)binding._entries[Settings.LogToFile.Name];
         binding._isBound = true;
 
         return binding;

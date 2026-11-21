@@ -38,6 +38,24 @@ internal static class GameCompanion
     /// <summary>True while the mod takes her out itself, so Danger lets her go.</summary>
     public static bool IsLeaving { get; private set; }
 
+    /// <summary>True from a home map's load until the next map starts loading. Her panel works only then.</summary>
+    public static bool IsHomeLoaded { get; private set; }
+
+    /// <summary>The run as the move-in check sees it now, null before a map has loaded.</summary>
+    public static MoveInState? RunState()
+    {
+        try
+        {
+            return GameSingleton.Existing<BattleLogicWorld>() is { } world ? StateOf(world, IsHomeLoaded) : null;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("reading the run", ex);
+
+            return null;
+        }
+    }
+
     internal static ISettings? Settings => _settings;
 
     internal static ModLog? Log => _log;
@@ -122,6 +140,7 @@ internal static class GameCompanion
             if (config == null || __0 == null || _settings == null) return;
 
             HerId = 0;
+            IsHomeLoaded = false;
             _run = new RunFacts(__0.PlayerSelectId, __0.IsCasualEndless, __0.EndlessOriginEnding);
             WriteRow(config);
         }
@@ -143,6 +162,7 @@ internal static class GameCompanion
             var isAtHome = agents.IsHomeMap(ExploreSearchStateManager.GetCurrentMapId());
 
             HerId = FindHer(agents)?.InstanceId ?? 0;
+            IsHomeLoaded = isAtHome;
             MoveInIfDue(world, agents, isAtHome);
 
             if (isAtHome) HomeLoaded?.Invoke();
@@ -157,9 +177,8 @@ internal static class GameCompanion
     {
         var tags = world._TagManager;
 
-        if (tags == null || _settings == null) return;
+        if (tags == null || _settings == null || StateOf(world, isAtHome) is not { } state) return;
 
-        var state = new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0);
         var answer = MoveIn.Decide(_settings.Choice(Core.Settings.MoveInWhen), state);
 
         if (answer != MoveInAnswer.Now && answer != MoveInAnswer.Back) return;
@@ -175,6 +194,11 @@ internal static class GameCompanion
 
         _log?.Write(answer == MoveInAnswer.Now ? "she moved in" : "she came back to the home");
     }
+
+    private static MoveInState? StateOf(BattleLogicWorld world, bool isAtHome) =>
+        world._TagManager is { } tags
+            ? new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0)
+            : null;
 
     private static DynamicNpc? Make(BattleLogicWorld world, AgentManager agents, Vector3 position, Quaternion rotation)
     {
