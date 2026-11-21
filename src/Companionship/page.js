@@ -1053,7 +1053,7 @@
     var priority = value(tab.priority);
     var top = put(el('div', 'ctop' + (isTabOn ? '' : ' off')), toggle(isTabOn, 'flip', tab.enabled, true),
       put(el('div', 'lbl', say('tab.' + tab.id)), note(say('jobsOn', jobsOn(tab), tab.jobs.length))),
-      put(el('div', 'say'), text(tabSummary(tab))),
+      put(el('div', 'say'), tabSummary(tab)),
       put(el('div', 'prio'), el('span', 'k', say('prio')), choiceButtons(tab.priority, PRIORITIES, 'ch.prio.'), el('small', '', say('prioNote.' + priority))));
 
     tab.jobs.forEach(function (job) { list.appendChild(jobRow(job, job === selected)); });
@@ -1074,11 +1074,11 @@
 
   // The tab's top line: each job that is on, in a few words, with its settings filled in.
   function tabSummary(tab) {
-    if (!isOn(tab.enabled)) return say('tabSumOff', say('tabWhat.' + tab.id));
+    if (!isOn(tab.enabled)) return text(say('tabSumOff', say('tabWhat.' + tab.id)));
 
     var parts = tab.jobs.filter(function (job) { return isOn(job.enabled); }).map(jobSummary);
 
-    return parts.length ? say('tabSum', joinAnd(parts)) : say('tabSumNone');
+    return parts.length ? sayWith('tabSum', el('b', '', joinAnd(parts))) : text(say('tabSumNone'));
   }
 
   // sum.<id>.<first choice>, sum.<id>.one when the first number or list is 1, else sum.<id>. The words get each row's
@@ -1202,8 +1202,15 @@
 
     if (!option || !option.dish) return el('div', 'why', say('cookNone', statWord(stat)));
 
-    return put(styled(el('div', 'preview'), { marginTop: '10px' }), picture(option.icon),
-      el('div', '', say('cookNow', option.dish, option.gain, statWord(stat), joinAnd(sourcesOf(option)), duration(option.minutes), option.station)));
+    var dish = el('b', '', option.dish);
+    var gain = text(String(option.gain));
+    var sources = sourcesOf(option);
+    // A dish with no ingredients listed has no "from" part, so the line never reads "from ."
+    var line = sources.length
+      ? sayWith('cookNow', dish, gain, text(statWord(stat)), text(joinAnd(sources)), text(duration(option.minutes)), text(option.station))
+      : sayWith('cookNowHere', dish, gain, text(statWord(stat)), text(duration(option.minutes)), text(option.station));
+
+    return put(styled(el('div', 'preview'), { marginTop: '10px' }), picture(option.icon), put(el('div'), line));
   }
 
   function sourcesOf(option) {
@@ -1392,7 +1399,7 @@
     if (!meal) return put(preview, el('div', '', say('mealNone') + ' ' + (isOn('Eating.CookForHerself') ? say('mealCookOwn') : say('mealWait'))));
 
     return put(preview, picture(meal.icon),
-      put(el('div'), text(say('mealNext', meal.name, meal.from)), el('br'), el('span', 'muted', say('mealGain', meal.sat, meal.worth))));
+      put(el('div'), sayWith('mealNext', el('b', '', meal.name), text(meal.from)), el('br'), el('span', 'muted', say('mealGain', meal.sat, meal.worth))));
   }
 
   function sleepBox() {
@@ -1468,9 +1475,10 @@
   function bagRow(bag) {
     var item = itemOf(bag.item);
     var place = (view().places || {})[bag.item];
+    // With no tag to name (its storage is full, or where it goes is unknown), the line just says it stays.
     var goes = place && place.storage
       ? styled(el('span', '', say('bagGoes', place.storage)), { color: 'var(--gr)' })
-      : styled(el('span', '', say('bagStays', tagOf(place ? place.missingTag : 0).name)), { color: 'var(--or)' });
+      : styled(el('span', '', place && place.missingTag ? say('bagStays', tagOf(place.missingTag).name) : say('bagStaysHere')), { color: 'var(--or)' });
 
     return put(el('div', 'bagi'), picture(item.icon), put(el('div', 'w'), el('b', '', say('itemCount', item.name, bag.count)), text(' '),
       el('span', 'muted', say('box', bag.box)), el('br'), text(bag.why), bag.why ? el('br') : null, goes));
@@ -1646,9 +1654,18 @@
     var at = menuPlace();
 
     menuRoot.textContent = '';
-    menuRoot.appendChild(styled(clickMenu(), { left: at.left + 'px', top: at.top + 'px' }));
+    placeOnScreen(clickMenu(), at.left, at.top, at.height);
 
-    if (state.menu === 'cook') menuRoot.appendChild(styled(cookMenu(), { left: at.cookLeft + 'px', top: at.top + 'px' }));
+    if (state.menu === 'cook') placeOnScreen(cookMenu(), at.cookLeft, at.top, at.height);
+  }
+
+  // Puts a menu at its spot, then moves it up if its bottom would go past the bottom of the screen.
+  function placeOnScreen(node, left, top, screenHeight) {
+    menuRoot.appendChild(styled(node, { left: left + 'px', top: top + 'px' }));
+
+    var lowestTop = screenHeight - EDGE - node.offsetHeight;
+
+    if (top > lowestTop) node.style.top = Math.max(EDGE, lowestTop) + 'px';
   }
 
   // Where the menu goes: at the click, kept on screen, with Cook a Meal beside it on whichever side has room. The
@@ -1658,10 +1675,10 @@
     var width = (window.innerWidth || SCREEN.width) / zoom;
     var height = (window.innerHeight || SCREEN.height) / zoom;
     var left = Math.max(EDGE, Math.min(state.menuAt.x * width, width - MENU_WIDTH - EDGE));
-    var top = Math.max(EDGE, Math.min(state.menuAt.y * height, height * 0.6));
+    var top = Math.max(EDGE, state.menuAt.y * height);
     var cookLeft = left + MENU_WIDTH + EDGE + COOK_WIDTH <= width ? left + MENU_WIDTH + EDGE : Math.max(EDGE, left - COOK_WIDTH - EDGE);
 
-    return { left: left, top: top, cookLeft: cookLeft };
+    return { left: left, top: top, cookLeft: cookLeft, height: height };
   }
 
   function clickMenu() {
@@ -1727,7 +1744,13 @@
       put(el('div', 'main'), picture(option.icon), put(el('div', 'w'), el('b', '', option.dish), el('small', '', say('onThe', duration(option.minutes), option.station))),
         put(styled(el('div', 'big', '+' + option.gain), { color: color }), el('small', '', statWord(option.stat)))),
       others, parts,
-      option.nearDish ? el('div', 'short', say('oneShort', option.nearDish, option.nearGain, option.nearCount > 1 ? option.nearCount + ' ' + option.nearNeeds : option.nearNeeds)) : null);
+      option.nearDish ? put(el('div', 'short'), oneShortLine(option)) : null);
+  }
+
+  function oneShortLine(option) {
+    var needs = option.nearCount > 1 ? say('itemCount', option.nearNeeds, option.nearCount) : option.nearNeeds;
+
+    return sayWith('oneShort', el('b', '', option.nearDish), text(String(option.nearGain)), text(needs));
   }
 
   function hideMenu() {

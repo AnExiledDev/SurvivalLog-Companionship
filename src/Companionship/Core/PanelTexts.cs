@@ -134,6 +134,7 @@ public static class PanelTexts
         W("listEmpty", "Your list is empty.", "列表是空的。"),
         W("eachFix", "Each fix", "每项修理"),
         W("cookNow", "Right now that's {0}, +{1} {2}, from {3}. {4} on the {5}.", "现在是{0}，{2}+{1}，用{3}。在{5}上要{4}。"),
+        W("cookNowHere", "Right now that's {0}, +{1} {2}. {3} on the {4}.", "现在是{0}，{2}+{1}。在{4}上要{3}。"),
         W("cookNone", "Right now she can't cook anything for {0} with what's in storage.", "现在用储物柜里的东西，做不出补{0}的料理。"),
 
         // Job texts, by action id. "why." says why a job starts off.
@@ -392,6 +393,7 @@ public static class PanelTexts
         W("box", "box {0}", "第{0}个箱子"),
         W("bagGoes", "Goes to {0}", "会放到{0}"),
         W("bagStays", "Stays: no {0} storage", "留着：没有「{0}」储物柜"),
+        W("bagStaysHere", "Stays in the bag", "留在购物袋里"),
         W("bagsAsk", "Ask her to put them away", "让她收好"),
         W("toastsTitle", "Toasts", "提示"),
         W("row.Toasts.Bag", "When something goes in a shopping bag", "有东西放进购物袋时"),
