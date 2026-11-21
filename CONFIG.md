@@ -167,7 +167,7 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `UninstallPrep` | `false` | Turn this on before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete `Companionship.dll` from `BepInEx\plugins`. |
+| `UninstallPrep` | `false` | Turn this on at home before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete `Companionship.dll` from `BepInEx\plugins`. |
 
 ## Diagnostics
 

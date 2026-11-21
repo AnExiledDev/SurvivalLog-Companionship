@@ -413,7 +413,7 @@ public static class PanelTexts
         W("uninstallOn", "On.", "已开启。"),
         W("uninstallLeft", "She has left the house.", "她已经离开家了。"),
         W("uninstallHow", "To remove the mod:", "移除模组的步骤："),
-        W("uninstall1", "Turn this on.", "打开这一项。"),
+        W("uninstall1", "Turn this on while you're at home.", "在家时打开这一项。"),
         W("uninstall2", "Save, then quit to the menu.", "存档，然后退回主菜单。"),
         W("uninstall3", "Delete Companionship.dll from BepInEx/plugins.", "从 BepInEx/plugins 删除 Companionship.dll。"),
         W("uninstallKeep", "Anything she made stays in your storage.", "她做的东西都会留在你的储物柜里。"),

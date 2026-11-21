@@ -295,8 +295,8 @@ public static class SettingText
 
         // Last
         Add(Settings.UninstallPrep,
-            "Turn this on before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete Companionship.dll from BepInEx/plugins.",
-            "移除陪伴模组之前请先打开此项。她会离开家，并从当前存档中移除。然后存档、退出到主菜单，再从 BepInEx/plugins 删除 Companionship.dll。");
+            "Turn this on at home before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete Companionship.dll from BepInEx/plugins.",
+            "移除陪伴模组之前，请在家时打开此项。她会离开家，并从当前存档中移除。然后存档、退出到主菜单，再从 BepInEx/plugins 删除 Companionship.dll。");
         Add(Settings.LogToFile,
             "When true, what Companionship does is also written to BepInEx\\companionship.log, which is kept between game starts. Turn it on when reporting a problem.",
             "设为 true 时，Companionship 的操作也会写入 BepInEx\\companionship.log，该文件在重启游戏后保留。报告问题时再打开。");
