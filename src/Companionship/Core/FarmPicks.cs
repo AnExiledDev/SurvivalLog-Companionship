@@ -1,0 +1,84 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Companionship.Core;
+
+/// <summary>A seed she could plant: the seed item, how much room its crop takes, and how many tagged storage holds.</summary>
+public sealed record SeedOption(int SeedId, int Size, int Have);
+
+/// <summary>The seed she plants and how many go in the planter.</summary>
+public sealed record SeedPick(int SeedId, int Count);
+
+/// <summary>A fertilizer she could use: the item, what it trades for, and how many tagged storage holds.</summary>
+public sealed record FertilizerOption(int ItemId, int Value, int Have);
+
+/// <summary>
+/// Which seed and which fertilizer she uses, and what goes in the compost bin. She never uses the last few you told
+/// her to keep, so a pick needs the planter's full amount on top of Keep at least.
+/// </summary>
+public static class FarmPicks
+{
+    public const string SameCropAgain = "SameCropAgain";
+    public const string BestFirst = "BestFirst";
+    public const int SeedCategory = 10;
+    public const int FertilizerCategory = 11;
+    public const int SpoiledCategory = 16;
+
+    /// <summary>
+    /// The seeds to try, in order. Same crop again tries the seed of the crop the planter had last; when the planter
+    /// never had one, she goes by your list.
+    /// </summary>
+    public static IReadOnlyList<int> SeedOrder(string plantWhat, int lastSeedId, IReadOnlyList<int> list) =>
+        plantWhat == SameCropAgain && lastSeedId > 0 ? new[] { lastSeedId } : list.Distinct().ToList();
+
+    /// <summary>How many seeds a planter takes for a crop: its capacity over the crop's size. 0 when the crop doesn't fit.</summary>
+    public static int SeedsFor(int capacity, int size) => size > 0 && size <= capacity ? capacity / size : 0;
+
+    /// <summary>The first seed in order that fits the planter and that storage has enough of. Null when none does.</summary>
+    public static SeedPick? Seed(IReadOnlyList<SeedOption> inOrder, int capacity, int keepAtLeast)
+    {
+        foreach (var option in inOrder)
+        {
+            var count = SeedsFor(capacity, option.Size);
+
+            if (count > 0 && option.Have - keepAtLeast >= count) return new SeedPick(option.SeedId, count);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// The fertilizer for a planter that takes needed of it: cheapest first or best first by trade value, the first
+    /// one storage has enough of. 0 when none is.
+    /// </summary>
+    public static int Fertilizer(IReadOnlyList<FertilizerOption> options, string which, int needed, int keepAtLeast)
+    {
+        var inOrder = which == BestFirst
+            ? options.OrderByDescending(option => option.Value).ThenBy(option => option.ItemId)
+            : options.OrderBy(option => option.Value).ThenBy(option => option.ItemId);
+
+        return inOrder.FirstOrDefault(option => needed > 0 && option.Have - keepAtLeast >= needed)?.ItemId ?? 0;
+    }
+
+    /// <summary>
+    /// A planter she fertilizes: a crop is growing and has no fertilizer yet. A planter that refuses fertilizer, or
+    /// whose crop is fed each day through the daily fertilizer window, is left to you.
+    /// </summary>
+    public static bool WantsFertilizer(bool isGrowing, bool rejectsFertilizer, bool isFedDaily, int fertilizerId) =>
+        isGrowing && !rejectsFertilizer && !isFedDaily && fertilizerId <= 0;
+
+    /// <summary>
+    /// Whether an item goes in the compost bin. Spoiled food goes when Use spoiled is on. Food that can still spoil
+    /// goes only when Use fresh is on. Things that never spoil never go.
+    /// </summary>
+    public static bool IsForCompost(bool isSpoiled, bool canSpoil, bool useSpoiled, bool useFresh) =>
+        isSpoiled ? useSpoiled : canSpoil && useFresh;
+
+    /// <summary>
+    /// Food a compost bin can turn into fertilizer: it has a shelf life and the game lists what it rots into. Seeds
+    /// (Category 10) and fertilizer (11) are what the farm needs, so they never go in, and Category 16 is the spoiled
+    /// kind, which IsForCompost counts on its own.
+    /// </summary>
+    public static bool CanSpoil(int category, int life, bool hasRotProduct) =>
+        life > 0 && hasRotProduct && category is not (SeedCategory or FertilizerCategory or SpoiledCategory);
+}

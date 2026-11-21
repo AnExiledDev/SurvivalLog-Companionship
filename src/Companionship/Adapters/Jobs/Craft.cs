@@ -1,0 +1,448 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Companionship.Core;
+using ExiledToolkit;
+using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
+using GameCore.HotUpdate;
+using GameCore.HotUpdate.Battle.Logic;
+using Il2CppIds = Il2CppSystem.Collections.Generic.List<long>;
+
+namespace Companionship.Adapters.Jobs;
+
+/// <summary>
+/// Craft, button 37 on a workbench. The button opens the bench window, where the player puts materials on the bench
+/// and presses make. ToolTableManager.StartProduction then looks the recipe up by exactly what is on the bench, checks
+/// the player's stamina, takes it, and sets the bench to Making. When the time is up, TryCreateItem puts the products
+/// in the bench's own bag and the bench waits until GetProduct sets it back to Idle. She does the same without the
+/// window: she walks to a free bench, the mod puts the recipe's materials from tagged storage on it and starts it
+/// under the farm mark (so the stamina is hers), and when it is done she takes the products to tagged storage.
+/// </summary>
+internal sealed class Craft : IChoreJob
+{
+    private const int Button = 37;
+    private const int BenchRow = 7761002;
+    private const int DoNothing = 2;
+    private const string ItemWord = "item";
+    private const string BenchWord = "bench";
+
+    private readonly TaggedStorage _storage;
+    private readonly ISettings _settings;
+    private readonly Action<string> _log;
+    private readonly Dictionary<long, int> _making = new();
+    private readonly Dictionary<string, CraftStart> _planned = new();
+    private readonly Dictionary<IntPtr, IReadOnlyList<RecipeRow>> _recipes = new();
+
+    public Craft(TaggedStorage storage, ISettings settings, Action<string> log)
+    {
+        _storage = storage;
+        _settings = settings;
+        _log = log;
+    }
+
+    public int ActionId => Button;
+
+    /// <summary>What Keep in stock is short of now, in the list's order. The click menu's Craft what's low reads it.</summary>
+    public IReadOnlyList<ItemCount> Low()
+    {
+        if (GameFarm.Scene() is not { } scene) return Array.Empty<ItemCount>();
+
+        return LowIn(scene, StorageCounts(scene));
+    }
+
+    public IReadOnlyList<JobCheck> Check(ISettings settings)
+    {
+        var checks = new List<JobCheck>();
+
+        if (GameFarm.Scene() is not { } scene || scene.World._ToolTableManager is not { } tables) return checks;
+
+        var benches = Benches(scene);
+
+        if (benches.Count == 0) return checks;
+
+        ForgetBenchesYouTook(tables);
+
+        foreach (var benchId in ReadyBenches(tables)) checks.Add(ReadyCheck(scene, benchId));
+
+        var have = StorageCounts(scene);
+        var free = FreeBench(scene, tables, benches);
+        var tired = Tired(scene, tables);
+
+        foreach (var item in CraftPicks.ToMake(LowIn(scene, have), _making.Values.ToHashSet()))
+        {
+            checks.Add(ItemCheck(scene, tables, item, have, free, tired));
+        }
+
+        return checks;
+    }
+
+    public JobPlan? Plan(JobCheck check, ISettings settings)
+    {
+        if (GameFarm.Scene() is not { } scene || scene.World._ToolTableManager is not { } tables) return null;
+
+        if (!GameFarm.EnsureRow(scene.Config, BenchRow, Button, DoNothing)) return null;
+
+        if (GameFarm.TryId(check.Key, Button, BenchWord, out var readyId))
+        {
+            if (!IsReady(tables, readyId)) return null;
+
+            return new JobPlan(readyId, BenchRow) { OnArrive = () => GameFarm.Scene()?.World._ToolTableManager is { } now && IsReady(now, readyId) };
+        }
+
+        if (!GameFarm.TryId(check.Key, Button, ItemWord, out var itemId) || Startable(scene, tables, (int)itemId) is not { } start) return null;
+
+        _planned[check.Key] = start;
+
+        return new JobPlan(start.BenchId, BenchRow) { OnArrive = () => GameFarm.Scene() is { } now && now.World._ToolTableManager is { } benches && IsStillStartable(now, benches, start) };
+    }
+
+    public JobOutcome Finish(JobCheck check, bool ranToEnd, ISettings settings)
+    {
+        var isChinese = GameLanguage.IsChinese();
+        var start = _planned.Remove(check.Key, out var planned) ? planned : null;
+
+        if (!ranToEnd || GameFarm.Scene() is not { } scene || scene.World._ToolTableManager is not { } tables) return Failed("");
+
+        if (GameFarm.TryId(check.Key, Button, BenchWord, out var benchId)) return TakeOff(scene, tables, benchId, isChinese);
+
+        if (start == null) return Failed("");
+
+        return StartCraft(scene, tables, start, isChinese);
+    }
+
+    /// <summary>One recipe row with what it makes, read once per config table.</summary>
+    private sealed record RecipeRow(CraftRecipe Recipe, Config_ProductionList Row, int Makes);
+
+    /// <summary>The bench and recipe Plan picked for a low item.</summary>
+    private sealed record CraftStart(long BenchId, int ProductId, RecipeRow Recipe);
+
+    private static JobOutcome Failed(string why) => new(false, Array.Empty<WentEntry>(), why);
+
+    // Check
+
+    private JobCheck ReadyCheck(FarmScene scene, long benchId)
+    {
+        var name = _making.TryGetValue(benchId, out var productId) ? GameFarm.ItemName(productId) : "";
+        var bench = scene.Agents.GetAgent(benchId)?.TryCast<Furniture>();
+        var where = bench == null ? "" : GameFarm.FurnitureName(scene.Config, bench.AgentConfigId);
+
+        return new JobCheck(Button, GameFarm.Key(Button, BenchWord, benchId), JobState.Due, CraftTexts.TakeOff.Say(scene.IsChinese, name), where, CraftTexts.Ready.Pick(scene.IsChinese));
+    }
+
+    /// <summary>
+    /// One low item. She can start it when an unlocked recipe has its materials in tagged storage, a bench is free and
+    /// both of you have the stamina. Otherwise it waits, and it needs you when only you can change that.
+    /// </summary>
+    private JobCheck ItemCheck(FarmScene scene, ToolTableManager tables, ItemCount item, IReadOnlyDictionary<int, int> have, Furniture? free, CraftTired tired)
+    {
+        var isChinese = scene.IsChinese;
+        var key = GameFarm.Key(Button, ItemWord, item.Id);
+        var name = GameFarm.ItemName(item.Id);
+        var stored = Count(have, item.Id);
+        var recipe = Recipe(scene, tables, item.Id, have);
+        var what = CraftTexts.What.Say(isChinese, name, recipe?.Makes ?? 1);
+        var where = free == null ? "" : Where(scene, free, item.Id);
+
+        if (recipe == null) return new JobCheck(Button, key, JobState.Waiting, what, where, NoRecipeWhy(scene, tables, item.Id, have)) { NeedsYou = true };
+
+        if (free == null) return new JobCheck(Button, key, JobState.Waiting, what, where, CraftTexts.NoBench.Pick(isChinese));
+
+        if (tired == CraftTired.Her) return new JobCheck(Button, key, JobState.Waiting, what, where, CraftTexts.TooTired.Pick(isChinese));
+
+        if (tired == CraftTired.You) return new JobCheck(Button, key, JobState.Waiting, what, where, CraftTexts.YouAreTired.Pick(isChinese)) { NeedsYou = true };
+
+        return new JobCheck(Button, key, JobState.Due, what, where, CraftTexts.Low.Say(isChinese, stored, stored + item.Count));
+    }
+
+    /// <summary>"Workbench, then Material Rack": where she makes it and where it goes.</summary>
+    private string Where(FarmScene scene, Furniture bench, int itemId)
+    {
+        var benchName = GameFarm.FurnitureName(scene.Config, bench.AgentConfigId);
+        var storageName = _storage.Rank(itemId).FirstOrDefault()?.Name ?? "";
+
+        return storageName.Length == 0 ? benchName : CraftTexts.Then.Say(scene.IsChinese, benchName, storageName);
+    }
+
+    /// <summary>Why no recipe can be made: the game locks one that storage has the materials for, or none has them.</summary>
+    private string NoRecipeWhy(FarmScene scene, ToolTableManager tables, int itemId, IReadOnlyDictionary<int, int> have)
+    {
+        var locked = Recipes(scene.Config)
+            .Where(row => row.Recipe.ProductId == itemId && CraftPicks.HasAll(CraftPicks.Needs(row.Recipe.Materials), id => Count(have, id)))
+            .OrderBy(row => row.Recipe.Id)
+            .FirstOrDefault();
+
+        if (locked == null) return CraftTexts.NoMaterials.Pick(scene.IsChinese);
+
+        return CraftTexts.ForLock((int)tables.GetProductionCraftLockReason(locked.Row)).Pick(scene.IsChinese);
+    }
+
+    // Plan
+
+    private CraftStart? Startable(FarmScene scene, ToolTableManager tables, int itemId)
+    {
+        var have = StorageCounts(scene);
+
+        if (_making.ContainsValue(itemId) || !LowIn(scene, have).Any(item => item.Id == itemId)) return null;
+
+        if (Tired(scene, tables) != CraftTired.None || FreeBench(scene, tables, Benches(scene)) is not { } bench) return null;
+
+        return Recipe(scene, tables, itemId, have) is { } recipe ? new CraftStart(bench.InstanceId, itemId, recipe) : null;
+    }
+
+    private bool IsStillStartable(FarmScene scene, ToolTableManager tables, CraftStart start) =>
+        IsFree(scene, tables, start.BenchId) && CraftPicks.HasAll(CraftPicks.Needs(start.Recipe.Recipe.Materials), id => GameFarm.Tagged(_storage, scene.Items, id));
+
+    // Finish
+
+    /// <summary>
+    /// Puts the materials on the bench and starts it the way the bench window does. When the game doesn't start it,
+    /// the materials go back to tagged storage.
+    /// </summary>
+    private JobOutcome StartCraft(FarmScene scene, ToolTableManager tables, CraftStart start, bool isChinese)
+    {
+        var needs = CraftPicks.Needs(start.Recipe.Recipe.Materials);
+        var tired = Tired(scene, tables);
+
+        if (!IsFree(scene, tables, start.BenchId)) return Failed(CraftTexts.NoBench.Pick(isChinese));
+
+        if (!CraftPicks.HasAll(needs, id => GameFarm.Tagged(_storage, scene.Items, id))) return Failed(CraftTexts.NoMaterials.Pick(isChinese));
+
+        if (tired != CraftTired.None) return Failed(TiredWhy(tired, isChinese));
+
+        if (!PutOnBench(scene, start.BenchId, needs))
+        {
+            PutBack(scene, start.BenchId);
+
+            return Failed(CraftTexts.BenchFull.Pick(isChinese));
+        }
+
+        StartBench(scene, tables, start.BenchId);
+
+        if (tables.GetToolTableState(start.BenchId) == HandMadeState.Making)
+        {
+            FarmHooks.MarkBench(start.BenchId);
+            _making[start.BenchId] = start.ProductId;
+
+            return new JobOutcome(true, Array.Empty<WentEntry>(), "") { Detail = CraftTexts.Started.Say(isChinese, GameFarm.ItemName(start.ProductId)) };
+        }
+
+        var tiredNow = Tired(scene, tables);
+
+        PutBack(scene, start.BenchId);
+
+        return Failed(tiredNow == CraftTired.None ? CraftTexts.Failed.Pick(isChinese) : TiredWhy(tiredNow, isChinese));
+    }
+
+    /// <summary>
+    /// Takes everything off a bench she finished and tells the game the bench is free again. With Wait for room set,
+    /// what no storage takes stays on the bench, and the bench stays hers until it is empty.
+    /// </summary>
+    private JobOutcome TakeOff(FarmScene scene, ToolTableManager tables, long benchId, bool isChinese)
+    {
+        if (!IsReady(tables, benchId)) return Failed("");
+
+        var went = new List<WentEntry>();
+        var leftId = 0;
+
+        foreach (var stack in GameFarm.AllStacks(scene.Items, benchId))
+        {
+            var (stored, left) = GameFarm.Store(_storage, stack.InstanceId, stack.ItemConfigId, benchId, _settings);
+
+            went.AddRange(stored);
+
+            if (left > 0) leftId = stack.ItemConfigId;
+        }
+
+        if (GameFarm.AllStacks(scene.Items, benchId).Count > 0) return new JobOutcome(false, went, FarmTexts.NoRoomFor.Say(isChinese, GameFarm.ItemName(leftId)));
+
+        tables.GetProduct(benchId, false);
+        FarmHooks.UnmarkBench(benchId);
+        _making.Remove(benchId);
+
+        return new JobOutcome(true, went, "");
+    }
+
+    /// <summary>
+    /// Copies the exact amount of each material from tagged storage into the bench's bag, then takes it out of storage,
+    /// the way the toolkit moves a part of a stack. The bench must hold the recipe and nothing else.
+    /// </summary>
+    private bool PutOnBench(FarmScene scene, long benchId, IReadOnlyDictionary<int, int> needs)
+    {
+        foreach (var (itemId, count) in needs)
+        {
+            if (MoveOnto(scene.Items, benchId, itemId, count) < count) return false;
+        }
+
+        return true;
+    }
+
+    private int MoveOnto(ItemManager items, long benchId, int itemId, int count)
+    {
+        var moved = 0;
+
+        foreach (var place in _storage.Rank(itemId))
+        {
+            foreach (var stackId in GameFarm.Stacks(items, place.OwnerId, itemId))
+            {
+                if (moved >= count) return moved;
+
+                var want = Math.Min(count - moved, GameFarm.CountAt(items, stackId, place.OwnerId));
+
+                if (want <= 0 || items.GetItemData(stackId) is not { } item) continue;
+
+                var held = GameFarm.HeldCount(items, benchId, itemId);
+
+                items.TryAddItemToBag(benchId, itemId, want, item.StartTime, item.TimeLeft, item.UseTimes, item.TimeScale, null, item.MaxUseTimes, item.InstanceVD, item.InstanceEffectEnd, item.OriginalTimeLeft, item.InstanceBurnValue, item.Polluted, item.IsMapPreset, item.NoPackage, true, item.InstanceWeight);
+
+                var added = Math.Max(0, GameFarm.HeldCount(items, benchId, itemId) - held);
+
+                if (added == 0) return moved;
+
+                items.CostItem(place.OwnerId, stackId, added, true);
+                moved += added;
+            }
+        }
+
+        return moved;
+    }
+
+    /// <summary>Puts what is on the bench back in tagged storage. A shopping bag takes what no storage does, so nothing is left on it.</summary>
+    private void PutBack(FarmScene scene, long benchId)
+    {
+        foreach (var stack in GameFarm.AllStacks(scene.Items, benchId))
+        {
+            var result = _storage.Move(stack.InstanceId, benchId, TaggedPut.NoRoom.ShoppingBag);
+
+            if (result.Count(TaggedPut.Where.Waiting) > 0) _log($"craft: {result.Count(TaggedPut.Where.Waiting)} of item {stack.ItemConfigId} stayed on bench {benchId}");
+        }
+    }
+
+    /// <summary>Starts the bench under the farm mark, so the stamina the game takes from the player goes on her.</summary>
+    private static void StartBench(FarmScene scene, ToolTableManager tables, long benchId)
+    {
+        var ids = new Il2CppIds();
+
+        foreach (var stack in GameFarm.AllStacks(scene.Items, benchId)) ids.Add(stack.InstanceId);
+
+        FarmHooks.Mark.Enter();
+
+        try
+        {
+            tables.StartProduction(benchId, ids);
+        }
+        finally
+        {
+            FarmHooks.Mark.Leave();
+        }
+    }
+
+    // Shared reads
+
+    private IReadOnlyList<ItemCount> LowIn(FarmScene scene, IReadOnlyDictionary<int, int> have) =>
+        StockCheck.Low(_settings.Counts(Settings.CraftKeepInStock), id => Count(have, id));
+
+    /// <summary>What tagged storage holds of every item Keep in stock or a recipe for it needs. Read once per call.</summary>
+    private Dictionary<int, int> StorageCounts(FarmScene scene)
+    {
+        var have = new Dictionary<int, int>();
+        var wants = _settings.Counts(Settings.CraftKeepInStock).Select(item => item.Id).ToHashSet();
+        var ids = new HashSet<int>(wants);
+
+        foreach (var row in Recipes(scene.Config).Where(row => wants.Contains(row.Recipe.ProductId))) ids.UnionWith(row.Recipe.Materials);
+
+        foreach (var id in ids) have[id] = GameFarm.Tagged(_storage, scene.Items, id);
+
+        return have;
+    }
+
+    private static int Count(IReadOnlyDictionary<int, int> have, int itemId) => have.TryGetValue(itemId, out var count) ? count : 0;
+
+    /// <summary>The first recipe, by id, that makes the item, that the game lets you make, and that storage has the materials for.</summary>
+    private RecipeRow? Recipe(FarmScene scene, ToolTableManager tables, int itemId, IReadOnlyDictionary<int, int> have)
+    {
+        var unlocked = Recipes(scene.Config)
+            .Where(row => row.Recipe.ProductId == itemId && tables.GetProductionCraftLockReason(row.Row) == ProductionCraftLockReason.None)
+            .ToList();
+        var pick = CraftPicks.Recipe(unlocked.Select(row => row.Recipe), itemId, id => Count(have, id));
+
+        return pick == null ? null : unlocked.First(row => row.Recipe.Id == pick.Id);
+    }
+
+    /// <summary>Every recipe this build can use: IsUseable and not blocked in this game mode.</summary>
+    private IReadOnlyList<RecipeRow> Recipes(ConfigManager config)
+    {
+        if (config._Config_ProductionList_Dict is not { } table) return Array.Empty<RecipeRow>();
+
+        if (_recipes.TryGetValue(table.Pointer, out var cached)) return cached;
+
+        var rows = new List<RecipeRow>();
+
+        foreach (var pair in table)
+        {
+            if (pair.Value is not { IsUseable: true } row || GameKey.IsRowBlockedInDemoTwo(row.DemoTwoMode)) continue;
+
+            var products = ToList(row.ProductID);
+            var materials = ToList(row.MaterialList);
+
+            if (products.Count == 0 || products[0] <= 0) continue;
+
+            rows.Add(new RecipeRow(new CraftRecipe(row.ID, products[0], materials), row, CraftPicks.Makes(products, products[0])));
+        }
+
+        _recipes[table.Pointer] = rows;
+
+        return rows;
+    }
+
+    private static List<int> ToList(Il2CppSystem.Collections.Generic.List<int>? list)
+    {
+        var values = new List<int>();
+
+        for (var i = 0; list != null && i < list.Count; i++) values.Add(list[i]);
+
+        return values;
+    }
+
+    /// <summary>Every workbench at home whose button shows and can be pressed now.</summary>
+    private static List<Furniture> Benches(FarmScene scene) =>
+        GameFarm.HomeWith(scene, Button).Where(bench => GameFarm.Button(scene, bench, Button) is { IsLocked: false }).ToList();
+
+    private Furniture? FreeBench(FarmScene scene, ToolTableManager tables, List<Furniture> benches) =>
+        benches.FirstOrDefault(bench => IsFree(scene, tables, bench.InstanceId));
+
+    /// <summary>A bench is free when it isn't making anything and nothing is on it, so the player isn't using it.</summary>
+    private bool IsFree(FarmScene scene, ToolTableManager tables, long benchId) =>
+        !_making.ContainsKey(benchId) && tables.GetToolTableState(benchId) == HandMadeState.Idle && GameFarm.AllStacks(scene.Items, benchId).Count == 0;
+
+    private bool IsReady(ToolTableManager tables, long benchId) =>
+        _making.ContainsKey(benchId) && tables.GetToolTableState(benchId) is HandMadeState.WaitingReceive or HandMadeState.NoReceive;
+
+    private IEnumerable<long> ReadyBenches(ToolTableManager tables) => _making.Keys.Where(benchId => IsReady(tables, benchId)).ToList();
+
+    /// <summary>
+    /// A bench of hers that is Idle again was emptied by you. It stops being hers, so your next craft there gets its
+    /// result window back.
+    /// </summary>
+    private void ForgetBenchesYouTook(ToolTableManager tables)
+    {
+        foreach (var benchId in _making.Keys.Where(benchId => tables.GetToolTableState(benchId) == HandMadeState.Idle).ToList())
+        {
+            _making.Remove(benchId);
+            FarmHooks.UnmarkBench(benchId);
+        }
+    }
+
+    /// <summary>Her stamina against the craft's cost, and yours, because the game checks yours before it starts.</summary>
+    private static CraftTired Tired(FarmScene scene, ToolTableManager tables)
+    {
+        var her = scene.Agents.GetAgent(GameCompanion.HerId) is { } agent ? HerStats.Read(agent)?.StaminaValue ?? 0f : 0f;
+
+        tables.GetCraftStamina(out var yours, out var required);
+
+        return CraftPicks.Tired(her, yours, required);
+    }
+
+    private static string TiredWhy(CraftTired tired, bool isChinese) =>
+        tired == CraftTired.Her ? CraftTexts.TooTired.Pick(isChinese) : CraftTexts.YouAreTired.Pick(isChinese);
+}
