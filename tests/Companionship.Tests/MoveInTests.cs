@@ -1,0 +1,85 @@
+using Companionship.Core;
+using Xunit;
+
+namespace Companionship.Tests;
+
+/// <summary>When she moves in: at home, once per run, and on the runs the MoveIn setting allows.</summary>
+public sealed class MoveInTests
+{
+    private static MoveInState Run(bool atHome = true, bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false) =>
+        new(atHome, endless, ending, movedIn, movedOut, here);
+
+    [Theory]
+    [InlineData(6)]
+    [InlineData(12)]
+    public void AfterEndingMovesHerInAfterAPartnerEnding(int ending)
+    {
+        Assert.Equal(MoveInAnswer.Now, MoveIn.Decide(MoveIn.AfterEnding, Run(endless: true, ending: ending)));
+    }
+
+    [Theory]
+    [InlineData(true, 3)]
+    [InlineData(false, 6)]
+    [InlineData(false, 0)]
+    public void AfterEndingSkipsEveryOtherRun(bool endless, int ending)
+    {
+        Assert.Equal(MoveInAnswer.NotThisRun, MoveIn.Decide(MoveIn.AfterEnding, Run(endless: endless, ending: ending)));
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 3)]
+    [InlineData(true, 6)]
+    public void FromStartMovesHerInOnAnyRun(bool endless, int ending)
+    {
+        Assert.Equal(MoveInAnswer.Now, MoveIn.Decide(MoveIn.FromStart, Run(endless: endless, ending: ending)));
+    }
+
+    [Fact]
+    public void SheWaitsUntilYoureHome()
+    {
+        Assert.Equal(MoveInAnswer.AwayFromHome, MoveIn.Decide(MoveIn.FromStart, Run(atHome: false)));
+        Assert.Equal(MoveInAnswer.AwayFromHome, MoveIn.Decide(MoveIn.FromStart, Run(atHome: false, movedIn: true)));
+    }
+
+    [Fact]
+    public void SheNeverMovesInTwice()
+    {
+        Assert.Equal(MoveInAnswer.MovedOut, MoveIn.Decide(MoveIn.FromStart, Run(movedIn: true, movedOut: true)));
+        Assert.Equal(MoveInAnswer.MovedOut, MoveIn.Decide(MoveIn.AfterEnding, Run(endless: true, ending: 6, movedIn: true, movedOut: true)));
+    }
+
+    [Fact]
+    public void ASaveWithHerInItDoesNotMakeASecondHer()
+    {
+        Assert.Equal(MoveInAnswer.AlreadyHere, MoveIn.Decide(MoveIn.FromStart, Run(movedIn: true, here: true)));
+        Assert.Equal(MoveInAnswer.AlreadyHere, MoveIn.Decide(MoveIn.FromStart, Run(here: true)));
+    }
+
+    [Fact]
+    public void AHomeThatLoadsWithoutHerBringsHerBack()
+    {
+        Assert.Equal(MoveInAnswer.Back, MoveIn.Decide(MoveIn.FromStart, Run(movedIn: true)));
+    }
+
+    [Fact]
+    public void ChangingTheSettingAfterSheMovedInKeepsHer()
+    {
+        // She moved in from the start; switching to AfterEnding in a run with no ending must not send her away.
+        Assert.Equal(MoveInAnswer.Back, MoveIn.Decide(MoveIn.AfterEnding, Run(movedIn: true)));
+    }
+
+    [Fact]
+    public void AWordTheCfgDoesNotKnowActsLikeAfterEnding()
+    {
+        Assert.Equal(MoveInAnswer.NotThisRun, MoveIn.Decide("Sometime", Run()));
+        Assert.Equal(MoveInAnswer.Now, MoveIn.Decide("Sometime", Run(endless: true, ending: 12)));
+    }
+
+    [Fact]
+    public void TheSettingDefaultIsAfterEnding()
+    {
+        Assert.Equal(MoveIn.AfterEnding, Settings.MoveInWhen.Default);
+        Assert.Contains(MoveIn.FromStart, Settings.MoveInWhen.Choices);
+    }
+}

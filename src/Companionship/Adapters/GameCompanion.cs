@@ -1,0 +1,337 @@
+using System;
+using Companionship.Core;
+using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
+using GameCore.HotUpdate;
+using GameCore.HotUpdate.Battle.Logic;
+using UnityEngine;
+using DynamicNpc = GameCore.HotUpdate.Battle.Logic.DynamicNpc;
+using Il2CppStrings = Il2CppSystem.Collections.Generic.List<string>;
+
+namespace Companionship.Adapters;
+
+/// <summary>
+/// Her in the world. Her row goes into Config_Player before a map's agents load, so a save with her in it makes her
+/// again. When a map has loaded, the MoveIn check decides whether to make her: with AgentManager.CreateDynamicNpc,
+/// the way Furniture.TrySpawnRobot makes a robot mid-run, at your feet. The run remembers her with two tags in the
+/// save. BattleLogicWorld.StartBattle passes the Dobby rule.
+/// </summary>
+internal static class GameCompanion
+{
+    public const string MovedInTag = "Companionship_MovedIn";
+    public const string MovedOutTag = "Companionship_MovedOut";
+
+    private const string IfMissed = "she can't move in";
+
+    private static PatchKit? _hooks;
+    private static ModLog? _log;
+    private static ISettings? _settings;
+    private static RunFacts _run = new(0, false, 0);
+    private static HerModel? _model;
+
+    /// <summary>A home map finished loading. She is in it by now if she lives here.</summary>
+    public static event Action? HomeLoaded;
+
+    /// <summary>Her NPC's instance id, 0 while she isn't in the world. The hooks check this first, so it stays a plain number.</summary>
+    public static long HerId { get; private set; }
+
+    /// <summary>True while the mod takes her out itself, so Danger lets her go.</summary>
+    public static bool IsLeaving { get; private set; }
+
+    internal static ISettings? Settings => _settings;
+
+    internal static ModLog? Log => _log;
+
+    public static void Apply(PatchKit hooks, ModLog log, ISettings settings)
+    {
+        _hooks = hooks;
+        _log = log;
+        _settings = settings;
+
+        hooks.Patch(typeof(GameCompanion), typeof(BattleLogicWorld), nameof(BattleLogicWorld.StartBattle),
+            prefix: nameof(AddHerRow), postfix: nameof(AfterMapLoaded), consequence: IfMissed);
+    }
+
+    /// <summary>Her card, or null when she isn't here.</summary>
+    public static HerView? Her
+    {
+        get
+        {
+            try
+            {
+                return ReadHer();
+            }
+            catch (Exception ex)
+            {
+                _hooks?.Fail("reading her card", ex);
+
+                return null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gives her the model the setting picks now. Her row is rewritten either way; when she is here she is taken out
+    /// and made again where she stands, with the same hunger, tiredness, mood and health. Her bag is not carried over.
+    /// </summary>
+    public static void ApplyModel()
+    {
+        try
+        {
+            SwapModel();
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("changing her model", ex);
+        }
+    }
+
+    /// <summary>She leaves for good in this run: her chore stops, she is taken out, and she never moves in again.</summary>
+    public static void MoveOut()
+    {
+        try
+        {
+            var world = GameSingleton.Existing<BattleLogicWorld>();
+
+            if (world?._TagManager == null) return;
+
+            JobRunner.Cancel();
+            TakeOut(world);
+            world._TagManager.AddTags(Tags(MovedOutTag));
+            _log?.Write("she moved out");
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("moving her out", ex);
+        }
+    }
+
+    internal static DynamicNpc? FindHer(AgentManager agents)
+    {
+        var her = agents.GetDynamicNpcByConfigId(HerRow.Id);
+
+        return her == null || her.IsDead ? null : her;
+    }
+
+    private static void AddHerRow(GameSaveData __0)
+    {
+        try
+        {
+            var config = GameSingleton.Existing<ConfigManager>();
+
+            if (config == null || __0 == null || _settings == null) return;
+
+            HerId = 0;
+            _run = new RunFacts(__0.PlayerSelectId, __0.IsCasualEndless, __0.EndlessOriginEnding);
+            WriteRow(config);
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("adding her row", ex);
+        }
+    }
+
+    private static void AfterMapLoaded()
+    {
+        try
+        {
+            var world = GameSingleton.Existing<BattleLogicWorld>();
+            var agents = world?._AgentManager;
+
+            if (world == null || agents == null || _settings == null) return;
+
+            var isAtHome = agents.IsHomeMap(ExploreSearchStateManager.GetCurrentMapId());
+
+            HerId = FindHer(agents)?.InstanceId ?? 0;
+            MoveInIfDue(world, agents, isAtHome);
+
+            if (isAtHome) HomeLoaded?.Invoke();
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("moving her in", ex);
+        }
+    }
+
+    private static void MoveInIfDue(BattleLogicWorld world, AgentManager agents, bool isAtHome)
+    {
+        var tags = world._TagManager;
+
+        if (tags == null || _settings == null) return;
+
+        var state = new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0);
+        var answer = MoveIn.Decide(_settings.Choice(Core.Settings.MoveInWhen), state);
+
+        if (answer != MoveInAnswer.Now && answer != MoveInAnswer.Back) return;
+
+        var role = agents.GetLeadingRole();
+        var at = role == null ? null : AgentTools.GetAgentComponent<TransformComponent>(role);
+
+        if (at == null) return;
+
+        if (Make(world, agents, at.Position, at.Rotation) == null) return;
+
+        if (answer == MoveInAnswer.Now) tags.AddTags(Tags(MovedInTag));
+
+        _log?.Write(answer == MoveInAnswer.Now ? "she moved in" : "she came back to the home");
+    }
+
+    private static DynamicNpc? Make(BattleLogicWorld world, AgentManager agents, Vector3 position, Quaternion rotation)
+    {
+        var state = world._GameTimeManager?.WorldStateType ?? WorldStateType.PostDisaster;
+        var her = agents.CreateDynamicNpc(HerRow.Id, ExploreSearchStateManager.GetCurrentMapId(), position, rotation, state);
+
+        if (her == null)
+        {
+            _log?.WriteError($"the game made no NPC for row {HerRow.Id} (CreateDynamicNpc returned nothing), so she can't be here");
+
+            return null;
+        }
+
+        HerId = her.InstanceId;
+
+        return her;
+    }
+
+    private static void SwapModel()
+    {
+        var config = GameSingleton.Existing<ConfigManager>();
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+
+        if (config == null || _settings == null) return;
+
+        WriteRow(config);
+
+        var agents = world?._AgentManager;
+
+        if (world == null || agents == null || FindHer(agents) is not { } her) return;
+
+        var at = AgentTools.GetAgentComponent<TransformComponent>(her);
+        var stats = HerStats.Read(her);
+
+        if (at == null) return;
+
+        var position = at.Position;
+        var rotation = at.Rotation;
+
+        JobRunner.Cancel();
+        TakeOut(world);
+
+        if (Make(world, agents, position, rotation) is { } again) stats?.WriteTo(again);
+
+        _log?.Write($"her model is now {_model?.Choice}");
+    }
+
+    private static void TakeOut(BattleLogicWorld world)
+    {
+        var agents = world._AgentManager;
+
+        if (agents == null || FindHer(agents) is not { } her) return;
+
+        IsLeaving = true;
+
+        try
+        {
+            world._ActionManager?.ClearAgentAction(her.InstanceId);
+            agents.RemoveDynamicNpc(her.InstanceId);
+        }
+        finally
+        {
+            IsLeaving = false;
+            HerId = 0;
+        }
+    }
+
+    private static void WriteRow(ConfigManager config)
+    {
+        if (_settings == null) return;
+
+        _model = ModelPick.Pick(_settings.Choice(Core.Settings.Model), _run.PlayerSelectId, _run.IsCasualEndless, _run.EndlessOriginEnding);
+
+        var refused = HerRow.Write(config, _model, HerBrain.Decision);
+
+        if (refused != null) _log?.WriteError($"her row: {refused}");
+    }
+
+    private static HerView? ReadHer()
+    {
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+        var config = GameSingleton.Existing<ConfigManager>();
+        var agents = world?._AgentManager;
+
+        if (world == null || config == null || agents == null || FindHer(agents) is not { } her) return null;
+
+        var isChinese = GameLanguage.IsChinese();
+        var stats = HerStats.Read(her);
+        var job = JobRunner.Current;
+
+        return new HerView(
+            GameNames.Translate(config, HerRow.NameKey(config)) ?? "",
+            _model?.Choice ?? ModelPick.Auto,
+            Doing(world, config, her, isChinese),
+            job?.Check.Where ?? "",
+            stats?.Satiety ?? 0,
+            stats?.Stamina ?? 0,
+            stats?.Morale ?? 0) { IsHome = true };
+    }
+
+    /// <summary>The game's "doing" name for the action she is on, else her chore, else Free.</summary>
+    private static string Doing(BattleLogicWorld world, ConfigManager config, DynamicNpc her, bool isChinese)
+    {
+        var action = world._ActionManager?.GetActionSource(her.InstanceId)?.CurrentAction;
+        var actions = config._Config_Action_Dict;
+
+        if (action != null && actions != null && actions.ContainsKey(action.ActionId) && GameNames.Translate(config, actions[action.ActionId]?.NameDoing) is { } doing) return doing;
+
+        if (JobRunner.Current is { } job) return job.Check.What;
+
+        return action == null ? HerTexts.Idle.Pick(isChinese) : HerTexts.Busy.Pick(isChinese);
+    }
+
+    private static Il2CppStrings Tags(string tag)
+    {
+        var list = new Il2CppStrings();
+
+        list.Add(tag);
+
+        return list;
+    }
+
+    /// <summary>What the run's save says about the run, read when its map loads.</summary>
+    private sealed record RunFacts(int PlayerSelectId, bool IsCasualEndless, int EndlessOriginEnding);
+}
+
+/// <summary>Her needs and health as the game holds them (AttributeComponent base values), to read and to put back.</summary>
+internal sealed record HerStats(float SatietyValue, float StaminaValue, float MoraleValue, float HealthValue, float VitalityValue)
+{
+    public int Satiety => (int)Math.Round(SatietyValue);
+    public int Stamina => (int)Math.Round(StaminaValue);
+    public int Morale => (int)Math.Round(MoraleValue);
+
+    public static HerStats? Read(BaseAgent her)
+    {
+        var attrs = AgentTools.GetAgentComponent<AttributeComponent>(her);
+
+        if (attrs == null) return null;
+
+        return new HerStats(
+            attrs.GetBaseValue_Float(AttrName.Satiety),
+            attrs.GetBaseValue_Float(AttrName.Stamina),
+            attrs.GetBaseValue_Float(AttrName.Morale),
+            attrs.GetBaseValue_Float(AttrName.Health),
+            attrs.GetBaseValue_Float(AttrName.Vitality));
+    }
+
+    public void WriteTo(BaseAgent her)
+    {
+        var attrs = AgentTools.GetAgentComponent<AttributeComponent>(her);
+
+        if (attrs == null) return;
+
+        attrs.SetBaseValue_Float(AttrName.Satiety, SatietyValue);
+        attrs.SetBaseValue_Float(AttrName.Stamina, StaminaValue);
+        attrs.SetBaseValue_Float(AttrName.Morale, MoraleValue);
+        attrs.SetBaseValue_Float(AttrName.Health, HealthValue);
+        attrs.SetBaseValue_Float(AttrName.Vitality, VitalityValue);
+    }
+}

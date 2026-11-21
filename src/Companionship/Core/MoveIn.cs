@@ -1,0 +1,57 @@
+namespace Companionship.Core;
+
+/// <summary>What the move-in check says when a home map loads.</summary>
+public enum MoveInAnswer
+{
+    /// <summary>Make her now: she moves in.</summary>
+    Now,
+
+    /// <summary>Make her again: she lives here, but the map loaded without her in it.</summary>
+    Back,
+
+    /// <summary>She is already in the world (a save loaded with her in it).</summary>
+    AlreadyHere,
+
+    /// <summary>She moved out in this run. She never comes twice.</summary>
+    MovedOut,
+
+    /// <summary>You're not at home, so she waits until you are.</summary>
+    AwayFromHome,
+
+    /// <summary>The MoveIn setting says this run doesn't get her (AfterEnding in a run that isn't after ending 6 or 12).</summary>
+    NotThisRun,
+}
+
+/// <summary>
+/// The run facts the move-in check reads. HasMovedIn and HasMovedOut are the run's marks (tags in the save);
+/// IsHere is her NPC being in the world.
+/// </summary>
+public sealed record MoveInState(bool IsAtHome, bool IsCasualEndless, int EndlessOriginEnding, bool HasMovedIn, bool HasMovedOut, bool IsHere);
+
+/// <summary>Decides whether she moves in when a home map loads.</summary>
+public static class MoveIn
+{
+    public const string FromStart = "FromStart";
+    public const string AfterEnding = "AfterEnding";
+
+    /// <summary>
+    /// FromStart moves her in on any run. AfterEnding (and any word the cfg doesn't know) only in an endless run after
+    /// ending 6 or 12. Either way she moves in at home, once per run. Once she lives here the setting no longer
+    /// matters: she stays until she moves out, and a map that loads without her brings her back.
+    /// </summary>
+    public static MoveInAnswer Decide(string when, MoveInState run)
+    {
+        if (run.IsHere) return MoveInAnswer.AlreadyHere;
+
+        if (run.HasMovedOut) return MoveInAnswer.MovedOut;
+
+        if (!run.HasMovedIn && when != FromStart && !IsPartnerRun(run)) return MoveInAnswer.NotThisRun;
+
+        if (!run.IsAtHome) return MoveInAnswer.AwayFromHome;
+
+        return run.HasMovedIn ? MoveInAnswer.Back : MoveInAnswer.Now;
+    }
+
+    private static bool IsPartnerRun(MoveInState run) =>
+        run.IsCasualEndless && (run.EndlessOriginEnding == ModelPick.GirlEnding || run.EndlessOriginEnding == ModelPick.GuyEnding);
+}
