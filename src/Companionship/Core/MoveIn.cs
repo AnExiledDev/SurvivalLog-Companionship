@@ -20,13 +20,16 @@ public enum MoveInAnswer
 
     /// <summary>The MoveIn setting says this run doesn't get her (AfterEnding in a run that isn't after ending 6 or 12).</summary>
     NotThisRun,
+
+    /// <summary>Uninstall prep is on, so she stays out of the house until it's turned off.</summary>
+    Uninstalling,
 }
 
 /// <summary>
 /// The run facts the move-in check reads. HasMovedIn and HasMovedOut are the run's marks (tags in the save);
-/// IsHere is her NPC being in the world.
+/// IsHere is her NPC being in the world. IsUninstalling is the UninstallPrep setting.
 /// </summary>
-public sealed record MoveInState(bool IsAtHome, bool IsCasualEndless, int EndlessOriginEnding, bool HasMovedIn, bool HasMovedOut, bool IsHere);
+public sealed record MoveInState(bool IsAtHome, bool IsCasualEndless, int EndlessOriginEnding, bool HasMovedIn, bool HasMovedOut, bool IsHere, bool IsUninstalling = false);
 
 /// <summary>Decides whether she moves in when a home map loads.</summary>
 public static class MoveIn
@@ -37,10 +40,13 @@ public static class MoveIn
     /// <summary>
     /// FromStart moves her in on any run. AfterEnding (and any word the cfg doesn't know) only in an endless run after
     /// ending 6 or 12. Either way she moves in at home, once per run. Once she lives here the setting no longer
-    /// matters: she stays until she moves out, and a map that loads without her brings her back.
+    /// matters: she stays until she moves out, and a map that loads without her brings her back. While uninstall prep
+    /// is on, nothing brings her in.
     /// </summary>
     public static MoveInAnswer Decide(string when, MoveInState run)
     {
+        if (run.IsUninstalling) return MoveInAnswer.Uninstalling;
+
         if (run.IsHere) return MoveInAnswer.AlreadyHere;
 
         if (run.HasMovedOut) return MoveInAnswer.MovedOut;

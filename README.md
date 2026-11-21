@@ -19,7 +19,7 @@ Press the heart button in the tool column on the left of the screen to open her 
 
 ## Uninstall
 
-1. With your save loaded, turn on `[Uninstall] UninstallPrep`. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the cfg file. She leaves the house and is taken out of the save.
+1. With your save loaded, turn on `[Uninstall] UninstallPrep`. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the cfg file. She leaves the house and is taken out of the save. If you're away from home, she leaves when you get back, so go home before you save.
 2. Save the game, then quit to the menu.
 3. Delete `Companionship.dll` from the `BepInEx\plugins` folder.
 

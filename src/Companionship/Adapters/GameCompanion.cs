@@ -124,6 +124,25 @@ internal static class GameCompanion
         }
     }
 
+    /// <summary>Runs the move-in check now, as a home load would. For uninstall prep turned off while you're home.</summary>
+    public static void MoveInNow()
+    {
+        try
+        {
+            var world = GameSingleton.Existing<BattleLogicWorld>();
+            var agents = world?._AgentManager;
+
+            if (world == null || agents == null || !IsHomeLoaded) return;
+
+            HerId = FindHer(agents)?.InstanceId ?? 0;
+            MoveInIfDue(world, agents, true);
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("moving her in", ex);
+        }
+    }
+
     internal static DynamicNpc? FindHer(AgentManager agents)
     {
         var her = agents.GetDynamicNpcByConfigId(HerRow.Id);
@@ -197,7 +216,8 @@ internal static class GameCompanion
 
     private static MoveInState? StateOf(BattleLogicWorld world, bool isAtHome) =>
         world._TagManager is { } tags
-            ? new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0)
+            ? new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0,
+                _settings?.IsOn(Core.Settings.UninstallPrep) == true)
             : null;
 
     private static DynamicNpc? Make(BattleLogicWorld world, AgentManager agents, Vector3 position, Quaternion rotation)
@@ -246,7 +266,7 @@ internal static class GameCompanion
         _log?.Write($"her model is now {_model?.Choice}");
     }
 
-    private static void TakeOut(BattleLogicWorld world)
+    internal static void TakeOut(BattleLogicWorld world)
     {
         var agents = world._AgentManager;
 
@@ -312,7 +332,7 @@ internal static class GameCompanion
         return action == null ? HerTexts.Idle.Pick(isChinese) : HerTexts.Busy.Pick(isChinese);
     }
 
-    private static Il2CppStrings Tags(string tag)
+    internal static Il2CppStrings Tags(string tag)
     {
         var list = new Il2CppStrings();
 
