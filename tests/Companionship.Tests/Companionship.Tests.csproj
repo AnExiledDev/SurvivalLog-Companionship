@@ -24,6 +24,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\src\Companionship\page.js" LogicalName="Companionship.page.js" Link="page.js" />
     <EmbeddedResource Include="$(ToolkitSrc)\api.js" LogicalName="ExiledToolkit.api.js" Link="Toolkit\api.js" />
+    <EmbeddedResource Include="FakePage.js" LogicalName="Companionship.Tests.FakePage.js" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,348 @@
+using Companionship.Core;
+using ExiledToolkit.Web;
+using Xunit;
+
+namespace Companionship.Tests;
+
+/// <summary>Her panel: each tab draws, and each press sends the plugin the exact command it acts on.</summary>
+public class PagePanelTests
+{
+    private static PageScript PanelOn(string tab, PanelView? view = null)
+    {
+        var page = new PageScript();
+
+        page.OpenHud();
+        page.Poll();
+        page.Live(true);
+        page.Show(view ?? SampleView.Home());
+        page.Open(tab);
+
+        return page;
+    }
+
+    // Something only that tab draws, so a tab that fell back to Today fails.
+    private static readonly Dictionary<string, string> MarkOf = new()
+    {
+        ["today"] = ".pause",
+        ["farm"] = ".ctop",
+        ["repairs"] = ".ctop",
+        ["house"] = ".ctop",
+        ["kitchen"] = ".ctop",
+        ["workshop"] = ".ctop",
+        ["her"] = ".cards",
+        ["settings"] = ".cov",
+    };
+
+    public static IEnumerable<object[]> Tabs => PageCommand.Tabs.Select(tab => new object[] { tab });
+
+    [Theory]
+    [MemberData(nameof(Tabs))]
+    public void Every_tab_opens_and_draws_its_own_page(string tab)
+    {
+        var page = PanelOn(tab);
+
+        Assert.Equal("flex", page.Text("panel().style.display"));
+        Assert.Equal(tab, page.Text("panel().querySelector('.tab.on').getAttribute('data-args')"));
+        Assert.True(page.Is($"panel().querySelector({JsText.Literal(MarkOf[tab])})"), $"{tab} drew no {MarkOf[tab]}");
+        Assert.Empty(page.Sent);
+    }
+
+    [Fact]
+    public void A_tab_click_switches_tabs_and_tells_the_plugin()
+    {
+        var page = PanelOn("today");
+
+        page.Press("tab", "farm");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Open("farm") }, page.Sent);
+        Assert.Equal("farm", page.Text("panel().querySelector('.tab.on').getAttribute('data-args')"));
+    }
+
+    [Fact]
+    public void The_close_button_shuts_the_panel_and_tells_the_plugin()
+    {
+        var page = PanelOn("today");
+
+        page.Press("close");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Close() }, page.Sent);
+        Assert.Equal("none", page.Text("panel().style.display"));
+    }
+
+    [Fact]
+    public void A_switch_sends_the_other_value_and_shows_it_at_once()
+    {
+        var page = PanelOn("farm");
+
+        page.Press("flip", "Farm.Water.Enabled");
+        page.Press("flip", "Farm.Water.Enabled");
+
+        Assert.Equal(new PageCommand[]
+        {
+            new PageCommand.Set(Settings.WaterEnabled, "false"),
+            new PageCommand.Set(Settings.WaterEnabled, "true"),
+        }, page.Sent);
+    }
+
+    [Fact]
+    public void A_choice_sends_the_value_picked()
+    {
+        var page = PanelOn("farm");
+
+        page.Press("choose", "Farm.Water.When|Evening");
+        page.Press("choose", "Farm.Priority|High");
+
+        Assert.Equal(new PageCommand[]
+        {
+            new PageCommand.Set(Settings.WaterWhen, "Evening"),
+            new PageCommand.Set(Settings.FarmPriority, "High"),
+        }, page.Sent);
+        Assert.Equal("Farm.Water.When|Evening", page.Text("panel().querySelectorAll('.sg.on').filter(function (n) { return n.getAttribute('data-args').indexOf('Farm.Water.When|') === 0; })[0].getAttribute('data-args')"));
+    }
+
+    [Fact]
+    public void A_number_steps_by_its_step_and_stops_at_its_limit()
+    {
+        var page = PanelOn("her");
+
+        page.Press("step", "Eating.Below|1");
+        page.Press("step", "Eating.Below|-1");
+
+        Assert.Equal(new PageCommand[]
+        {
+            new PageCommand.Set(Settings.EatBelow, "45"),
+            new PageCommand.Set(Settings.EatBelow, "40"),
+        }, page.Sent);
+
+        var atTop = PanelOn("her", SampleView.Home(SampleView.With(Settings.EatBelow, "95")));
+
+        atTop.Press("step", "Eating.Below|1");
+
+        Assert.Empty(atTop.Sent);
+    }
+
+    [Fact]
+    public void The_tab_summary_says_what_she_does_with_the_settings_filled_in()
+    {
+        var page = PanelOn("farm");
+
+        Assert.Equal(
+            "She waters every planter in the morning, pulls weeds, gets rid of pests, picks ripe crops, replants the same crop, fertilizes new plants and turns spoiled food into fertilizer.",
+            page.Text("textOf(panel(), '.say')"));
+
+        page.Press("choose", "Farm.Water.When|Evening");
+
+        Assert.StartsWith("She waters every planter in the evening, ", page.Text("textOf(panel(), '.say')"));
+
+        page.Press("flip", "Farm.Enabled");
+
+        Assert.StartsWith("Off. ", page.Text("textOf(panel(), '.say')"));
+    }
+
+    [Fact]
+    public void My_list_shows_only_while_plant_is_set_to_from_my_list()
+    {
+        var page = PanelOn("farm");
+
+        page.Press("job", "1610");
+
+        Assert.False(page.HasButton("pick", "Farm.Plant.List"));
+
+        page.Press("choose", "Farm.Plant.What|FromMyList");
+
+        Assert.True(page.HasButton("pick", "Farm.Plant.List"));
+    }
+
+    [Fact]
+    public void Add_asks_for_the_seed_list_and_a_picked_seed_joins_the_list()
+    {
+        var page = PanelOn("farm", SampleView.Home(SampleView.With(Settings.PlantWhat, "FromMyList")));
+
+        page.Press("job", "1610");
+        page.Press("pick", "Farm.Plant.List");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Items(ItemPicker.Seeds) }, page.Sent);
+
+        var seeds = new[]
+        {
+            new PickItem(SampleView.CarrotSeeds, "Carrot Seeds", ""),
+            new PickItem(SampleView.CornSeeds, "Corn Seeds", ""),
+        };
+
+        // A list meant for another + Add button is not this one.
+        page.Items("foods", seeds);
+
+        Assert.False(page.HasButton("pickitem"));
+
+        page.Items("seeds", seeds);
+
+        Assert.True(page.Is($"panelButton('pickitem','{SampleView.CarrotSeeds}').disabled"), "a seed already on the list can be picked again");
+
+        // The plugin sends a fresh view every few seconds; the list stays one list.
+        page.Show(SampleView.Home(SampleView.With(Settings.PlantWhat, "FromMyList")));
+
+        Assert.Equal(1, page.Count("panel().querySelectorAll('.pick').length"));
+
+        page.Items("seeds", seeds);
+        page.Sent.Clear();
+        page.Press("pickitem", SampleView.CornSeeds.ToString());
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Set(Settings.PlantList, "15026,15030,15040") }, page.Sent);
+        Assert.False(page.HasButton("pickitem"));
+        Assert.Contains("Corn Seeds", page.Text("textOf(panel(), '.chips')"));
+    }
+
+    [Fact]
+    public void The_x_on_a_chip_takes_that_item_off_the_list()
+    {
+        var page = PanelOn("farm", SampleView.Home(SampleView.With(Settings.PlantWhat, "FromMyList")));
+
+        page.Press("job", "1610");
+        page.Press("drop", "Farm.Plant.List|15026");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Set(Settings.PlantList, "15030") }, page.Sent);
+    }
+
+    [Fact]
+    public void Keep_in_stock_steps_one_item_and_a_row_stepped_to_zero_goes()
+    {
+        var page = PanelOn("workshop");
+
+        page.Press("stock", $"Workshop.Craft.KeepInStock|{SampleView.Plank}|1");
+        page.Press("stock", $"Workshop.Craft.KeepInStock|{SampleView.Rope}|-1");
+
+        Assert.Equal(new PageCommand[]
+        {
+            new PageCommand.Set(Settings.CraftKeepInStock, "20302:5,2400:5,20330:1"),
+            new PageCommand.Set(Settings.CraftKeepInStock, "20302:5,2400:5"),
+        }, page.Sent);
+        Assert.False(page.HasButton("stock", $"Workshop.Craft.KeepInStock|{SampleView.Rope}|1"));
+    }
+
+    [Fact]
+    public void A_food_tag_chip_adds_or_takes_out_that_tag()
+    {
+        var page = PanelOn("her");
+
+        page.Press("tagflip", SampleView.Dishes.ToString());
+        page.Press("tagflip", "1020");
+
+        Assert.Equal(new PageCommand[]
+        {
+            new PageCommand.Set(Settings.EatTags, "1020,1027,1002"),
+            new PageCommand.Set(Settings.EatTags, "1027,1002"),
+        }, page.Sent);
+    }
+
+    [Fact]
+    public void Up_next_rows_send_their_own_job_key()
+    {
+        var page = PanelOn("today");
+
+        page.Press("donow", "1615:planter:3");
+        page.Press("skip", "1615:planter:3");
+        page.Press("unskip", "9121:window:1");
+
+        Assert.Equal(new PageCommand[]
+        {
+            new PageCommand.DoNow("1615:planter:3"),
+            new PageCommand.Skip("1615:planter:3"),
+            new PageCommand.Unskip("9121:window:1"),
+        }, page.Sent);
+        Assert.False(page.HasButton("skip", "9121:window:1"));
+        Assert.False(page.HasButton("donow", "9121:window:1"));
+    }
+
+    [Fact]
+    public void Take_a_break_offers_three_lengths_and_a_break_offers_only_back_to_work()
+    {
+        var page = PanelOn("today");
+
+        page.Press("pause", "TwoHours");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Pause(PauseFor.TwoHours) }, page.Sent);
+        Assert.Equal(3, page.Count("panelButtons('pause').length"));
+
+        var paused = PanelOn("today", SampleView.Home(pausedFor: "2 hours"));
+
+        Assert.False(paused.HasButton("pause"));
+
+        paused.Press("resume");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Resume() }, paused.Sent);
+    }
+
+    [Fact]
+    public void The_bags_button_asks_her_to_put_the_bags_away_only_while_there_are_some()
+    {
+        var page = PanelOn("settings");
+
+        page.Press("ask", "bags");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Ask(AskKind.Bags) }, page.Sent);
+
+        var empty = SampleView.Home() with { Bags = Array.Empty<BagItem>() };
+        var noBags = PanelOn("settings", empty);
+
+        noBags.Press("ask", "bags");
+
+        Assert.Empty(noBags.Sent);
+    }
+
+    [Fact]
+    public void Set_takes_the_next_key_as_the_hotkey_and_gives_the_keyboard_back()
+    {
+        var page = PanelOn("settings");
+
+        Assert.False(page.HasButton("choose", "Panel.Hotkey|None"));
+
+        page.Press("keyset");
+        page.Run("fire(field('key'), 'focusin')");
+        page.Run("fire(field('key'), 'keydown', { code: 'KeyJ' })");
+
+        Assert.Equal(new PageCommand[]
+        {
+            new PageCommand.Focus(true),
+            new PageCommand.Focus(false),
+            new PageCommand.Set(Settings.PanelHotkey, "J"),
+        }, page.Sent);
+        Assert.Equal("J", page.Text("textOf(panel(), '.kbd')"));
+
+        page.Sent.Clear();
+        page.Press("choose", "Panel.Hotkey|None");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Set(Settings.PanelHotkey, "None") }, page.Sent);
+    }
+
+    [Theory]
+    [InlineData("Digit1", "Alpha1")]
+    [InlineData("Numpad4", "Keypad4")]
+    [InlineData("F12", "F12")]
+    [InlineData("Equal", "Equals")]
+    public void Set_names_a_key_the_way_unity_does(string code, string keyName)
+    {
+        var page = PanelOn("settings");
+
+        page.Press("keyset");
+        page.Run($"fire(field('key'), 'keydown', {{ code: {JsText.Literal(code)} }})");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Set(Settings.PanelHotkey, keyName) }, page.Sent);
+    }
+
+    [Fact]
+    public void Set_skips_a_key_with_no_unity_name_and_esc_stops_it()
+    {
+        var page = PanelOn("settings");
+
+        page.Press("keyset");
+        page.Run("fire(field('key'), 'keydown', { code: 'ShiftLeft' })");
+
+        Assert.Empty(page.Sent);
+        Assert.True(page.Is("field('key')"));
+
+        page.Run("fire(field('key'), 'keydown', { code: 'Escape' })");
+
+        Assert.Empty(page.Sent);
+        Assert.False(page.Is("field('key')"));
+    }
+}

@@ -1,0 +1,235 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using Companionship.Core;
+using ExiledToolkit;
+using ExiledToolkit.Kit;
+using ExiledToolkit.Web;
+using UnityEngine;
+
+namespace Companionship.Adapters;
+
+/// <summary>
+/// The mod's half in the game's web UI: page.js, run in the root document the game's pages sit in. It draws her panel
+/// and the click menu, and puts the heart button in the HUD's tool column. The web view can reload at any time and
+/// lose the script, so Exiled's Toolkit checks for it every couple of seconds and this puts it back when the page says
+/// it is missing. Call <see cref="Update"/> once a frame. What the player pressed comes out of <see cref="Command"/>,
+/// once the panel's own part of it (opening, closing, the keyboard, the + Add lists) is done here.
+/// </summary>
+internal sealed class CompanionPage
+{
+    private const string ScriptResource = "Companionship.page.js";
+    private const string Global = "window.__slcompanionship";
+
+    private readonly WebPage _page;
+    private readonly PageMailbox _messages = PageInbox.Listen(PageCommand.Prefix);
+    private readonly WebKeyboard _keyboard = new();
+    private readonly Action<string> _log;
+    private static readonly Func<bool> IsTypingAnywhere = () => Typing.IsActive;
+
+    private KeyCode _hotkey = KeyCode.None;
+    private bool _isLive;
+    private bool _isButtonShown = true;
+    private bool _isBadgeShown = true;
+    private int _badge;
+    private string _shownView = "";
+
+    public CompanionPage(Action<string> log)
+    {
+        _log = log;
+        _page = new WebPage(typeof(CompanionPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
+        {
+            Words = PageWords.Script,
+        };
+    }
+
+    /// <summary>A press from the panel or the click menu, after the panel has done its own part.</summary>
+    public event Action<PageCommand>? Command;
+
+    public bool IsOpen { get; private set; }
+
+    public bool IsMenuOpen { get; private set; }
+
+    /// <summary>The tab the panel is on, or opens on next.</summary>
+    public string Tab { get; private set; } = "today";
+
+    public void Install() => _page.Install();
+
+    /// <summary>The page's messages, the hotkey and Esc. Main thread, once a frame.</summary>
+    public void Update(double now)
+    {
+        _page.KeepInstalled(now);
+        TakeMessages();
+
+        // A key typed into one of the panel's text boxes, or into any page, is text and not the hotkey.
+        if (_keyboard.IsClaimed) return;
+
+        if (Hotkey.Fires(_hotkey != KeyCode.None, () => Input.GetKeyDown(_hotkey), IsTypingAnywhere))
+        {
+            Toggle();
+
+            return;
+        }
+
+        if ((IsOpen || IsMenuOpen) && Input.GetKeyDown(KeyCode.Escape)) Close();
+    }
+
+    /// <summary>Opens the panel on a tab ("today" when null), or switches to it.</summary>
+    public void Open(string? tab = null)
+    {
+        if (tab != null && PageCommand.Tabs.Contains(tab)) Tab = tab;
+
+        IsOpen = true;
+        IsMenuOpen = false;
+        _page.Call($"open({JsText.Literal(Tab)})");
+    }
+
+    /// <summary>The panel's view. Sent only when it differs from the last one sent, open or not, so the click menu has it too.</summary>
+    public void Show(PanelView view)
+    {
+        var json = PanelJson.Write(view);
+
+        if (json == _shownView) return;
+
+        if (_page.Call($"show({json})")) _shownView = json;
+    }
+
+    /// <summary>The click menu at the mouse, with the rows there is something to do for. Shuts the panel. Send a view first.</summary>
+    public void OpenMenu(ClickMenuView menu)
+    {
+        var mouse = Input.mousePosition;
+        var x = Screen.width > 0 ? mouse.x / Screen.width : 0.5f;
+        // Unity counts from the bottom of the screen, the page from the top.
+        var y = Screen.height > 0 ? 1f - mouse.y / Screen.height : 0.5f;
+
+        IsOpen = false;
+        IsMenuOpen = _page.Call($"menu({PanelJson.WriteMenu(menu)},{Number(x)},{Number(y)})");
+        _keyboard.Release();
+    }
+
+    /// <summary>Shuts the panel and the click menu, and gives the keyboard back.</summary>
+    public void Close()
+    {
+        IsOpen = false;
+        IsMenuOpen = false;
+        _keyboard.Release();
+        _page.Call("close()");
+    }
+
+    /// <summary>The count on the heart button: what needs the player.</summary>
+    public void SetBadge(int count)
+    {
+        if (count == _badge) return;
+
+        _badge = count;
+        _page.Call($"badge({count})");
+    }
+
+    /// <summary>Whether a game where she lives is loaded. The heart button shows only then.</summary>
+    public void SetLive(bool isLive)
+    {
+        if (isLive == _isLive) return;
+
+        _isLive = isLive;
+        SendLive();
+    }
+
+    /// <summary>
+    /// The Panel settings, applied live: the heart button, its count and the hotkey, a Unity KeyCode name ("None" or
+    /// one that doesn't parse leaves it unbound).
+    /// </summary>
+    public void ApplyPanel(bool showButton, bool showBadge, string hotkey)
+    {
+        _isButtonShown = showButton;
+        _isBadgeShown = showBadge;
+        _hotkey = Enum.TryParse<KeyCode>(hotkey, ignoreCase: false, out var key) ? key : KeyCode.None;
+        SendLive();
+    }
+
+    /// <summary>A + Add list, sent to the picker that asked for it.</summary>
+    public void SendItems(ItemPicker picker)
+    {
+        var list = PanelJson.WriteItems(ItemCatalog.For(picker));
+
+        _page.Call($"items({JsText.Literal(PageCommand.WordOf(picker))},{list})");
+    }
+
+    private void Toggle()
+    {
+        if (IsOpen) Close();
+        else Open();
+    }
+
+    private void SendLive()
+    {
+        var keyName = _hotkey == KeyCode.None ? "" : _hotkey.ToString();
+
+        _page.Call($"live({Bool(_isLive)},{Bool(_isButtonShown)},{Bool(_isBadgeShown)},{JsText.Literal(keyName)})");
+    }
+
+    /// <summary>The page's messages since the last frame, in the order sent; one the plugin can't read is dropped.</summary>
+    private void TakeMessages()
+    {
+        while (_messages.TryTake(out var message))
+        {
+            if (PageCommand.Parse(message) is not { } command) continue;
+
+            try
+            {
+                Handle(command);
+                Command?.Invoke(command);
+            }
+            catch (Exception ex)
+            {
+                _log($"page command {command} failed: {ex}");
+            }
+        }
+    }
+
+    private void Handle(PageCommand command)
+    {
+        switch (command)
+        {
+            case PageCommand.Toggle:
+                Toggle();
+                break;
+            case PageCommand.Close:
+                Close();
+                break;
+            case PageCommand.Open open:
+                // The panel switches tabs itself; Open Companionship in the click menu needs the panel opened.
+                if (IsOpen) Tab = open.Tab;
+                else Open(open.Tab);
+                break;
+            case PageCommand.Ready:
+                _log("page script ready");
+                _page.ForgetWords();
+                _shownView = "";
+                SendLive();
+                _page.Call($"badge({_badge})");
+                if (IsOpen) Open();
+                break;
+            case PageCommand.NoScript:
+                _page.Install();
+                break;
+            case PageCommand.Note note:
+                _log("page: " + note.Text);
+                break;
+            case PageCommand.Focus focus:
+                if (focus.IsTyping) _keyboard.Claim();
+                else _keyboard.Release();
+                break;
+            case PageCommand.Items items:
+                SendItems(items.Picker);
+                break;
+            case PageCommand.Cook or PageCommand.Ask or PageCommand.Pause or PageCommand.Resume:
+                // The page shut the click menu before it sent these.
+                IsMenuOpen = false;
+                break;
+        }
+    }
+
+    private static string Bool(bool value) => value ? "true" : "false";
+
+    private static string Number(float value) => value.ToString("0.####", CultureInfo.InvariantCulture);
+}
