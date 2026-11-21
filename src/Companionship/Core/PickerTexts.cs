@@ -23,7 +23,7 @@ public static class PickerTexts
     public static readonly Phrase WhereAndWhy = new("{0}. {1}.", "{0}。{1}。");
 
     // Where things went
-    public static readonly Phrase WentTo = new("{0}: {1} to {2}", "{0}：{1} 放进了 {2}");
+    public static readonly Phrase WentTo = new("{0}: {1} to {2}", "{0}：{1} 放到了 {2}");
     public static readonly Phrase WentToBag = new("{0}: {1} to a shopping bag ({2})", "{0}：{1} 放进了购物袋（{2}）");
     public static readonly Phrase ItemCount = new("{0} x{1}", "{0} x{1}");
 

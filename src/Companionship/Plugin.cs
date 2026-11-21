@@ -53,11 +53,12 @@ public sealed class Plugin : BasePlugin
         var page = new CompanionPage(log.Write);
         CompanionSession? session = null;
         var ports = new WorkPorts(GameLooks.JobIcon, home.Stuck, home.Full, craft.Low, home.BagCount, tab => session?.Open(tab));
+        var disk = new WentLogOnDisk(Path.Combine(Paths.ConfigPath, SaveFolder), log.Write);
         var work = new CompanionWork(
             settings,
             log,
             new CompanionToasts(settings, log.Write),
-            new WentLogOnDisk(Path.Combine(Paths.ConfigPath, SaveFolder), log.Write),
+            disk,
             went,
             Jobs(storage, fixtures, craft, log),
             ports);
@@ -65,6 +66,7 @@ public sealed class Plugin : BasePlugin
 
         session = new CompanionSession(page, work, new PanelData(work, home, settings, parts, log), settings);
         work.Hook();
+        UninstallPrep.Apply(log, settings, storage, work, disk);
         session.Hook();
         page.Install();
 

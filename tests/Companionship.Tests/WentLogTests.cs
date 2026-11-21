@@ -77,7 +77,7 @@ public sealed class WentLogTests
         var stored = new WentEntry(1, "08:30", 1617, 15026, 3, "Corn", "", "Fridge", "");
 
         Assert.Equal("Harvest: Corn x3 to Fridge", WentLog.Line(stored, "Harvest", false));
-        Assert.Equal("Harvest：Corn x3 放进了 Fridge", WentLog.Line(stored, "Harvest", true));
+        Assert.Equal("Harvest：Corn x3 放到了 Fridge", WentLog.Line(stored, "Harvest", true));
     }
 
     [Fact]

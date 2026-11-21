@@ -85,7 +85,7 @@ public static class PanelTexts
         W("wentNone", "Nothing yet today.", "今天还没有。"),
         W("did", "Did: ", "做了："),
         W("toBag", "to a shopping bag", "放进了购物袋"),
-        W("toStorage", "to {0}", "放进了{0}"),
+        W("toStorage", "to {0}", "放到了{0}"),
 
         // Chore tabs
         W("prio", "Priority", "优先级"),

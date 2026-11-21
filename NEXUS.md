@@ -47,7 +47,7 @@ None known.
 
 [size=5]Uninstall[/size]
 [list=1]
-[*]With your save loaded, turn on [font=Courier New]UninstallPrep[/font]. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the config file. She leaves the house and is taken out of the save.[/*]
+[*]With your save loaded, turn on [font=Courier New]UninstallPrep[/font]. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the config file. She leaves the house and is taken out of the save. If you're away from home, she leaves when you get back, so go home before you save.[/*]
 [*]Save the game, then quit to the menu.[/*]
 [*]Delete [font=Courier New]Companionship.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder.[/*]
 [/list]
@@ -108,7 +108,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 
 [size=5]卸载[/size]
 [list=1]
-[*]载入存档后，打开 [font=Courier New]UninstallPrep[/font]。它在她面板的「设置」页里，Mod Manager 的「模组」界面和配置文件里也有。她会离开家，并从存档中移除。[/*]
+[*]载入存档后，打开 [font=Courier New]UninstallPrep[/font]。它在她面板的「设置」页里，Mod Manager 的「模组」界面和配置文件里也有。她会离开家，并从存档中移除。如果你不在家，她会在你回家时离开，所以存档前先回家。[/*]
 [*]存档，然后退回主菜单。[/*]
 [*]从 [font=Courier New]BepInEx\plugins[/font] 文件夹删除 [font=Courier New]Companionship.dll[/font]。[/*]
 [/list]
