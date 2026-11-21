@@ -6,8 +6,8 @@ namespace Companionship.Tests;
 /// <summary>When she moves in: at home, once per run, and on the runs the MoveIn setting allows.</summary>
 public sealed class MoveInTests
 {
-    private static MoveInState Run(bool atHome = true, bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false) =>
-        new(atHome, endless, ending, movedIn, movedOut, here);
+    private static MoveInState Run(bool atHome = true, bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false, bool uninstalling = false) =>
+        new(atHome, endless, ending, movedIn, movedOut, here, uninstalling);
 
     [Theory]
     [InlineData(6)]
@@ -74,6 +74,27 @@ public sealed class MoveInTests
     {
         Assert.Equal(MoveInAnswer.NotThisRun, MoveIn.Decide("Sometime", Run()));
         Assert.Equal(MoveInAnswer.Now, MoveIn.Decide("Sometime", Run(endless: true, ending: 12)));
+    }
+
+    [Fact]
+    public void UninstallPrepKeepsHerOutOnEveryRun()
+    {
+        Assert.Equal(MoveInAnswer.Uninstalling, MoveIn.Decide(MoveIn.FromStart, Run(uninstalling: true)));
+        Assert.Equal(MoveInAnswer.Uninstalling, MoveIn.Decide(MoveIn.AfterEnding, Run(endless: true, ending: 6, uninstalling: true)));
+        Assert.Equal(MoveInAnswer.Uninstalling, MoveIn.Decide(MoveIn.FromStart, Run(movedIn: true, uninstalling: true)));
+    }
+
+    [Fact]
+    public void UninstallPrepWinsEvenWhileSheIsStillInTheWorld()
+    {
+        // A save loads with her in it; the sweep takes her out, and nothing may count her as living here meanwhile.
+        Assert.Equal(MoveInAnswer.Uninstalling, MoveIn.Decide(MoveIn.FromStart, Run(movedIn: true, here: true, uninstalling: true)));
+    }
+
+    [Fact]
+    public void UninstallPrepIsOffByDefault()
+    {
+        Assert.Equal("false", Settings.UninstallPrep.Default);
     }
 
     [Fact]

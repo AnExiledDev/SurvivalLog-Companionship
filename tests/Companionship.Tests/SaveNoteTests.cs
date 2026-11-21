@@ -9,8 +9,15 @@ namespace Companionship.Tests;
 /// </summary>
 public sealed class SaveNoteTests
 {
-    private static MoveInState Run(bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false) =>
-        new(true, endless, ending, movedIn, movedOut, here);
+    private static MoveInState Run(bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false, bool uninstalling = false) =>
+        new(true, endless, ending, movedIn, movedOut, here, uninstalling);
+
+    [Fact]
+    public void WithUninstallPrepOnTheLineSaysSheHasLeft()
+    {
+        Assert.Equal("a normal run. She has left the house.", SaveNote.For(MoveIn.FromStart, Run(movedIn: true, here: true, uninstalling: true), false));
+        Assert.Equal("普通的一局。 她已经离开家了。", SaveNote.For(MoveIn.FromStart, Run(uninstalling: true), true));
+    }
 
     [Fact]
     public void AfterTheGirlEndingWithHerHomeSheLivesHere()
