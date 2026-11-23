@@ -21,8 +21,8 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `Below` | `40` | She eats when her Satiety drops below this number. |
-| `Order` | `CheapestFirst` | Which food she eats first. `CheapestFirst`: the food with the lowest trade value. `SpoilsSoonestFirst`: the food that will spoil first. `MostFillingFirst`: the food that gives the most Satiety. |
-| `Tags` | `1020,1027` | The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. `1020` is Ready-to-Eat and `1027` is Snacks. |
+| `Order` | `CheapestFirst` | Which food she eats first, after any cooked dish. `CheapestFirst`: the food with the lowest trade value. `SpoilsSoonestFirst`: the food that will spoil first. `MostFillingFirst`: the food that gives the most Satiety. |
+| `Tags` | `1020,1027,1002` | The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. `1020` is Ready-to-Eat, `1027` is Snacks and `1002` is Dishes. She eats a cooked dish before anything else. |
 | `Never` | `2526,2156` | Foods she never eats, even when they are in storage she may eat from. The default is Coffee and Dry Red Wine. |
 | `LeaveDishes` | `2` | How many dishes she leaves for you. She won't eat a dish from storage when it would leave fewer than this. |
 | `HotPot` | `true` | When `true`, she eats from the hot pot first when it has food in it. |

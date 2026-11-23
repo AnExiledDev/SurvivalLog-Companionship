@@ -183,4 +183,27 @@ public class PageMenuTests
         Assert.Equal("none", page.Text("panel().style.display"));
         Assert.Equal("block", page.Text("menu().style.display"));
     }
+
+    // Placing the menu measures it, so a view that changes nothing it shows leaves it where it is.
+    [Fact]
+    public void A_view_that_only_moves_the_clock_leaves_the_menu_alone()
+    {
+        var page = MenuFor(AllToDo);
+
+        page.Run("menu().firstChild.kept = true");
+        page.Show(SampleView.Home(menu: AllToDo) with { Time = "21:40" });
+
+        Assert.True(page.Is("menu().firstChild.kept"));
+    }
+
+    [Fact]
+    public void The_menu_shows_what_she_is_doing_now()
+    {
+        var page = MenuFor(AllToDo);
+        var view = SampleView.Home(menu: AllToDo);
+
+        page.Show(view with { Her = view.Her with { Doing = "Sleeping" } });
+
+        Assert.Contains("Sleeping", MenuText(page));
+    }
 }

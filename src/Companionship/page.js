@@ -64,7 +64,9 @@
     picker: null,
     menu: null,
     menuRows: null,
-    menuAt: { x: 0, y: 0 }
+    menuAt: { x: 0, y: 0 },
+    bodyKey: null,
+    menuKey: null
   };
   var ui = null;
   var menuRoot = null;
@@ -839,6 +841,7 @@
     }
 
     state.isStale = false;
+    state.bodyKey = bodyKey();
 
     var scrolls = keepScrolls();
 
@@ -851,6 +854,28 @@
     renderPicker();
     restoreScrolls(scrolls);
     focusKeyBox();
+  }
+
+  // What the open tab draws from, as text. A view that changes only the clock, or her bars on a tab that doesn't show
+  // them, keeps the same key, so the tab is left as it is and only the header moves.
+  function bodyKey() {
+    var v = view();
+
+    if (!v) return state.tab;
+
+    var drawn = {};
+
+    Object.keys(v).forEach(function (name) { if (name !== 'time') drawn[name] = v[name]; });
+
+    if (state.tab !== 'today' && state.tab !== 'her') {
+      drawn.her = { model: v.her.model, pausedFor: v.her.pausedFor };
+      delete drawn.day;
+      delete drawn.upNext;
+      delete drawn.went;
+      delete drawn.menu;
+    }
+
+    return state.tab + '\n' + JSON.stringify(drawn);
   }
 
   function tabBody() {
@@ -1651,6 +1676,16 @@
   function drawMenu() {
     if (!menuRoot || !state.menu || !view()) return;
 
+    var v = view();
+    var her = v.her;
+    var key = JSON.stringify([state.menu, state.menuAt, state.menuRows || v.menu, her.name, her.doing, her.where, her.model,
+      her.pausedFor, v.models, state.menu === 'cook' ? [v.cook, v.dishesTo, v.cookLevel, v.items] : null]);
+
+    // The menu is drawn again only when something it shows changed, since placing it on screen measures it.
+    if (key === state.menuKey && menuRoot.firstChild) return;
+
+    state.menuKey = key;
+
     var at = menuPlace();
 
     menuRoot.textContent = '';
@@ -1769,7 +1804,9 @@
 
     if (state.menu && data && data.menu) state.menuRows = data.menu;
 
-    render();
+    if (state.isStale || bodyKey() !== state.bodyKey) render();
+    else if (ui && state.isOpen) renderHead();
+
     drawMenu();
     showHudState();
   }

@@ -4,20 +4,18 @@ using UnityEngine;
 namespace Companionship.Adapters;
 
 /// <summary>
-/// Ties the page to her work and the settings. The panel gets a fresh view when her work changes, a setting changes,
-/// the panel opens or the page reloads. While the panel or the click menu is open it also gets one every couple of
-/// seconds, since her hunger, tiredness and mood drain and the clock moves, and the game raises no event for those.
-/// While both are closed, nothing is read.
+/// Ties the page to her work and the settings. PanelRefresh says when the open panel gets a new view: on the frame
+/// after her work changes, a setting changes, the panel opens or the page reloads, and every couple of seconds for her
+/// bars and the clock, since the game sends no event when they change. While the panel and the click menu are both
+/// closed, nothing is read.
 /// </summary>
 internal sealed class CompanionSession
 {
-    private const float OpenRefreshSeconds = 2f;
-
     private readonly CompanionPage _page;
     private readonly CompanionWork _work;
     private readonly PanelData _data;
     private readonly SettingsBinding _settings;
-    private float _nextRefresh;
+    private readonly PanelRefresh _refresh = new();
 
     public CompanionSession(CompanionPage page, CompanionWork work, PanelData data, SettingsBinding settings)
     {
@@ -44,10 +42,9 @@ internal sealed class CompanionSession
         _page.Update(now);
         _page.SetLive(GameCompanion.IsHomeLoaded);
 
-        if (!_page.IsOpen && !_page.IsMenuOpen || now < _nextRefresh) return;
+        var due = _refresh.Due(now, _page.IsOpen || _page.IsMenuOpen);
 
-        _nextRefresh = now + OpenRefreshSeconds;
-        Show();
+        if (due.Show) _page.Show(_data.Build(due.Slow));
     }
 
     /// <summary>Opens the panel on a tab, for a Needs you toast.</summary>
@@ -57,14 +54,20 @@ internal sealed class CompanionSession
         _page.Open(tab);
     }
 
-    private void Show() => _page.Show(_data.Build());
+    /// <summary>A full view now, for a call that needs it before it opens the panel or the menu.</summary>
+    private void Show()
+    {
+        _page.Show(_data.Build(slow: true));
+        _refresh.Built(Time.unscaledTime, wasSlow: true);
+    }
 
     private void OnCommand(PageCommand command)
     {
         switch (command)
         {
-            case PageCommand.Toggle or PageCommand.Open or PageCommand.Ready:
-                if (_page.IsOpen || _page.IsMenuOpen) Show();
+            case PageCommand.Ready:
+                _data.Forget();
+                _refresh.Changed();
                 break;
             case PageCommand.Set set:
                 _settings.TrySet(set.Setting.Section, set.Setting.Key, set.Value);
@@ -96,8 +99,7 @@ internal sealed class CompanionSession
     private void OnWorkChanged()
     {
         _page.SetBadge(_work.Needs.Count);
-
-        if (_page.IsOpen || _page.IsMenuOpen) Show();
+        _refresh.Changed();
     }
 
     private void OnSettingChanged(Setting setting)
@@ -106,7 +108,7 @@ internal sealed class CompanionSession
 
         if (setting == Settings.PanelHotkey || setting == Settings.PanelShowButton || setting == Settings.PanelShowBadge) ApplyPanel();
 
-        if (_page.IsOpen) Show();
+        _refresh.Changed();
     }
 
     private void OnHerClicked()

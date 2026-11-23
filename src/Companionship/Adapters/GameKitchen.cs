@@ -179,7 +179,7 @@ internal sealed class GameKitchen
                 var look = GameLooks.Item(row.ID);
                 var isDish = codex != null && IsDish(game.Config, codex, row.ID);
 
-                food.Add(new EatFood(item.InstanceId, row.ID, look?.Name ?? "", look?.Icon ?? "", storage.OwnerId, storage.Name, storage.Tags, Satiety(row), Worth(row), DaysLeft(row.Life, item, now), isDish));
+                food.Add(new EatFood(item.InstanceId, row.ID, look?.Name ?? "", look?.Icon ?? "", storage.OwnerId, storage.Name, storage.Tags, Satiety(row), Worth(row), DaysLeft(row.Life, item, now), isDish) { Count = item.ItemCount });
             }
         }
 

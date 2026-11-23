@@ -46,7 +46,7 @@ internal sealed class Eating
 
             if (IsOwnDishInPlay(out var own)) return own != null && JobRunner.StartNeed(own);
 
-            if (FoodPick.Pick(_kitchen.EatStock(), _kitchen.DishCount(), _settings) is { } food) return JobRunner.StartNeed(StoragePlan(food));
+            if (FoodPick.Pick(_kitchen.EatStock(), _settings) is { } food) return JobRunner.StartNeed(StoragePlan(food));
 
             return _settings.IsOn(Settings.EatCookForHerself) && CookForHerself();
         }
@@ -59,7 +59,7 @@ internal sealed class Eating
     }
 
     /// <summary>What she eats next from storage, for the panel. Null when there is nothing she may eat.</summary>
-    public MealView? NextMeal(bool isChinese) => FoodPick.Pick(_kitchen.EatStock(), _kitchen.DishCount(), _settings) is { } food ? FoodPick.ViewOf(food) : null;
+    public MealView? NextMeal(bool isChinese) => FoodPick.Pick(_kitchen.EatStock(), _settings) is { } food ? FoodPick.ViewOf(food) : null;
 
     private bool IsHungry()
     {

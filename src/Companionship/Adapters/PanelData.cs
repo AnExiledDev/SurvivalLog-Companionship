@@ -44,6 +44,9 @@ internal sealed class PanelData
     private readonly PanelParts _parts;
     private readonly ModLog _log;
     private readonly HashSet<string> _reported = new();
+    private SlowParts? _slow;
+    private bool _slowIsChinese;
+    private GameTables? _tables;
 
     public PanelData(CompanionWork work, HomeStorage home, SettingsBinding settings, PanelParts parts, ModLog log)
     {
@@ -54,40 +57,91 @@ internal sealed class PanelData
         _log = log;
     }
 
-    public PanelView Build()
+    /// <summary>
+    /// The panel's view. With slow false, the storages, the bags, Cook a Meal and the other parts that look through every storage are
+    /// the ones read last time, and only her, the clock and her work are read again (PanelRefresh says when). A change
+    /// of language reads everything again.
+    /// </summary>
+    public PanelView Build(bool slow)
     {
         var isChinese = GameLanguage.IsChinese();
         var clock = GameTime.Read();
         var day = clock?.Day ?? 0;
-        var bags = Read("the shopping bags", _home.Bags, Array.Empty<BagItem>());
-        var menu = Read("the click menu", _work.Menu, NoMenu);
+        var parts = slow || _slow == null || _slowIsChinese != isChinese ? ReadSlow(isChinese) : _slow;
+        var tables = Tables(isChinese);
 
         return new PanelView(
             Her(isChinese),
             _work.Rows,
             _work.Went.Today(day),
             _work.Needs.Select(need => need.Item).ToList(),
-            Read("the home storages", _home.Storages, Array.Empty<StorageView>()),
-            bags,
+            parts.Storages,
+            parts.Bags,
             _settings.Snapshot(),
             _work.LastLines(isChinese),
-            menu,
+            parts.Menu,
             day,
             clock is { } now ? GameClock.Time(now.Now) : "")
         {
-            Jobs = Read("the job buttons", Jobs, new Dictionary<int, JobLook>()),
-            Items = Read("the item names", () => Items(bags, menu), new Dictionary<int, ItemLook>()),
-            Tags = Read("the storage tags", () => GameLooks.Tags(_home.TagName), new Dictionary<int, TagLook>()),
-            Models = Read("the models", () => ModelCards.All(GameLooks.PlayerName, isChinese), Array.Empty<ModelCard>()),
-            Cook = Read("Cook a Meal", () => _parts.Cook(isChinese), Array.Empty<CookOption>()),
-            CookLevel = Read("the Cooking level", _parts.CookLevel, 0),
-            DishesTo = Read("where dishes go", _parts.DishesTo, ""),
-            TagUses = Read("the tag table", _home.Uses, Array.Empty<TagUse>()),
-            Places = Read("where items go", () => _parts.Places(PlaceIds(bags)), new Dictionary<int, ItemPlace>()),
-            NextMeal = Read("her next meal", () => _parts.NextMeal(isChinese), null),
-            Fixes = Read("the fixes", () => _parts.Fixes(isChinese), Array.Empty<FixView>()),
+            Jobs = tables.Jobs,
+            Items = parts.Items,
+            Tags = tables.Tags,
+            Models = tables.Models,
+            Cook = parts.Cook,
+            CookLevel = parts.CookLevel,
+            DishesTo = parts.DishesTo,
+            TagUses = parts.TagUses,
+            Places = parts.Places,
+            NextMeal = parts.NextMeal,
+            Fixes = parts.Fixes,
             SaveNote = Read("the save line", () => SaveLine(isChinese), ""),
         };
+    }
+
+    /// <summary>Drops what was read, for when the page reloads.</summary>
+    public void Forget()
+    {
+        _slow = null;
+        _tables = null;
+    }
+
+    private SlowParts ReadSlow(bool isChinese)
+    {
+        var bags = Read("the shopping bags", _home.Bags, Array.Empty<BagItem>());
+        var menu = Read("the click menu", _work.Menu, NoMenu);
+
+        _slowIsChinese = isChinese;
+        _slow = new SlowParts(
+            Read("the home storages", _home.Storages, Array.Empty<StorageView>()),
+            bags,
+            menu,
+            Read("the item names", () => Items(bags, menu), new Dictionary<int, ItemLook>()),
+            Read("Cook a Meal", () => _parts.Cook(isChinese), Array.Empty<CookOption>()),
+            Read("the Cooking level", _parts.CookLevel, 0),
+            Read("where dishes go", _parts.DishesTo, ""),
+            Read("the tag table", _home.Uses, Array.Empty<TagUse>()),
+            Read("where items go", () => _parts.Places(PlaceIds(bags)), new Dictionary<int, ItemPlace>()),
+            Read("her next meal", () => _parts.NextMeal(isChinese), null),
+            Read("the fixes", () => _parts.Fixes(isChinese), Array.Empty<FixView>()));
+
+        return _slow;
+    }
+
+    /// <summary>
+    /// The game's tables never change in a session, so job buttons, tags and models are read once per language. An empty
+    /// tag table means the tables weren't loaded yet, so it is read again next time.
+    /// </summary>
+    private GameTables Tables(bool isChinese)
+    {
+        if (_tables is { } tables && tables.IsChinese == isChinese && tables.Tags.Count > 0) return tables;
+
+        _tables = new GameTables(
+            isChinese,
+            Read("the job buttons", Jobs, new Dictionary<int, JobLook>()),
+            Read("the storage tags", () => GameLooks.Tags(_home.TagName), new Dictionary<int, TagLook>()),
+            Read("the models", () => ModelCards.All(GameLooks.PlayerName, isChinese), Array.Empty<ModelCard>()));
+
+        return _tables;
     }
 
     private HerView Her(bool isChinese)
@@ -144,4 +198,23 @@ internal sealed class PanelData
             return fallback;
         }
     }
+
+    private sealed record SlowParts(
+        IReadOnlyList<StorageView> Storages,
+        IReadOnlyList<BagItem> Bags,
+        ClickMenuView Menu,
+        IReadOnlyDictionary<int, ItemLook> Items,
+        IReadOnlyList<CookOption> Cook,
+        int CookLevel,
+        string DishesTo,
+        IReadOnlyList<TagUse> TagUses,
+        IReadOnlyDictionary<int, ItemPlace> Places,
+        MealView? NextMeal,
+        IReadOnlyList<FixView> Fixes);
+
+    private sealed record GameTables(
+        bool IsChinese,
+        IReadOnlyDictionary<int, JobLook> Jobs,
+        IReadOnlyDictionary<int, TagLook> Tags,
+        IReadOnlyList<ModelCard> Models);
 }

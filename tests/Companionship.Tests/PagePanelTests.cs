@@ -229,8 +229,8 @@ public class PagePanelTests
 
         Assert.Equal(new PageCommand[]
         {
-            new PageCommand.Set(Settings.EatTags, "1020,1027,1002"),
-            new PageCommand.Set(Settings.EatTags, "1027,1002"),
+            new PageCommand.Set(Settings.EatTags, "1020,1027"),
+            new PageCommand.Set(Settings.EatTags, "1027"),
         }, page.Sent);
     }
 
@@ -344,5 +344,58 @@ public class PagePanelTests
 
         Assert.Empty(page.Sent);
         Assert.False(page.Is("field('key')"));
+    }
+
+    // The panel lagged because every view, every two seconds, threw away the whole tab and drew it again.
+    private static void MarkBody(PageScript page) => page.Run("panel().querySelector('.wbody').firstChild.kept = true");
+
+    private static bool IsBodyKept(PageScript page) => page.Is("panel().querySelector('.wbody').firstChild.kept");
+
+    [Fact]
+    public void A_view_that_only_moves_the_clock_keeps_the_tab_and_moves_the_header()
+    {
+        var page = PanelOn("today");
+
+        MarkBody(page);
+        page.Show(SampleView.Home() with { Time = "21:40" });
+
+        Assert.True(IsBodyKept(page), "the tab was drawn again for a clock tick");
+        Assert.Contains("21:40", page.Text("panel().textContent"));
+    }
+
+    [Fact]
+    public void A_view_that_changes_her_bars_draws_today_again()
+    {
+        var page = PanelOn("today");
+        var view = SampleView.Home();
+
+        MarkBody(page);
+        page.Show(view with { Her = view.Her with { Satiety = 20 } });
+
+        Assert.False(IsBodyKept(page));
+    }
+
+    [Fact]
+    public void Her_bars_and_the_day_leave_the_settings_tab_alone()
+    {
+        var page = PanelOn("settings");
+        var view = SampleView.Home();
+
+        MarkBody(page);
+        page.Show(view with { Her = view.Her with { Satiety = 20, Doing = "Sleeping" }, Day = 4 });
+
+        Assert.True(IsBodyKept(page));
+        Assert.Contains("Sleeping", page.Text("panel().textContent"));
+    }
+
+    [Fact]
+    public void A_changed_setting_draws_the_settings_tab_again()
+    {
+        var page = PanelOn("settings");
+
+        MarkBody(page);
+        page.Show(SampleView.Home(new Dictionary<Setting, string> { [Settings.PanelHotkey] = "F5" }));
+
+        Assert.False(IsBodyKept(page));
     }
 }

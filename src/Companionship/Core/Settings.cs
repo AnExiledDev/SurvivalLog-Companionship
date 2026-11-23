@@ -75,7 +75,7 @@ public static class Settings
     // Eating and sleep
     public static readonly Setting EatBelow = Number("Eating", "Below", 40, 0, 95, 5);
     public static readonly Setting EatOrder = Choice("Eating", "Order", "CheapestFirst", "CheapestFirst", "SpoilsSoonestFirst", "MostFillingFirst");
-    public static readonly Setting EatTags = Ids("Eating", "Tags", "1020,1027");
+    public static readonly Setting EatTags = Ids("Eating", "Tags", "1020,1027,1002");
     public static readonly Setting EatNever = Ids("Eating", "Never", "2526,2156");
     public static readonly Setting EatLeaveDishes = Number("Eating", "LeaveDishes", 2, 0, 12, 1);
     public static readonly Setting EatHotPot = OnOff("Eating", "HotPot", true);

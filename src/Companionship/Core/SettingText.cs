@@ -43,8 +43,8 @@ public static class SettingText
             "Which food she eats first. CheapestFirst: the food with the lowest trade value. SpoilsSoonestFirst: the food that will spoil first. MostFillingFirst: the food that gives the most Satiety.",
             "她先吃哪种食物。CheapestFirst：交易价值最低的。SpoilsSoonestFirst：最快腐败的。MostFillingFirst：饱腹最多的。");
         Add(Settings.EatTags,
-            "The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. 1020 is Ready-to-Eat and 1027 is Snacks.",
-            "她可以从哪些储物标签里拿食物，填标签编号，用逗号隔开。她只吃贴着这些标签的储物家具里的食物。1020 是「即食」，1027 是「零食」。");
+            "The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. 1020 is Ready-to-Eat, 1027 is Snacks and 1002 is Dishes. She eats a cooked dish before anything else.",
+            "她可以从哪些储物标签里拿食物，填标签编号，用逗号隔开。她只吃贴着这些标签的储物家具里的食物。1020 是「即食」，1027 是「零食」，1002 是「菜品」。她会先吃做好的菜，再吃别的。");
         Add(Settings.EatNever,
             "Foods she never eats, even when they are in storage she may eat from.",
             "她绝不吃的食物，就算放在她可以拿食物的储物家具里也不吃。");
