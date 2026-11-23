@@ -30,7 +30,7 @@ internal static class FarmHooks
     private static readonly Dictionary<PlantAnomaly, (int ItemId, int Base)> _cureCost = new();
     private static readonly Dictionary<long, int> _cureShort = new();
     private static readonly List<WentEntry> _harvested = new();
-    private static readonly HashSet<long> _herBenches = new();
+    private static readonly HerBenches _herBenches = new();
 
     private static PatchKit? _hooks;
     private static TaggedStorage? _storage;
@@ -56,6 +56,7 @@ internal static class FarmHooks
         hooks.Patch(AccessTools.Method(typeof(AE_HarvestPlant.__c__DisplayClass0_0), "_Run_b__0"), "AE_HarvestPlant harvest delivery", typeof(FarmHooks), prefix: nameof(StoreHarvest), consequence: "her harvest goes to you");
         hooks.Patch(typeof(FarmHooks), typeof(ToolTableManager), "TryCreateItem", prefix: nameof(BeforeCraftEnds), postfix: nameof(AfterCraftEnds), consequence: "her crafts pause the game");
         hooks.Patch(typeof(FarmHooks), typeof(LogicAdapter), "OnHandMadeResult", prefix: nameof(SkipHerResult), consequence: "her crafts open the craft result window");
+        hooks.Patch(typeof(FarmHooks), typeof(LogicAdapter), "OnHandMadeCheckResult", prefix: nameof(SkipHerStart), consequence: "her crafts stop your workbench from laying out recipes");
     }
 
     /// <summary>The cost the game's cure effect showed last for an anomaly: item and count per unit of planter room. Null until one ran.</summary>
@@ -74,12 +75,15 @@ internal static class FarmHooks
         return went;
     }
 
-    /// <summary>A bench she started. Its result window and pause are skipped until she takes the products off it.</summary>
-    public static void MarkBench(long benchId) => _herBenches.Add(benchId);
+    /// <summary>
+    /// Starts a bench as hers. Its start message, result window and pause are skipped until she takes the products off
+    /// it. True when the bench started.
+    /// </summary>
+    public static bool StartHerBench(long benchId, Func<bool> start) => _herBenches.Start(benchId, start);
 
-    public static void UnmarkBench(long benchId) => _herBenches.Remove(benchId);
+    public static void UnmarkBench(long benchId) => _herBenches.Forget(benchId);
 
-    public static bool IsHerBench(long benchId) => _herBenches.Contains(benchId);
+    public static bool IsHerBench(long benchId) => _herBenches.IsHers(benchId);
 
     private static void Enter(EffectBtArgs __0, out bool __state)
     {
@@ -269,7 +273,7 @@ internal static class FarmHooks
     {
         try
         {
-            if (!_herBenches.Contains(__0) || _wasPaused) return;
+            if (!_herBenches.IsHers(__0) || _wasPaused) return;
 
             if (GameSingleton.Existing<BattleLogicWorld>() is { IsPause: true } world) world.OnResume();
         }
@@ -283,11 +287,29 @@ internal static class FarmHooks
     {
         try
         {
-            return !_herBenches.Contains(__0);
+            return !_herBenches.IsHers(__0);
         }
         catch (Exception ex)
         {
             _hooks?.Fail("skipping her craft result window", ex);
+
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// The game sends a craft start to your open workbench screen whatever bench it was on. Hers would set your screen
+    /// to crafting, and then the game ignores your recipe clicks until you close it.
+    /// </summary>
+    private static bool SkipHerStart(long __0)
+    {
+        try
+        {
+            return !_herBenches.IsHers(__0);
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("skipping her craft start on your workbench screen", ex);
 
             return true;
         }

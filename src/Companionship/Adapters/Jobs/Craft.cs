@@ -217,11 +217,15 @@ internal sealed class Craft : IChoreJob
             return Failed(CraftTexts.BenchFull.Pick(isChinese));
         }
 
-        StartBench(scene, tables, start.BenchId);
-
-        if (tables.GetToolTableState(start.BenchId) == HandMadeState.Making)
+        var started = FarmHooks.StartHerBench(start.BenchId, () =>
         {
-            FarmHooks.MarkBench(start.BenchId);
+            StartBench(scene, tables, start.BenchId);
+
+            return tables.GetToolTableState(start.BenchId) == HandMadeState.Making;
+        });
+
+        if (started)
+        {
             _making[start.BenchId] = start.ProductId;
 
             return new JobOutcome(true, Array.Empty<WentEntry>(), "") { Detail = CraftTexts.Started.Say(isChinese, GameFarm.ItemName(start.ProductId)) };

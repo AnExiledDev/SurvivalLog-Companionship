@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed your workbench not laying out recipes after she started a craft on another bench. Crafting Hub's queue stopped with "The game did not lay out the materials" for the same reason.
+
 ## 0.1.0
 
 - First release.
