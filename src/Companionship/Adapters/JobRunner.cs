@@ -142,28 +142,50 @@ internal static class JobRunner
         EndNeed(false);
     }
 
-    /// <summary>Ends the chore or need if its list left her queue without our hooks seeing it.</summary>
-    internal static void CheckStillQueued(BattleLogicWorld world)
+    /// <summary>
+    /// Ends the chore or need if its list left her queue without our hooks seeing it. No action source means nothing
+    /// is queued, so a run is ended then too.
+    /// </summary>
+    internal static void CheckStillQueued(HerQueue queue)
     {
-        if (_chore == null && _need == null) return;
+        if (_chore is { } chore && !queue.HasList(chore.Run.ListId)) End(chore.IsDone, HerTexts.Interrupted);
 
-        var lists = world._ActionManager?.GetActionSource(GameCompanion.HerId)?.ParentList;
-
-        if (lists == null) return;
-
-        if (_chore is { } chore && !IsQueued(lists, chore.Run.ListId)) End(chore.IsDone, HerTexts.Interrupted);
-
-        if (_need is { } need && !IsQueued(lists, need.Run.ListId)) EndNeed(need.IsDone);
+        if (_need is { } need && !queue.HasList(need.Run.ListId)) EndNeed(need.IsDone);
     }
 
-    private static bool IsQueued(Il2CppSystem.Collections.Generic.List<ParentAction> lists, long listId)
+    /// <summary>
+    /// A new map loaded, so the old world and every list in it are gone. Ends the chore or need she was on there, or
+    /// she would wait on it forever. There is nothing to take out of her queue.
+    /// </summary>
+    internal static void EndLeftovers()
     {
-        for (var i = 0; i < lists.Count; i++)
+        End(false, HerTexts.Interrupted);
+        EndNeed(false);
+    }
+
+    /// <summary>What the game has her on and queued. Empty when the game has made no action source for her yet.</summary>
+    internal static HerQueue ReadQueue(BattleLogicWorld world)
+    {
+        var source = world._ActionManager?.GetActionSource(GameCompanion.HerId);
+
+        if (source == null) return HerQueue.Empty;
+
+        var waiting = new List<int>();
+        var lists = new List<long>();
+        var actions = source.ActionList;
+        var parents = source.ParentList;
+
+        for (var i = 0; actions != null && i < actions.Count; i++)
         {
-            if (lists[i]?.ListId == listId) return true;
+            if (actions[i] is { } action) waiting.Add(action.ActionId);
         }
 
-        return false;
+        for (var i = 0; parents != null && i < parents.Count; i++)
+        {
+            if (parents[i] is { } parent) lists.Add(parent.ListId);
+        }
+
+        return new HerQueue(source.CurrentAction?.ActionId, waiting, lists);
     }
 
     /// <summary>

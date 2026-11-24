@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Fixed her standing around all day after you load a save or she moves in. Until the game gave her something to do, the mod counted her as busy, so she never started a meal, a nap or a chore.
+- Fixed her waiting forever on a chore she was doing when you quit or left home. Loading in now ends that chore, and she moves on to the next one.
+- When she waits, the log now says which of the game's actions she's waiting on.
+
 ## 0.1.3
 
 - Fixed her doing nothing in casual play. A zombie wave is open most of the day there, and she stopped every chore while one was. Zombies stay outside and never touch her, so she now works right through waves.

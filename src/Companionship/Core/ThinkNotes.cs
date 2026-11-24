@@ -20,24 +20,34 @@ public enum ThinkResult
 }
 
 /// <summary>
-/// The log line for a think, given only when the result differs from the last one, so a think every game hour can't
-/// fill the log. Starting a meal or a chore already writes its own line, so those only reset the note.
+/// The log line for a think, given only when the result or its reason differs from the last one, so a think every
+/// game hour can't fill the log. Starting a meal or a chore already writes its own line, so those only reset the
+/// note. A new map starts fresh (Reset), so the first think after a load always says where she stands.
 /// </summary>
 public sealed class ThinkNotes
 {
     private ThinkResult? _last;
+    private string? _lastWhy;
 
-    public string? Note(ThinkResult result)
+    /// <param name="why">For GameBusy, what the game has her on (HerQueue.Why).</param>
+    public string? Note(ThinkResult result, string? why = null)
     {
-        if (result == _last) return null;
+        if (result == _last && why == _lastWhy) return null;
 
         _last = result;
+        _lastWhy = why;
 
         return result switch
         {
-            ThinkResult.GameBusy => "she thought: the game has her busy, so she waits",
+            ThinkResult.GameBusy => $"she thought: {why ?? "the game has her busy"}, so she waits",
             ThinkResult.NothingDue => "she thought: nothing is due right now",
             _ => null,
         };
+    }
+
+    public void Reset()
+    {
+        _last = null;
+        _lastWhy = null;
     }
 }

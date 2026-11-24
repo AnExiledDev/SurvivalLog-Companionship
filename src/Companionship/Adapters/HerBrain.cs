@@ -16,9 +16,9 @@ namespace Companionship.Adapters;
 /// the stock neighbor's way. If the tree can't be made, her row keeps the stock neighbor tree.
 ///
 /// Eating, sleep and chores don't come from the tree. After each of her thinks (DecideComponent.TriggerThink, on the
-/// game's think timer) she checks, with her queue empty, whether she should eat (Eat), then sleep (Sleep), then
-/// takes the next job from NextJob. The JobRunner queues each through her ActionCacheComponent. Taking a break
-/// only stops NextJob, so she still eats and sleeps. LoadConfigs and TriggerThink pass the Dobby rule.
+/// game's think timer) she checks, when the game has her idle (HerQueue), whether she should eat (Eat), then sleep
+/// (Sleep), then takes the next job from NextJob. The JobRunner queues each through her ActionCacheComponent. Taking
+/// a break only stops NextJob, so she still eats and sleeps. LoadConfigs and TriggerThink pass the Dobby rule.
 /// </summary>
 internal static class HerBrain
 {
@@ -79,6 +79,9 @@ internal static class HerBrain
         }
     }
 
+    /// <summary>A map loaded. Her next think writes where she stands again, even if it's the same as before.</summary>
+    internal static void NewMap() => Notes.Reset();
+
     internal static void Built() => IsReady = true;
 
     internal static void BuildFailed(Exception ex)
@@ -131,7 +134,9 @@ internal static class HerBrain
 
             if (world == null || !GameCompanion.IsHer(world._AgentManager, __instance.ownerInstanceId)) return;
 
-            if (Notes.Note(Think(world)) is { } note) _log?.Write(note);
+            var (result, why) = Think(world);
+
+            if (Notes.Note(result, why) is { } note) _log?.Write(note);
         }
         catch (Exception ex)
         {
@@ -140,35 +145,26 @@ internal static class HerBrain
     }
 
     /// <summary>
-    /// One think: check Up next, then a meal, sleep or the next chore if she is free. Zombie waves don't stop her:
-    /// zombies stay outside and only damage furniture, and a casual run has a wave open most of every day.
+    /// One think: check Up next, then a meal, sleep or the next chore if the game has her idle. Why is the reason she
+    /// waits, for GameBusy. Zombie waves don't stop her: zombies stay outside and only damage furniture, and a casual
+    /// run has a wave open most of every day.
     /// </summary>
-    private static ThinkResult Think(BattleLogicWorld world)
+    private static (ThinkResult Result, string? Why) Think(BattleLogicWorld world)
     {
-        JobRunner.CheckStillQueued(world);
+        JobRunner.CheckStillQueued(JobRunner.ReadQueue(world));
         Thought?.Invoke();
 
-        if (JobRunner.Current != null || JobRunner.IsNeedRunning) return ThinkResult.OnOurWork;
-        if (!IsFree(world)) return ThinkResult.GameBusy;
-        if (Eat?.Invoke() == true || Sleep?.Invoke() == true) return ThinkResult.StartedNeed;
-        if (NextJob?.Invoke() is not { } next) return ThinkResult.NothingDue;
+        if (JobRunner.Current != null || JobRunner.IsNeedRunning) return (ThinkResult.OnOurWork, null);
+
+        var queue = JobRunner.ReadQueue(world);
+
+        if (queue.IsBusy) return (ThinkResult.GameBusy, queue.Why);
+        if (Eat?.Invoke() == true || Sleep?.Invoke() == true) return (ThinkResult.StartedNeed, null);
+        if (NextJob?.Invoke() is not { } next) return (ThinkResult.NothingDue, null);
 
         JobRunner.Start(next.Job, next.Check);
 
-        return ThinkResult.StartedJob;
-    }
-
-    /// <summary>Nothing running, nothing queued: her needs gave her nothing to do this think.</summary>
-    private static bool IsFree(BattleLogicWorld world)
-    {
-        var source = world._ActionManager?.GetActionSource(GameCompanion.HerId);
-
-        if (source == null || source.CurrentAction != null || source.ParentList is { Count: > 0 }) return false;
-
-        var her = world._AgentManager?.GetAgent(GameCompanion.HerId);
-        var cache = her == null ? null : AgentTools.GetAgentComponent<ActionCacheComponent>(her);
-
-        return cache != null && cache.GetCacheCount() == 0;
+        return (ThinkResult.StartedJob, null);
     }
 }
 

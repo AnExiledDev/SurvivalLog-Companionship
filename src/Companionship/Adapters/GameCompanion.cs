@@ -200,6 +200,8 @@ internal static class GameCompanion
 
             HerId = FindHer(agents)?.InstanceId ?? 0;
             IsHomeLoaded = isAtHome;
+            JobRunner.EndLeftovers();
+            HerBrain.NewMap();
             MoveInIfDue(world, agents, isAtHome);
 
             if (isAtHome) _log?.Write(HerId != 0 ? $"home loaded, she is here (id {HerId})" : "home loaded, she isn't here");
