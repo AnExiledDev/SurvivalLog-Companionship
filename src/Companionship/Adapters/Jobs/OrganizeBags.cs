@@ -24,7 +24,6 @@ internal sealed class OrganizeBags : IChoreJob
     private readonly TaggedStorage _storage;
     private readonly List<WentEntry> _went = new();
     private TaggedPut.Reason _why = TaggedPut.Reason.None;
-    private int _lastDoneDay = -1;
 
     public OrganizeBags(TaggedStorage storage) => _storage = storage;
 
@@ -44,11 +43,6 @@ internal sealed class OrganizeBags : IChoreJob
         var toPutAway = stacks.Count(stack => stack.HasStorage);
 
         if (toPutAway == 0) return new[] { new JobCheck(Job, Key, JobState.Waiting, what, where, HouseTexts.BagsNoStorage.Pick(isChinese)) };
-
-        if (settings.Choice(Settings.BagsWhen) == "EveryEvening" && !HouseDue.IsEveningDue(scene.Now, _lastDoneDay))
-        {
-            return new[] { new JobCheck(Job, Key, JobState.NotDue, what, where, HouseTexts.BagsThisEvening.Pick(isChinese)) };
-        }
 
         return new[] { new JobCheck(Job, Key, JobState.Due, what, where, HouseTexts.BagsToPutAway.Say(isChinese, toPutAway)) };
     }
@@ -71,8 +65,6 @@ internal sealed class OrganizeBags : IChoreJob
         _went.Clear();
 
         if (went.Count == 0) return new JobOutcome(false, went, GameHouse.Why(_why, isChinese));
-
-        _lastDoneDay = GameTime.Read()?.Day ?? _lastDoneDay;
 
         return new JobOutcome(true, went, "");
     }

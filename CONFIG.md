@@ -73,13 +73,9 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 | `Enabled` | `true` | Turns the Farm tab on or off. |
 | `Priority` | `Normal` | How soon Farm jobs go against the other tabs. |
 | `Water.Enabled` | `true` | When `true`, she waters every planter that hasn't been watered today. The game allows one watering a day for each planter. |
-| `Water.When` | `Morning` | When she waters the planters: `Morning`, `Noon` or `Evening`. |
 | `RemoveWeeds.Enabled` | `true` | When `true`, she pulls the weeds out of a planter. |
-| `RemoveWeeds.When` | `AsSoonAsTheyShowUp` | When she pulls weeds. `AsSoonAsTheyShowUp`: right away. `OnceADay`: once a day, for every planter at once. |
 | `RemovePests.Enabled` | `true` | When `true`, she gets rid of the pests on a plant. |
-| `RemovePests.When` | `AsSoonAsTheyShowUp` | When she gets rid of pests. `AsSoonAsTheyShowUp`: right away. `OnceADay`: once a day, for every planter at once. |
 | `Harvest.Enabled` | `true` | When `true`, she picks ripe crops. What she picks goes to storage tagged for it. |
-| `Harvest.When` | `AsSoonAsItsRipe` | When she picks crops. `AsSoonAsItsRipe`: right away. `OnceADay`: once a day, for every ripe planter at once. |
 | `Plant.Enabled` | `true` | When `true`, she plants a seed in an empty planter. She takes seeds from storage tagged for them. |
 | `Plant.What` | `SameCropAgain` | What she plants. `SameCropAgain`: the crop the planter had last. `FromMyList`: the first seed from `Plant.List` that she has. |
 | `Plant.List` | `15026,15030` | The seeds she plants when `Plant.What` is `FromMyList`, in order. The default is Tomato Seeds, then Corn Seeds. |
@@ -121,7 +117,6 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 | `Enabled` | `true` | Turns the Housework tab on or off. |
 | `Priority` | `Low` | How soon Housework jobs go against the other tabs. |
 | `OrganizeBags.Enabled` | `true` | When `true`, she puts what's in the shopping bags by the front door into storage. She only uses storage tagged for each item, so anything with no tagged storage stays in the bag. |
-| `OrganizeBags.When` | `EveryEvening` | When she puts the bags away. `EveryEvening`: once every evening. `AsSoonAsABagShowsUp`: right away. |
 | `TidyMagazines.Enabled` | `true` | When `true`, she tidies the Pile of Books. The game allows it once a day. |
 | `LightStove.Enabled` | `true` | When `true`, she lights the Heating Stove when the room gets cold. |
 | `LightStove.KeepAtLeast` | `Warm` | She lights the stove when the room is colder than this. These are the words the game shows for a room, from cold to warm: `SlightChill`, `Warm`, `Comfortable`. |
@@ -135,7 +130,6 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 | `FeedRatCages.Food` | `SpoilsSoonestFirst` | Which food she puts in the cages. `SpoilsSoonestFirst`: the food that will spoil first. `CheapestFirst`: the food with the lowest trade value. |
 | `FeedRatCages.AddRats` | `true` | When `true`, she puts live rats in a cage's empty spots. |
 | `UnloadDrones.Enabled` | `true` | When `true`, she empties the Drone Control Hub's cargo bay into tagged storage. A drone back from a trip only unloads into the bay when its load fits, and it can't trade again until it has. |
-| `UnloadDrones.When` | `AsSoonAsADroneIsBack` | When she empties the cargo bay. `AsSoonAsADroneIsBack`: right away. `EveryEvening`: once every evening. |
 
 ## Kitchen
 
@@ -148,7 +142,6 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 | `Cooking.BestFor` | `Satiety` | Which dish she cooks: the best one she can make for this stat. `Satiety`, `Stamina`, `Morale` or `Life`. |
 | `Cooking.SpoilsSoonestFirst` | `true` | When `true`, she uses the ingredients that will spoil soonest first. |
 | `CookHotPot.Enabled` | `false` | When `true`, she cooks a hot pot in the Electric Hot Pot. You both eat from it, a serving at a time, until it's empty. Off by default because it uses a lot of ingredients. |
-| `CookHotPot.When` | `AsSoonAsItsEmpty` | When she cooks a hot pot. `AsSoonAsItsEmpty`: as soon as the pot is empty. `Every3Days`: every 3 days. `OnceAWeek`: once a week. |
 | `Brewing.Enabled` | `false` | When `true`, she starts a brew in the Brewing Barrel. Off by default because it uses up ingredients for days. |
 | `Brewing.BottleWhenDone` | `true` | When `true`, she bottles a brew as soon as it's done. What she bottles goes to storage tagged for it. |
 | `Disinfect.Enabled` | `false` | When `true`, during the mold crisis she moves clean food off moldy spots and sprays the spots with Disinfectant Spray. Off by default because it uses up Disinfectant Spray. |

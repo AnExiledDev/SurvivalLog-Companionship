@@ -9,34 +9,6 @@ public class CookHotPotRuleTests
     private static FoodStack Stack(long id, int count, double daysLeft) => new(id, (int)id, $"Food {id}", "food.png", count, 900, "Pantry", daysLeft, 10);
 
     [Fact]
-    public void As_soon_as_its_empty_cooks_the_same_day()
-    {
-        Assert.True(CookHotPotRule.IsDue(CookHotPotRule.AsSoonAsItsEmpty, true, 5, 5));
-    }
-
-    [Fact]
-    public void A_pot_with_food_in_it_is_never_due()
-    {
-        Assert.False(CookHotPotRule.IsDue(CookHotPotRule.AsSoonAsItsEmpty, false, null, 5));
-    }
-
-    [Fact]
-    public void The_first_hot_pot_is_due_right_away()
-    {
-        Assert.True(CookHotPotRule.IsDue(CookHotPotRule.OnceAWeek, true, null, 1));
-    }
-
-    [Theory]
-    [InlineData(CookHotPotRule.Every3Days, 12, 13)]
-    [InlineData(CookHotPotRule.OnceAWeek, 16, 17)]
-    public void Every_few_days_waits_for_its_day(string when, int dayBefore, int nextDay)
-    {
-        Assert.Equal(nextDay, CookHotPotRule.NextDay(when, 10));
-        Assert.False(CookHotPotRule.IsDue(when, true, 10, dayBefore));
-        Assert.True(CookHotPotRule.IsDue(when, true, 10, nextDay));
-    }
-
-    [Fact]
     public void She_fills_the_pot_no_further_than_it_takes()
     {
         var picked = CookHotPotRule.PickFood(new[] { Stack(1, 3, 5), Stack(2, 4, 5) }, 5, false);

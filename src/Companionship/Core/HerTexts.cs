@@ -16,7 +16,6 @@ public static class HerTexts
     public static readonly Phrase CouldNotStart = new("She couldn't start it.", "她没能开始。");
     public static readonly Phrase Stopped = new("Stopped.", "已停止。");
     public static readonly Phrase Interrupted = new("She was interrupted before she finished.", "她还没做完就被打断了。");
-    public static readonly Phrase Siege = new("Stopped for the zombie siege.", "因丧尸攻门而停止。");
     public static readonly Phrase NotNeeded = new("It was already done when she got there.", "她到的时候已经做好了。");
     public static readonly Phrase Error = new("Something went wrong. The log has the details.", "出了点问题，详情见日志。");
 

@@ -6,7 +6,7 @@ namespace Companionship.Tests;
 
 /// <summary>
 /// Every word page.js shows comes from PanelTexts, in English and Chinese. A key with no word shows as the key itself
-/// ("row.Farm.Water.When"), so each key the page can ask for must be there.
+/// ("row.Farm.Plant.What"), so each key the page can ask for must be there.
 /// </summary>
 public class PageWordsTests
 {

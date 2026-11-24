@@ -31,7 +31,6 @@ internal sealed class UnloadDrones : IChoreJob
     private readonly TaggedStorage _storage;
     private readonly Action<string> _log;
     private readonly List<WentEntry> _went = new();
-    private readonly Dictionary<string, int> _lastDoneDay = new();
     private TaggedPut.Reason _why = TaggedPut.Reason.None;
 
     public UnloadDrones(TaggedStorage storage, Action<string> log)
@@ -50,12 +49,12 @@ internal sealed class UnloadDrones : IChoreJob
 
         foreach (var drone in GameHouse.WithButton(scene, Job).Where(furniture => furniture.AgentConfigId == Drone && trade.IsDroneReturned(furniture.InstanceId)))
         {
-            if (Row(scene, drone, Job, "drone", HouseTexts.DroneBack, settings) is { } row) rows.Add(row);
+            if (Row(scene, drone, Job, "drone", HouseTexts.DroneBack) is { } row) rows.Add(row);
         }
 
         foreach (var hub in GameHouse.WithButton(scene, BayButton).Where(furniture => StrangerTradeActiveManager.IsDroneHub(furniture.AgentConfigId)))
         {
-            if (Row(scene, hub, BayButton, "bay", HouseTexts.BayFull, settings) is { } row) rows.Add(row);
+            if (Row(scene, hub, BayButton, "bay", HouseTexts.BayFull) is { } row) rows.Add(row);
         }
 
         return rows;
@@ -90,12 +89,10 @@ internal sealed class UnloadDrones : IChoreJob
             return new JobOutcome(false, went, why.Length > 0 ? why : HouseTexts.NothingToUnload.Pick(isChinese));
         }
 
-        _lastDoneDay[check.Key] = GameTime.Read()?.Day ?? -1;
-
         return new JobOutcome(true, went, "");
     }
 
-    private JobCheck? Row(HomeScene scene, Furniture furniture, int button, string kind, ExiledToolkit.Kit.Phrase dueText, ISettings settings)
+    private JobCheck? Row(HomeScene scene, Furniture furniture, int button, string kind, ExiledToolkit.Kit.Phrase dueText)
     {
         if (GameHouse.Button(scene, furniture, button) is not { } state || GameHouse.Held(scene.Items, furniture.InstanceId).Count == 0) return null;
 
@@ -103,12 +100,6 @@ internal sealed class UnloadDrones : IChoreJob
         var what = GameHouse.ButtonName(scene, Job);
         var where = GameHouse.Name(scene, furniture);
         var isChinese = scene.IsChinese;
-        var lastDone = _lastDoneDay.TryGetValue(key, out var day) ? day : -1;
-
-        if (settings.Choice(Settings.DronesWhen) == "EveryEvening" && !HouseDue.IsEveningDue(scene.Now, lastDone))
-        {
-            return new JobCheck(Job, key, JobState.NotDue, what, where, HouseTexts.DronesThisEvening.Pick(isChinese));
-        }
 
         if (state.IsLocked) return new JobCheck(Job, key, JobState.Waiting, what, where, state.LockText.Length > 0 ? state.LockText : RepairTexts.NotNow.Pick(isChinese));
 

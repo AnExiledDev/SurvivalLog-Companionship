@@ -96,13 +96,9 @@ public static class Settings
     public static readonly Setting FarmEnabled = TabEnabled(Chores.Farm);
     public static readonly Setting FarmPriority = TabPriority(Chores.Farm);
     public static readonly Setting WaterEnabled = JobEnabled(Chores.Farm, 1615);
-    public static readonly Setting WaterWhen = JobChoice(Chores.Farm, 1615, "When", "Morning", "Morning", "Noon", "Evening");
     public static readonly Setting WeedsEnabled = JobEnabled(Chores.Farm, 1614);
-    public static readonly Setting WeedsWhen = JobChoice(Chores.Farm, 1614, "When", "AsSoonAsTheyShowUp", "AsSoonAsTheyShowUp", "OnceADay");
     public static readonly Setting PestsEnabled = JobEnabled(Chores.Farm, 1613);
-    public static readonly Setting PestsWhen = JobChoice(Chores.Farm, 1613, "When", "AsSoonAsTheyShowUp", "AsSoonAsTheyShowUp", "OnceADay");
     public static readonly Setting HarvestEnabled = JobEnabled(Chores.Farm, 1617);
-    public static readonly Setting HarvestWhen = JobChoice(Chores.Farm, 1617, "When", "AsSoonAsItsRipe", "AsSoonAsItsRipe", "OnceADay");
     public static readonly Setting PlantEnabled = JobEnabled(Chores.Farm, 1610);
     public static readonly Setting PlantWhat = JobChoice(Chores.Farm, 1610, "What", "SameCropAgain", "SameCropAgain", "FromMyList");
     public static readonly Setting PlantList = JobIds(Chores.Farm, 1610, "List", "15026,15030");
@@ -138,7 +134,6 @@ public static class Settings
     public static readonly Setting HouseworkEnabled = TabEnabled(Chores.Housework);
     public static readonly Setting HouseworkPriority = TabPriority(Chores.Housework);
     public static readonly Setting BagsEnabled = JobEnabled(Chores.Housework, 1654);
-    public static readonly Setting BagsWhen = JobChoice(Chores.Housework, 1654, "When", "EveryEvening", "EveryEvening", "AsSoonAsABagShowsUp");
     public static readonly Setting MagazinesEnabled = JobEnabled(Chores.Housework, 217);
     public static readonly Setting StoveEnabled = JobEnabled(Chores.Housework, 1776);
     public static readonly Setting StoveKeepAtLeast = JobChoice(Chores.Housework, 1776, "KeepAtLeast", "Warm", "SlightChill", "Warm", "Comfortable");
@@ -152,7 +147,6 @@ public static class Settings
     public static readonly Setting RatCagesFood = JobChoice(Chores.Housework, 1790, "Food", "SpoilsSoonestFirst", "SpoilsSoonestFirst", "CheapestFirst");
     public static readonly Setting RatCagesAddRats = JobOnOff(Chores.Housework, 1790, "AddRats", true);
     public static readonly Setting DronesEnabled = JobEnabled(Chores.Housework, 1753);
-    public static readonly Setting DronesWhen = JobChoice(Chores.Housework, 1753, "When", "AsSoonAsADroneIsBack", "AsSoonAsADroneIsBack", "EveryEvening");
 
     // Kitchen
     public static readonly Setting KitchenEnabled = TabEnabled(Chores.Kitchen);
@@ -162,7 +156,6 @@ public static class Settings
     public static readonly Setting CookingBestFor = JobChoice(Chores.Kitchen, 1700, "BestFor", "Satiety", "Satiety", "Stamina", "Morale", "Life");
     public static readonly Setting CookingSpoilsSoonestFirst = JobOnOff(Chores.Kitchen, 1700, "SpoilsSoonestFirst", true);
     public static readonly Setting HotPotEnabled = JobEnabled(Chores.Kitchen, 2123);
-    public static readonly Setting HotPotWhen = JobChoice(Chores.Kitchen, 2123, "When", "AsSoonAsItsEmpty", "AsSoonAsItsEmpty", "Every3Days", "OnceAWeek");
     public static readonly Setting BrewingEnabled = JobEnabled(Chores.Kitchen, 1706);
     public static readonly Setting BrewingBottleWhenDone = JobOnOff(Chores.Kitchen, 1706, "BottleWhenDone", true);
     public static readonly Setting DisinfectEnabled = JobEnabled(Chores.Kitchen, 2006);

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Companionship.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
@@ -18,7 +17,4 @@ internal sealed class RemovePests : PotButtonJob
     protected override Phrase Why => FarmTexts.Pests;
 
     protected override PlantAnomaly? Cure => PlantAnomaly.Pest;
-
-    protected override IReadOnlyCollection<string> Due(FarmScene scene, IReadOnlyList<string> needKeys, ISettings settings) =>
-        OnceADayOr(Settings.PestsWhen, scene, needKeys, settings);
 }

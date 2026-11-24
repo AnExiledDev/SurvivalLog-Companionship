@@ -142,12 +142,6 @@ internal static class JobRunner
         EndNeed(false);
     }
 
-    internal static void StopForSiege()
-    {
-        Stop(HerTexts.Siege);
-        StopNeed();
-    }
-
     /// <summary>Ends the chore or need if its list left her queue without our hooks seeing it.</summary>
     internal static void CheckStillQueued(BattleLogicWorld world)
     {

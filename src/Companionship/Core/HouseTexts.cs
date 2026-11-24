@@ -9,7 +9,6 @@ public static class HouseTexts
     public static readonly Phrase BagsToPutAway = new("{0} things in the bags have a storage.", "袋子里有 {0} 样东西有地方放。");
 
     /// <summary>Organize Plastic Bags set to Every evening, before the evening.</summary>
-    public static readonly Phrase BagsThisEvening = new("She sorts the bags in the evening.", "她晚上整理袋子。");
 
     /// <summary>Organize Plastic Bags when nothing in the bags has a storage tagged for it.</summary>
     public static readonly Phrase BagsNoStorage = new("Nothing in the bags has a storage tagged for it.", "袋子里的东西都没有贴了标签的储物柜。");
@@ -62,7 +61,6 @@ public static class HouseTexts
     public static readonly Phrase BayFull = new("There are things in the drone bay.", "无人机货舱里有东西。");
 
     /// <summary>Unload the Drones set to Every evening, before the evening.</summary>
-    public static readonly Phrase DronesThisEvening = new("She unloads the drones in the evening.", "她晚上取回无人机的物资。");
 
     public static readonly Phrase NothingToUnload = new("Nothing to unload.", "没有东西要取。");
 

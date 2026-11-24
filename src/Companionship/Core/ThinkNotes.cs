@@ -3,9 +3,6 @@ namespace Companionship.Core;
 /// <summary>What happened on one of her thinks.</summary>
 public enum ThinkResult
 {
-    /// <summary>A siege is on, so her chores stopped.</summary>
-    Siege,
-
     /// <summary>She is on a chore, a meal or a nap of ours.</summary>
     OnOurWork,
 
@@ -38,7 +35,6 @@ public sealed class ThinkNotes
 
         return result switch
         {
-            ThinkResult.Siege => "she thought: a siege is on, so no chores",
             ThinkResult.GameBusy => "she thought: the game has her busy, so she waits",
             ThinkResult.NothingDue => "she thought: nothing is due right now",
             _ => null,

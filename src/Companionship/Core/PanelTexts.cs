@@ -6,7 +6,7 @@ namespace Companionship.Core;
 /// <summary>
 /// Every word page.js draws, in English and Chinese, by the key the page asks for. {0}, {1} and so on are filled in
 /// by the page. Names of jobs, items, storages, tags and dishes are not here: they come from the game in the view.
-/// Keys that hold a setting's name ("row.Farm.Water.When") are the panel label for that setting; "unit." is the word
+/// Keys that hold a setting's name ("row.Farm.Plant.What") are the panel label for that setting; "unit." is the word
 /// after its number, "ch." the label of one of its choices.
 /// </summary>
 public static class PanelTexts
@@ -207,9 +207,7 @@ public static class PanelTexts
 
         // What each tab's top line says a job does. A key ending in a choice is used while that choice is picked; one
         // ending in ".one" when the first number is 1. {0}, {1} are the job's settings in order.
-        W("sum.1615.Morning", "waters every planter in the morning", "每天早上给种植盆浇水"),
-        W("sum.1615.Noon", "waters every planter at noon", "每天中午给种植盆浇水"),
-        W("sum.1615.Evening", "waters every planter in the evening", "每天傍晚给种植盆浇水"),
+        W("sum.1615", "waters dry planters", "给缺水的种植盆浇水"),
         W("sum.1614", "pulls weeds", "除草"),
         W("sum.1613", "gets rid of pests", "除虫"),
         W("sum.1617", "picks ripe crops", "收获成熟的作物"),
@@ -226,40 +224,23 @@ public static class PanelTexts
         W("sum.220", "fixes the workbench, stairs and entrance", "修好工作台、楼梯和入口"),
         W("sum.218", "reinforces doors", "加固房门"),
         W("sum.2126", "reinforces windows", "加固窗户"),
-        W("sum.1654.EveryEvening", "puts the shopping bags away every evening", "每天傍晚把购物袋收好"),
-        W("sum.1654.AsSoonAsABagShowsUp", "puts the shopping bags away when one shows up", "一有购物袋就收好"),
+        W("sum.1654", "puts the shopping bags away", "把购物袋收好"),
         W("sum.217", "tidies the magazines", "整理杂志"),
         W("sum.1776", "lights the stove when the room is colder than {0}", "房间比「{0}」冷时点燃暖炉"),
         W("sum.1755", "keeps the generators fueled", "给发电机加燃料"),
         W("sum.1703", "makes power by hand when it runs low", "电量不足时手动发电"),
         W("sum.1790", "keeps {0} days of food in the rat cages", "让老鼠笼里的食物够{0}天"),
         W("sum.1790.one", "keeps 1 day of food in the rat cages", "让老鼠笼里的食物够1天"),
-        W("sum.1753.AsSoonAsADroneIsBack", "empties the drone bay when a drone is back", "无人机回来时清空货舱"),
-        W("sum.1753.EveryEvening", "empties the drone bay every evening", "每天傍晚清空无人机货舱"),
+        W("sum.1753", "empties the drone bay when a drone is back", "无人机回来时清空货舱"),
         W("sum.1700", "keeps {0} dishes best for {1} ready", "准备好{0}份最补{1}的料理"),
         W("sum.1700.one", "keeps 1 dish best for {1} ready", "准备好1份最补{1}的料理"),
-        W("sum.2123.AsSoonAsItsEmpty", "keeps food in the hot pot", "让火锅里一直有吃的"),
-        W("sum.2123.Every3Days", "makes a hot pot every 3 days", "每3天做一次火锅"),
-        W("sum.2123.OnceAWeek", "makes a hot pot once a week", "每周做一次火锅"),
+        W("sum.2123", "keeps food in the hot pot", "让火锅里一直有吃的"),
         W("sum.1706", "keeps the brewing barrel going", "让酿酒桶一直在酿"),
         W("sum.2006", "cleans up mold during the mold crisis", "在霉菌危机期间清理霉菌"),
         W("sum.37", "crafts to keep {0} things in stock", "制作东西，保持{0}样的库存"),
         W("sum.37.one", "crafts to keep 1 thing in stock", "制作东西，保持1样的库存"),
 
         // The settings rows on the chore tabs
-        W("row.Farm.Water.When", "When", "什么时候"),
-        W("ch.Farm.Water.When.Morning", "Morning", "早上"),
-        W("ch.Farm.Water.When.Noon", "Noon", "中午"),
-        W("ch.Farm.Water.When.Evening", "Evening", "傍晚"),
-        W("row.Farm.RemoveWeeds.When", "When", "什么时候"),
-        W("ch.Farm.RemoveWeeds.When.AsSoonAsTheyShowUp", "As soon as they show up", "一出现就处理"),
-        W("ch.Farm.RemoveWeeds.When.OnceADay", "Once a day", "每天一次"),
-        W("row.Farm.RemovePests.When", "When", "什么时候"),
-        W("ch.Farm.RemovePests.When.AsSoonAsTheyShowUp", "As soon as they show up", "一出现就处理"),
-        W("ch.Farm.RemovePests.When.OnceADay", "Once a day", "每天一次"),
-        W("row.Farm.Harvest.When", "When", "什么时候"),
-        W("ch.Farm.Harvest.When.AsSoonAsItsRipe", "As soon as it's ripe", "一成熟就收"),
-        W("ch.Farm.Harvest.When.OnceADay", "Once a day", "每天一次"),
         W("row.Farm.Plant.What", "What to plant", "种什么"),
         W("ch.Farm.Plant.What.SameCropAgain", "The same crop again", "原来那种"),
         W("ch.Farm.Plant.What.FromMyList", "From my list", "从我的列表里选"),
@@ -290,9 +271,6 @@ public static class PanelTexts
         W("unit.Repairs.ReinforceDoor.KeepAtLeast", "in storage", "份在储物柜里"),
         W("row.Repairs.ReinforceWindow.KeepAtLeast", "Keep at least", "至少留下"),
         W("unit.Repairs.ReinforceWindow.KeepAtLeast", "in storage", "份在储物柜里"),
-        W("row.Housework.OrganizeBags.When", "When", "什么时候"),
-        W("ch.Housework.OrganizeBags.When.EveryEvening", "Every evening", "每天傍晚"),
-        W("ch.Housework.OrganizeBags.When.AsSoonAsABagShowsUp", "As soon as a bag shows up", "一有袋子就收"),
         W("row.Housework.LightStove.KeepAtLeast", "Keep the room at least", "房间至少保持"),
         W("ch.Housework.LightStove.KeepAtLeast.SlightChill", "Slight Chill", "微寒"),
         W("ch.Housework.LightStove.KeepAtLeast.Warm", "Warm", "温暖"),
@@ -310,9 +288,6 @@ public static class PanelTexts
         W("ch.Housework.FeedRatCages.Food.SpoilsSoonestFirst", "Spoils soonest first", "最快腐败的先用"),
         W("ch.Housework.FeedRatCages.Food.CheapestFirst", "Cheapest first", "最便宜的先用"),
         W("row.Housework.FeedRatCages.AddRats", "Put live rats in empty spots", "把活老鼠放进空位"),
-        W("row.Housework.UnloadDrones.When", "When", "什么时候"),
-        W("ch.Housework.UnloadDrones.When.AsSoonAsADroneIsBack", "As soon as a drone is back", "无人机一回来就卸"),
-        W("ch.Housework.UnloadDrones.When.EveryEvening", "Every evening", "每天傍晚"),
         W("row.Kitchen.Cooking.KeepReady", "Keep ready", "准备好"),
         W("unit.Kitchen.Cooking.KeepReady", "dishes in storage", "份料理在储物柜里"),
         W("row.Kitchen.Cooking.BestFor", "Cook the best for", "做最补哪项的"),
@@ -321,10 +296,6 @@ public static class PanelTexts
         W("ch.Kitchen.Cooking.BestFor.Morale", "Morale", "心态"),
         W("ch.Kitchen.Cooking.BestFor.Life", "Life", "生命"),
         W("row.Kitchen.Cooking.SpoilsSoonestFirst", "Use what spoils soonest first", "先用最快腐败的"),
-        W("row.Kitchen.CookHotPot.When", "Cook one", "什么时候做"),
-        W("ch.Kitchen.CookHotPot.When.AsSoonAsItsEmpty", "As soon as it's empty", "一吃完就做"),
-        W("ch.Kitchen.CookHotPot.When.Every3Days", "Every 3 days", "每3天"),
-        W("ch.Kitchen.CookHotPot.When.OnceAWeek", "Once a week", "每周一次"),
         W("row.Kitchen.Brewing.BottleWhenDone", "Bottle it as soon as it's done", "一酿好就装瓶"),
         W("row.Kitchen.Disinfect.CleanFood", "Clean moldy food too", "也清理发霉的食物"),
         W("row.Workshop.Craft.KeepInStock", "Keep in stock", "保持库存"),

@@ -258,7 +258,7 @@ internal sealed class CompanionWork
 
     /// <summary>
     /// Uses up the ask, notes what went where and when it was last done, and tells you. A chore that failed is skipped
-    /// for a game hour, unless it was stopped on purpose (you, a pause, a setting) or for a siege.
+    /// for a game hour, unless it was stopped on purpose (you, a pause, a setting).
     /// </summary>
     private void Record(IChoreJob job, JobCheck check, JobOutcome outcome)
     {
@@ -328,7 +328,7 @@ internal sealed class CompanionWork
         }
     }
 
-    private static bool IsOnPurpose(string why) => Is(why, HerTexts.Stopped) || Is(why, HerTexts.Siege);
+    private static bool IsOnPurpose(string why) => Is(why, HerTexts.Stopped);
 
     private static bool Is(string why, Phrase phrase) => why == phrase.En || why == phrase.Zh;
 

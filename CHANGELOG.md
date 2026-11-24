@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Fixed her doing nothing in casual play. A zombie wave is open most of the day there, and she stopped every chore while one was. Zombies stay outside and never touch her, so she now works right through waves.
+- Removed the When settings. A job that's on now gets done as soon as it's needed. The removed settings are `[Farm] Water.When`, `RemoveWeeds.When`, `RemovePests.When` and `Harvest.When`, `[Housework] OrganizeBags.When` and `UnloadDrones.When`, and `[Kitchen] CookHotPot.When`. They do nothing now, and you can delete them from your config file.
+
 ## 0.1.2
 
 - Fixed her panel and click menu not taking clicks over the world. Every click now goes to the panel while it's open, and it shuts when you leave home.

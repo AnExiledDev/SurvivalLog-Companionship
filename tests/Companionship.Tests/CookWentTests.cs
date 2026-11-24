@@ -41,22 +41,4 @@ public class CookWentTests
 
         Assert.Empty(CookWent.From(result, 101, "Corn Soup", "soup.png", false));
     }
-
-    [Fact]
-    public void As_soon_as_its_empty_cooks_whenever_the_pot_is_empty()
-    {
-        Assert.True(CookHotPotRule.IsDue(CookHotPotRule.AsSoonAsItsEmpty, true, 5, 5));
-        Assert.False(CookHotPotRule.IsDue(CookHotPotRule.AsSoonAsItsEmpty, false, null, 5));
-    }
-
-    [Fact]
-    public void Every_3_days_and_once_a_week_wait_from_the_last_pot()
-    {
-        Assert.False(CookHotPotRule.IsDue(CookHotPotRule.Every3Days, true, 5, 7));
-        Assert.True(CookHotPotRule.IsDue(CookHotPotRule.Every3Days, true, 5, 8));
-        Assert.False(CookHotPotRule.IsDue(CookHotPotRule.OnceAWeek, true, 5, 11));
-        Assert.True(CookHotPotRule.IsDue(CookHotPotRule.OnceAWeek, true, 5, 12));
-        Assert.True(CookHotPotRule.IsDue(CookHotPotRule.OnceAWeek, true, null, 0));
-        Assert.Equal(12, CookHotPotRule.NextDay(CookHotPotRule.OnceAWeek, 5));
-    }
 }

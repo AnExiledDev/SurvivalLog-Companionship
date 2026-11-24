@@ -44,12 +44,4 @@ public sealed class ThinkNotesTests
         Assert.Null(notes.Note(ThinkResult.StartedNeed));
         Assert.Null(notes.Note(ThinkResult.OnOurWork));
     }
-
-    [Fact]
-    public void ASiegeSaysSo()
-    {
-        var notes = new ThinkNotes();
-
-        Assert.Equal("she thought: a siege is on, so no chores", notes.Note(ThinkResult.Siege));
-    }
 }

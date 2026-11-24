@@ -28,8 +28,6 @@ internal sealed class TillSoil : PotButtonJob
     protected override IReadOnlyCollection<string> Due(FarmScene scene, IReadOnlyList<string> needKeys, ISettings settings) =>
         settings.Choice(Settings.TillWhich) == OnlyEmptyOnes ? needKeys : Array.Empty<string>();
 
-    protected override string WaitWhy(FarmScene scene, ISettings settings) => FarmTexts.WornOut.Pick(scene.IsChinese);
-
     /// <summary>A till that stopped part way leaves the planter marked, and a marked planter is never free again.</summary>
     protected override void LeftOver(Pot pot)
     {

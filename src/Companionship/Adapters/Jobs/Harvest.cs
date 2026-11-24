@@ -20,9 +20,6 @@ internal sealed class Harvest : PotButtonJob
 
     protected override Phrase Why => FarmTexts.Ripe;
 
-    protected override IReadOnlyCollection<string> Due(FarmScene scene, IReadOnlyList<string> needKeys, ISettings settings) =>
-        OnceADayOr(Settings.HarvestWhen, scene, needKeys, settings);
-
     protected override IReadOnlyList<WentEntry> Went() => FarmHooks.TakeHarvested();
 
     protected override string Detail(bool isChinese, int day) => "";

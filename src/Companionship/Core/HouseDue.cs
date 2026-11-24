@@ -16,9 +16,6 @@ public static class HouseDue
     /// <summary>The game settles a rat cage every 600 seconds, so 144 times a day (Furniture.SettleRatCageTick).</summary>
     public const int CageTicksPerDay = 144;
 
-    /// <summary>When the evening starts for chores set to Every evening.</summary>
-    public const int EveningStartsAt = 18 * 3600;
-
     /// <summary>
     /// How many days a cage's food lasts, the number its panel shows. Each live rat eats rate every
     /// tick. A cage with no live rats eats nothing, so its food lasts for ever.
@@ -61,11 +58,6 @@ public static class HouseDue
 
     /// <summary>Manual Power Generation is due when there is a battery and its charge is under the line.</summary>
     public static bool IsPowerLow(float stored, float capacity, int below) => capacity > 0 && PowerPercent(stored, capacity) < below;
-
-    public static bool IsEvening(long totalSeconds) => (totalSeconds % GameClock.Day + GameClock.Day) % GameClock.Day >= EveningStartsAt;
-
-    /// <summary>For a chore done once every evening: due in the evening of a day it hasn't been done yet.</summary>
-    public static bool IsEveningDue(long totalSeconds, int lastDoneDay) => IsEvening(totalSeconds) && GameClock.DayOf(totalSeconds) != lastDoneDay;
 
     private static IEnumerable<RatFood> Ordered(IEnumerable<RatFood> stacks, string order) => order == "CheapestFirst"
         ? stacks.OrderBy(stack => stack.TradeValue).ThenBy(stack => stack.DaysLeft).ThenBy(stack => stack.ItemId)

@@ -89,15 +89,16 @@ public class PagePanelTests
     {
         var page = PanelOn("farm");
 
-        page.Press("choose", "Farm.Water.When|Evening");
+        page.Press("job", "1610");
+        page.Press("choose", "Farm.Plant.What|FromMyList");
         page.Press("choose", "Farm.Priority|High");
 
         Assert.Equal(new PageCommand[]
         {
-            new PageCommand.Set(Settings.WaterWhen, "Evening"),
+            new PageCommand.Set(Settings.PlantWhat, "FromMyList"),
             new PageCommand.Set(Settings.FarmPriority, "High"),
         }, page.Sent);
-        Assert.Equal("Farm.Water.When|Evening", page.Text("panel().querySelectorAll('.sg.on').filter(function (n) { return n.getAttribute('data-args').indexOf('Farm.Water.When|') === 0; })[0].getAttribute('data-args')"));
+        Assert.Equal("Farm.Plant.What|FromMyList", page.Text("panel().querySelectorAll('.sg.on').filter(function (n) { return n.getAttribute('data-args').indexOf('Farm.Plant.What|') === 0; })[0].getAttribute('data-args')"));
     }
 
     [Fact]
@@ -127,12 +128,13 @@ public class PagePanelTests
         var page = PanelOn("farm");
 
         Assert.Equal(
-            "She waters every planter in the morning, pulls weeds, gets rid of pests, picks ripe crops, replants the same crop, fertilizes new plants and turns spoiled food into fertilizer.",
+            "She waters dry planters, pulls weeds, gets rid of pests, picks ripe crops, replants the same crop, fertilizes new plants and turns spoiled food into fertilizer.",
             page.Text("textOf(panel(), '.say')"));
 
-        page.Press("choose", "Farm.Water.When|Evening");
+        page.Press("job", "1610");
+        page.Press("choose", "Farm.Plant.What|FromMyList");
 
-        Assert.StartsWith("She waters every planter in the evening, ", page.Text("textOf(panel(), '.say')"));
+        Assert.Contains(", plants seeds from your list, ", page.Text("textOf(panel(), '.say')"));
 
         page.Press("flip", "Farm.Enabled");
 

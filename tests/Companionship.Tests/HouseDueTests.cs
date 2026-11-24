@@ -93,25 +93,5 @@ public sealed class HouseDueTests
         Assert.False(HouseDue.IsPowerLow(0, 0, 30));
     }
 
-    [Fact]
-    public void TheEveningStartsAtSixOClock()
-    {
-        Assert.False(HouseDue.IsEvening(3 * Day + HouseDue.EveningStartsAt - 1));
-        Assert.True(HouseDue.IsEvening(3 * Day + HouseDue.EveningStartsAt));
-        Assert.True(HouseDue.IsEvening(3 * Day + Day - 1));
-        Assert.False(HouseDue.IsEvening(4 * Day));
-    }
-
-    [Fact]
-    public void AnEveningChoreIsDoneOnceADay()
-    {
-        var evening = 3 * Day + HouseDue.EveningStartsAt;
-
-        Assert.True(HouseDue.IsEveningDue(evening, 2));
-        Assert.False(HouseDue.IsEveningDue(evening, 3));
-        Assert.True(HouseDue.IsEveningDue(evening + Day, 3));
-        Assert.False(HouseDue.IsEveningDue(3 * Day + 3600, 2));
-    }
-
     private static RatFood Food(long id, float days, int trade, float each = 5, int count = 2) => new(id, 100, 20000 + (int)id, count, each, days, trade);
 }

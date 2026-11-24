@@ -40,7 +40,7 @@ internal static class HerBrain
     /// <summary>Puts her to bed or down for a nap when it is time. True when it started.</summary>
     public static Func<bool>? Sleep { get; set; }
 
-    /// <summary>She thought, outside a siege. Raised before NextJob is asked, busy or not, so Up next can be checked again first.</summary>
+    /// <summary>She thought. Raised before NextJob is asked, busy or not, so Up next can be checked again first.</summary>
     public static event Action? Thought;
 
     /// <summary>True once our tree was built in this game start.</summary>
@@ -139,16 +139,12 @@ internal static class HerBrain
         }
     }
 
-    /// <summary>One think: stop for a siege, check Up next, then a meal, sleep or the next chore if she is free.</summary>
+    /// <summary>
+    /// One think: check Up next, then a meal, sleep or the next chore if she is free. Zombie waves don't stop her:
+    /// zombies stay outside and only damage furniture, and a casual run has a wave open most of every day.
+    /// </summary>
     private static ThinkResult Think(BattleLogicWorld world)
     {
-        if (world._TowerWaveManager?.IsWaveActive() == true)
-        {
-            JobRunner.StopForSiege();
-
-            return ThinkResult.Siege;
-        }
-
         JobRunner.CheckStillQueued(world);
         Thought?.Invoke();
 

@@ -8,9 +8,8 @@ using ExiledToolkit.Kit;
 namespace Companionship.Adapters.Jobs;
 
 /// <summary>
-/// Cook Hot Pot, button 2123 on a hot pot. She fills an empty pot with food from tagged storage and starts it, as
-/// often as HotPotWhen says. The Cook button opens a screen, so the work happens when she gets to the pot. The day she
-/// last cooked one is kept until the game closes.
+/// Cook Hot Pot, button 2123 on a hot pot. She fills an empty pot with food from tagged storage and starts it. The
+/// Cook button opens a screen, so the work happens when she gets to the pot.
 /// </summary>
 internal sealed class CookHotPot : IChoreJob
 {
@@ -18,7 +17,6 @@ internal sealed class CookHotPot : IChoreJob
     private const string PotStart = "2123:pot:";
 
     private readonly GameKitchen _kitchen;
-    private readonly Dictionary<long, int> _lastDays = new();
     private readonly HashSet<string> _started = new();
 
     public CookHotPot(GameKitchen kitchen)
@@ -32,15 +30,12 @@ internal sealed class CookHotPot : IChoreJob
     {
         var checks = new List<JobCheck>();
 
-        if (GameTime.Read() is not { } time) return checks;
-
         var isChinese = GameLanguage.IsChinese();
         var what = GameLooks.JobName(Button);
-        var when = settings.Choice(Settings.HotPotWhen);
 
         foreach (var pot in _kitchen.HotPots())
         {
-            checks.Add(CheckPot(pot, what, when, time.Day, settings, isChinese));
+            checks.Add(CheckPot(pot, what, settings, isChinese));
         }
 
         return checks;
@@ -62,20 +57,15 @@ internal sealed class CookHotPot : IChoreJob
 
         if (!ranToEnd || !hasStarted || !TryPot(check.Key, out var potId)) return new JobOutcome(false, Array.Empty<WentEntry>(), (hasStarted ? HerTexts.Interrupted : KitchenTexts.PotNotStarted).Pick(isChinese));
 
-        if (GameTime.Read() is { } time) _lastDays[potId] = time.Day;
-
         return new JobOutcome(true, Array.Empty<WentEntry>(), "") { Detail = KitchenTexts.PotCooks.Say(isChinese, check.Where) };
     }
 
-    /// <summary>A pot with food in it rests. An empty one waits for its day, then for power and food.</summary>
-    private JobCheck CheckPot(HotPot pot, string what, string when, int today, ISettings settings, bool isChinese)
+    /// <summary>A pot with food in it rests. An empty one waits for power and food.</summary>
+    private JobCheck CheckPot(HotPot pot, string what, ISettings settings, bool isChinese)
     {
         var key = PotStart + pot.Id;
-        int? lastDay = _lastDays.TryGetValue(pot.Id, out var last) ? last : null;
 
         if (!pot.IsEmpty) return new JobCheck(Button, key, JobState.NotDue, what, pot.Name, KitchenTexts.PotInUse.Pick(isChinese));
-
-        if (!CookHotPotRule.IsDue(when, pot.IsEmpty, lastDay, today)) return new JobCheck(Button, key, JobState.NotDue, what, pot.Name, KitchenTexts.PotNotYet.Say(isChinese, CookHotPotRule.NextDay(when, lastDay)));
 
         if (!pot.HasPower) return new JobCheck(Button, key, JobState.Waiting, what, pot.Name, KitchenTexts.PotNoPower.Pick(isChinese)) { NeedsYou = true };
 

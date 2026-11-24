@@ -93,27 +93,15 @@ public static class SettingText
         Add(Settings.WaterEnabled,
             "When true, she waters every planter that hasn't been watered today. The game allows one watering a day for each planter.",
             "设为 true 时，她会给今天还没浇水的种植盆浇水。游戏里每个种植盆每天只能浇一次水。");
-        Add(Settings.WaterWhen,
-            "When she waters the planters: Morning, Noon or Evening.",
-            "她什么时候浇水。Morning：早上。Noon：中午。Evening：傍晚。");
         Add(Settings.WeedsEnabled,
             "When true, she pulls the weeds out of a planter.",
             "设为 true 时，她会给种植盆除草。");
-        Add(Settings.WeedsWhen,
-            "When she pulls weeds. AsSoonAsTheyShowUp: right away. OnceADay: once a day, for every planter at once.",
-            "她什么时候除草。AsSoonAsTheyShowUp：一长出来就除。OnceADay：每天一次，所有种植盆一起除。");
         Add(Settings.PestsEnabled,
             "When true, she gets rid of the pests on a plant.",
             "设为 true 时，她会给作物除虫。");
-        Add(Settings.PestsWhen,
-            "When she gets rid of pests. AsSoonAsTheyShowUp: right away. OnceADay: once a day, for every planter at once.",
-            "她什么时候除虫。AsSoonAsTheyShowUp：一出现就除。OnceADay：每天一次，所有种植盆一起除。");
         Add(Settings.HarvestEnabled,
             "When true, she picks ripe crops. What she picks goes to storage tagged for it.",
             "设为 true 时，她会收获成熟的作物。收获的东西放进贴着对应标签的储物家具。");
-        Add(Settings.HarvestWhen,
-            "When she picks crops. AsSoonAsItsRipe: right away. OnceADay: once a day, for every ripe planter at once.",
-            "她什么时候收获。AsSoonAsItsRipe：一成熟就收。OnceADay：每天一次，所有成熟的种植盆一起收。");
         Add(Settings.PlantEnabled,
             "When true, she plants a seed in an empty planter. She takes seeds from storage tagged for them.",
             "设为 true 时，她会在空的种植盆里种下种子。种子从贴着对应标签的储物家具里拿。");
@@ -203,9 +191,6 @@ public static class SettingText
         Add(Settings.BagsEnabled,
             "When true, she puts what's in the shopping bags by the front door into storage. She only uses storage tagged for each item, so anything with no tagged storage stays in the bag.",
             "设为 true 时，她会把门口购物袋里的东西收进储物。她只用贴着对应标签的储物家具，没有对应标签的东西会留在袋子里。");
-        Add(Settings.BagsWhen,
-            "When she puts the bags away. EveryEvening: once every evening. AsSoonAsABagShowsUp: right away.",
-            "她什么时候整理购物袋。EveryEvening：每天傍晚一次。AsSoonAsABagShowsUp：一出现就整理。");
         Add(Settings.MagazinesEnabled,
             "When true, she tidies the Pile of Books. The game allows it once a day.",
             "设为 true 时，她会整理书堆。游戏里每天只能整理一次。");
@@ -245,9 +230,6 @@ public static class SettingText
         Add(Settings.DronesEnabled,
             "When true, she empties the Drone Control Hub's cargo bay into tagged storage. A drone back from a trip only unloads into the bay when its load fits, and it can't trade again until it has.",
             "设为 true 时，她会把无人机中控台货仓里的东西放进对应标签的储物家具。无人机回来后，货仓放得下才会卸货，卸货前不能再去交易。");
-        Add(Settings.DronesWhen,
-            "When she empties the cargo bay. AsSoonAsADroneIsBack: right away. EveryEvening: once every evening.",
-            "她什么时候清空货仓。AsSoonAsADroneIsBack：无人机一回来就清。EveryEvening：每天傍晚一次。");
 
         AddTab(Add, Chores.Kitchen, "厨房");
 
@@ -267,9 +249,6 @@ public static class SettingText
         Add(Settings.HotPotEnabled,
             "When true, she cooks a hot pot in the Electric Hot Pot. You both eat from it, a serving at a time, until it's empty. Off by default because it uses a lot of ingredients.",
             "设为 true 时，她会用电火锅煮火锅。你们俩一次吃一份，直到吃完。默认关闭，因为会用掉很多食材。");
-        Add(Settings.HotPotWhen,
-            "When she cooks a hot pot. AsSoonAsItsEmpty: as soon as the pot is empty. Every3Days: every 3 days. OnceAWeek: once a week.",
-            "她什么时候煮火锅。AsSoonAsItsEmpty：锅一空就煮。Every3Days：每 3 天一次。OnceAWeek：每周一次。");
         Add(Settings.BrewingEnabled,
             "When true, she starts a brew in the Brewing Barrel. Off by default because it uses up ingredients for days.",
             "设为 true 时，她会用酿酒桶酿造。默认关闭，因为会占用食材好几天。");

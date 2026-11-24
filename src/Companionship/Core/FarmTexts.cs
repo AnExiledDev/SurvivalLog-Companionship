@@ -7,14 +7,12 @@ public static class FarmTexts
 {
     // Why a planter needs her
     public static readonly Phrase Dry = new("The soil is dry.", "土壤缺水了。");
-    public static readonly Phrase WaterAt = new("She waters at {0}:00.", "她会在 {0}:00 浇水。");
     public static readonly Phrase Weeds = new("Weeds are growing.", "长杂草了。");
     public static readonly Phrase Pests = new("There are pests.", "有虫害。");
     public static readonly Phrase Ripe = new("It's ripe.", "成熟了。");
     public static readonly Phrase Empty = new("The planter is empty.", "种植盆空着。");
     public static readonly Phrase NoFertilizerYet = new("It has no fertilizer yet.", "还没有施肥。");
     public static readonly Phrase WornOut = new("The soil is worn out.", "土壤贫瘠了。");
-    public static readonly Phrase Tomorrow = new("She does this once a day. This one waits for tomorrow.", "她每天做一次，这个等明天。");
 
     // Compost
     public static readonly Phrase SpoiledToCompost = new("There's spoiled food to compost.", "有变质的食物可以堆肥。");

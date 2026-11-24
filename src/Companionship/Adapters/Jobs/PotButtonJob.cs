@@ -21,7 +21,6 @@ internal abstract class PotButtonJob : IChoreJob
     private readonly int _button;
     private readonly TaggedStorage _storage;
     private readonly FarmTally _tally = new();
-    private readonly DailyPass _pass = new();
 
     protected PotButtonJob(int button, TaggedStorage storage)
     {
@@ -40,11 +39,8 @@ internal abstract class PotButtonJob : IChoreJob
     /// <summary>The anomaly the button cures, for the item the game's cure takes. Null when the button cures nothing.</summary>
     protected virtual PlantAnomaly? Cure => null;
 
-    /// <summary>The keys of the planters that are due now, out of the ones that need it. The rest wait.</summary>
+    /// <summary>The keys of the planters that are due now, out of the ones that need it. Every one, unless a setting holds some back.</summary>
     protected virtual IReadOnlyCollection<string> Due(FarmScene scene, IReadOnlyList<string> needKeys, ISettings settings) => needKeys;
-
-    /// <summary>Why a planter that needs it isn't due yet.</summary>
-    protected virtual string WaitWhy(FarmScene scene, ISettings settings) => FarmTexts.Tomorrow.Pick(scene.IsChinese);
 
     /// <summary>Where things went for one run. Most planter buttons move nothing.</summary>
     protected virtual IReadOnlyList<WentEntry> Went() => Array.Empty<WentEntry>();
@@ -56,10 +52,6 @@ internal abstract class PotButtonJob : IChoreJob
     protected virtual void LeftOver(Pot pot)
     {
     }
-
-    /// <summary>Once a day for every planter at once when the When setting says so, else as soon as they need it.</summary>
-    protected IReadOnlyCollection<string> OnceADayOr(Setting when, FarmScene scene, IReadOnlyList<string> needKeys, ISettings settings) =>
-        settings.Choice(when) == FarmDue.OnceADay ? _pass.Due(scene.Day, needKeys) : needKeys;
 
     public IReadOnlyList<JobCheck> Check(ISettings settings)
     {
@@ -81,7 +73,7 @@ internal abstract class PotButtonJob : IChoreJob
 
         var due = new HashSet<string>(Due(scene, needy.Select(entry => entry.Key).ToList(), settings), StringComparer.Ordinal);
 
-        foreach (var (pot, button, key) in needy) checks.Add(CheckPot(scene, settings, pot, button, key, what, due.Contains(key)));
+        foreach (var (pot, button, key) in needy) checks.Add(CheckPot(scene, pot, button, key, what, due.Contains(key)));
 
         return checks;
     }
@@ -119,9 +111,9 @@ internal abstract class PotButtonJob : IChoreJob
 
     /// <summary>
     /// One planter's row. A locked button waits with the game's reason. A cure the storage can't pay for waits on you.
-    /// A planter that isn't due yet waits for its time.
+    /// A planter a setting holds back shows as not due.
     /// </summary>
-    private JobCheck CheckPot(FarmScene scene, ISettings settings, Pot pot, ButtonState button, string key, string what, bool isDue)
+    private JobCheck CheckPot(FarmScene scene, Pot pot, ButtonState button, string key, string what, bool isDue)
     {
         var isChinese = scene.IsChinese;
 
@@ -141,7 +133,7 @@ internal abstract class PotButtonJob : IChoreJob
             return new JobCheck(_button, key, JobState.Waiting, what, pot.Where, shortWhy) { NeedsYou = true };
         }
 
-        if (!isDue) return new JobCheck(_button, key, JobState.NotDue, what, pot.Where, WaitWhy(scene, settings));
+        if (!isDue) return new JobCheck(_button, key, JobState.NotDue, what, pot.Where, Why.Pick(isChinese));
 
         return new JobCheck(_button, key, JobState.Due, what, pot.Where, Why.Pick(isChinese));
     }

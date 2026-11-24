@@ -40,7 +40,7 @@ public class PanelJsonTests
     [Fact]
     public void A_choice_row_carries_its_choices_in_order()
     {
-        Assert.Equal(new[] { "Morning", "Noon", "Evening" }, Strings(Row(Settings.WaterWhen.Name).GetProperty("choices")));
+        Assert.Equal(new[] { "Satiety", "Stamina", "Morale", "Life" }, Strings(Row(Settings.CookingBestFor.Name).GetProperty("choices")));
     }
 
     [Fact]

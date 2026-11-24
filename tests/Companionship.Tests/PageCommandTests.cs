@@ -33,7 +33,7 @@ public class PageCommandTests
         new object[] { "resume", new PageCommand.Resume() },
         new object[] { "items|craftable", new PageCommand.Items(ItemPicker.Craftable) },
         new object[] { "diag|show took 3 ms | 2 calls", new PageCommand.Note("show took 3 ms | 2 calls") },
-        new object[] { "set|Farm|Water.When|Noon", new PageCommand.Set(Settings.WaterWhen, "Noon") },
+        new object[] { "set|Farm|Plant.What|FromMyList", new PageCommand.Set(Settings.PlantWhat, "FromMyList") },
         new object[] { "set|Eating|Below|95", new PageCommand.Set(Settings.EatBelow, "95") },
         new object[] { "set|Farm|Plant.List|", new PageCommand.Set(Settings.PlantList, "") },
         new object[] { "set|Workshop|Craft.KeepInStock|20302:4,2400:5", new PageCommand.Set(Settings.CraftKeepInStock, "20302:4,2400:5") },
@@ -59,13 +59,13 @@ public class PageCommandTests
     [InlineData("toggle|now")]
     [InlineData("set|Eating|Below|97")]
     [InlineData("set|Eating|Below|lots")]
-    [InlineData("set|Farm|Water.When|Midnight")]
+    [InlineData("set|Farm|Plant.What|Anything")]
     [InlineData("set|Farm|Water.Enabled|yes")]
     [InlineData("set|Farm|Plant.List|15026,,15030")]
     [InlineData("set|Workshop|Craft.KeepInStock|20302:0")]
     [InlineData("set|Panel|Hotkey|1J")]
     [InlineData("set|Farm|Nothing|true")]
-    [InlineData("set|Farm|Water.When")]
+    [InlineData("set|Farm|Plant.What")]
     [InlineData("wave")]
     public void A_message_with_a_bad_verb_or_value_is_dropped(string body)
     {

@@ -20,7 +20,6 @@ public static class KitchenTexts
 
     // Hot pot
     public static readonly Phrase PotEmpty = new("The hot pot is empty.", "火锅空了。");
-    public static readonly Phrase PotNotYet = new("The next hot pot is on day {0}.", "下一次火锅在第 {0} 天。");
     public static readonly Phrase PotNoFood = new("Tagged food storage has no food for a hot pot.", "有标签的食物储物家具里没有能煮火锅的食材。");
     public static readonly Phrase PotNoPower = new("The hot pot has no power.", "火锅没有电。");
     public static readonly Phrase PotInUse = new("The hot pot has food in it.", "火锅里有食材。");

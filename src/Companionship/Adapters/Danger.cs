@@ -10,8 +10,8 @@ namespace Companionship.Adapters;
 /// She can't be hurt and she can't die. Every change to a need or to health goes through the long
 /// AttributeComponent.CostAttrValue (the short one only calls it), and a value below 0 is a loss, so a loss of Health
 /// or Vitality on her is skipped. BaseAgent.TriggerDead is the backstop: she only goes when the mod takes her out.
-/// She stays out of sieges because HerBrain stops her chore and starts none while a wave is on. Both targets pass the
-/// Dobby rule.
+/// Zombies never reach her anyway (they only attack furniture), so she works through every wave. Both targets pass
+/// the Dobby rule.
 /// </summary>
 internal static class Danger
 {
