@@ -6,15 +6,15 @@ using GameCore.HotUpdate.Battle.Logic;
 namespace Companionship.Adapters;
 
 /// <summary>
-/// A click on her. The game's click on any model with a collider (AgentModel.OnInit adds it to the ColliderMapManager)
-/// goes through AgentModelManager.OnSelectFurnitureShow to BattleLogicWorld.OnRequestFurnitureSelectData with the
-/// clicked agent's logic id, and that method only acts on furniture. So a postfix there with her id is her click.
-/// The target passes the Dobby rule.
+/// A click on her. CameraManager.OnSelectModel raycasts the click, finds the agent the collider belongs to and sends
+/// its id as Show.SelectModel. AgentManager.SelectModel handles that and calls the agent's own OnSelectModel, which
+/// for a DynamicNpc only opens the robot panel. So a postfix on AgentManager.SelectModel with her id is her click.
+/// The hover hotkey (HotKeyManager.TryOpenHoveredFurnitureMenu) sends the same message. The target passes the Dobby rule.
 /// </summary>
 internal static class HerClick
 {
     /// <summary>The method is private in the game, so it is named here instead of with nameof.</summary>
-    private const string SelectData = "OnRequestFurnitureSelectData";
+    private const string SelectModel = "SelectModel";
 
     private static PatchKit? _hooks;
 
@@ -25,14 +25,14 @@ internal static class HerClick
     {
         _hooks = hooks;
 
-        hooks.Patch(typeof(HerClick), typeof(BattleLogicWorld), SelectData, postfix: nameof(AfterSelect), consequence: "clicking her does nothing");
+        hooks.Patch(typeof(HerClick), typeof(AgentManager), SelectModel, postfix: nameof(AfterSelect), consequence: "clicking her does nothing");
     }
 
-    private static void AfterSelect(long __1)
+    private static void AfterSelect(AgentManager __instance, long __0)
     {
         try
         {
-            if (GameCompanion.HerId == 0 || __1 != GameCompanion.HerId) return;
+            if (!GameCompanion.IsHer(__instance, __0)) return;
 
             Clicked?.Invoke();
         }

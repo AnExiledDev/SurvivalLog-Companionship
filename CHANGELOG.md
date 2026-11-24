@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2
+
+- Fixed her panel and click menu not taking clicks over the world. Every click now goes to the panel while it's open, and it shuts when you leave home.
+- Fixed clicking her doing nothing.
+- Fixed her standing around when the mod lost track of her after a load. The mod now finds her again each time she thinks, so her chores, meals and sleep carry on.
+- The log now says why she's waiting when she has nothing to do, once each time that changes.
+
 ## 0.1.1
 
 - Fixed your workbench not laying out recipes after she started a craft on another bench. Crafting Hub's queue stopped with "The game did not lay out the materials" for the same reason.

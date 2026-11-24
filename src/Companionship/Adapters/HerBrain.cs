@@ -26,6 +26,7 @@ internal static class HerBrain
 
     private const string IfMissed = "she won't do chores";
 
+    private static readonly ThinkNotes Notes = new();
     private static PatchKit? _hooks;
     private static ModLog? _log;
     private static bool _isInjected;
@@ -126,32 +127,39 @@ internal static class HerBrain
     {
         try
         {
-            if (GameCompanion.HerId == 0 || __instance.ownerInstanceId != GameCompanion.HerId) return;
-
             var world = GameSingleton.Existing<BattleLogicWorld>();
 
-            if (world == null) return;
+            if (world == null || !GameCompanion.IsHer(world._AgentManager, __instance.ownerInstanceId)) return;
 
-            if (world._TowerWaveManager?.IsWaveActive() == true)
-            {
-                JobRunner.StopForSiege();
-
-                return;
-            }
-
-            JobRunner.CheckStillQueued(world);
-            Thought?.Invoke();
-
-            if (JobRunner.Current != null || JobRunner.IsNeedRunning || !IsFree(world)) return;
-
-            if (Eat?.Invoke() == true || Sleep?.Invoke() == true || NextJob?.Invoke() is not { } next) return;
-
-            JobRunner.Start(next.Job, next.Check);
+            if (Notes.Note(Think(world)) is { } note) _log?.Write(note);
         }
         catch (Exception ex)
         {
             _hooks?.Fail("picking her next chore", ex);
         }
+    }
+
+    /// <summary>One think: stop for a siege, check Up next, then a meal, sleep or the next chore if she is free.</summary>
+    private static ThinkResult Think(BattleLogicWorld world)
+    {
+        if (world._TowerWaveManager?.IsWaveActive() == true)
+        {
+            JobRunner.StopForSiege();
+
+            return ThinkResult.Siege;
+        }
+
+        JobRunner.CheckStillQueued(world);
+        Thought?.Invoke();
+
+        if (JobRunner.Current != null || JobRunner.IsNeedRunning) return ThinkResult.OnOurWork;
+        if (!IsFree(world)) return ThinkResult.GameBusy;
+        if (Eat?.Invoke() == true || Sleep?.Invoke() == true) return ThinkResult.StartedNeed;
+        if (NextJob?.Invoke() is not { } next) return ThinkResult.NothingDue;
+
+        JobRunner.Start(next.Job, next.Check);
+
+        return ThinkResult.StartedJob;
     }
 
     /// <summary>Nothing running, nothing queued: her needs gave her nothing to do this think.</summary>

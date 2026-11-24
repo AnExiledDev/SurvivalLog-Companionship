@@ -143,6 +143,24 @@ internal static class GameCompanion
         }
     }
 
+    /// <summary>
+    /// True when the agent with this id is her. A match on her row is enough, so she is found even when HerId was
+    /// never set or went stale (a map load that ran before her NPC was in the list). A new match updates HerId.
+    /// </summary>
+    internal static bool IsHer(AgentManager? agents, long id)
+    {
+        if (id == 0) return false;
+
+        if (id == HerId) return true;
+
+        if (agents?.GetAgent(id) is not DynamicNpc her || her.AgentConfigId != HerRow.Id || her.IsDead) return false;
+
+        _log?.Write($"found her in the world (her id was {HerId}, now {id})");
+        HerId = id;
+
+        return true;
+    }
+
     internal static DynamicNpc? FindHer(AgentManager agents)
     {
         var her = agents.GetDynamicNpcByConfigId(HerRow.Id);
@@ -184,6 +202,8 @@ internal static class GameCompanion
             IsHomeLoaded = isAtHome;
             MoveInIfDue(world, agents, isAtHome);
 
+            if (isAtHome) _log?.Write(HerId != 0 ? $"home loaded, she is here (id {HerId})" : "home loaded, she isn't here");
+
             if (isAtHome) HomeLoaded?.Invoke();
         }
         catch (Exception ex)
@@ -205,7 +225,12 @@ internal static class GameCompanion
         var role = agents.GetLeadingRole();
         var at = role == null ? null : AgentTools.GetAgentComponent<TransformComponent>(role);
 
-        if (at == null) return;
+        if (at == null)
+        {
+            _log?.WriteError("she should be here, but your character isn't in the world yet, so there is nowhere to put her");
+
+            return;
+        }
 
         if (Make(world, agents, at.Position, at.Rotation) == null) return;
 

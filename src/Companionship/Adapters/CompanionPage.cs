@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Linq;
 using Companionship.Core;
 using ExiledToolkit;
+using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
 using ExiledToolkit.Web;
 using UnityEngine;
@@ -20,6 +21,10 @@ internal sealed class CompanionPage
 {
     private const string ScriptResource = "Companionship.page.js";
     private const string Global = "window.__slcompanionship";
+
+    // Over the world the game keeps a click unless one of its own pages reported a button there, so while the panel
+    // or the click menu is up every click is sent to the web UI under this name, and the game's hotkeys wait.
+    private const string Window = "Companionship.window";
 
     private readonly WebPage _page;
     private readonly PageMailbox _messages = PageInbox.Listen(PageCommand.Prefix);
@@ -79,8 +84,7 @@ internal sealed class CompanionPage
     {
         if (tab != null && PageCommand.Tabs.Contains(tab)) Tab = tab;
 
-        IsOpen = true;
-        IsMenuOpen = false;
+        Shown(isOpen: true, isMenuOpen: false);
         _page.Call($"open({JsText.Literal(Tab)})");
     }
 
@@ -102,16 +106,14 @@ internal sealed class CompanionPage
         // Unity counts from the bottom of the screen, the page from the top.
         var y = Screen.height > 0 ? 1f - mouse.y / Screen.height : 0.5f;
 
-        IsOpen = false;
-        IsMenuOpen = _page.Call($"menu({PanelJson.WriteMenu(menu)},{Number(x)},{Number(y)})");
+        Shown(isOpen: false, isMenuOpen: _page.Call($"menu({PanelJson.WriteMenu(menu)},{Number(x)},{Number(y)})"));
         _keyboard.Release();
     }
 
     /// <summary>Shuts the panel and the click menu, and gives the keyboard back.</summary>
     public void Close()
     {
-        IsOpen = false;
-        IsMenuOpen = false;
+        Shown(isOpen: false, isMenuOpen: false);
         _keyboard.Release();
         _page.Call("close()");
     }
@@ -131,6 +133,10 @@ internal sealed class CompanionPage
         if (isLive == _isLive) return;
 
         _isLive = isLive;
+
+        // Away from home there is nothing to show, and an open panel would keep holding every click.
+        if (!isLive && (IsOpen || IsMenuOpen)) Close();
+
         SendLive();
     }
 
@@ -205,6 +211,8 @@ internal sealed class CompanionPage
                 _log("page script ready");
                 _page.ForgetWords();
                 _shownView = "";
+                // A reloaded page has no click menu, so nothing may keep holding the clicks for it.
+                Shown(IsOpen, isMenuOpen: false);
                 SendLive();
                 _page.Call($"badge({_badge})");
                 if (IsOpen) Open();
@@ -224,9 +232,21 @@ internal sealed class CompanionPage
                 break;
             case PageCommand.Cook or PageCommand.Ask or PageCommand.Pause or PageCommand.Resume:
                 // The page shut the click menu before it sent these.
-                IsMenuOpen = false;
+                Shown(IsOpen, isMenuOpen: false);
                 break;
         }
+    }
+
+    /// <summary>Notes what is up, and holds the clicks and hotkeys while either one is, letting go once neither is.</summary>
+    private void Shown(bool isOpen, bool isMenuOpen)
+    {
+        var wasUp = IsOpen || IsMenuOpen;
+
+        IsOpen = isOpen;
+        IsMenuOpen = isMenuOpen;
+
+        if (IsOpen || IsMenuOpen) InputGate.Opened(Window);
+        else if (wasUp) InputGate.Closed(Window);
     }
 
     private static string Bool(bool value) => value ? "true" : "false";
