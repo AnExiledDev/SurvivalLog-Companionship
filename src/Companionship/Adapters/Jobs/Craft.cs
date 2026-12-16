@@ -297,7 +297,7 @@ internal sealed class Craft : IChoreJob
 
                 var held = GameFarm.HeldCount(items, benchId, itemId);
 
-                items.TryAddItemToBag(benchId, itemId, want, item.StartTime, item.TimeLeft, item.UseTimes, item.TimeScale, null, item.MaxUseTimes, item.InstanceVD, item.InstanceEffectEnd, item.OriginalTimeLeft, item.InstanceBurnValue, item.Polluted, item.IsMapPreset, item.NoPackage, true, item.InstanceWeight);
+                items.TryAddItemToBag(benchId, itemId, want, item.StartTime, item.TimeLeft, item.UseTimes, item.TimeScale, null, item.MaxUseTimes, item.InstanceVD, item.InstanceEffectEnd, item.OriginalTimeLeft, item.InstanceBurnValue, item.Polluted, item.IsMapPreset, item.NoPackage, true, item.InstanceWeight, item.AnimalState, item.Soaked);
 
                 var added = Math.Max(0, GameFarm.HeldCount(items, benchId, itemId) - held);
 

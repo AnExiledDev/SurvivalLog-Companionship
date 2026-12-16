@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- Made for Survival Log 1.2.24311.
+- Items she moves to a workbench for a craft now stay soaked if they were soaked, and animals stay as they were.
+
 ## 0.1.4
 
 - Fixed her standing around all day after you load a save or she moves in. Until the game gave her something to do, the mod counted her as busy, so she never started a meal, a nap or a chore.
