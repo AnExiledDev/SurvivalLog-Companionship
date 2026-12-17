@@ -28,6 +28,11 @@
     <EmbeddedResource Include="FakePage.js" LogicalName="Companionship.Tests.FakePage.js" />
   </ItemGroup>
 
+  <!-- The rat cage job's source. The job reads the game, so CageRateTests reads the source to check which food rate it counts with. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\src\Companionship\Adapters\Jobs\FeedRatCages.cs" LogicalName="Companionship.FeedRatCages.cs" Link="Adapters\FeedRatCages.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Jint" Version="4.17.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
