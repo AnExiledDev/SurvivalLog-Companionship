@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6
+
+- Fixed her putting too much food in a rat cage with the Large Feed Trough or Careful Feeding upgrade. The days of food she counts now match the cage's panel.
+- She now naps on sofas and the recliner too. Since Survival Log 1.2 they have the same Nap as a bed.
+- With `[MoveIn] When` set to `FromStart`, she no longer moves in when you play as the Kitten.
+- Made for Survival Log 1.2.24330.
+
 ## 0.1.5
 
 - Made for Survival Log 1.2.24311.

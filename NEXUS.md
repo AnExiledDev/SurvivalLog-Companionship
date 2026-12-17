@@ -8,7 +8,7 @@ Press the heart button in the tool column on the left of the screen to open her 
 
 [size=5]Main features[/size]
 [list]
-[*][b]She lives with you[/b]: she walks around the home, eats when she's hungry, naps when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.[/*]
+[*][b]She lives with you[/b]: she walks around the home, eats when she's hungry, naps in a bed or on a sofa when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.[/*]
 [*][b]She eats what you let her[/b]: she only takes food from storage with the tags you pick, Ready-to-Eat and Snacks at first. She never eats a food you tell her not to, and she leaves as many dishes for you as you set. When there's nothing she may eat, she cooks for herself.[/*]
 [*][b]Chores on her own[/b]: five tabs of chores, each with its own on/off and priority. Every job on a tab has its own on/off and settings. Jobs that use things up or can't be undone start off.[/*]
 [*][b]Click her for quick jobs[/b]: Cook a Meal shows the best dish she can make right now for Satiety, Stamina, Morale and Life. Repair now, Harvest now, Craft what's low and Put the shopping bags away show up when there's something to do.[/*]
@@ -30,7 +30,7 @@ None known.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.31.0 or newer. Companionship does not load without it.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -72,7 +72,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 
 [size=5]主要功能[/size]
 [list]
-[*][b]和你一起生活[/b]：她会在家里走动，饿了吃饭，累了小睡，也会上厕所。晚上她和你睡同一张双人床，没有的话就睡空着的床。她不会受伤，丧尸和灾害也不会找她麻烦。[/*]
+[*][b]和你一起生活[/b]：她会在家里走动，饿了吃饭，累了就在床上或沙发上小睡，也会上厕所。晚上她和你睡同一张双人床，没有的话就睡空着的床。她不会受伤，丧尸和灾害也不会找她麻烦。[/*]
 [*][b]只吃你允许的[/b]：她只从贴着你选的标签的储物柜里拿吃的，一开始是「即食」和「零食」。你不让她吃的食物她绝不吃，还会按你设的数量给你留菜。没有能吃的东西时，她会自己做饭。[/*]
 [*][b]自己做家务[/b]：家务分五个页面，每个页面都有自己的开关和优先级。页面里的每项工作也有自己的开关和设置。会消耗物品或无法撤销的工作默认关闭。[/*]
 [*][b]点击她马上做事[/b]：「做一顿饭」会列出她现在能做的、对饱腹、精力、心态和生命各自最好的菜。有事可做时，还会出现「马上维修」「马上收获」「补做缺的东西」和「把购物袋收好」。[/*]
@@ -91,7 +91,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24311。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.2.24330。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]。请先安装它。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.31.0 或更新版本。没有它，Companionship 不会加载。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。有了它，可以在游戏里的「模组」界面修改每项设置并查看说明，不用打开配置文件。[/*]

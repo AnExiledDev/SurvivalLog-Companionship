@@ -99,7 +99,8 @@ internal sealed class Sleep
 
     /// <summary>
     /// The beds at home: shown furniture on the home map with a Sleep or Nap button. A bed isn't free while your
-    /// action is on it.
+    /// action is on it. The sofas and the recliner use the bed's Nap action (button 314, action 7), so she naps on them
+    /// too.
     /// </summary>
     private static List<Bed> Beds(BattleLogicWorld world, ConfigManager config, AgentManager agents)
     {

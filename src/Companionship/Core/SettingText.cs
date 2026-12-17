@@ -29,8 +29,8 @@ public static class SettingText
 
         // Her
         Add(Settings.MoveInWhen,
-            "When she moves in. AfterEnding: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. FromStart: she moves in on day 1 of every new run, as your character's neighbor.",
-            "她什么时候搬进来。AfterEnding：在邻居女孩或陪伴结局后选择休闲模式时搬进来，之后的新周目不会有她。FromStart：每个新周目的第 1 天就搬进来，作为你角色的邻居。");
+            "When she moves in. AfterEnding: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. FromStart: she moves in on day 1 of every new run, as your character's neighbor. She never moves in when you play as the Kitten.",
+            "她什么时候搬进来。AfterEnding：在邻居女孩或陪伴结局后选择休闲模式时搬进来，之后的新周目不会有她。FromStart：每个新周目的第 1 天就搬进来，作为你角色的邻居。用小猫开局时她不会搬进来。");
         Add(Settings.Model,
             "Which model she uses. Auto: the partner from the ending she moved in after, or your character's neighbor when she moves in from the start. GirlNextDoor and WageSlave are made for people who live at home. Student, WarehouseManager and Veteran are the player models. Town1 to Town12 are people you meet outside, and they might be missing some animations at home.",
             "她用哪个模型。Auto：她搬进来时那个结局里的伴侣；如果从开局就搬进来，就是你角色的邻居。GirlNextDoor 和 WageSlave 是给住在家里的人物做的模型。Student、WarehouseManager 和 Veteran 是玩家角色的模型。Town1 到 Town12 是在外面遇到的人，在家里可能缺少一些动作。");

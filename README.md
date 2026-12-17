@@ -2,11 +2,11 @@
 
 A companion moves into your home after you reach an ending and keep playing. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
 
-Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it (`[Panel] Hotkey`), which is unbound by default. Click her to ask for something right away, like Cook a Meal. To have her move in from the start of a run instead, set `[MoveIn] When` to `FromStart`.
+Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it (`[Panel] Hotkey`), which is unbound by default. Click her to ask for something right away, like Cook a Meal. To have her move in from the start of a run instead, set `[MoveIn] When` to `FromStart`. She never moves in when you play as the Kitten.
 
 ## Features
 
-- **She lives with you**: she walks around the home, eats when she's hungry, naps when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.
+- **She lives with you**: she walks around the home, eats when she's hungry, naps in a bed or on a sofa when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.
 - **She eats what you let her**: she only takes food from storage with the tags you pick, Ready-to-Eat and Snacks at first. She never eats a food you tell her not to, and she leaves as many dishes for you as you set. When there's nothing she may eat, she cooks for herself.
 - **Chores on her own**: five tabs of chores, each with its own on/off and priority. Every job on a tab has its own on/off and settings. Jobs that use things up or can't be undone start off.
 - **Click her for quick jobs**: Cook a Meal shows the best dish she can make right now for Satiety, Stamina, Morale and Life. Repair now, Harvest now, Craft what's low and Put the shopping bags away show up when there's something to do.
@@ -27,6 +27,6 @@ Anything she made stays in your storage.
 
 ## Requirements
 
-- Survival Log 1.2.24311.
+- Survival Log 1.2.24330.
 - BepInEx for Survival Log.
 - Exiled's Toolkit 0.31.0 or newer. Companionship does not load without it.

@@ -8,7 +8,7 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `When` | `AfterEnding` | When she moves in. `AfterEnding`: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. `FromStart`: she moves in on day 1 of every new run, as your character's neighbor. |
+| `When` | `AfterEnding` | When she moves in. `AfterEnding`: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. `FromStart`: she moves in on day 1 of every new run, as your character's neighbor. She never moves in when you play as the Kitten. |
 
 ## Model
 

@@ -26,7 +26,7 @@ internal static class GameCompanion
     private static PatchKit? _hooks;
     private static ModLog? _log;
     private static ISettings? _settings;
-    private static RunFacts _run = new(0, false, 0);
+    private static RunFacts _run = new(0, false, 0, false);
     private static HerModel? _model;
 
     /// <summary>A home map finished loading. She is in it by now if she lives here.</summary>
@@ -178,7 +178,7 @@ internal static class GameCompanion
 
             HerId = 0;
             IsHomeLoaded = false;
-            _run = new RunFacts(__0.PlayerSelectId, __0.IsCasualEndless, __0.EndlessOriginEnding);
+            _run = new RunFacts(__0.PlayerSelectId, __0.IsCasualEndless, __0.EndlessOriginEnding, GameKey.IsCatEpisodeSave(__0));
             WriteRow(config);
         }
         catch (Exception ex)
@@ -244,7 +244,7 @@ internal static class GameCompanion
     private static MoveInState? StateOf(BattleLogicWorld world, bool isAtHome) =>
         world._TagManager is { } tags
             ? new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0,
-                _settings?.IsOn(Core.Settings.UninstallPrep) == true)
+                _settings?.IsOn(Core.Settings.UninstallPrep) == true, _run.IsKittenRun)
             : null;
 
     private static DynamicNpc? Make(BattleLogicWorld world, AgentManager agents, Vector3 position, Quaternion rotation)
@@ -369,7 +369,7 @@ internal static class GameCompanion
     }
 
     /// <summary>What the run's save says about the run, read when its map loads.</summary>
-    private sealed record RunFacts(int PlayerSelectId, bool IsCasualEndless, int EndlessOriginEnding);
+    private sealed record RunFacts(int PlayerSelectId, bool IsCasualEndless, int EndlessOriginEnding, bool IsKittenRun);
 }
 
 /// <summary>Her needs and health as the game holds them (AttributeComponent base values), to read and to put back.</summary>

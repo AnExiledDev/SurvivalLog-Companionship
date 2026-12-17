@@ -13,7 +13,9 @@ namespace Companionship.Adapters.Jobs;
 /// Feed the Rat Cages (button 1790 on a rat cage, action 1990, which only opens the cage's panel). A cage with live
 /// rats whose food lasts fewer days than picked gets food from storage tagged for food, the way the panel's Add all
 /// picks it: anything with food value that isn't a rat. Dishes are left alone. With Add rats on, she first fills an
-/// empty slot with an intact live rat from home storage (Furniture.OnRatCageMouseAdd).
+/// empty slot with an intact live rat from home storage (Furniture.OnRatCageMouseAdd). Days are counted with the
+/// rate a rat eats now (RatCageComponent.GetEffectiveFoodRate), which the Large Feed Trough and Careful Feeding
+/// upgrades lower. The cage's panel counts days with the same rate.
 /// </summary>
 internal sealed class FeedRatCages : IChoreJob
 {
@@ -59,7 +61,7 @@ internal sealed class FeedRatCages : IChoreJob
 
         _went.Clear();
         _cageName = GameHouse.Name(scene, cage);
-        _daysBefore = HouseDue.CageDays(cage.GetRatCageFoodPool(), rats.AliveMouseCount(), rats.PerMouseFoodRate);
+        _daysBefore = HouseDue.CageDays(cage.GetRatCageFoodPool(), rats.AliveMouseCount(), rats.GetEffectiveFoodRate());
         _daysAfter = _daysBefore;
 
         return new JobPlan(cage.InstanceId, Job) { OnArrive = () => Feed(id, settings) };
@@ -89,8 +91,8 @@ internal sealed class FeedRatCages : IChoreJob
         var food = cage.GetRatCageFoodPool();
         var days = settings.Number(Settings.RatCagesDays);
         var canAddRats = hasRats && !rats.IsFull();
-        var isHungry = HouseDue.IsCageDue(food, live, rats.PerMouseFoodRate, days);
-        var daysLeft = Days(HouseDue.CageDays(food, live, rats.PerMouseFoodRate));
+        var isHungry = HouseDue.IsCageDue(food, live, rats.GetEffectiveFoodRate(), days);
+        var daysLeft = Days(HouseDue.CageDays(food, live, rats.GetEffectiveFoodRate()));
 
         if (!isHungry && !canAddRats)
         {
@@ -119,11 +121,11 @@ internal sealed class FeedRatCages : IChoreJob
         if (settings.IsOn(Settings.RatCagesAddRats)) AddRats(scene, cage, rats);
 
         var live = rats.AliveMouseCount();
-        var short_ = HouseDue.FoodShort(cage.GetRatCageFoodPool(), live, rats.PerMouseFoodRate, settings.Number(Settings.RatCagesDays));
+        var short_ = HouseDue.FoodShort(cage.GetRatCageFoodPool(), live, rats.GetEffectiveFoodRate(), settings.Number(Settings.RatCagesDays));
 
         if (live > 0 && short_ > 0) AddFood(scene, cage, short_, settings.Choice(Settings.RatCagesFood));
 
-        _daysAfter = HouseDue.CageDays(cage.GetRatCageFoodPool(), rats.AliveMouseCount(), rats.PerMouseFoodRate);
+        _daysAfter = HouseDue.CageDays(cage.GetRatCageFoodPool(), rats.AliveMouseCount(), rats.GetEffectiveFoodRate());
 
         return false;
     }

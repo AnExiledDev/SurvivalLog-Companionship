@@ -6,8 +6,8 @@ namespace Companionship.Tests;
 /// <summary>When she moves in: at home, once per run, and on the runs the MoveIn setting allows.</summary>
 public sealed class MoveInTests
 {
-    private static MoveInState Run(bool atHome = true, bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false, bool uninstalling = false) =>
-        new(atHome, endless, ending, movedIn, movedOut, here, uninstalling);
+    private static MoveInState Run(bool atHome = true, bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false, bool uninstalling = false, bool kitten = false) =>
+        new(atHome, endless, ending, movedIn, movedOut, here, uninstalling, kitten);
 
     [Theory]
     [InlineData(6)]
@@ -33,6 +33,21 @@ public sealed class MoveInTests
     public void FromStartMovesHerInOnAnyRun(bool endless, int ending)
     {
         Assert.Equal(MoveInAnswer.Now, MoveIn.Decide(MoveIn.FromStart, Run(endless: endless, ending: ending)));
+    }
+
+    [Fact]
+    public void ARunAsTheKittenNeverGetsHer()
+    {
+        // You play a cat there and the game hides most of the house's buttons. FromStart moves her in on every other run.
+        Assert.Equal(MoveInAnswer.NotThisRun, MoveIn.Decide(MoveIn.FromStart, Run(kitten: true)));
+        Assert.Equal(MoveInAnswer.NotThisRun, MoveIn.Decide(MoveIn.FromStart, Run(kitten: true, movedIn: true)));
+        Assert.Equal(MoveInAnswer.Now, MoveIn.Decide(MoveIn.FromStart, Run()));
+    }
+
+    [Fact]
+    public void AKittenSaveWithHerInItKeepsHer()
+    {
+        Assert.Equal(MoveInAnswer.AlreadyHere, MoveIn.Decide(MoveIn.FromStart, Run(kitten: true, movedIn: true, here: true)));
     }
 
     [Fact]

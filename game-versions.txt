@@ -2,3 +2,4 @@
 # mod version = game versions, separated by commas
 0.1.0 = 1.1.21671, 1.1.22055, 1.1.22650
 0.1.5 = 1.2.24311
+0.1.6 = 1.2.24330
