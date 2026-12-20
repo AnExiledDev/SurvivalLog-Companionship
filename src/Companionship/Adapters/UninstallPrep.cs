@@ -251,7 +251,7 @@ internal sealed class UninstallPrep
 
             var dropped = before - Left(stack);
 
-            if (dropped > 0) _prep.Went(new WentEntry(0, "", 0, itemId, dropped, look?.Name ?? "", look?.Icon ?? "", Uninstall.Floor.Pick(GameLanguage.IsChinese()), ""));
+            if (dropped > 0) _prep.Went(new WentEntry(0, "", 0, itemId, dropped, look?.Name ?? "", look?.Icon ?? "", PickerTexts.Floor.Pick(GameLanguage.IsChinese()), ""));
 
             return dropped;
         }, 0);

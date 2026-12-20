@@ -16,11 +16,11 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.1.6";
+    private const string Version = "0.1.7";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.31.0";
+    private const string ToolkitVersion = ">=0.34.0";
 
     private const string LogFileName = "companionship.log";
 

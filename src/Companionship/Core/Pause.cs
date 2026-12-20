@@ -1,5 +1,3 @@
-using ExiledToolkit.Kit;
-
 namespace Companionship.Core;
 
 /// <summary>
@@ -10,10 +8,6 @@ public sealed class Pause
 {
     private const long Morning = 6 * 3600;
     private const long TwoHours = 2 * 3600;
-
-    public static readonly Phrase Until = new("until {0}", "到 {0}");
-    public static readonly Phrase UntilTomorrow = new("until {0} tomorrow", "到明天 {0}");
-    public static readonly Phrase UntilYouSay = new("until you say", "直到你说继续");
 
     /// <summary>When it ends, or null while it lasts until you say. Only read while IsOn.</summary>
     private long? _until;
@@ -50,10 +44,10 @@ public sealed class Pause
     {
         if (!IsPausedAt(now)) return "";
 
-        if (_until is not { } until) return UntilYouSay.Pick(isChinese);
+        if (_until is not { } until) return HerTexts.UntilYouSay.Pick(isChinese);
 
         var clock = GameClock.Time(until);
 
-        return GameClock.DayOf(until) > GameClock.DayOf(now) ? UntilTomorrow.Say(isChinese, clock) : Until.Say(isChinese, clock);
+        return GameClock.DayOf(until) > GameClock.DayOf(now) ? HerTexts.UntilTomorrow.Say(isChinese, clock) : HerTexts.Until.Say(isChinese, clock);
     }
 }

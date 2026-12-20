@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.
+- Cleaned up how the mod keeps its text, so it can be translated.
+- Some English lines are clearer: "Only 5 hours of fuel left" when a generator runs low, "Food for only 2 days" for a hungry rat cage, and "starts cooking" or "starts brewing" where it said "starts it". The chore she's on is marked "Doing now", and the column for what's in storage reads "Have". The food order choices read "Cheapest food" and "Most filling food".
+- In Chinese, lists of what she did last are split with 、, and a few lines lost a stray space.
+
 ## 0.1.6
 
 - Fixed her putting too much food in a rat cage with the Large Feed Trough or Careful Feeding upgrade. The days of food she counts now match the cage's panel.

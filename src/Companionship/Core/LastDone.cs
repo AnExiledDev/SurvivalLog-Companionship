@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace Companionship.Core;
 
@@ -45,7 +46,7 @@ public sealed class LastDone
     {
         if (detail.Length > 0) return detail;
 
-        return string.Join(isChinese ? "，" : ", ", went.Select(entry =>
+        return JoinTexts.List(isChinese, went.Select(entry =>
             entry.ItemId == 0 ? entry.What : PickerTexts.ItemCount.Say(isChinese, entry.What, entry.Count)));
     }
 

@@ -68,7 +68,7 @@ public static class PanelTexts
         W("upNextNote", "What's due now, in the order she'll do it: what you asked for first, then tab priority, then the order of jobs on a tab.", "现在要做的事，按她做的顺序排列：先做你吩咐的，再看分页的优先级，最后按分页里的顺序。"),
         W("upNextPaused", "Paused {0}. Nothing here runs until then, except eating and sleep.", "已暂停（{0}）。在那之前，除了吃饭和睡觉，这里的事都不会做。"),
         W("upNextEmpty", "Nothing is due. She rests until something comes up.", "没有要做的事。她会休息，直到有事可做。"),
-        W("pill.now", "Now", "正在做"),
+        W("pill.now", "Doing now", "正在做"),
         W("pill.skip", "Skipped today", "今天跳过"),
         W("pill.wait", "Waiting", "等待中"),
         W("pill.asked", "You asked", "你吩咐的"),
@@ -121,7 +121,7 @@ public static class PanelTexts
         W("keepInStockNote", "She crafts more when you have fewer than this", "少于这个数时她会再做"),
         W("colItem", "Item", "物品"),
         W("colKeep", "Keep", "保持"),
-        W("colNow", "Now", "现有"),
+        W("colNow", "Have", "现有"),
         W("colGoes", "Goes to", "放到"),
         W("have", "Have {0}", "有 {0}"),
         W("makes", "Makes {0}", "做 {0}"),
@@ -311,9 +311,9 @@ public static class PanelTexts
         W("eating", "Eating", "吃饭"),
         W("row.Eating.Below", "Eat when her Satiety drops below", "饱腹低于这个值时吃东西"),
         W("row.Eating.Order", "Which food first", "先吃哪种"),
-        W("ch.Eating.Order.CheapestFirst", "Cheapest first", "最便宜的先吃"),
+        W("ch.Eating.Order.CheapestFirst", "Cheapest food", "最便宜的先吃"),
         W("ch.Eating.Order.SpoilsSoonestFirst", "Spoils soonest", "最快腐败的先吃"),
-        W("ch.Eating.Order.MostFillingFirst", "Most filling", "最顶饱的先吃"),
+        W("ch.Eating.Order.MostFillingFirst", "Most filling food", "最顶饱的先吃"),
         W("row.Eating.Tags", "Food she may eat", "她可以吃的食物"),
         W("row.Eating.Never", "Never eat", "不要吃"),
         W("row.Eating.LeaveDishes", "Leave at least", "至少留下"),
@@ -334,9 +334,9 @@ public static class PanelTexts
         W("moveIn", "When she moves in", "她什么时候搬进来"),
         W("ch.MoveIn.When.AfterEnding", "After an ending", "达成结局后"),
         W("ch.MoveIn.When.FromStart", "From the start of a run", "从开局起"),
-        W("moveInAfter", "She moves in when you pick casual play after the {0} or {1} ending. Later runs don't get her.", "达成{0}或{1}结局后，选择继续休闲游玩时她会搬进来。之后的新一轮不会有她。"),
-        W("endingGirl", "Girl Next Door", "「女孩」"),
-        W("endingCompanion", "Companionship", "「陪伴」"),
+        W("moveInAfter", "She moves in when you pick casual play after the {0} or {1} ending. Later runs don't get her.", "达成「{0}」或「{1}」结局后，选择继续休闲游玩时她会搬进来。之后的新一轮不会有她。"),
+        W("endingGirl", "Girl Next Door", "女孩"),
+        W("endingCompanion", "Companionship", "陪伴"),
         W("moveInStart", "She moves in on day 1 of every new run, as your character's neighbor.", "每一轮新游戏的第1天，她会以你邻居的身份搬进来。"),
         W("thisSave", "This save:", "这个存档："),
 
@@ -430,6 +430,9 @@ public static class PanelTexts
         W("pickNone", "Nothing matches.", "没有匹配的。"),
         W("pickHave", "In your list", "已在列表里"),
     };
+
+    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcompanionshipWords", Page);
 
     private static (string Key, Phrase Phrase) W(string key, string english, string chinese) => (key, new Phrase(english, chinese));
 }

@@ -42,13 +42,6 @@ public static class PickerTexts
         ["workshop"] = new("Workshop", "工坊"),
     };
 
-    /// <summary>"a, b and c" in English, and the same with Chinese marks in Chinese.</summary>
-    public static string JoinAnd(IReadOnlyList<string> names, bool isChinese)
-    {
-        if (names.Count < 2) return string.Concat(names);
-
-        var head = string.Join(isChinese ? "、" : ", ", names.Take(names.Count - 1));
-
-        return head + (isChinese ? "和" : " and ") + names[names.Count - 1];
-    }
+    /// <summary>The Where things went name for items left on the floor.</summary>
+    public static readonly Phrase Floor = new("the floor where she stood", "她站的地上");
 }

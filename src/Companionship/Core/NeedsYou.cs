@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace Companionship.Core;
 
@@ -49,8 +50,8 @@ public static class NeedsYou
         PickerTexts.SeeStorageTags.Pick(isChinese)));
 
     private static Need Full(FullTag tag, bool isChinese) => new("full:" + tag.TagId, new NeedItem(
-        PickerTexts.FullTitle.Say(isChinese, string.Join(isChinese ? "、" : ", ", tag.Storages), tag.Used, tag.Cap),
-        PickerTexts.FullText.Say(isChinese, PickerTexts.JoinAnd(tag.Who, isChinese), tag.TagName),
+        PickerTexts.FullTitle.Say(isChinese, JoinTexts.List(isChinese, tag.Storages), tag.Used, tag.Cap),
+        PickerTexts.FullText.Say(isChinese, JoinTexts.ListWithAnd(isChinese, tag.Who), tag.TagName),
         tag.Icon,
         "settings",
         PickerTexts.SeeStorageTags.Pick(isChinese)));

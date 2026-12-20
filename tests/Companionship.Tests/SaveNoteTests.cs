@@ -16,7 +16,7 @@ public sealed class SaveNoteTests
     public void WithUninstallPrepOnTheLineSaysSheHasLeft()
     {
         Assert.Equal("a normal run. She has left the house.", SaveNote.For(MoveIn.FromStart, Run(movedIn: true, here: true, uninstalling: true), false));
-        Assert.Equal("普通的一局。 她已经离开家了。", SaveNote.For(MoveIn.FromStart, Run(uninstalling: true), true));
+        Assert.Equal("普通的一局。她已经离开家了。", SaveNote.For(MoveIn.FromStart, Run(uninstalling: true), true));
     }
 
     [Fact]
@@ -59,6 +59,6 @@ public sealed class SaveNoteTests
     [Fact]
     public void TheLineIsInChineseWhenTheGameIs()
     {
-        Assert.Equal("「女孩」结局后的休闲模式。 她住在这里。", SaveNote.For(MoveIn.AfterEnding, Run(endless: true, ending: 6, here: true), true));
+        Assert.Equal("「女孩」结局后的休闲模式。她住在这里。", SaveNote.For(MoveIn.AfterEnding, Run(endless: true, ending: 6, here: true), true));
     }
 }

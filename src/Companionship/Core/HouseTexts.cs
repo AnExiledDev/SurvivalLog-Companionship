@@ -25,7 +25,7 @@ public static class HouseTexts
     public static readonly Phrase NoFuel = new("No fuel in storage tagged {0}.", "贴了「{0}」标签的储物柜里没有燃料。");
 
     /// <summary>Fuel the Generators when one runs out soon. {0} is the hours it has left.</summary>
-    public static readonly Phrase FuelLow = new("{0} hours of fuel left.", "燃料只够 {0} 小时。");
+    public static readonly Phrase FuelLow = new("Only {0} hours of fuel left.", "燃料只够 {0} 小时。");
 
     /// <summary>Fuel the Generators with a full tray or plenty left. {0} is the hours it has left.</summary>
     public static readonly Phrase FuelFine = new("{0} hours of fuel left.", "燃料还够 {0} 小时。");
@@ -41,7 +41,7 @@ public static class HouseTexts
     public static readonly Phrase NoBattery = new("There's no battery to charge.", "没有可以充电的电池。");
 
     /// <summary>Feed the Rat Cages when a cage runs low. {0} is the days its food lasts.</summary>
-    public static readonly Phrase CageLow = new("Food for {0} days.", "食物只够 {0} 天。");
+    public static readonly Phrase CageLow = new("Food for only {0} days.", "食物只够 {0} 天。");
 
     /// <summary>Feed the Rat Cages when a cage has enough. {0} is the days its food lasts.</summary>
     public static readonly Phrase CageFine = new("Food for {0} days.", "食物还够 {0} 天。");

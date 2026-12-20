@@ -23,7 +23,7 @@ public static class KitchenTexts
     public static readonly Phrase PotNoFood = new("Tagged food storage has no food for a hot pot.", "有标签的食物储物家具里没有能煮火锅的食材。");
     public static readonly Phrase PotNoPower = new("The hot pot has no power.", "火锅没有电。");
     public static readonly Phrase PotInUse = new("The hot pot has food in it.", "火锅里有食材。");
-    public static readonly Phrase PotCooks = new("She fills {0} and starts it.", "她往{0}里放好食材，开始煮。");
+    public static readonly Phrase PotCooks = new("She fills {0} and starts cooking.", "她往{0}里放好食材，开始煮。");
     public static readonly Phrase PotNotStarted = new("The hot pot didn't start.", "火锅没有开始煮。");
 
     // Brewing. {0} in BarrelEmpty is the barrel's name.
@@ -32,7 +32,7 @@ public static class KitchenTexts
     public static readonly Phrase BarrelBrewing = new("{0} hours left.", "还剩 {0} 小时。");
     public static readonly Phrase BarrelDone = new("The brew is done.", "酿好了。");
     public static readonly Phrase NoBottleStorage = new("No storage is tagged for {0}.", "没有标签对应{0}的储物家具。");
-    public static readonly Phrase BarrelStarts = new("She fills {0} and starts it.", "她往{0}里放好食材，开始酿造。");
+    public static readonly Phrase BarrelStarts = new("She fills {0} and starts brewing.", "她往{0}里放好食材，开始酿造。");
     public static readonly Phrase BarrelBottles = new("She bottles what's in {0}.", "她把{0}里酿好的装瓶。");
     public static readonly Phrase BarrelNotStarted = new("The barrel didn't start.", "酿酒桶没有开始酿造。");
     public static readonly Phrase BarrelNotDone = new("The brew isn't done.", "还没酿好。");

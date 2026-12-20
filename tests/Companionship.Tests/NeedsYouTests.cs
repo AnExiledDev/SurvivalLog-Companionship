@@ -1,5 +1,6 @@
 using Companionship.Core;
 using Xunit;
+using ExiledToolkit.Kit;
 
 namespace Companionship.Tests;
 
@@ -97,13 +98,13 @@ public sealed class NeedsYouTests
     }
 
     [Fact]
-    public void JoinAndReadsLikeAList()
+    public void WhoReadsLikeAList()
     {
-        Assert.Equal("", PickerTexts.JoinAnd(Array.Empty<string>(), false));
-        Assert.Equal("a", PickerTexts.JoinAnd(new[] { "a" }, false));
-        Assert.Equal("a and b", PickerTexts.JoinAnd(new[] { "a", "b" }, false));
-        Assert.Equal("a, b and c", PickerTexts.JoinAnd(new[] { "a", "b", "c" }, false));
-        Assert.Equal("a、b和c", PickerTexts.JoinAnd(new[] { "a", "b", "c" }, true));
+        Assert.Equal("", JoinTexts.ListWithAnd(false, Array.Empty<string>()));
+        Assert.Equal("a", JoinTexts.ListWithAnd(false, new[] { "a" }));
+        Assert.Equal("a and b", JoinTexts.ListWithAnd(false, new[] { "a", "b" }));
+        Assert.Equal("a, b and c", JoinTexts.ListWithAnd(false, new[] { "a", "b", "c" }));
+        Assert.Equal("a、b和c", JoinTexts.ListWithAnd(true, new[] { "a", "b", "c" }));
     }
 
     private static Need Card(string key) => new(key, new NeedItem(key, "", "", "today", ""));

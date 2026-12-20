@@ -24,7 +24,7 @@ internal sealed class PageScript
 
         if (isToolkitFirst) _engine.Execute(Resource("ExiledToolkit.api.js"));
 
-        _engine.Execute(PageWords.Script(isChinese));
+        _engine.Execute(PanelTexts.Words.Script(isChinese));
         _engine.Execute(Resource("Companionship.page.js"));
         Hear();
     }

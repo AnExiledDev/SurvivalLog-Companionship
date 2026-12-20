@@ -44,7 +44,7 @@ internal sealed class CompanionPage
         _log = log;
         _page = new WebPage(typeof(CompanionPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
-            Words = PageWords.Script,
+            Words = PanelTexts.Words.Script,
         };
     }
 

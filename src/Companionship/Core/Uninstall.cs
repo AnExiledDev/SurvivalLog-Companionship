@@ -46,9 +46,6 @@ public static class Uninstall
     /// <summary>The game's InstanceIdType for an NPC made with CreateDynamicNpc.</summary>
     public const int DynamicNpc = 5;
 
-    /// <summary>The Where things went name for items left on the floor.</summary>
-    public static readonly Phrase Floor = new("the floor where she stood", "她站的地上");
-
     public static UninstallStep OnSettingChanged(bool isOn, bool isHomeLoaded) => (isOn, isHomeLoaded) switch
     {
         (true, true) => UninstallStep.Sweep,
