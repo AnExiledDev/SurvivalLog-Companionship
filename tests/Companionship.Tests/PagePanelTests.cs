@@ -7,9 +7,9 @@ namespace Companionship.Tests;
 /// <summary>Her panel: each tab draws, and each press sends the plugin the exact command it acts on.</summary>
 public class PagePanelTests
 {
-    private static PageScript PanelOn(string tab, PanelView? view = null)
+    private static PageScript PanelOn(string tab, PanelView? view = null, bool isChinese = false)
     {
-        var page = new PageScript();
+        var page = new PageScript(isChinese: isChinese);
 
         page.OpenHud();
         page.Poll();
@@ -45,6 +45,20 @@ public class PagePanelTests
         Assert.Equal(tab, page.Text("panel().querySelector('.tab.on').getAttribute('data-args')"));
         Assert.True(page.Is($"panel().querySelector({JsText.Literal(MarkOf[tab])})"), $"{tab} drew no {MarkOf[tab]}");
         Assert.Empty(page.Sent);
+    }
+
+    /// <summary>Two sentences in a row get a space between them in English and none in Chinese.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Two_sentences_in_a_row_join_the_way_the_game_language_does(bool isChinese)
+    {
+        var words = PanelTexts.Page.ToDictionary(word => word.Key, word => word.Phrase.Pick(isChinese));
+        var gap = isChinese ? "" : " ";
+        var view = SampleView.Home(SampleView.With(Settings.UninstallPrep, "true"));
+
+        Assert.Contains(words["mealNone"] + gap + words["mealCookOwn"], PanelOn("her", view, isChinese).Text("panel().textContent"));
+        Assert.Contains(words["uninstallOn"] + gap + words["uninstallLeft"] + gap + words["uninstallHow"], PanelOn("settings", view, isChinese).Text("panel().textContent"));
     }
 
     [Fact]

@@ -1427,7 +1427,7 @@
     var meal = view().meal;
     var preview = el('div', 'preview');
 
-    if (!meal) return put(preview, el('div', '', say('mealNone') + ' ' + (isOn('Eating.CookForHerself') ? say('mealCookOwn') : say('mealWait'))));
+    if (!meal) return put(preview, el('div', '', say('twoSentences', say('mealNone'), isOn('Eating.CookForHerself') ? say('mealCookOwn') : say('mealWait'))));
 
     return put(preview, picture(meal.icon),
       put(el('div'), sayWith('mealNext', el('b', '', meal.name), text(meal.from)), el('br'), el('span', 'muted', say('mealGain', meal.sat, meal.worth))));
@@ -1581,8 +1581,9 @@
 
   function uninstallBox() {
     var isPrepped = isOn('Uninstall.UninstallPrep');
+    var gap = say('twoSentences', '', '');
     var steps = put(el('ol'), el('li', '', say('uninstall1')), el('li', '', say('uninstall2')), el('li', '', say('uninstall3')));
-    var rule = put(el('div', 'rule'), isPrepped ? el('b', '', say('uninstallOn')) : null, isPrepped ? text(' ' + say('uninstallLeft') + ' ') : null,
+    var rule = put(el('div', 'rule'), isPrepped ? el('b', '', say('uninstallOn')) : null, isPrepped ? text(gap + say('uninstallLeft') + gap) : null,
       text(say('uninstallHow')), steps, text(say('uninstallKeep')));
 
     return put(box(say('uninstallTitle'), null, { marginTop: '10px' }), settingRow('Uninstall.UninstallPrep'), rule);

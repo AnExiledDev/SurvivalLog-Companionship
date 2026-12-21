@@ -379,6 +379,7 @@ public static class PanelTexts
         W("uninstallOn", "On.", "已开启。"),
         W("uninstallLeft", "She has left the house.", "她已经离开家了。"),
         W("uninstallHow", "To remove the mod:", "移除模组的步骤："),
+        ("twoSentences", JoinTexts.TwoSentences),
         W("uninstall1", "Turn this on while you're at home.", "在家时打开这一项。"),
         W("uninstall2", "Save, then quit to the menu.", "存档，然后退回主菜单。"),
         W("uninstall3", "Delete Companionship.dll from BepInEx/plugins.", "从 BepInEx/plugins 删除 Companionship.dll。"),
@@ -424,7 +425,6 @@ public static class PanelTexts
         W("pickHave", "In your list", "已在列表里"),
     };
 
-    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
     /// <summary>The page's counts, sent as "name.one" and "name". {0} is the count.</summary>
     public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new[]
     {
@@ -434,6 +434,7 @@ public static class PanelTexts
         C("bagsCount", "{0} thing in the bags", "{0} things in the bags", "购物袋里有{0}样东西"),
     };
 
+    /// <summary>The words page.js reads by name, in the game language. Sent again when the language changes.</summary>
     public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcompanionshipWords", Page, PageCounts);
 
     private static (string Key, Phrase Phrase) W(string key, string english, string chinese) => (key, new Phrase(english, chinese));

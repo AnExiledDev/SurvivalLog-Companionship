@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.39.0 or newer.
+- In Chinese, the note under Right now when she has nothing to eat, and the uninstall note after "On.", no longer put a space between their sentences.
+
 ## 0.1.8
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.39.0 or newer.
