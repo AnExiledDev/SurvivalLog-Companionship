@@ -29,4 +29,4 @@ Anything she made stays in your storage.
 
 - Survival Log 1.2.24510.
 - BepInEx for Survival Log.
-- Exiled's Toolkit 0.34.0 or newer. Companionship does not load without it.
+- Exiled's Toolkit 0.39.0 or newer. Companionship does not load without it.

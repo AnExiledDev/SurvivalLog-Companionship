@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using Companionship.Core;
 using ExiledToolkit.Game;
@@ -83,7 +82,7 @@ internal sealed class FuelGenerators : IChoreJob
 
         if (generator.Fuel.IsFull) return new JobCheck(Job, key, JobState.NotDue, what, where, HouseTexts.TrayFull.Pick(isChinese));
 
-        if (!isDue) return new JobCheck(Job, key, JobState.NotDue, what, where, HouseTexts.FuelFine.Say(isChinese, hours));
+        if (!isDue) return new JobCheck(Job, key, JobState.NotDue, what, where, HouseTexts.FuelFine.SayAmount(isChinese, hours, 1));
 
         if (!hasFuel) return new JobCheck(Job, key, JobState.Waiting, what, where, HouseTexts.NoFuel.Say(isChinese, _storage.TagName(GameHouse.FuelTag))) { NeedsYou = true };
 
@@ -94,7 +93,7 @@ internal sealed class FuelGenerators : IChoreJob
             return new JobCheck(Job, key, JobState.Waiting, what, where, why);
         }
 
-        return new JobCheck(Job, key, JobState.Due, what, where, HouseTexts.FuelLow.Say(isChinese, hours));
+        return new JobCheck(Job, key, JobState.Due, what, where, HouseTexts.FuelLow.SayAmount(isChinese, hours, 1));
     }
 
     /// <summary>Puts fuel in until the tray is full or the fuel runs out. Returns false so the panel action never runs.</summary>
@@ -146,7 +145,7 @@ internal sealed class FuelGenerators : IChoreJob
 
     private static GeneratorFuelComponent? Tray(Furniture furniture) => AgentTools.GetAgentComponent<GeneratorFuelComponent>(furniture);
 
-    private static string Hours(float seconds) => (Math.Max(0, seconds) / FuelOrder.SecondsPerHour).ToString("0.#", CultureInfo.InvariantCulture);
+    private static double Hours(float seconds) => Math.Max(0, seconds) / FuelOrder.SecondsPerHour;
 
     private WentEntry Went(int itemConfigId, int count)
     {

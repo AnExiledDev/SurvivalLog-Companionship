@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Companionship.Core;
+using ExiledToolkit.Kit;
 using ExiledToolkit.Game;
 using GameCore.HotUpdate.Battle.Logic;
 using GameCore.HotUpdate.ReduxUI;
@@ -92,11 +93,11 @@ internal sealed class FeedRatCages : IChoreJob
         var days = settings.Number(Settings.RatCagesDays);
         var canAddRats = hasRats && !rats.IsFull();
         var isHungry = HouseDue.IsCageDue(food, live, rats.GetEffectiveFoodRate(), days);
-        var daysLeft = Days(HouseDue.CageDays(food, live, rats.GetEffectiveFoodRate()));
+        var daysLeft = HouseDue.CageDays(food, live, rats.GetEffectiveFoodRate());
 
         if (!isHungry && !canAddRats)
         {
-            var why = live == 0 ? HouseTexts.CageEmpty.Pick(isChinese) : HouseTexts.CageFine.Say(isChinese, daysLeft);
+            var why = live == 0 ? HouseTexts.CageEmpty.Pick(isChinese) : FoodLasts(HouseTexts.CageFine, daysLeft, isChinese);
 
             return new JobCheck(Job, key, JobState.NotDue, what, where, why);
         }
@@ -108,7 +109,7 @@ internal sealed class FeedRatCages : IChoreJob
 
         if (button.IsLocked) return new JobCheck(Job, key, JobState.Waiting, what, where, button.LockText.Length > 0 ? button.LockText : RepairTexts.NotNow.Pick(isChinese));
 
-        var dueWhy = isHungry ? HouseTexts.CageLow.Say(isChinese, daysLeft) : HouseTexts.CageHasRoom.Say(isChinese, live, rats.MaxMouseSlots);
+        var dueWhy = isHungry ? FoodLasts(HouseTexts.CageLow, daysLeft, isChinese) : HouseTexts.CageHasRoom.Say(isChinese, rats.MaxMouseSlots, live);
 
         return new JobCheck(Job, key, JobState.Due, what, where, dueWhy);
     }
@@ -241,6 +242,10 @@ internal sealed class FeedRatCages : IChoreJob
         scene.Items.GetItemData(itemId) is { } item && item.OwnerId == ownerId ? item.ItemCount : 0;
 
     private static RatCageComponent? CageOf(Furniture cage) => AgentTools.GetAgentComponent<RatCageComponent>(cage);
+
+    // A cage whose rats eat nothing never runs out of food, so it shows "-".
+    private static string FoodLasts(Counted line, float days, bool isChinese) =>
+        days >= float.MaxValue ? line.Many.Say(isChinese, Days(days)) : line.SayAmount(isChinese, Math.Max(0, days), 1);
 
     private static string Days(float days) => days >= float.MaxValue ? "-" : Math.Max(0, days).ToString("0.#", CultureInfo.InvariantCulture);
 

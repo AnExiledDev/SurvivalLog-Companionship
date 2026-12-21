@@ -10,7 +10,7 @@ namespace Companionship.Tests;
 /// </summary>
 public class PageWordsTests
 {
-    private static readonly HashSet<string> Keys = PanelTexts.Page.Select(word => word.Key).ToHashSet(StringComparer.Ordinal);
+    private static readonly HashSet<string> Keys = PanelTexts.Page.Select(word => word.Key).Concat(PanelTexts.PageCounts.Select(count => count.Name)).ToHashSet(StringComparer.Ordinal);
 
     private static readonly string Script = ReadScript();
 
@@ -77,10 +77,12 @@ public class PageWordsTests
     [Fact]
     public void Each_key_is_used_once_and_every_word_has_both_languages()
     {
-        var keys = PanelTexts.Page.Select(word => word.Key).ToList();
+        var keys = PanelTexts.Page.Select(word => word.Key).Concat(PanelTexts.PageCounts.SelectMany(count => new[] { count.Name, count.Name + ".one" })).ToList();
+        var phrases = PanelTexts.Page.Select(word => (word.Key, word.Phrase))
+            .Concat(PanelTexts.PageCounts.SelectMany(count => new[] { (count.Name + ".one", count.Counted.One), (count.Name, count.Counted.Many) }));
 
         Assert.Equal(keys.Count, keys.Distinct(StringComparer.Ordinal).Count());
-        Assert.Empty(PanelTexts.Page.Where(word => word.Phrase.En.Length == 0 || word.Phrase.Zh.Length == 0).Select(word => word.Key));
+        Assert.Empty(phrases.Where(word => word.Item2.En.Length == 0 || word.Item2.Zh.Length == 0).Select(word => word.Item1));
     }
 
     [Fact]

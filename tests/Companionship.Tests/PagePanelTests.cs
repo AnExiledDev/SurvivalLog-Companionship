@@ -122,6 +122,21 @@ public class PagePanelTests
         Assert.Empty(atTop.Sent);
     }
 
+    /// <summary>A job whose first setting is a number reads as one thing when it is 1.</summary>
+    [Theory]
+    [InlineData("house", "1", "keeps 1 day of food in the rat cages")]
+    [InlineData("house", "3", "keeps 3 days of food in the rat cages")]
+    [InlineData("kitchen", "1", "keeps 1 dish best for Satiety ready")]
+    [InlineData("kitchen", "4", "keeps 4 dishes best for Satiety ready")]
+    public void A_tab_summary_count_reads_as_one_or_many(string tab, string number, string says)
+    {
+        var changed = tab == "house"
+            ? new Dictionary<Setting, string> { [Settings.RatCagesEnabled] = "true", [Settings.RatCagesDays] = number }
+            : new Dictionary<Setting, string> { [Settings.CookingEnabled] = "true", [Settings.CookingKeepReady] = number };
+
+        Assert.Contains(says, PanelOn(tab, SampleView.Home(changed)).Text("textOf(panel(), '.say')"));
+    }
+
     [Fact]
     public void The_tab_summary_says_what_she_does_with_the_settings_filled_in()
     {

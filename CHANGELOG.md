@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.39.0 or newer.
+- Lines about one thing now read right, such as "1 thing in the bags" and "Food for 1 day".
+
 ## 0.1.7
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.

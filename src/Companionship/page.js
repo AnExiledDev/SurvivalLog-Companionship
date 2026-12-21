@@ -115,8 +115,15 @@
     return Object.prototype.hasOwnProperty.call(words(), key);
   }
 
-  // The word for a key in the game's language, with {0}, {1} filled in; the key itself when it has no word.
+  // The word for a key in the game's language, with {0}, {1} filled in; the key itself when it has no word. A count
+  // (PageCounts) takes the line for its number, which goes first.
   function say(key) {
+    if (has(key + '.one') && window.ExiledText) {
+      var args = Array.prototype.slice.call(arguments, 1);
+
+      return window.ExiledText.countNamed.apply(null, [words(), key, Number(args[0])].concat(args.slice(1)));
+    }
+
     var text = has(key) ? words()[key] : key;
 
     for (var i = 1; i < arguments.length; i++) text = text.split('{' + (i - 1) + '}').join(String(arguments[i]));
@@ -1106,8 +1113,8 @@
     return parts.length ? sayWith('tabSum', el('b', '', joinAnd(parts))) : text(say('tabSumNone'));
   }
 
-  // sum.<id>.<first choice>, sum.<id>.one when the first number or list is 1, else sum.<id>. The words get each row's
-  // value in order.
+  // sum.<id>.<first choice>, else sum.<id>, which is a count when the first setting is a number or a list. The words
+  // get each row's value in order.
   function jobSummary(job) {
     var first = job.rows[0];
     var args = job.rows.map(rowWord);
@@ -1117,7 +1124,6 @@
       var kind = rowOf(first).kind;
 
       if (kind === 'Choice') keys.push('sum.' + job.id + '.' + value(first));
-      if ((kind === 'Number' || kind === 'Ids' || kind === 'Counts') && rowNumber(first) === 1) keys.push('sum.' + job.id + '.one');
     }
 
     keys.push('sum.' + job.id);
@@ -1728,7 +1734,7 @@
       rows.repair ? menuRow('ask', 'repair', picture(jobIcon(REPAIR_JOB)), say('repairNow'), rows.repair) : null,
       rows.harvest ? menuRow('ask', 'harvest', picture(jobIcon(HARVEST_JOB)), say('harvestNow'), rows.harvest) : null,
       low.length ? menuRow('ask', 'craft', picture(jobIcon(CRAFT_JOB)), say('craftLow'), say('craftLowSub', joinAnd(low))) : null,
-      bags > 0 ? menuRow('ask', 'bags', picture(jobIcon(BAGS_JOB)), say('bagsAway'), bags === 1 ? say('bagsCount.one') : say('bagsCount', bags)) : null,
+      bags > 0 ? menuRow('ask', 'bags', picture(jobIcon(BAGS_JOB)), say('bagsAway'), say('bagsCount', bags)) : null,
       el('div', 'cm-sep'),
       isPaused() ? menuRow('resume', null, icon('heart'), say('backToWork'), say('backSub'))
         : menuRow('pause', 'UntilISay', icon('heart'), say('takeBreak'), say('breakSub')),

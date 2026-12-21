@@ -205,8 +205,9 @@ public static class PanelTexts
         W("desc.37", "Crafts at the workbench to keep things in stock. Each thing goes to storage tagged for it.", "在工作台制作东西，保持库存。做好的东西放进对应标签的储物柜。"),
         W("uses.37", "Materials from tagged storage", "有标签的储物柜里的材料"),
 
-        // What each tab's top line says a job does. A key ending in a choice is used while that choice is picked; one
-        // ending in ".one" when the first number is 1. {0}, {1} are the job's settings in order.
+        // What each tab's top line says a job does. A key ending in a choice is used while that choice is picked. A job
+        // whose first setting is a number or a list has its line in PageCounts. {0}, {1} are the job's settings in
+        // order.
         W("sum.1615", "waters dry planters", "给缺水的种植盆浇水"),
         W("sum.1614", "pulls weeds", "除草"),
         W("sum.1613", "gets rid of pests", "除虫"),
@@ -229,16 +230,10 @@ public static class PanelTexts
         W("sum.1776", "lights the stove when the room is colder than {0}", "房间比「{0}」冷时点燃暖炉"),
         W("sum.1755", "keeps the generators fueled", "给发电机加燃料"),
         W("sum.1703", "makes power by hand when it runs low", "电量不足时手动发电"),
-        W("sum.1790", "keeps {0} days of food in the rat cages", "让老鼠笼里的食物够{0}天"),
-        W("sum.1790.one", "keeps 1 day of food in the rat cages", "让老鼠笼里的食物够1天"),
         W("sum.1753", "empties the drone bay when a drone is back", "无人机回来时清空货舱"),
-        W("sum.1700", "keeps {0} dishes best for {1} ready", "准备好{0}份最补{1}的料理"),
-        W("sum.1700.one", "keeps 1 dish best for {1} ready", "准备好1份最补{1}的料理"),
         W("sum.2123", "keeps food in the hot pot", "让火锅里一直有吃的"),
         W("sum.1706", "keeps the brewing barrel going", "让酿酒桶一直在酿"),
         W("sum.2006", "cleans up mold during the mold crisis", "在霉菌危机期间清理霉菌"),
-        W("sum.37", "crafts to keep {0} things in stock", "制作东西，保持{0}样的库存"),
-        W("sum.37.one", "crafts to keep 1 thing in stock", "制作东西，保持1样的库存"),
 
         // The settings rows on the chore tabs
         W("row.Farm.Plant.What", "What to plant", "种什么"),
@@ -398,8 +393,6 @@ public static class PanelTexts
         W("craftLow", "Craft what's low", "补做缺的东西"),
         W("craftLowSub", "Short on {0}", "缺{0}"),
         W("bagsAway", "Put the shopping bags away", "把购物袋收好"),
-        W("bagsCount", "{0} things in the bags", "购物袋里有{0}样东西"),
-        W("bagsCount.one", "1 thing in the bags", "购物袋里有1样东西"),
         W("backToWork", "Back to work", "回去干活"),
         W("backSub", "Chores are paused", "家务已暂停"),
         W("takeBreak", "Take a break", "休息一下"),
@@ -432,7 +425,19 @@ public static class PanelTexts
     };
 
     /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
-    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcompanionshipWords", Page);
+    /// <summary>The page's counts, sent as "name.one" and "name". {0} is the count.</summary>
+    public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new[]
+    {
+        C("sum.1790", "keeps {0} day of food in the rat cages", "keeps {0} days of food in the rat cages", "让老鼠笼里的食物够{0}天"),
+        C("sum.1700", "keeps {0} dish best for {1} ready", "keeps {0} dishes best for {1} ready", "准备好{0}份最补{1}的料理"),
+        C("sum.37", "crafts to keep {0} thing in stock", "crafts to keep {0} things in stock", "制作东西，保持{0}样的库存"),
+        C("bagsCount", "{0} thing in the bags", "{0} things in the bags", "购物袋里有{0}样东西"),
+    };
+
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slcompanionshipWords", Page, PageCounts);
 
     private static (string Key, Phrase Phrase) W(string key, string english, string chinese) => (key, new Phrase(english, chinese));
+
+    private static (string Name, Counted Counted) C(string name, string one, string many, string chinese) =>
+        (name, new Counted(new Phrase(one, chinese), new Phrase(many, chinese)));
 }

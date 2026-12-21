@@ -98,7 +98,7 @@ internal sealed class Cooking : IChoreJob
 
         var count = _kitchen.DishCount();
         var keep = settings.Number(Settings.CookingKeepReady);
-        var low = KitchenTexts.DishesLow.Say(isChinese, count, keep, tag);
+        var low = KitchenTexts.DishesLow.Say(isChinese, keep, count, tag);
 
         if (count >= keep) return new JobCheck(Button, KeepKey, JobState.NotDue, what, "", low);
 

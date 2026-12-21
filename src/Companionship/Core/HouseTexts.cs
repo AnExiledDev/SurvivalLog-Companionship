@@ -6,7 +6,9 @@ namespace Companionship.Core;
 public static class HouseTexts
 {
     /// <summary>Organize Plastic Bags when something in the bags has a storage tagged for it. {0} is how many stacks.</summary>
-    public static readonly Phrase BagsToPutAway = new("{0} things in the bags have a storage.", "袋子里有 {0} 样东西有地方放。");
+    public static readonly Counted BagsToPutAway = new(
+        new("{0} thing in the bags has a storage.", "袋子里有 {0} 样东西有地方放。"),
+        new("{0} things in the bags have a storage.", "袋子里有 {0} 样东西有地方放。"));
 
     /// <summary>Organize Plastic Bags set to Every evening, before the evening.</summary>
 
@@ -24,11 +26,11 @@ public static class HouseTexts
     /// <summary>Light the Stove or Fuel the Generators with nothing to burn. {0} is the tag's name.</summary>
     public static readonly Phrase NoFuel = new("No fuel in storage tagged {0}.", "贴了「{0}」标签的储物柜里没有燃料。");
 
-    /// <summary>Fuel the Generators when one runs out soon. {0} is the hours it has left.</summary>
-    public static readonly Phrase FuelLow = new("Only {0} hours of fuel left.", "燃料只够 {0} 小时。");
+    /// <summary>Fuel the Generators when one runs out soon. {0} is the hours it has left, such as 1.5.</summary>
+    public static readonly Counted FuelLow = new(new("Only {0} hour of fuel left.", "燃料只够 {0} 小时。"), new("Only {0} hours of fuel left.", "燃料只够 {0} 小时。"));
 
-    /// <summary>Fuel the Generators with a full tray or plenty left. {0} is the hours it has left.</summary>
-    public static readonly Phrase FuelFine = new("{0} hours of fuel left.", "燃料还够 {0} 小时。");
+    /// <summary>Fuel the Generators with a full tray or plenty left. {0} is the hours it has left, such as 1.5.</summary>
+    public static readonly Counted FuelFine = new(new("{0} hour of fuel left.", "燃料还够 {0} 小时。"), new("{0} hours of fuel left.", "燃料还够 {0} 小时。"));
 
     public static readonly Phrase TrayFull = new("The fuel tray is full.", "燃料槽满了。");
 
@@ -40,19 +42,21 @@ public static class HouseTexts
 
     public static readonly Phrase NoBattery = new("There's no battery to charge.", "没有可以充电的电池。");
 
-    /// <summary>Feed the Rat Cages when a cage runs low. {0} is the days its food lasts.</summary>
-    public static readonly Phrase CageLow = new("Food for only {0} days.", "食物只够 {0} 天。");
+    /// <summary>Feed the Rat Cages when a cage runs low. {0} is the days its food lasts, such as 1.5.</summary>
+    public static readonly Counted CageLow = new(new("Food for only {0} day.", "食物只够 {0} 天。"), new("Food for only {0} days.", "食物只够 {0} 天。"));
 
-    /// <summary>Feed the Rat Cages when a cage has enough. {0} is the days its food lasts.</summary>
-    public static readonly Phrase CageFine = new("Food for {0} days.", "食物还够 {0} 天。");
+    /// <summary>Feed the Rat Cages when a cage has enough. {0} is the days its food lasts, such as 1.5.</summary>
+    public static readonly Counted CageFine = new(new("Food for {0} day.", "食物还够 {0} 天。"), new("Food for {0} days.", "食物还够 {0} 天。"));
 
     public static readonly Phrase CageEmpty = new("There are no live rats in it.", "笼子里没有活老鼠。");
 
     /// <summary>Feed the Rat Cages with a cage to fill and no rat food tagged for it.</summary>
     public static readonly Phrase NoRatFood = new("No rat food in storage tagged for food.", "贴了食物标签的储物柜里没有老鼠能吃的。");
 
-    /// <summary>Feed the Rat Cages when it can add rats to a cage. {0} is how many it has, {1} how many it holds.</summary>
-    public static readonly Phrase CageHasRoom = new("{0} of {1} rats. She adds more from storage.", "老鼠 {0}/{1} 只，她会从储物柜里补。");
+    /// <summary>Feed the Rat Cages when it can add rats to a cage. {0} is how many it holds, {1} how many it has.</summary>
+    public static readonly Counted CageHasRoom = new(
+        new("{1} of {0} rat. She adds more from storage.", "老鼠 {1}/{0} 只，她会从储物柜里补。"),
+        new("{1} of {0} rats. She adds more from storage.", "老鼠 {1}/{0} 只，她会从储物柜里补。"));
 
     /// <summary>Unload the Drones when a drone is back with cargo.</summary>
     public static readonly Phrase DroneBack = new("A drone is back.", "无人机回来了。");

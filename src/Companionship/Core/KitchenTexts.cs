@@ -8,8 +8,11 @@ namespace Companionship.Core;
 /// </summary>
 public static class KitchenTexts
 {
-    // Cooking. {2} and {0} in the first two are the Dishes tag's name.
-    public static readonly Phrase DishesLow = new("Storage tagged {2} has {0} of {1} dishes.", "贴着「{2}」标签的储物家具里有 {0}/{1} 份菜。");
+    // Cooking. In DishesLow {0} is how many dishes she keeps ready, {1} how many there are and {2} the Dishes tag's
+    // name. {0} in NoDishStorage is the tag's name too.
+    public static readonly Counted DishesLow = new(
+        new("Storage tagged {2} has {1} of {0} dish.", "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。"),
+        new("Storage tagged {2} has {1} of {0} dishes.", "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。"));
     public static readonly Phrase NoDishStorage = new("No storage is tagged {0}.", "没有贴着「{0}」标签的储物家具。");
     public static readonly Phrase NothingToCook = new("She can't make any dish she knows from the food in tagged storage.", "用有标签的储物家具里的食物，她会做的菜一道也做不了。");
     public static readonly Phrase NoStove = new("Every stove is busy.", "灶台都在用。");
@@ -29,7 +32,7 @@ public static class KitchenTexts
     // Brewing. {0} in BarrelEmpty is the barrel's name.
     public static readonly Phrase BarrelEmpty = new("{0} is empty.", "{0}是空的。");
     public static readonly Phrase BarrelNoFood = new("Tagged food storage has nothing she can brew.", "有标签的食物储物家具里没有能酿造的东西。");
-    public static readonly Phrase BarrelBrewing = new("{0} hours left.", "还剩 {0} 小时。");
+    public static readonly Counted BarrelBrewing = new(new("{0} hour left.", "还剩 {0} 小时。"), new("{0} hours left.", "还剩 {0} 小时。"));
     public static readonly Phrase BarrelDone = new("The brew is done.", "酿好了。");
     public static readonly Phrase NoBottleStorage = new("No storage is tagged for {0}.", "没有标签对应{0}的储物家具。");
     public static readonly Phrase BarrelStarts = new("She fills {0} and starts brewing.", "她往{0}里放好食材，开始酿造。");
