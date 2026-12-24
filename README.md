@@ -4,7 +4,9 @@ Once you've helped the neighbor across the street get back on their feet, they c
 
 Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it (`[Panel] Hotkey`), which is unbound by default. Click her to ask for something right away, like Cook a Meal.
 
-When your neighbor is ready (day 35 or later), a popup asks if they can move in. **If you say yes, their storyline ends in that run**: no bridge and no neighbor ending. If you say no, the storyline goes on, and they move in when you pick casual play after that ending. You can also change your mind from the Her tab in the panel until the bridge starts. To have her move in only after an ending, set `[MoveIn] When` to `AfterEnding`. To have her from day 1, or if your character has no neighbor to help, set it to `FromStart`. She never moves in when you play as the Kitten.
+When your neighbor is ready (day 35 or later), a popup asks if they can move in. **If you say yes, their storyline ends in that run**: no bridge and no neighbor ending. The girl moves in with the Wage Slave, and the man with the Student. This page says "she" for both.
+
+If you say no, the storyline goes on, and they move in when you pick casual play after that ending. You can also change your mind from the Her tab in the panel until the bridge starts. To have her move in only after an ending, set `[MoveIn] When` to `AfterEnding`. To have her from day 1, or if your character has no neighbor to help, set it to `FromStart`.
 
 ## Features
 
@@ -21,7 +23,7 @@ When your neighbor is ready (day 35 or later), a popup asks if they can move in.
 
 ## Uninstall
 
-1. With your save loaded, turn on `[Uninstall] UninstallPrep`. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the cfg file. She leaves the house and is taken out of the save. If you're away from home, she leaves when you get back, so go home before you save.
+1. With your save loaded, turn on `[Uninstall] UninstallPrep`. In her panel's Settings tab it's called "Get the save ready to remove the mod". It's also on the Mod Manager's Mods screen and in the cfg file. She leaves the house and is taken out of the save. If you're away from home, she leaves when you get back, so go home before you save.
 2. Save the game, then quit to the menu.
 3. Delete `Companionship.dll` from the `BepInEx\plugins` folder.
 
@@ -34,6 +36,7 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 - Survival Log 1.2.25264.
 - BepInEx for Survival Log.
 - Exiled's Toolkit 0.39.0 or newer. Companionship does not load without it.
+- Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does. Without it, use her panel or edit the config file.
 
 ## Install
 
@@ -45,7 +48,7 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 ## Settings
 
-Every setting is in her panel's Settings tab, on the Mod Manager's Mods screen and in `BepInEx\config\com.dev.survivallog.companionship.cfg`. [CONFIG.md](CONFIG.md) lists them all.
+Every setting is in her panel, on the Mod Manager's Mods screen and in `BepInEx\config\com.dev.survivallog.companionship.cfg`. [CONFIG.md](CONFIG.md) lists them all.
 
 ## Known issues
 

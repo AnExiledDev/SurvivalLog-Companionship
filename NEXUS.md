@@ -1,5 +1,5 @@
 Name: Companionship
-Summary: The neighbor you helped moves into your home, after an ending or from day 1 if you like. She eats, sleeps and does the chores on her own: the farm, repairs, housework, cooking and crafting. Click her for quick jobs like Cook a Meal. Her panel turns each chore on or off, and everything she makes goes into the storage tagged for it.
+Summary: Your neighbor moves into your home once you've helped them recover, or on day 1 if you like. She eats, sleeps and does the chores on her own: farming, repairs, housework, cooking and crafting. Turn each chore on or off in her panel, and click her for quick jobs like Cook a Meal. Everything she makes goes into the storage tagged for it.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
@@ -8,7 +8,9 @@ Once you've helped the neighbor across the street get back on their feet, they c
 
 Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it in the config, which is unbound by default and does nothing while you type in a text box. Click her to ask for something right away, like Cook a Meal.
 
-When your neighbor is ready (day 35 or later), a popup asks if they can move in. [b]If you say yes, their storyline ends in that run[/b]: no bridge and no neighbor ending. If you say no, the storyline goes on, and they move in when you pick casual play after that ending. To have her from day 1, or if your character has no neighbor to help, set [MoveIn] When to FromStart.
+When your neighbor is ready (day 35 or later), a popup asks if they can move in. [b]If you say yes, their storyline ends in that run[/b]: no bridge and no neighbor ending. The girl moves in with the Wage Slave, and the man with the Student. This page says "she" for both.
+
+If you say no, the storyline goes on, and they move in when you pick casual play after that ending. You can also change your mind with Ask your neighbor to move in, in the panel's Her tab, until the bridge starts. To have her from day 1, or if your character has no neighbor to help, set [MoveIn] When to FromStart.
 
 [size=5]Main features[/size]
 [list]
@@ -51,7 +53,7 @@ None known.
 
 [size=5]Uninstall[/size]
 [list=1]
-[*]With your save loaded, turn on [font=Courier New]UninstallPrep[/font]. It's in her panel's Settings tab, and also on the Mod Manager's Mods screen and in the config file. She leaves the house and is taken out of the save. If you're away from home, she leaves when you get back, so go home before you save.[/*]
+[*]With your save loaded, turn on [font=Courier New]UninstallPrep[/font]. In her panel's Settings tab it's called "Get the save ready to remove the mod". It's also on the Mod Manager's Mods screen and in the config file. She leaves the house and is taken out of the save. If you're away from home, she leaves when you get back, so go home before you save.[/*]
 [*]Save the game, then quit to the menu.[/*]
 [*]Delete [font=Courier New]Companionship.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder.[/*]
 [/list]
@@ -74,7 +76,9 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 
 点击屏幕左侧工具栏中的爱心按钮即可打开她的面板。也可以在配置中为它设置按键，默认不绑定，在输入框里打字时不起作用。点击她可以让她马上做事，比如「做一顿饭」。
 
-邻居准备好后（第 35 天或更晚），会弹出窗口问你要不要让对方搬进来。[b]同意的话，这一局的邻居故事线就此结束[/b]：不会搭桥，也没有邻居结局。不同意的话，故事线会继续，达成那个结局后选择休闲模式时，对方会搬进来。想从第 1 天起就有伙伴，或者你的角色没有可以帮助的邻居，请把 [MoveIn] When 设为 FromStart。
+邻居准备好后（第 35 天或更晚），会弹出窗口问你要不要让对方搬进来。[b]同意的话，这一局的邻居故事线就此结束[/b]：不会搭桥，也没有邻居结局。打工仔的邻居是女孩，大学生的邻居是男人，本页统一写作「她」。
+
+不同意的话，故事线会继续，达成那个结局后选择休闲模式时，对方会搬进来。开始搭桥之前，也可以在面板的「她」页里改变主意，点「请邻居搬进来」。想从第 1 天起就有伙伴，或者你的角色没有可以帮助的邻居，请把 [MoveIn] When 设为 FromStart。
 
 [size=5]主要功能[/size]
 [list]
@@ -116,7 +120,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 
 [size=5]卸载[/size]
 [list=1]
-[*]载入存档后，打开 [font=Courier New]UninstallPrep[/font]。它在她面板的「设置」页里，Mod Manager 的「模组」界面和配置文件里也有。她会离开家，并从存档中移除。如果你不在家，她会在你回家时离开，所以存档前先回家。[/*]
+[*]载入存档后，打开 [font=Courier New]UninstallPrep[/font]。它在她面板的「设置」页里叫「准备好存档，以便移除模组」，Mod Manager 的「模组」界面和配置文件里也有。她会离开家，并从存档中移除。如果你不在家，她会在你回家时离开，所以存档前先回家。[/*]
 [*]存档，然后退回主菜单。[/*]
 [*]从 [font=Courier New]BepInEx\plugins[/font] 文件夹删除 [font=Courier New]Companionship.dll[/font]。[/*]
 [/list]

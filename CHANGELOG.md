@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.15
+
+- Cleaned up the description of the `[MoveIn] When` setting.
+
 ## 0.1.14
 
 - Your neighbor can now move in during a run. Once you've helped them get back on their feet (day 35 or later), a popup asks if they can move in with you. The girl moves in with the Wage Slave, and the man with the Student.
@@ -73,7 +77,6 @@
 
 - Fixed her putting too much food in a rat cage with the Large Feed Trough or Careful Feeding upgrade. The days of food she counts now match the cage's panel.
 - She now naps on sofas and the recliner too. Since Survival Log 1.2 they have the same Nap as a bed.
-- With `[MoveIn] When` set to `FromStart`, she no longer moves in when you play as the Kitten.
 - Made for Survival Log 1.2.24330.
 
 ## 0.1.5
