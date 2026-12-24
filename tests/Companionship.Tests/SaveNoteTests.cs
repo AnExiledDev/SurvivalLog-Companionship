@@ -9,8 +9,8 @@ namespace Companionship.Tests;
 /// </summary>
 public sealed class SaveNoteTests
 {
-    private static MoveInState Run(bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false, bool uninstalling = false) =>
-        new(true, endless, ending, movedIn, movedOut, here, uninstalling);
+    private static MoveInState Run(bool endless = false, int ending = 0, bool movedIn = false, bool here = false, bool uninstalling = false) =>
+        new(true, endless, ending, movedIn, here, uninstalling);
 
     [Fact]
     public void WithUninstallPrepOnTheLineSaysSheHasLeft()
@@ -41,12 +41,6 @@ public sealed class SaveNoteTests
     public void FromStartPromisesHerOnAnyRun()
     {
         Assert.Equal("casual play after another ending. She moves in next time you come home or load the save.", SaveNote.For(MoveIn.FromStart, Run(endless: true, ending: 3), false));
-    }
-
-    [Fact]
-    public void OnceSheMovedOutTheLineSaysSo()
-    {
-        Assert.Equal("a normal run. She moved out.", SaveNote.For(MoveIn.FromStart, Run(movedIn: true, movedOut: true), false));
     }
 
     [Fact]

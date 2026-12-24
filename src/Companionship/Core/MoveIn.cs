@@ -12,9 +12,6 @@ public enum MoveInAnswer
     /// <summary>She is already in the world (a save loaded with her in it).</summary>
     AlreadyHere,
 
-    /// <summary>She moved out in this run. She never comes twice.</summary>
-    MovedOut,
-
     /// <summary>You're not at home, so she waits until you are.</summary>
     AwayFromHome,
 
@@ -41,11 +38,11 @@ public enum MoveInAnswer
 }
 
 /// <summary>
-/// The run facts the move-in check reads. HasMovedIn and HasMovedOut are the run's marks (tags in the save);
+/// The run facts the move-in check reads. HasMovedIn is the run's mark (a tag in the save);
 /// IsHere is her NPC being in the world. IsUninstalling is the UninstallPrep setting. IsKittenRun is a run as the
 /// Kitten (GameKey.IsCatEpisodeSave). Quest is the neighbor's story, null for a character with no neighbor story.
 /// </summary>
-public sealed record MoveInState(bool IsAtHome, bool IsCasualEndless, int EndlessOriginEnding, bool HasMovedIn, bool HasMovedOut, bool IsHere, bool IsUninstalling = false, bool IsKittenRun = false, QuestState? Quest = null);
+public sealed record MoveInState(bool IsAtHome, bool IsCasualEndless, int EndlessOriginEnding, bool HasMovedIn, bool IsHere, bool IsUninstalling = false, bool IsKittenRun = false, QuestState? Quest = null);
 
 /// <summary>Decides whether she moves in when a home map loads.</summary>
 public static class MoveIn
@@ -58,7 +55,7 @@ public static class MoveIn
     /// FromStart moves her in on any run. AfterEnding (and any word the cfg doesn't know) only in an endless run after
     /// ending 6 or 12. AfterNeighborQuest does that too, and before the ending it has you asked once the second part of
     /// the neighbor's story is done. In every case she moves in at home, once per run. Once she lives here the setting no longer
-    /// matters: she stays until she moves out, and a map that loads without her brings her back. While uninstall prep
+    /// matters: she stays, and a map that loads without her brings her back. While uninstall prep
     /// is on, nothing brings her in. A run as the Kitten never gets her: you play a cat there, and the game hides most of
     /// the house's buttons, so she would have almost nothing to do.
     /// </summary>
@@ -67,8 +64,6 @@ public static class MoveIn
         if (run.IsUninstalling) return MoveInAnswer.Uninstalling;
 
         if (run.IsHere) return MoveInAnswer.AlreadyHere;
-
-        if (run.HasMovedOut) return MoveInAnswer.MovedOut;
 
         if (run.IsKittenRun) return MoveInAnswer.NotThisRun;
 

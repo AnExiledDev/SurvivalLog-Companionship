@@ -6,8 +6,8 @@ namespace Companionship.Tests;
 /// <summary>When she moves in: at home, once per run, and on the runs the MoveIn setting allows.</summary>
 public sealed class MoveInTests
 {
-    private static MoveInState Run(bool atHome = true, bool endless = false, int ending = 0, bool movedIn = false, bool movedOut = false, bool here = false, bool uninstalling = false, bool kitten = false, QuestState? quest = null) =>
-        new(atHome, endless, ending, movedIn, movedOut, here, uninstalling, kitten, quest);
+    private static MoveInState Run(bool atHome = true, bool endless = false, int ending = 0, bool movedIn = false, bool here = false, bool uninstalling = false, bool kitten = false, QuestState? quest = null) =>
+        new(atHome, endless, ending, movedIn, here, uninstalling, kitten, quest);
 
     private static QuestState Quest(bool settled = true, bool bridge = false, bool dead = false, bool saidStay = false) => new(settled, bridge, dead, saidStay);
 
@@ -57,13 +57,6 @@ public sealed class MoveInTests
     {
         Assert.Equal(MoveInAnswer.AwayFromHome, MoveIn.Decide(MoveIn.FromStart, Run(atHome: false)));
         Assert.Equal(MoveInAnswer.AwayFromHome, MoveIn.Decide(MoveIn.FromStart, Run(atHome: false, movedIn: true)));
-    }
-
-    [Fact]
-    public void SheNeverMovesInTwice()
-    {
-        Assert.Equal(MoveInAnswer.MovedOut, MoveIn.Decide(MoveIn.FromStart, Run(movedIn: true, movedOut: true)));
-        Assert.Equal(MoveInAnswer.MovedOut, MoveIn.Decide(MoveIn.AfterEnding, Run(endless: true, ending: 6, movedIn: true, movedOut: true)));
     }
 
     [Fact]
@@ -157,7 +150,6 @@ public sealed class MoveInTests
     {
         Assert.Equal(MoveInAnswer.NotThisRun, MoveIn.Decide(MoveIn.AfterEnding, Run(quest: Quest())));
         Assert.Equal(MoveInAnswer.Back, MoveIn.Decide(MoveIn.AfterNeighborQuest, Run(movedIn: true, quest: Quest())));
-        Assert.Equal(MoveInAnswer.MovedOut, MoveIn.Decide(MoveIn.AfterNeighborQuest, Run(movedIn: true, movedOut: true, quest: Quest())));
         Assert.Equal(MoveInAnswer.Uninstalling, MoveIn.Decide(MoveIn.AfterNeighborQuest, Run(uninstalling: true, quest: Quest())));
     }
 

@@ -27,7 +27,6 @@ public static class SaveNote
     private static Phrase Status(MoveInAnswer answer) => answer switch
     {
         MoveInAnswer.AlreadyHere or MoveInAnswer.Back => HerTexts.LivesHere,
-        MoveInAnswer.MovedOut => HerTexts.MovedOut,
         MoveInAnswer.NotThisRun => HerTexts.NotThisRun,
         MoveInAnswer.Uninstalling => HerTexts.HasLeft,
         MoveInAnswer.Ask => HerTexts.CanAsk,

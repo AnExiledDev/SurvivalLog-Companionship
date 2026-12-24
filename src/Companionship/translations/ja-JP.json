@@ -303,11 +303,6 @@
       "zh": "她住在这里。",
       "text": "彼女はここに住んでいます。"
     },
-    "Companionship.HerTexts.MovedOut": {
-      "en": "She moved out.",
-      "zh": "她已经搬走了。",
-      "text": "彼女は引っ越していきました。"
-    },
     "Companionship.HerTexts.NotThisRun": {
       "en": "She won't move in on this run.",
       "zh": "这一局她不会搬进来。",

@@ -15,13 +15,12 @@ namespace Companionship.Adapters;
 /// <summary>
 /// Her in the world. Her row goes into Config_Player before a map's agents load, so a save with her in it makes her
 /// again. When a map has loaded, the MoveIn check decides whether to make her: with AgentManager.CreateDynamicNpc,
-/// the way Furniture.TrySpawnRobot makes a robot mid-run, at your feet. The run remembers her with two tags in the
+/// the way Furniture.TrySpawnRobot makes a robot mid-run, at your feet. The run remembers her with a tag in the
 /// save. BattleLogicWorld.StartBattle passes the Dobby rule.
 /// </summary>
 internal static class GameCompanion
 {
     public const string MovedInTag = "Companionship_MovedIn";
-    public const string MovedOutTag = "Companionship_MovedOut";
 
     /// <summary>The neighbor moved in from the question, which ends their story in this run.</summary>
     public const string QuestMoveInTag = "Companionship_QuestMoveIn";
@@ -120,27 +119,6 @@ internal static class GameCompanion
         catch (Exception ex)
         {
             _hooks?.Fail("changing her model", ex);
-        }
-    }
-
-    /// <summary>She leaves for good in this run: her chore stops, she is taken out, and she never moves in again.</summary>
-    public static void MoveOut()
-    {
-        try
-        {
-            var world = GameSingleton.Existing<BattleLogicWorld>();
-
-            if (world?._TagManager == null) return;
-
-            JobRunner.Cancel();
-            JobRunner.StopNeed();
-            TakeOut(world);
-            world._TagManager.AddTags(Tags(MovedOutTag));
-            _log?.Write("she moved out");
-        }
-        catch (Exception ex)
-        {
-            _hooks?.Fail("moving her out", ex);
         }
     }
 
@@ -304,7 +282,7 @@ internal static class GameCompanion
 
     private static MoveInState? StateOf(BattleLogicWorld world, bool isAtHome) =>
         world._TagManager is { } tags
-            ? new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0,
+            ? new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), HerId != 0,
                 _settings?.IsOn(Core.Settings.UninstallPrep) == true, _run.IsKittenRun, QuestOf(tags))
             : null;
 
