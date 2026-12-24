@@ -5,8 +5,10 @@ using UnityEngine;
 namespace Companionship.Adapters;
 
 /// <summary>
-/// The Unity object that hands frames to the session. Each distinct failure is logged once, never rethrown into the
-/// game; a failure that repeats every frame would otherwise flood the log.
+/// The Unity object that hands frames to the session. It runs every frame because keys and the page's messages have
+/// no event the mod can hook: Unity only answers when asked, and the messages wait in a queue the web view's thread
+/// fills. While nothing happens, each frame is a few cheap checks. Each distinct failure is logged once, never rethrown
+/// into the game; a failure that repeats every frame would otherwise flood the log.
 /// </summary>
 public sealed class CompanionTicker : MonoBehaviour
 {

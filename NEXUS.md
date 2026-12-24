@@ -2,6 +2,8 @@ Name: Companionship
 Summary: A companion moves into your home after you reach an ending, or from the start of a run if you set it. She eats, sleeps and does the chores on her own: the farm, repairs, housework, cooking and crafting. Click her for quick jobs like Cook a Meal. Her panel turns each chore on or off, and everything she makes goes into the storage tagged for it.
 
 Description (BBCode):
+[center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
+
 A companion moves into your home after you reach an ending and keep playing. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
 
 Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it in the config, which is unbound by default and does nothing while you type in a text box. Click her to ask for something right away, like Cook a Meal.
@@ -30,7 +32,7 @@ None known.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 or newer. Companionship does not load without it.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -89,9 +91,11 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [size=5]已知问题[/size]
 暂无。
 
+[url=https://www.nexusmods.com/survivallog/mods/73]获取 Mod Manager[/url]，在游戏里设置所有模组。[url=https://sldb.core-directive.com/zh/]打开 Survival Log 维基[/url]，物品、配方、地图一查就有。
+
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.2.24806。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]。请先安装它。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 或更新版本。没有它，Companionship 不会加载。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。有了它，可以在游戏里的「模组」界面修改每项设置并查看说明，不用打开配置文件。[/*]
@@ -119,7 +123,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 
 [size=5]反馈[/size]
 发现问题或有想法？欢迎来 [url=https://discord.gg/pDrQtqbZgb]Survival Log 非官方模组 Discord[/url]，或在本页的「帖子」页留言。报告问题时请附上 [font=Courier New]BepInEx\LogOutput.log[/font]，如果打开了 [font=Courier New]LogToFile[/font]，也请附上 [font=Courier New]BepInEx\companionship.log[/font]。
-我的模组也发布在 [url=https://steamcommunity.com/id/AnExiledDev/myworkshopfiles?appid=4164790]Steam 创意工坊[/url]。
+想直接联系我，可以在 Discord 上给 [b]exiled.dev[/b] 发消息，我在 [url=https://discord.gg/pDrQtqbZgb]Survival Log 非官方模组 Discord[/url] 和 [url=https://discord.gg/MZGg4gQAUe]Survival Log 官方 Discord[/url] 里。也可以在 X 上找我：[url=https://x.com/AnExiledDev]@AnExiledDev[/url]。我的模组也发布在 [url=https://steamcommunity.com/id/AnExiledDev/myworkshopfiles?appid=4164790]Steam 创意工坊[/url]。
 
 [size=5]源代码与许可[/size]
 以 MIT 许可开源：[url=https://github.com/AnExiledDev/SurvivalLog-Companionship]github.com/AnExiledDev/SurvivalLog-Companionship[/url]

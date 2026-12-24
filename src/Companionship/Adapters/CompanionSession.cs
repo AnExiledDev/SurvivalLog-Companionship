@@ -1,5 +1,5 @@
 using Companionship.Core;
-using UnityEngine;
+using ExiledToolkit.Kit;
 
 namespace Companionship.Adapters;
 
@@ -37,9 +37,11 @@ internal sealed class CompanionSession
     /// <summary>Main thread, once a frame.</summary>
     public void Update()
     {
-        var now = Time.unscaledTime;
+        var now = Clock.Now;
 
         _page.Update(now);
+
+        // A bool the map load and battle start hooks set. SetLive sends to the page only when it changes.
         _page.SetLive(GameCompanion.IsHomeLoaded);
 
         var due = _refresh.Due(now, _page.IsOpen || _page.IsMenuOpen);
@@ -58,7 +60,7 @@ internal sealed class CompanionSession
     private void Show()
     {
         _page.Show(_data.Build(slow: true));
-        _refresh.Built(Time.unscaledTime, wasSlow: true);
+        _refresh.Built(Clock.Now, wasSlow: true);
     }
 
     private void OnCommand(PageCommand command)

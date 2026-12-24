@@ -155,7 +155,7 @@ internal static class FarmHooks
     {
         try
         {
-            if (_storage == null || GameFarm.Scene() is not { } scene || !Mark.IsPlayersShare(__0, GameFarm.LeaderId(scene.Agents))) return true;
+            if (!Mark.IsMarked || _storage == null || GameFarm.Scene() is not { } scene || !Mark.IsPlayersShare(__0, GameFarm.LeaderId(scene.Agents))) return true;
 
             __result = GameFarm.Tagged(_storage, scene.Items, __1);
 
@@ -174,7 +174,7 @@ internal static class FarmHooks
     {
         try
         {
-            if (_storage == null || __1 == null || GameFarm.Scene() is not { } scene || !Mark.IsPlayersShare(__0, GameFarm.LeaderId(scene.Agents))) return true;
+            if (!Mark.IsMarked || _storage == null || __1 == null || GameFarm.Scene() is not { } scene || !Mark.IsPlayersShare(__0, GameFarm.LeaderId(scene.Agents))) return true;
 
             var costs = new List<(int ItemId, int Count)>();
 

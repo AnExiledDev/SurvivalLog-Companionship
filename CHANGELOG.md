@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+- Made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.39.0 or newer.
+- Her panel no longer checks the game's web page every 2 seconds. When the game reloads that page, her panel comes back right away.
+
 ## 0.1.9
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.39.0 or newer.

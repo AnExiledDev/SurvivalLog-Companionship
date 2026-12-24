@@ -27,6 +27,34 @@ Anything she made stays in your storage.
 
 ## Requirements
 
-- Survival Log 1.2.24510.
+- Survival Log 1.2.24806.
 - BepInEx for Survival Log.
 - Exiled's Toolkit 0.39.0 or newer. Companionship does not load without it.
+
+## Install
+
+1. Install the [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12) (if no other mods were installed before, start the game once so BepInEx finishes setup, then quit).
+2. Install Exiled's Toolkit 0.39.0 or newer. Download `ExiledToolkit-x.y.z.zip` from [its latest release](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit/releases/latest) or from [Nexus Mods](https://www.nexusmods.com/survivallog/mods/61), and extract it into the game folder (the folder with `SurvivalLog.exe`).
+3. Download `Companionship-x.y.z.zip` from the [latest release](https://github.com/AnExiledDev/SurvivalLog-Companionship/releases/latest).
+4. Extract the zip into the game folder. It holds a `BepInEx` folder, so the DLL lands in the right place. When asked, merge the folders. The result should be:
+   `C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\Companionship.dll`
+
+## Settings
+
+Every setting is in her panel's Settings tab, on the Mod Manager's Mods screen and in `BepInEx\config\com.dev.survivallog.companionship.cfg`. [CONFIG.md](CONFIG.md) lists them all.
+
+## Known issues
+
+None known.
+
+## Feedback and bug reports
+
+Found a bug or have an idea? Come say hi in the [unofficial modding Discord for Survival Log](https://discord.gg/pDrQtqbZgb). You can also post in the Posts tab of the mod's Nexus Mods page. When reporting a bug, attach `BepInEx\LogOutput.log` and, if you turned on `LogToFile`, `BepInEx\companionship.log`.
+
+To reach me directly, message `exiled.dev` on Discord. You can find me in the [unofficial modding Discord](https://discord.gg/pDrQtqbZgb) and the [official Survival Log Discord](https://discord.gg/MZGg4gQAUe). I'm also on X as [@AnExiledDev](https://x.com/AnExiledDev).
+
+Check out my [Survival Log wiki](https://sldb.core-directive.com/en/) for items, crafting, maps and more.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -16,7 +16,7 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.1.9";
+    private const string Version = "0.1.10";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -58,7 +58,7 @@ public sealed class Plugin : BasePlugin
         var home = new HomeStorage(storage, settings, went);
         var fixtures = new RepairFixtures();
         var craft = new Craft(storage, settings, log.Write);
-        var page = new CompanionPage(log.Write);
+        var page = new CompanionPage(log.Write, canHearReloads: RootReload.Apply(hooks));
         CompanionSession? session = null;
         var ports = new WorkPorts(GameLooks.JobIcon, home.Stuck, home.Full, craft.Low, home.BagCount, tab => session?.Open(tab));
         var disk = new WentLogOnDisk(Path.Combine(Paths.ConfigPath, SaveFolder), log.Write);

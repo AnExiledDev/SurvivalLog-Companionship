@@ -13,9 +13,10 @@ namespace Companionship.Adapters;
 /// <summary>
 /// The mod's half in the game's web UI: page.js, run in the root document the game's pages sit in. It draws her panel
 /// and the click menu, and puts the heart button in the HUD's tool column. The web view can reload at any time and
-/// lose the script, so Exiled's Toolkit checks for it every couple of seconds and this puts it back when the page says
-/// it is missing. Call <see cref="Update"/> once a frame. What the player pressed comes out of <see cref="Command"/>,
-/// once the panel's own part of it (opening, closing, the keyboard, the + Add lists) is done here.
+/// lose the script. RootReload hears that, and the script goes back at once. Until the page answers that the script is
+/// ready, Exiled's Toolkit checks for it every couple of seconds and this puts it back when the page says it is
+/// missing (see <see cref="ScriptWatch"/>). Call <see cref="Update"/> once a frame. What the player pressed comes out of
+/// <see cref="Command"/>, once the panel's own part of it (opening, closing, the keyboard, the + Add lists) is done here.
 /// </summary>
 internal sealed class CompanionPage
 {
@@ -30,6 +31,8 @@ internal sealed class CompanionPage
     private readonly PageMailbox _messages = PageInbox.Listen(PageCommand.Prefix);
     private readonly WebKeyboard _keyboard = new();
     private readonly Action<string> _log;
+    private readonly ScriptWatch _watch;
+    private readonly Func<bool> _isHotkeyDown;
     private static readonly Func<bool> IsTypingAnywhere = () => Typing.IsActive;
 
     private KeyCode _hotkey = KeyCode.None;
@@ -39,9 +42,11 @@ internal sealed class CompanionPage
     private int _badge;
     private string _shownView = "";
 
-    public CompanionPage(Action<string> log)
+    public CompanionPage(Action<string> log, bool canHearReloads)
     {
         _log = log;
+        _watch = new ScriptWatch { CanHearReloads = canHearReloads };
+        _isHotkeyDown = () => Input.GetKeyDown(_hotkey);
         _page = new WebPage(typeof(CompanionPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
             Words = PanelTexts.Words.Script,
@@ -61,16 +66,20 @@ internal sealed class CompanionPage
 
     public void Install() => _page.Install();
 
-    /// <summary>The page's messages, the hotkey and Esc. Main thread, once a frame.</summary>
+    /// <summary>
+    /// The page's messages, the hotkey and Esc. Main thread, once a frame. The messages wait in a queue the web view's
+    /// thread fills, and keys have no event in Unity, so both are looked at here. Each is one cheap check while
+    /// nothing happens.
+    /// </summary>
     public void Update(double now)
     {
-        _page.KeepInstalled(now);
+        KeepInstalled(now);
         TakeMessages();
 
-        // A key typed into one of the panel's text boxes, or into any page, is text and not the hotkey.
-        if (_keyboard.IsClaimed) return;
+        // A key typed into one of the panel's text boxes is text and not the hotkey. With no key down, there is nothing to check.
+        if (_keyboard.IsClaimed || !Input.anyKeyDown) return;
 
-        if (Hotkey.Fires(_hotkey != KeyCode.None, () => Input.GetKeyDown(_hotkey), IsTypingAnywhere))
+        if (Hotkey.Fires(_hotkey != KeyCode.None, _isHotkeyDown, IsTypingAnywhere))
         {
             Toggle();
 
@@ -161,6 +170,18 @@ internal sealed class CompanionPage
         _page.Call($"items({JsText.Literal(PageCommand.WordOf(picker))},{list})");
     }
 
+    /// <summary>Puts the script back after a reload, and probes for it only while the page has not answered yet.</summary>
+    private void KeepInstalled(double now)
+    {
+        if (RootReload.TakeReload())
+        {
+            _watch.Reloaded();
+            _page.Install();
+        }
+
+        if (_watch.ShouldProbe) _page.KeepInstalled(now);
+    }
+
     private void Toggle()
     {
         if (IsOpen) Close();
@@ -210,6 +231,7 @@ internal sealed class CompanionPage
                 break;
             case PageCommand.Ready:
                 _log("page script ready");
+                _watch.Answered();
                 _page.ForgetWords();
                 _shownView = "";
                 // A reloaded page has no click menu, so nothing may keep holding the clicks for it.
