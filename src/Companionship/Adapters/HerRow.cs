@@ -72,7 +72,7 @@ internal static class HerRow
     /// Copies every field of a row onto another of the same table (Wind Power's RowFields). Lists are shared with the
     /// stock row, so the lists we change are replaced above, never edited in place.
     /// </summary>
-    private static void CopyAll(object from, object to)
+    internal static void CopyAll(object from, object to)
     {
         foreach (var property in to.GetType().GetProperties(Instance))
         {

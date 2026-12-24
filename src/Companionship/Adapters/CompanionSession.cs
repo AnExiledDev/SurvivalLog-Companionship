@@ -98,6 +98,10 @@ internal sealed class CompanionSession
             case PageCommand.Resume:
                 _work.Resume();
                 break;
+            case PageCommand.AskMoveIn:
+                // The question is the game's event window, so the panel gets out of its way.
+                if (NeighborOffer.Ask()) _page.Close();
+                break;
         }
     }
 

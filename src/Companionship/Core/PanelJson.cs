@@ -117,6 +117,7 @@ public static class PanelJson
         WriteMeal(json, view.NextMeal);
         parts.Write(json, "fixes", view.Fixes, WriteFixes);
         json.WriteString("saveNote", view.SaveNote);
+        json.WriteBoolean("canAskMoveIn", view.CanAskMoveIn);
         WriteNumbers(json, "foodTags", FoodTags);
         json.WritePropertyName("menu");
         WriteMenuRows(json, view.Menu);

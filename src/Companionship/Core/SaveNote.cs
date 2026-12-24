@@ -30,6 +30,10 @@ public static class SaveNote
         MoveInAnswer.MovedOut => HerTexts.MovedOut,
         MoveInAnswer.NotThisRun => HerTexts.NotThisRun,
         MoveInAnswer.Uninstalling => HerTexts.HasLeft,
+        MoveInAnswer.Ask => HerTexts.CanAsk,
+        MoveInAnswer.SaidStay => HerTexts.StaysNextDoor,
+        MoveInAnswer.WaitingForQuest => HerTexts.WaitsForQuest,
+        MoveInAnswer.BridgeStarted => HerTexts.AfterBridge,
         _ => HerTexts.MovesInNext,
     };
 }

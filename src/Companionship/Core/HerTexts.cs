@@ -47,6 +47,11 @@ public static class HerTexts
     public static readonly Phrase HasLeft = new("She has left the house.", "她已经离开家了。");
     public static readonly Phrase MovesInNext = new("She moves in next time you come home or load the save.", "下次你回家或读取存档时她会搬进来。");
 
+    public static readonly Phrase CanAsk = new("Your neighbor can move in now.", "你的邻居现在可以搬进来了。");
+    public static readonly Phrase StaysNextDoor = new("Your neighbor is staying next door for now.", "你的邻居暂时留在对面。");
+    public static readonly Phrase WaitsForQuest = new("Your neighbor can move in once you've helped them get back on their feet.", "等你帮邻居重新站稳脚跟，对方就可以搬进来。");
+    public static readonly Phrase AfterBridge = new("You've started the bridge, so your neighbor moves in after that ending.", "你们已经开始搭桥，邻居会在那个结局之后搬进来。");
+
     // The notes on the model cards.
     public static readonly Phrase GirlNote = new("Built for an NPC at home. She starts as this after the Girl Next Door ending.", "为在家的 NPC 做的。达成「女孩」结局后她就是这个样子。");
     public static readonly Phrase GuyNote = new("Built for an NPC at home. He starts as this after the Companionship ending.", "为在家的 NPC 做的。达成「陪伴」结局后他就是这个样子。");

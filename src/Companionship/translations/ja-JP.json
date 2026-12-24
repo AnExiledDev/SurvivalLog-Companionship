@@ -2910,14 +2910,14 @@
       "text": "trueなら、カビた食べ物もきれいにして、カビのない収納に移します。"
     },
     "Companionship.config.Model.Model": {
-      "en": "Which model she uses. Auto: the partner from the ending she moved in after, or your character's neighbor when she moves in from the start. GirlNextDoor and WageSlave are made for people who live at home. Student, WarehouseManager and Veteran are the player models. Town1 to Town12 are people you meet outside, and they might be missing some animations at home.",
-      "zh": "她用哪个模型。Auto：她搬进来时那个结局里的伴侣；如果从开局就搬进来，就是你角色的邻居。GirlNextDoor 和 WageSlave 是给住在家里的人物做的模型。Student、WarehouseManager 和 Veteran 是玩家角色的模型。Town1 到 Town12 是在外面遇到的人，在家里可能缺少一些动作。",
-      "text": "彼女に使うモデルです。Auto：引っ越してきた時のエンディングに出たパートナー。最初から引っ越してくる場合は、あなたのキャラクターの隣人です。GirlNextDoorとWageSlaveは、家で暮らす人用に作られたモデルです。Student、WarehouseManager、Veteranはプレイヤーのモデルです。Town1からTown12は外で出会う人たちで、家での動きが一部足りないかもしれません。"
+      "en": "Which model she uses. Auto: the partner from the ending she moved in after, or your character's neighbor when she moves in before that. GirlNextDoor and WageSlave are made for people who live at home. Student, WarehouseManager and Veteran are the player models. Town1 to Town12 are people you meet outside, and they might be missing some animations at home.",
+      "zh": "她用哪个模型。Auto：她搬进来时那个结局里的伴侣；如果在那之前就搬进来，就是你角色的邻居。GirlNextDoor 和 WageSlave 是给住在家里的人物做的模型。Student、WarehouseManager 和 Veteran 是玩家角色的模型。Town1 到 Town12 是在外面遇到的人，在家里可能缺少一些动作。",
+      "text": "彼女に使うモデルです。Auto：引っ越してきた時のエンディングに出たパートナー。それより前に引っ越してくる場合は、あなたのキャラクターの隣人です。GirlNextDoorとWageSlaveは、家で暮らす人用に作られたモデルです。Student、WarehouseManager、Veteranはプレイヤーのモデルです。Town1からTown12は外で出会う人たちで、家での動きが一部足りないかもしれません。"
     },
     "Companionship.config.MoveIn.When": {
-      "en": "When she moves in. AfterEnding: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. FromStart: she moves in on day 1 of every new run, as your character's neighbor. She never moves in when you play as the Kitten.",
-      "zh": "她什么时候搬进来。AfterEnding：在邻居女孩或陪伴结局后选择休闲模式时搬进来，之后的新周目不会有她。FromStart：每个新周目的第 1 天就搬进来，作为你角色的邻居。用小猫开局时她不会搬进来。",
-      "text": "彼女が引っ越してくる時期です。AfterEnding：「隣の女の子」か「Companionship」のエンディングの後にカジュアルプレイを選ぶと引っ越してきます。その後の新しいプレイには来ません。FromStart：新しいプレイのたびに、1日目にあなたのキャラクターの隣人として引っ越してきます。子猫でプレイする時は引っ越してきません。"
+      "en": "When she moves in. AfterNeighborQuest: once you've helped your neighbor get back on their feet (day 35 or later), a popup asks if they can move in. If you say yes, their storyline ends in that run. If you say no, they still move in after the ending, as with AfterEnding. AfterEnding: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. FromStart: she moves in on day 1 of every new run, as your character's neighbor. She never moves in when you play as the Kitten.",
+      "zh": "她什么时候搬进来。AfterNeighborQuest：帮邻居重新站稳脚跟后（第 35 天或更晚），会弹出窗口问你要不要让对方搬进来。同意的话，这一局的邻居故事线就此结束。不同意的话，会像 AfterEnding 那样在结局后搬进来。AfterEnding：在邻居女孩或陪伴结局后选择休闲模式时搬进来，之后的新周目不会有她。FromStart：每个新周目的第 1 天就搬进来，作为你角色的邻居。用小猫开局时她不会搬进来。",
+      "text": "彼女が引っ越してくる時期です。AfterNeighborQuest：隣人が立ち直るまで助けると（35日目以降）、引っ越してきてもいいか聞く画面が出ます。「はい」なら、そのプレイの隣人のストーリーは終わります。断っても、AfterEndingと同じくエンディングの後に引っ越してきます。AfterEnding：「隣の女の子」か「Companionship」のエンディングの後にカジュアルプレイを選ぶと引っ越してきます。その後の新しいプレイには来ません。FromStart：新しいプレイのたびに、1日目にあなたのキャラクターの隣人として引っ越してきます。子猫でプレイする時は引っ越してきません。"
     },
     "Companionship.config.Panel.Hotkey": {
       "en": "Key that opens and closes the Companionship panel. Unbound by default: the heart button in the HUD's tool column opens it. Set a key here to open it from the keyboard too. The key does nothing while you type.",
@@ -3078,6 +3078,71 @@
       "en": "Loading a save or taking a trip stops her craft. She puts her things on the bench back in storage.",
       "zh": "读取存档或外出会中断她的制作。她会把工作台上属于她的东西放回储物柜。",
       "text": "セーブデータを読み込むか外出すると、彼女の製作は中断されます。作業台にある彼女の物は収納に戻します。"
+    },
+    "Companionship.OfferTexts.GirlTitle": {
+      "en": "Room for one more?",
+      "zh": "多一个人一起住？",
+      "text": "もう一人、住めますか？"
+    },
+    "Companionship.OfferTexts.GirlQuestion": {
+      "en": "She's doing fine on her own now, but it's lonely over there. She asks if she can move in with you.\n\nIf she moves in, her storyline ends here. You won't build the bridge, and you can't get the Girl Next Door ending in this run.\n\nIf she stays next door, her storyline goes on. You can still ask her to move in from the Companionship panel until the bridge starts, on day 76 or later.",
+      "zh": "她现在一个人也过得不错，只是那边太冷清了。她问能不能搬来和你一起住。\n\n如果她搬进来，她的故事线就到此结束。你们不会再搭桥，这一局也无法达成「女孩」结局。\n\n如果她留在对面，故事线会继续。开始搭桥之前（第 76 天或更晚），你还可以在本模组的面板里请她搬进来。",
+      "text": "彼女はもう一人でも大丈夫ですが、向こうでの暮らしは寂しいようです。あなたの家に引っ越してもいいかと聞いています。\n\n引っ越してくると、彼女のストーリーはここで終わります。橋はかけられず、このプレイでは「隣の女の子」エンディングを迎えられません。\n\n隣に残ると、彼女のストーリーは続きます。橋の話が始まるまで（76日目以降）は、Companionshipのパネルからいつでも誘えます。"
+    },
+    "Companionship.OfferTexts.GuyQuestion": {
+      "en": "He's doing fine on his own now, but it's lonely over there. He asks if he can move in with you.\n\nIf he moves in, his storyline ends here. You won't build the bridge, and you can't get the Companionship ending in this run.\n\nIf he stays next door, his storyline goes on. You can still ask him to move in from the Companionship panel until the bridge starts, on day 76 or later.",
+      "zh": "他现在一个人也过得不错，只是那边太冷清了。他问能不能搬来和你一起住。\n\n如果他搬进来，他的故事线就到此结束。你们不会再搭桥，这一局也无法达成「陪伴」结局。\n\n如果他留在对面，故事线会继续。开始搭桥之前（第 76 天或更晚），你还可以在本模组的面板里请他搬进来。",
+      "text": "彼はもう一人でも大丈夫ですが、向こうでの暮らしは寂しいようです。あなたの家に引っ越してもいいかと聞いています。\n\n引っ越してくると、彼のストーリーはここで終わります。橋はかけられず、このプレイでは「Companionship」エンディングを迎えられません。\n\n隣に残ると、彼のストーリーは続きます。橋の話が始まるまで（76日目以降）は、Companionshipのパネルからいつでも誘えます。"
+    },
+    "Companionship.OfferTexts.MoveIn": {
+      "en": "Move in (ends the storyline)",
+      "zh": "搬进来（故事线结束）",
+      "text": "引っ越してきて（ストーリー終了）"
+    },
+    "Companionship.OfferTexts.Stay": {
+      "en": "Stay next door (storyline goes on)",
+      "zh": "留在对面（故事线继续）",
+      "text": "隣に残って（ストーリー継続）"
+    },
+    "Companionship.HerTexts.CanAsk": {
+      "en": "Your neighbor can move in now.",
+      "zh": "你的邻居现在可以搬进来了。",
+      "text": "隣人がもう引っ越してこられます。"
+    },
+    "Companionship.HerTexts.StaysNextDoor": {
+      "en": "Your neighbor is staying next door for now.",
+      "zh": "你的邻居暂时留在对面。",
+      "text": "隣人は今のところ隣に残っています。"
+    },
+    "Companionship.HerTexts.WaitsForQuest": {
+      "en": "Your neighbor can move in once you've helped them get back on their feet.",
+      "zh": "等你帮邻居重新站稳脚跟，对方就可以搬进来。",
+      "text": "隣人が立ち直るまで助けると、引っ越してこられます。"
+    },
+    "Companionship.HerTexts.AfterBridge": {
+      "en": "You've started the bridge, so your neighbor moves in after that ending.",
+      "zh": "你们已经开始搭桥，邻居会在那个结局之后搬进来。",
+      "text": "橋の話が始まったので、隣人はそのエンディングの後に引っ越してきます。"
+    },
+    "Companionship.PanelTexts.Page.ch.MoveIn.When.AfterNeighborQuest": {
+      "en": "After helping your neighbor",
+      "zh": "帮助邻居之后",
+      "text": "隣人を助けた後"
+    },
+    "Companionship.PanelTexts.Page.askMoveIn": {
+      "en": "Ask your neighbor to move in",
+      "zh": "请邻居搬进来",
+      "text": "隣人を家に誘う"
+    },
+    "Companionship.PanelTexts.Page.moveInQuest": {
+      "en": "Once you've helped your neighbor get back on their feet (day 35 or later), you're asked if they can move in. If you say yes, their storyline ends in that run, with no bridge and no {0} or {1} ending. If you say no, they still move in when you pick casual play after that ending. If your character has no neighbor to help, pick From the start of a run.",
+      "zh": "帮邻居重新站稳脚跟后（第 35 天或更晚），会问你要不要让对方搬进来。同意的话，这一局的邻居故事线就此结束，不会搭桥，也没有「{0}」或「{1}」结局。不同意的话，达成那个结局后选择休闲模式时，对方仍会搬进来。如果你的角色没有可以帮助的邻居，请选「从开局起」。",
+      "text": "隣人が立ち直るまで助けると（35日目以降）、引っ越してきてもいいか聞かれます。「はい」なら、そのプレイの隣人のストーリーは終わり、橋も{0}や{1}のエンディングもありません。断っても、そのエンディングの後にカジュアルプレイを選べば引っ越してきます。助ける隣人がいないキャラクターでは「プレイの最初から」を選んでください。"
+    },
+    "Companionship.OfferTexts.GuyTitle": {
+      "en": "Room for one more?",
+      "zh": "多一个人一起住？",
+      "text": "もう一人、住めますか？"
     }
   }
 }

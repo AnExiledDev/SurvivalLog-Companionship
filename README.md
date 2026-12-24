@@ -1,8 +1,10 @@
 # Companionship
 
-A companion moves into your home after you reach an ending and keep playing. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
+Once you've helped the neighbor across the street get back on their feet, they can move into your home. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
 
-Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it (`[Panel] Hotkey`), which is unbound by default. Click her to ask for something right away, like Cook a Meal. To have her move in from the start of a run instead, set `[MoveIn] When` to `FromStart`. She never moves in when you play as the Kitten.
+Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it (`[Panel] Hotkey`), which is unbound by default. Click her to ask for something right away, like Cook a Meal.
+
+When your neighbor is ready (day 35 or later), a popup asks if they can move in. **If you say yes, their storyline ends in that run**: no bridge and no neighbor ending. If you say no, the storyline goes on, and they move in when you pick casual play after that ending. You can also change your mind from the Her tab in the panel until the bridge starts. To have her move in only after an ending, set `[MoveIn] When` to `AfterEnding`. To have her from day 1, or if your character has no neighbor to help, set it to `FromStart`. She never moves in when you play as the Kitten.
 
 ## Features
 
@@ -15,7 +17,7 @@ Press the heart button in the tool column on the left of the screen to open her 
 - **Needs you**: what she's waiting on that only you can fix, like no planks for a repair or a full storage. The heart button shows how many.
 - **Where things went**: what she made, picked or moved today, and which storage it went to.
 - **Tagged storage only**: she only puts things in storage tagged for them. When none has room, she leaves it in a shopping bag by the front door or waits for room, as you set.
-- **Her model**: she looks like your partner from the ending, or your character's neighbor when she moves in from the start. You can pick another model in her panel.
+- **Her model**: she looks like your partner from the ending, or your character's neighbor when she moves in before that. You can pick another model in her panel.
 
 ## Uninstall
 

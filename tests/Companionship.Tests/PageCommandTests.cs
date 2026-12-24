@@ -31,6 +31,7 @@ public class PageCommandTests
         new object[] { "pause|TwoHours", new PageCommand.Pause(PauseFor.TwoHours) },
         new object[] { "pause|Tomorrow", new PageCommand.Pause(PauseFor.Tomorrow) },
         new object[] { "resume", new PageCommand.Resume() },
+        new object[] { "movein", new PageCommand.AskMoveIn() },
         new object[] { "items|craftable", new PageCommand.Items(ItemPicker.Craftable) },
         new object[] { "diag|show took 3 ms | 2 calls", new PageCommand.Note("show took 3 ms | 2 calls") },
         new object[] { "set|Farm|Plant.What|FromMyList", new PageCommand.Set(Settings.PlantWhat, "FromMyList") },

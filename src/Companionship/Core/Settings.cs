@@ -66,7 +66,7 @@ public static class Settings
     public static readonly IReadOnlyList<string> Priorities = new[] { "High", "Normal", "Low" };
 
     // Her
-    public static readonly Setting MoveInWhen = Choice("MoveIn", "When", "AfterEnding", "AfterEnding", "FromStart");
+    public static readonly Setting MoveInWhen = Choice("MoveIn", "When", "AfterNeighborQuest", "AfterNeighborQuest", "AfterEnding", "FromStart");
     /// <summary>Auto picks the partner from the ending (companionship.md, Her model).</summary>
     public static readonly Setting Model = Choice("Model", "Model", "Auto",
         "Auto", "GirlNextDoor", "WageSlave", "Student", "WarehouseManager", "Veteran",

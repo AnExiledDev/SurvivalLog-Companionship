@@ -24,7 +24,8 @@ namespace Companionship.Adapters;
 /// row. The tags are strings the game keeps as they are, and no game code reads ours.
 ///
 /// While it is on she stays out: the move-in check answers Uninstalling. When it goes off at home, the move-in check
-/// runs again, and since her move-in mark is gone, [MoveIn] When decides.
+/// runs again, and since her move-in mark is gone, [MoveIn] When decides. With the question's marks gone too, the game
+/// goes on with the neighbor's story if it is still open.
 /// </summary>
 internal sealed class UninstallPrep
 {
@@ -103,6 +104,7 @@ internal sealed class UninstallPrep
         }
 
         var hadMark = Try("removing her move-in mark", () => ForgetMoveIn(world), false);
+        Try("removing the marks from the neighbor's question", () => GameCompanion.RemoveTags(new[] { GameCompanion.QuestMoveInTag, GameCompanion.SaidStayTag }));
         Try("removing the marks on her benches", () => GameCompanion.RemoveTags(GameCompanion.CraftTags()));
 
         var saved = Try("removing her from the save", RemoveFromSave, 0);

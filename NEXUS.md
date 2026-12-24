@@ -1,12 +1,14 @@
 Name: Companionship
-Summary: A companion moves into your home after you reach an ending, or from the start of a run if you set it. She eats, sleeps and does the chores on her own: the farm, repairs, housework, cooking and crafting. Click her for quick jobs like Cook a Meal. Her panel turns each chore on or off, and everything she makes goes into the storage tagged for it.
+Summary: The neighbor you helped moves into your home, after an ending or from day 1 if you like. She eats, sleeps and does the chores on her own: the farm, repairs, housework, cooking and crafting. Click her for quick jobs like Cook a Meal. Her panel turns each chore on or off, and everything she makes goes into the storage tagged for it.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
 
-A companion moves into your home after you reach an ending and keep playing. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
+Once you've helped the neighbor across the street get back on their feet, they can move into your home. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
 
 Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it in the config, which is unbound by default and does nothing while you type in a text box. Click her to ask for something right away, like Cook a Meal.
+
+When your neighbor is ready (day 35 or later), a popup asks if they can move in. [b]If you say yes, their storyline ends in that run[/b]: no bridge and no neighbor ending. If you say no, the storyline goes on, and they move in when you pick casual play after that ending. To have her from day 1, or if your character has no neighbor to help, set [MoveIn] When to FromStart.
 
 [size=5]Main features[/size]
 [list]
@@ -19,7 +21,7 @@ Press the heart button in the tool column on the left of the screen to open her 
 [*][b]Needs you[/b]: what she's waiting on that only you can fix, like no planks for a repair or a full storage. The heart button shows how many.[/*]
 [*][b]Where things went[/b]: what she made, picked or moved today, and which storage it went to.[/*]
 [*][b]Tagged storage only[/b]: she only puts things in storage tagged for them. When none has room, she leaves it in a shopping bag by the front door or waits for room, as you set.[/*]
-[*][b]Her model[/b]: she looks like your partner from the ending, or your character's neighbor when she moves in from the start. You can pick another model in her panel.[/*]
+[*][b]Her model[/b]: she looks like your partner from the ending, or your character's neighbor when she moves in before that. You can pick another model in her panel.[/*]
 [/list]
 
 Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
@@ -68,9 +70,11 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [line]
 [size=5]简体中文[/size]
 
-达成结局后继续游玩，一位伙伴会搬进你的家。她自己吃饭、睡觉、照顾自己，还会主动做家务：种田、维修、打理家里、做饭和制作。她做出、收获或搬动的东西，都会放进对应标签的储物柜。
+帮对面的邻居重新站稳脚跟后，对方就可以搬进你的家。她自己吃饭、睡觉、照顾自己，还会主动做家务：种田、维修、打理家里、做饭和制作。她做出、收获或搬动的东西，都会放进对应标签的储物柜。
 
 点击屏幕左侧工具栏中的爱心按钮即可打开她的面板。也可以在配置中为它设置按键，默认不绑定，在输入框里打字时不起作用。点击她可以让她马上做事，比如「做一顿饭」。
+
+邻居准备好后（第 35 天或更晚），会弹出窗口问你要不要让对方搬进来。[b]同意的话，这一局的邻居故事线就此结束[/b]：不会搭桥，也没有邻居结局。不同意的话，故事线会继续，达成那个结局后选择休闲模式时，对方会搬进来。想从第 1 天起就有伙伴，或者你的角色没有可以帮助的邻居，请把 [MoveIn] When 设为 FromStart。
 
 [size=5]主要功能[/size]
 [list]
@@ -83,7 +87,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [*][b]需要你处理[/b]：她在等只有你能解决的事，比如维修缺木板，或储物柜满了。爱心按钮上的数字就是这些事的数量。[/*]
 [*][b]东西去哪了[/b]：今天她做了、收获或搬动了什么，放进了哪个储物柜。[/*]
 [*][b]只放进有标签的储物柜[/b]：她只把东西放进标签对得上的储物柜。都没有空位时，按你的设置放进门口的购物袋，或等有空位再放。[/*]
-[*][b]她的模型[/b]：她的样子是结局里你的伴侣；如果从开局就搬进来，就是你角色的邻居。你可以在面板里换成别的模型。[/*]
+[*][b]她的模型[/b]：她的样子是结局里你的伴侣；如果在那之前就搬进来，就是你角色的邻居。你可以在面板里换成别的模型。[/*]
 [/list]
 
 支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。

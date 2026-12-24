@@ -56,6 +56,16 @@ public sealed class SaveNoteTests
         Assert.EndsWith("She lives here.", SaveNote.For(MoveIn.AfterEnding, Run(movedIn: true), false));
     }
 
+    [Theory]
+    [InlineData(false, false, false, "a normal run. Your neighbor can move in once you've helped them get back on their feet.")]
+    [InlineData(true, false, false, "a normal run. Your neighbor can move in now.")]
+    [InlineData(true, false, true, "a normal run. Your neighbor is staying next door for now.")]
+    [InlineData(true, true, false, "a normal run. You've started the bridge, so your neighbor moves in after that ending.")]
+    public void TheLineSaysWhereTheNeighborsStoryIs(bool settled, bool bridge, bool saidStay, string line)
+    {
+        Assert.Equal(line, SaveNote.For(MoveIn.AfterNeighborQuest, Run() with { Quest = new QuestState(settled, bridge, false, saidStay) }, false));
+    }
+
     [Fact]
     public void TheLineIsInChineseWhenTheGameIs()
     {

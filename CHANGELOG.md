@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.14
+
+- Your neighbor can now move in during a run. Once you've helped them get back on their feet (day 35 or later), a popup asks if they can move in with you. The girl moves in with the Wage Slave, and the man with the Student.
+- If you say yes, their storyline ends in that run: no bridge and no neighbor ending. The popup says so before you pick. If you say no, the storyline goes on as usual.
+- If you said no, the Her tab has a button to ask them again until the bridge starts.
+- `[MoveIn] When` has a new choice for this, `AfterNeighborQuest`, and it's the default. If you already have the mod, your setting stays as it is, so pick "After helping your neighbor" on the Her tab to get it.
+
 ## 0.1.13
 
 - Disinfect now checks how much spray there is first. She only moves food off mold she has the spray to clear.

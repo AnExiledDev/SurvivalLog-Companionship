@@ -85,6 +85,9 @@ public sealed record PanelView(
 
     /// <summary>The line under When she moves in about this save ("Casual play after the Girl Next Door ending"), "" for none.</summary>
     public string SaveNote { get; init; } = "";
+
+    /// <summary>Whether the Her tab shows the button that asks the neighbor to move in.</summary>
+    public bool CanAskMoveIn { get; init; }
 }
 
 /// <summary>A job's button as the game shows it. Tip is the game's tooltip, "" when it has none.</summary>

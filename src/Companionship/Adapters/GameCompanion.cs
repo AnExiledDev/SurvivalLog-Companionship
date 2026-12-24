@@ -23,6 +23,12 @@ internal static class GameCompanion
     public const string MovedInTag = "Companionship_MovedIn";
     public const string MovedOutTag = "Companionship_MovedOut";
 
+    /// <summary>The neighbor moved in from the question, which ends their story in this run.</summary>
+    public const string QuestMoveInTag = "Companionship_QuestMoveIn";
+
+    /// <summary>You told the neighbor to stay next door.</summary>
+    public const string SaidStayTag = "Companionship_SaidStay";
+
     private const string IfMissed = "she can't move in";
 
     private static PatchKit? _hooks;
@@ -60,6 +66,9 @@ internal static class GameCompanion
     }
 
     internal static ISettings? Settings => _settings;
+
+    /// <summary>The neighbor of the character this run is played with, null when they have no story.</summary>
+    internal static Neighbor? Neighbor => _run.IsKittenRun ? null : NeighborQuest.For(_run.PlayerSelectId);
 
     internal static ModLog? Log => _log;
 
@@ -192,6 +201,7 @@ internal static class GameCompanion
             _newIds = new Dictionary<long, long>();
             _run = new RunFacts(__0.PlayerSelectId, __0.IsCasualEndless, __0.EndlessOriginEnding, GameKey.IsCatEpisodeSave(__0));
             WriteRow(config);
+            NeighborOffer.WriteRows(config);
         }
         catch (Exception ex)
         {
@@ -246,6 +256,22 @@ internal static class GameCompanion
         }
     }
 
+    /// <summary>Brings the neighbor in after a yes to the question. False when they couldn't come, and then the save keeps no mark of it.</summary>
+    internal static bool MoveInFromQuest()
+    {
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+        var tags = world?._TagManager;
+
+        if (world == null || tags == null || world._AgentManager is not { } agents || !IsHomeLoaded) return false;
+
+        if (!PutAtHome(world, agents)) return false;
+
+        tags.AddTags(Tags(MovedInTag));
+        tags.AddTags(Tags(QuestMoveInTag));
+
+        return true;
+    }
+
     private static void MoveInIfDue(BattleLogicWorld world, AgentManager agents, bool isAtHome)
     {
         var tags = world._TagManager;
@@ -256,27 +282,35 @@ internal static class GameCompanion
 
         if (answer != MoveInAnswer.Now && answer != MoveInAnswer.Back) return;
 
-        var role = agents.GetLeadingRole();
-        var at = role == null ? null : AgentTools.GetAgentComponent<TransformComponent>(role);
-
-        if (at == null)
-        {
-            _log?.WriteError("she should be here, but your character isn't in the world yet, so there is nowhere to put her");
-
-            return;
-        }
-
-        if (Make(world, agents, at.Position, at.Rotation) == null) return;
+        if (!PutAtHome(world, agents)) return;
 
         if (answer == MoveInAnswer.Now) tags.AddTags(Tags(MovedInTag));
 
         _log?.Write(answer == MoveInAnswer.Now ? "she moved in" : "she came back to the home");
     }
 
+    /// <summary>Makes her at your feet.</summary>
+    private static bool PutAtHome(BattleLogicWorld world, AgentManager agents)
+    {
+        var role = agents.GetLeadingRole();
+        var at = role == null ? null : AgentTools.GetAgentComponent<TransformComponent>(role);
+
+        if (at != null) return Make(world, agents, at.Position, at.Rotation) != null;
+
+        _log?.WriteError("she should be here, but your character isn't in the world yet, so there is nowhere to put her");
+
+        return false;
+    }
+
     private static MoveInState? StateOf(BattleLogicWorld world, bool isAtHome) =>
         world._TagManager is { } tags
             ? new MoveInState(isAtHome, _run.IsCasualEndless, _run.EndlessOriginEnding, tags.HasTag(MovedInTag), tags.HasTag(MovedOutTag), HerId != 0,
-                _settings?.IsOn(Core.Settings.UninstallPrep) == true, _run.IsKittenRun)
+                _settings?.IsOn(Core.Settings.UninstallPrep) == true, _run.IsKittenRun, QuestOf(tags))
+            : null;
+
+    private static QuestState? QuestOf(TagManager tags) =>
+        Neighbor is { } neighbor
+            ? new QuestState(tags.HasTag(neighbor.SettledTag), tags.HasTag(neighbor.BridgeTag), tags.HasTag(neighbor.DeadTag), tags.HasTag(SaidStayTag))
             : null;
 
     private static DynamicNpc? Make(BattleLogicWorld world, AgentManager agents, Vector3 position, Quaternion rotation)

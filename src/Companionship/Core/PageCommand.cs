@@ -97,6 +97,9 @@ public abstract record PageCommand
     /// <summary>Back to work, or Resume on the Today tab.</summary>
     public sealed record Resume : PageCommand;
 
+    /// <summary>Ask them to move in, on the Her tab.</summary>
+    public sealed record AskMoveIn : PageCommand;
+
     /// <summary>A + Add button wants its item list.</summary>
     public sealed record Items(ItemPicker Picker) : PageCommand;
 
@@ -149,6 +152,7 @@ public abstract record PageCommand
             ("ready", 1) => new Ready(),
             ("noscript", 1) => new NoScript(),
             ("resume", 1) => new Resume(),
+            ("movein", 1) => new AskMoveIn(),
             ("open", 2) when Tabs.Contains(parts[1]) => new Open(parts[1]),
             ("focus", 2) when parts[1] is "0" or "1" => new Focus(parts[1] == "1"),
             ("set", 4) => ParseSet(parts[1], parts[2], parts[3]),

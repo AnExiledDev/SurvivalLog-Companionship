@@ -96,6 +96,7 @@ internal sealed class PanelData
             NextMeal = parts.NextMeal,
             Fixes = parts.Fixes,
             SaveNote = Read("the save line", () => SaveLine(isChinese), ""),
+            CanAskMoveIn = Read("whether your neighbor can move in", NeighborOffer.CanAsk, false),
         };
     }
 

@@ -8,13 +8,13 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `When` | `AfterEnding` | When she moves in. `AfterEnding`: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. `FromStart`: she moves in on day 1 of every new run, as your character's neighbor. She never moves in when you play as the Kitten. |
+| `When` | `AfterNeighborQuest` | When she moves in. `AfterNeighborQuest`: once you've helped your neighbor get back on their feet (day 35 or later), a popup asks if they can move in. If you say yes, their storyline ends in that run. If you say no, they still move in after the ending, as with `AfterEnding`. `AfterEnding`: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. `FromStart`: she moves in on day 1 of every new run, as your character's neighbor. She never moves in when you play as the Kitten. |
 
 ## Model
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `Model` | `Auto` | Which model she uses. `Auto`: the partner from the ending she moved in after, or your character's neighbor when she moves in from the start. `GirlNextDoor` and `WageSlave` are made for people who live at home. `Student`, `WarehouseManager` and `Veteran` are the player models. `Town1` to `Town12` are people you meet outside, and they might be missing some animations at home. |
+| `Model` | `Auto` | Which model she uses. `Auto`: the partner from the ending she moved in after, or your character's neighbor when she moves in before that. `GirlNextDoor` and `WageSlave` are made for people who live at home. `Student`, `WarehouseManager` and `Veteran` are the player models. `Town1` to `Town12` are people you meet outside, and they might be missing some animations at home. |
 
 ## Eating
 

@@ -91,6 +91,7 @@
     unskip: function (key) { send('unskip|' + key); },
     pause: function (forHow) { send('pause|' + forHow); },
     resume: function () { send('resume'); },
+    movein: function () { send('movein'); },
     ask: function (kind) { send('ask|' + kind); }
   };
 
@@ -520,6 +521,9 @@
     '.cmp .stats b{ text-align: right; font-weight: 400; color: var(--t2); }',
     '.cmp .pause{ display: flex; flex-direction: column; gap: 8px; }',
     '.cmp .pause .seg{ align-self: flex-start; }',
+    '.cmp .seg.rows{ display: flex; flex-direction: column; }',
+    '.cmp .seg.rows .sg{ border-left: 0; border-right: 0; text-align: left; }',
+    '.cmp .seg.rows .sg + .sg{ border-top: 1px solid var(--ln); }',
     '.cmp .paused{ padding: 9px 12px; border-radius: 3px; background: rgba(255,167,38,.14); border: 1px solid rgba(255,167,38,.45); color: var(--or); display: flex; align-items: center; gap: 10px; font-size: 13px; }',
     '.cmp .paused .btn{ margin-left: auto; }',
     '.cmp .plan{ display: flex; flex-direction: column; gap: 5px; }',
@@ -1455,14 +1459,20 @@
   }
 
   function moveInBox() {
-    var isAfterEnding = value('MoveIn.When') === 'AfterEnding';
+    var when = value('MoveIn.When');
     var rule = styled(el('div', 'rule'), { marginTop: '10px' });
     var saveNote = view().saveNote;
 
-    rule.appendChild(isAfterEnding ? sayWith('moveInAfter', el('b', '', say('endingGirl')), el('b', '', say('endingCompanion'))) : text(say('moveInStart')));
+    rule.appendChild(when === 'FromStart' ? text(say('moveInStart'))
+      : sayWith(when === 'AfterNeighborQuest' ? 'moveInQuest' : 'moveInAfter', el('b', '', say('endingGirl')), el('b', '', say('endingCompanion'))));
 
-    return put(box(say('moveIn'), null, { marginTop: '10px' }), choiceButtons('MoveIn.When', rowOf('MoveIn.When').choices || [], 'ch.MoveIn.When.'), rule,
-      saveNote ? put(styled(el('div', 'preview'), { marginTop: '10px' }), put(el('div'), el('b', '', say('thisSave')), text(' ' + saveNote))) : null);
+    // Three long names don't fit side by side in this column.
+    var choices = choiceButtons('MoveIn.When', rowOf('MoveIn.When').choices || [], 'ch.MoveIn.When.');
+    choices.classList.add('rows');
+
+    return put(box(say('moveIn'), null, { marginTop: '10px' }), choices, rule,
+      saveNote ? put(styled(el('div', 'preview'), { marginTop: '10px' }), put(el('div'), el('b', '', say('thisSave')), text(' ' + saveNote))) : null,
+      view().canAskMoveIn ? styled(button('btn gold', say('askMoveIn'), 'movein'), { marginTop: '10px' }) : null);
   }
 
   // ---------- Settings ----------

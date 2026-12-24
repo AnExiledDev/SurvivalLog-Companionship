@@ -16,7 +16,7 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.1.13";
+    private const string Version = "0.1.14";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -40,6 +40,7 @@ public sealed class Plugin : BasePlugin
         var storage = new TaggedStorage(log.Write);
 
         GameCompanion.Apply(hooks, log, settings);
+        NeighborOffer.Apply(hooks, log);
         HerBrain.Apply(hooks, log);
         Danger.Apply(hooks, log);
         HerClick.Apply(hooks, log);
