@@ -213,8 +213,8 @@ internal class WornRepair : IChoreJob
 }
 
 /// <summary>
-/// A reinforce job: Reinforce Door and Reinforce Window. Each press raises the max durability and uses an item, and
-/// the game sets no cap, so it is due whenever the button can be pressed, the home can pay, and the fix leaves at
+/// A reinforce job: Reinforce Door and Reinforce Window. Each press raises the max durability and uses an item. The
+/// game locks the button at 100 of them (FurnitureReinforceLimit), and until then it is due whenever the button can be pressed, the home can pay, and the fix leaves at
 /// least the number kept. Held back by the keep line it shows no row, since that row would sit there for good.
 /// </summary>
 internal class Reinforcement : IChoreJob

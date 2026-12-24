@@ -53,13 +53,13 @@ public static class CraftMarks
     /// <summary>
     /// A craft she started since the load is ready when the bench waits for someone to take it, and the bench stops
     /// being hers when it is idle again. A bench from before the load is idle with her things on it. When it is empty
-    /// or making something, you have used it since.
+    /// or making something, you have used it since. IsMarked turns false when you start a craft on her bench.
     /// </summary>
-    public static HerBenchNow Now(bool isFromBeforeLoad, bool isIdle, bool isMaking, bool holdsAnything)
+    public static HerBenchNow Now(bool isFromBeforeLoad, bool isMarked, bool isIdle, bool isMaking, bool holdsAnything)
     {
         if (isFromBeforeLoad) return isIdle && holdsAnything ? HerBenchNow.ToClear : HerBenchNow.NotHers;
 
-        if (isIdle) return HerBenchNow.NotHers;
+        if (isIdle || !isMarked) return HerBenchNow.NotHers;
 
         return isMaking ? HerBenchNow.Busy : HerBenchNow.ToClear;
     }

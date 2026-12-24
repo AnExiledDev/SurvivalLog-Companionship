@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Companionship.Core;
 using ExiledToolkit;
@@ -286,6 +287,52 @@ internal static class GameFarm
         _categories[(table.Pointer, category)] = rows;
 
         return rows;
+    }
+
+    /// <summary>What a plant gives when it is picked, 0 when the game doesn't say.</summary>
+    public static int CropOf(ConfigManager config, int plantId) => config.Get_Config_Plant(plantId) is { } plant ? CropsOf(plant).FirstOrDefault() : 0;
+
+    /// <summary>Everything the plants give when they are picked.</summary>
+    public static HashSet<int> Crops(ConfigManager config)
+    {
+        var crops = new HashSet<int>();
+
+        if (config._Config_Plant_Dict is not { } plants) return crops;
+
+        foreach (var pair in plants)
+        {
+            if (pair.Value is { } plant) crops.UnionWith(CropsOf(plant));
+        }
+
+        return crops;
+    }
+
+    private static IEnumerable<int> CropsOf(Config_Plant plant)
+    {
+        var crops = new List<int>();
+
+        foreach (var gains in new[] { plant.Gain, plant.Perfect_Gain })
+        {
+            for (var i = 0; gains != null && i < gains.Count; i++) crops.Add(gains[i]);
+        }
+
+        return crops;
+    }
+
+    /// <summary>Whether a storage tagged for the item looks like it has room for one more (StorageRoom says how).</summary>
+    public static bool HasRoom(TaggedStorage storage, FarmScene scene, int itemConfigId) => HasRoom(storage, scene.Config, scene.Items, itemConfigId);
+
+    public static bool HasRoom(TaggedStorage storage, ConfigManager config, ItemManager items, int itemConfigId)
+    {
+        var tagged = storage.Rank(itemConfigId).Select(place => place.OwnerId).ToHashSet();
+        var limit = ItemRow(config, itemConfigId)?.StackLimit ?? 1;
+
+        return StorageRoom.HasRoom(storage.Storages().Where(home => tagged.Contains(home.OwnerId)).Select(home =>
+        {
+            var held = AllStacks(items, home.OwnerId).Where(stack => stack.ItemConfigId == itemConfigId).Select(stack => stack.ItemCount).ToList();
+
+            return new StorageSpace(home.Tags.Count == 0, home.UsedCells, home.TotalCells, held);
+        }), limit);
     }
 
     /// <summary>The item stacks an owner holds, any item.</summary>

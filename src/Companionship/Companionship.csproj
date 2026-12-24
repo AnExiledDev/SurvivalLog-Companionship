@@ -51,7 +51,7 @@
     <AssemblyMetadata Include="ModManager.Description" Value="A companion moves into your home. She eats, sleeps and looks after herself, and does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes or picks goes into storage tagged for it. Open her panel with the heart button in the HUD to turn each chore on or off and set how she does it. Click her for jobs on demand, like Cook a Meal.&#10;一位伙伴搬进你的家。她自己吃饭、睡觉、照顾自己，还会主动做家务：种田、维修、打理家里、做饭和制作。她做出或收获的东西都会放进对应标签的储物柜。点 HUD 中的爱心按钮打开她的面板，可以开关每项家务并设置做法。点她可以让她马上做事，比如「做一顿饭」。" />
     <AssemblyMetadata Include="ModManager.Author" Value="AnExiledDev" />
     <AssemblyMetadata Include="ModManager.Category" Value="Gameplay" />
-    <AssemblyMetadata Include="ModManager.GameVersion" Value="1.2.24806" />
+    <AssemblyMetadata Include="ModManager.GameVersion" Value="1.2.25264" />
     <AssemblyMetadata Include="ModManager.Settings" Value="Live" />
     <AssemblyMetadata Include="ModManager.GitHub" Value="AnExiledDev/SurvivalLog-Companionship" />
     <AssemblyMetadata Include="ModManager.Changelog" Value="https://github.com/AnExiledDev/SurvivalLog-Companionship/blob/main/CHANGELOG.md" />

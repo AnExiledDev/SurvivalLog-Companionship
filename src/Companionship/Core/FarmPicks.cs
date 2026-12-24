@@ -68,11 +68,11 @@ public static class FarmPicks
         isGrowing && !rejectsFertilizer && !isFedDaily && fertilizerId <= 0;
 
     /// <summary>
-    /// Whether an item goes in the compost bin. Spoiled food goes when Use spoiled is on. Food that can still spoil
-    /// goes only when Use fresh is on. Things that never spoil never go.
+    /// Whether an item goes in the compost bin. Spoiled food goes when Use spoiled is on. A crop that can
+    /// still spoil goes only when Use fresh is on. Other food, like dishes and cans, never goes in fresh.
     /// </summary>
-    public static bool IsForCompost(bool isSpoiled, bool canSpoil, bool useSpoiled, bool useFresh) =>
-        isSpoiled ? useSpoiled : canSpoil && useFresh;
+    public static bool IsForCompost(bool isSpoiled, bool isFreshCrop, bool useSpoiled, bool useFresh) =>
+        isSpoiled ? useSpoiled : isFreshCrop && useFresh;
 
     /// <summary>
     /// Food a compost bin can turn into fertilizer: it has a shelf life and the game lists what it rots into. Seeds

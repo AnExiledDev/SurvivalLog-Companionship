@@ -29,7 +29,7 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 ## Requirements
 
-- Survival Log 1.2.24806.
+- Survival Log 1.2.25264.
 - BepInEx for Survival Log.
 - Exiled's Toolkit 0.39.0 or newer. Companionship does not load without it.
 

@@ -90,4 +90,25 @@ public class SleepRuleTests
     {
         Assert.Null(SleepRule.Bed(Array.Empty<BedSpot>(), new TestSettings()));
     }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Sharing_with_two_double_beds_she_takes_the_one_you_are_in(bool isYoursFirst)
+    {
+        var yours = new BedSpot(1, true, false, true);
+        var other = new BedSpot(2, true, true, true);
+        var beds = isYoursFirst ? new[] { yours, other } : new[] { other, yours };
+
+        Assert.Equal(yours, SleepRule.Bed(beds, new TestSettings().With(Settings.SleepShareBed, true)));
+    }
+
+    /// <summary>Otherwise she stays up on the night you load back to, because she already slept it once.</summary>
+    [Fact]
+    public void Loading_a_save_from_before_she_went_to_bed_forgets_that_she_slept()
+    {
+        Assert.Null(SleepRule.BedtimeAfterLoad(At(3, 23), At(3, 20)));
+        Assert.Equal(At(3, 23), SleepRule.BedtimeAfterLoad(At(3, 23), At(4, 9)));
+        Assert.Null(SleepRule.BedtimeAfterLoad(null, At(4, 9)));
+    }
 }

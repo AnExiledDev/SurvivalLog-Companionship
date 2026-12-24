@@ -45,7 +45,7 @@ internal sealed class PanelData
     private readonly ModLog _log;
     private readonly HashSet<string> _reported = new();
     private SlowParts? _slow;
-    private bool _slowIsChinese;
+    private string _slowLanguage = "";
     private GameTables? _tables;
 
     public PanelData(CompanionWork work, HomeStorage home, SettingsBinding settings, PanelParts parts, ModLog log)
@@ -65,10 +65,11 @@ internal sealed class PanelData
     public PanelView Build(bool slow)
     {
         var isChinese = GameLanguage.IsChinese();
+        var language = GameLanguage.Code();
         var clock = GameTime.Read();
         var day = clock?.Day ?? 0;
-        var parts = slow || _slow == null || _slowIsChinese != isChinese ? ReadSlow(isChinese) : _slow;
-        var tables = Tables(isChinese);
+        var parts = slow || _slow == null || _slowLanguage != language ? ReadSlow(isChinese, language) : _slow;
+        var tables = Tables(isChinese, language);
 
         return new PanelView(
             Her(isChinese),
@@ -105,12 +106,12 @@ internal sealed class PanelData
         _tables = null;
     }
 
-    private SlowParts ReadSlow(bool isChinese)
+    private SlowParts ReadSlow(bool isChinese, string language)
     {
         var bags = Read("the shopping bags", _home.Bags, Array.Empty<BagItem>());
         var menu = Read("the click menu", _work.Menu, NoMenu);
 
-        _slowIsChinese = isChinese;
+        _slowLanguage = language;
         _slow = new SlowParts(
             Read("the home storages", _home.Storages, Array.Empty<StorageView>()),
             bags,
@@ -131,12 +132,12 @@ internal sealed class PanelData
     /// The game's tables never change in a session, so job buttons, tags and models are read once per language. An empty
     /// tag table means the tables weren't loaded yet, so it is read again next time.
     /// </summary>
-    private GameTables Tables(bool isChinese)
+    private GameTables Tables(bool isChinese, string language)
     {
-        if (_tables is { } tables && tables.IsChinese == isChinese && tables.Tags.Count > 0) return tables;
+        if (_tables is { } tables && tables.Language == language && tables.Tags.Count > 0) return tables;
 
         _tables = new GameTables(
-            isChinese,
+            language,
             Read("the job buttons", Jobs, new Dictionary<int, JobLook>()),
             Read("the storage tags", () => GameLooks.Tags(_home.TagName), new Dictionary<int, TagLook>()),
             Read("the models", () => ModelCards.All(GameLooks.PlayerName, isChinese), Array.Empty<ModelCard>()));
@@ -213,7 +214,7 @@ internal sealed class PanelData
         IReadOnlyList<FixView> Fixes);
 
     private sealed record GameTables(
-        bool IsChinese,
+        string Language,
         IReadOnlyDictionary<int, JobLook> Jobs,
         IReadOnlyDictionary<int, TagLook> Tags,
         IReadOnlyList<ModelCard> Models);

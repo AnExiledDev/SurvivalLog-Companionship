@@ -44,6 +44,11 @@ internal sealed class OrganizeBags : IChoreJob
 
         if (toPutAway == 0) return new[] { new JobCheck(Job, Key, JobState.Waiting, what, where, HouseTexts.BagsNoStorage.Pick(isChinese)) };
 
+        if (!stacks.Any(stack => stack.HasStorage && GameFarm.HasRoom(_storage, scene.Config, scene.Items, stack.ItemConfigId)))
+        {
+            return new[] { new JobCheck(Job, Key, JobState.Waiting, what, where, HouseTexts.TaggedStorageFull.Pick(isChinese)) { NeedsYou = true } };
+        }
+
         return new[] { new JobCheck(Job, Key, JobState.Due, what, where, HouseTexts.BagsToPutAway.Say(isChinese, toPutAway)) };
     }
 

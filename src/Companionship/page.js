@@ -853,6 +853,7 @@
     var scrolls = keepScrolls();
 
     ui.body.textContent = '';
+    ui.stats = null;
     renderHead();
     renderTabs();
 
@@ -863,8 +864,8 @@
     focusKeyBox();
   }
 
-  // What the open tab draws from, as text. A view that changes only the clock, or her bars on a tab that doesn't show
-  // them, keeps the same key, so the tab is left as it is and only the header moves.
+  // What the open tab draws from, as text. A view that changes only the clock or her bars keeps the same key, so the tab
+  // is left as it is and only the header and the bars move.
   function bodyKey() {
     var v = view();
 
@@ -873,6 +874,9 @@
     var drawn = {};
 
     Object.keys(v).forEach(function (name) { if (name !== 'time') drawn[name] = v[name]; });
+
+    drawn.her = {};
+    Object.keys(v.her).forEach(function (name) { if (['sat', 'sta', 'mor'].indexOf(name) < 0) drawn.her[name] = v.her[name]; });
 
     if (state.tab !== 'today' && state.tab !== 'her') {
       drawn.her = { model: v.her.model, pausedFor: v.her.pausedFor };
@@ -964,16 +968,29 @@
     var her = view().her;
     var next = find(view().upNext, function (row) { return row.group === 'due'; });
     var stats = el('div', 'stats');
+
+    ui.stats = stats;
+    fillStats();
+
     var lines = put(el('div', 'lines'),
       line(say('now'), her.doing), line(say('where'), her.where), line(say('next'), next ? next.what : say('nothingDue')), stats);
-
-    [['Satiety', her.sat], ['Stamina', her.sta], ['Morale', her.mor]].forEach(function (stat) {
-      put(stats, el('span', '', statWord(stat[0])), bar(stat[1] / 100, STAT_COLOR[stat[0]]), el('b', '', String(stat[1])));
-    });
 
     return put(box(her.name), her.isHome ? null : note(say('notHome'), { marginBottom: '8px' }),
       put(el('div', 'herc'), face('pic', currentModel().pic), lines),
       note(say('herNote', value('Eating.Below'), value('Sleep.NapBelow')), { marginTop: '8px' }));
+  }
+
+  // Her three bars. They move every few seconds, so a new view fills them again without drawing the tab again.
+  function fillStats() {
+    var her = view().her;
+
+    if (!ui.stats) return;
+
+    ui.stats.textContent = '';
+
+    [['Satiety', her.sat], ['Stamina', her.sta], ['Morale', her.mor]].forEach(function (stat) {
+      put(ui.stats, el('span', '', statWord(stat[0])), bar(stat[1] / 100, STAT_COLOR[stat[0]]), el('b', '', String(stat[1])));
+    });
   }
 
   function line(label, words) {
@@ -1812,7 +1829,10 @@
     if (state.menu && data && data.menu) state.menuRows = data.menu;
 
     if (state.isStale || bodyKey() !== state.bodyKey) render();
-    else if (ui && state.isOpen) renderHead();
+    else if (ui && state.isOpen) {
+      renderHead();
+      fillStats();
+    }
 
     drawMenu();
     showHudState();

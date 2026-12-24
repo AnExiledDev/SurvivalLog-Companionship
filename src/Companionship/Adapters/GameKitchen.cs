@@ -51,7 +51,7 @@ internal sealed class GameKitchen
     private readonly HashSet<string> _reported = new();
     private readonly HashSet<long> _forHer = new();
 
-    private (IntPtr Config, bool IsChinese) _bookKey;
+    private (IntPtr Config, string Language) _bookKey;
     private List<BookRecipe> _book = new();
 
     public GameKitchen(TaggedStorage tagged, ISettings settings, Action<string> log)
@@ -105,25 +105,43 @@ internal sealed class GameKitchen
     /// <summary>True when a home storage is tagged for dishes.</summary>
     public bool HasDishStorage() => Safe("dish storage", () => _tagged.Storages().Any(storage => storage.Tags.Contains(DishesTag)), false);
 
-    /// <summary>The dishes in storage tagged for dishes.</summary>
+    /// <summary>
+    /// The dishes that are ready or on the way: in storage tagged for dishes, in the shopping bags, waiting on a stove,
+    /// and one for each stove that is cooking. Without the ones outside storage she would cook more every time the
+    /// storage is full. Spoiled dishes, hot pots and the meal she cooks for herself don't count.
+    /// </summary>
     public int DishCount() => Safe("dish count", () =>
     {
         if (Game() is not { } game || game.World._CodexManager is not { } codex) return 0;
 
+        var now = Furniture.GetCompressorNowHours();
         var count = 0;
 
         foreach (var storage in _tagged.Storages().Where(storage => storage.Tags.Contains(DishesTag)))
         {
-            var held = game.Items.GetItemDataList(storage.OwnerId);
+            count += GameFarm.AllStacks(game.Items, storage.OwnerId).Sum(item => Dishes(game, codex, item, now));
+        }
 
-            for (var i = 0; held != null && i < held.Count; i++)
-            {
-                if (held[i] is { ItemCount: > 0 } item && IsDish(game.Config, codex, item.ItemConfigId)) count += item.ItemCount;
-            }
+        foreach (var stack in _tagged.ShoppingBagStacks())
+        {
+            if (game.Items.GetItemData(stack.ItemInstanceId) is { } item) count += Dishes(game, codex, item, now);
+        }
+
+        foreach (var stove in HomeBagFurnitures(game.Agents))
+        {
+            if (IsForHer(stove.InstanceId) || AgentTools.GetAgentComponent<CookingComponent>(stove) is not { } cooking) continue;
+
+            if (CookRow(game.Config, cooking.CookFurnitureId) is not { } cook || cook.CookMode == HotPotMode) continue;
+
+            count += cooking.IsCooking || cooking.HasPendingProduct ? 1 : GameFarm.AllStacks(game.Items, stove.InstanceId).Sum(item => Dishes(game, codex, item, now));
         }
 
         return count;
     }, 0);
+
+    /// <summary>How many good dishes a stack is, 0 when it isn't a dish or has spoiled.</summary>
+    private static int Dishes(Scene game, CodexManager codex, ItemData item, float nowHours) =>
+        IsDish(game.Config, codex, item.ItemConfigId) && DaysLeft(ItemRow(game.Config, item.ItemConfigId)?.Life ?? 0, item, nowHours) > 0 ? item.ItemCount : 0;
 
     /// <summary>
     /// What she knows, what is in tagged storage and the stoves, or null outside a run and away from home. The stoves
@@ -347,7 +365,10 @@ internal sealed class GameKitchen
         return moved;
     }, 0);
 
-    /// <summary>Puts everything in a place back into tagged storage, as the StorageNoRoom setting says.</summary>
+    /// <summary>
+    /// Takes the food out again after a start that failed. What no tagged storage has room for goes to a shopping bag,
+    /// whatever StorageNoRoom says, because food left behind would keep the stove or barrel from being used.
+    /// </summary>
     public void Empty(long ownerId) => Safe("empty a pot", () =>
     {
         if (Game() is { } game) Empty(game, ownerId);
@@ -381,7 +402,7 @@ internal sealed class GameKitchen
             if (held[i] is { ItemCount: > 0 } item) ids.Add(item.InstanceId);
         }
 
-        foreach (var id in ids) _tagged.Move(id, ownerId, NoRoom(_settings));
+        foreach (var id in ids) _tagged.Move(id, ownerId, TaggedPut.NoRoom.ShoppingBag);
     }
 
     /// <summary>
@@ -670,7 +691,7 @@ internal sealed class GameKitchen
     }
 
     /// <summary>A dish is what a stove makes: not a cooking ingredient, and listed in the codex as a cooking output.</summary>
-    private static bool IsDish(ConfigManager config, CodexManager codex, int itemId) =>
+    internal static bool IsDish(ConfigManager config, CodexManager codex, int itemId) =>
         ItemRow(config, itemId) is { CanCook: false } && codex.IsCookingOutput(itemId);
 
     /// <summary>Days until it spoils, stretched by the shelf factor where it sits. double.MaxValue for food that never spoils.</summary>
@@ -692,7 +713,7 @@ internal sealed class GameKitchen
     /// <summary>The exact recipes, read once per game config and language. Recipes that match by tags alone are left out.</summary>
     private List<BookRecipe> Book(ConfigManager config, bool isChinese)
     {
-        var key = (config.Pointer, isChinese);
+        var key = (config.Pointer, GameLanguage.Code());
 
         if (key == _bookKey && _book.Count > 0) return _book;
 

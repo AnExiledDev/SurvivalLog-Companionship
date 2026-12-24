@@ -147,6 +147,7 @@ internal sealed class Compost : IChoreJob
         var binIds = new HashSet<long>(bins.Select(entry => entry.Bin.InstanceId));
         var useSpoiled = settings.IsOn(Settings.CompostUseSpoiled);
         var useFresh = settings.IsOn(Settings.CompostUseFresh);
+        var crops = useFresh ? GameFarm.Crops(scene.Config) : new HashSet<int>();
 
         foreach (var place in _storage.Storages())
         {
@@ -157,9 +158,9 @@ internal sealed class Compost : IChoreJob
                 if (GameFarm.ItemRow(scene.Config, stack.ItemConfigId) is not { } row) continue;
 
                 var isSpoiled = FoodPreservationRules.IsCompostOnlyRotItem(row);
-                var canSpoil = FarmPicks.CanSpoil(row.Category, row.Life, row.It_Rot_Product_Id is { Count: > 0 });
+                var isFreshCrop = crops.Contains(row.ID) && FarmPicks.CanSpoil(row.Category, row.Life, row.It_Rot_Product_Id is { Count: > 0 });
 
-                if (FarmPicks.IsForCompost(isSpoiled, canSpoil, useSpoiled, useFresh)) food.Add(new FoodStack(stack.InstanceId, row.ID, place.OwnerId, isSpoiled));
+                if (FarmPicks.IsForCompost(isSpoiled, isFreshCrop, useSpoiled, useFresh)) food.Add(new FoodStack(stack.InstanceId, row.ID, place.OwnerId, isSpoiled));
             }
         }
 

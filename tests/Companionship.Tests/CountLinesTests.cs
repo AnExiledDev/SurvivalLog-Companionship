@@ -41,9 +41,9 @@ public class CountLinesTests
     [Fact]
     public void Dishes_say_how_many_there_are_then_how_many_she_keeps()
     {
-        Assert.Equal("Storage tagged Dishes has 0 of 1 dish.", KitchenTexts.DishesLow.Say(false, 1, 0, "Dishes"));
-        Assert.Equal("Storage tagged Dishes has 1 of 3 dishes.", KitchenTexts.DishesLow.Say(false, 3, 1, "Dishes"));
-        Assert.Equal("贴着「菜」标签的储物家具里有 1/3 份菜。", KitchenTexts.DishesLow.Say(true, 3, 1, "菜"));
+        Assert.Equal("0 of 1 dish is ready or cooking.", KitchenTexts.DishesLow.Say(false, 1, 0));
+        Assert.Equal("1 of 3 dishes are ready or cooking.", KitchenTexts.DishesLow.Say(false, 3, 1));
+        Assert.Equal("已做好或正在做的菜：1/3 份。", KitchenTexts.DishesLow.Say(true, 3, 1));
     }
 
     [Theory]

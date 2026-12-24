@@ -6,9 +6,9 @@
   "machine": true,
   "entries": {
     "Companionship.CraftTexts.Low": {
-      "en": "Storage has {0}. You want {1}.",
-      "zh": "储物里有 {0} 个，你想要 {1} 个。",
-      "text": "В хранилище: {0}. Нужно: {1}."
+      "en": "Storage and the shopping bags have {0}. You want {1}.",
+      "zh": "储物家具和购物袋里共有 {0} 个，你想要 {1} 个。",
+      "text": "В хранилище и пакетах с покупками: {0}. Нужно: {1}."
     },
     "Companionship.CraftTexts.NotLearned": {
       "en": "You haven't learned the recipe yet.",
@@ -548,19 +548,19 @@
       "text": "{0}: корм, дней: с {1} до {2}"
     },
     "Companionship.KitchenTexts.DishesLow.One": {
-      "en": "Storage tagged {2} has {1} of {0} dish.",
-      "zh": "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。",
-      "text": "В хранилище с меткой «{2}» {1} из {0} блюда."
+      "en": "{1} of {0} dish is ready or cooking.",
+      "zh": "已做好或正在做的菜：{1}/{0} 份。",
+      "text": "Готово или готовится: {1} из {0} блюда."
     },
     "Companionship.KitchenTexts.DishesLow.Many": {
-      "en": "Storage tagged {2} has {1} of {0} dishes.",
-      "zh": "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。",
-      "text": "В хранилище с меткой «{2}» {1} из {0} блюд.",
+      "en": "{1} of {0} dishes are ready or cooking.",
+      "zh": "已做好或正在做的菜：{1}/{0} 份。",
+      "text": "Готово или готовится: {1} из {0} блюд.",
       "counts": {
-        "one": "В хранилище с меткой «{2}» {1} из {0} блюда.",
-        "few": "В хранилище с меткой «{2}» {1} из {0} блюд.",
-        "many": "В хранилище с меткой «{2}» {1} из {0} блюд.",
-        "other": "В хранилище с меткой «{2}» {1} из {0} блюда."
+        "one": "Готово или готовится: {1} из {0} блюда.",
+        "few": "Готово или готовится: {1} из {0} блюд.",
+        "many": "Готово или готовится: {1} из {0} блюд.",
+        "other": "Готово или готовится: {1} из {0} блюда."
       }
     },
     "Companionship.KitchenTexts.NoDishStorage": {
@@ -673,6 +673,11 @@
       "en": "She bottles what's in {0}.",
       "zh": "她把{0}里酿好的装瓶。",
       "text": "Она разливает напиток по бутылкам: {0}."
+    },
+    "Companionship.KitchenTexts.BarrelInUse": {
+      "en": "There is already food in it.",
+      "zh": "里面已经有食物了。",
+      "text": "Внутри уже есть еда."
     },
     "Companionship.KitchenTexts.BarrelNotStarted": {
       "en": "The barrel didn't start.",

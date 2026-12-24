@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.1.12
+
+- Made for Survival Log 1.2.25264.
+- Fixed her cooking more and more dishes when the storage for them is full. Dishes in the shopping bags and on the stoves now count as ready.
+- Fixed her crafting more of a Keep in stock item when the storage for it is full. What is in the shopping bags now counts.
+- Fixed a craft you start on a workbench she used before. You now see it and its result, and she leaves it alone.
+- Fixed harvesting with `NoRoom` on `WaitForRoom`. She now leaves a ripe plant until a storage has room for it, and the panel tells you.
+- Bugs that drop while she clears pests now go to storage. They used to go in your bag.
+- `Compost.UseFresh` now takes only what your plants give. It used to take cooked dishes and other food too.
+- She no longer adds food to a brewing barrel you already put food in.
+- She no longer feeds cooked dishes to the rats.
+- Food she couldn't start cooking no longer stays in the stove when `NoRoom` is `WaitForRoom`.
+- Spoiled dishes no longer count as ready.
+- The Cook a Meal card now shows a dish that one of your ready stoves can cook.
+- Fixed her skipping a night's sleep after you load an earlier save.
+- With two double beds, she now goes to the one you are in.
+- Fixed her sleeping or eating carrying on when you change her model or turn on `UninstallPrep`.
+- She no longer tries to put the shopping bags away every hour when the storage is full. The panel tells you it is full.
+- Fixed the panel opening on the main menu.
+- Fixed the panel showing a setting she didn't accept, item names staying in the old language after you change it, and keys staying blocked after the game reloads its page.
+- The Today tab is no longer drawn again each time her Satiety, Stamina or Morale changes, so it stops jumping while you use it.
+
 ## 0.1.11
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

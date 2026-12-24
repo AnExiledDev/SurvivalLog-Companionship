@@ -41,7 +41,7 @@ internal static class GameCompanion
     /// <summary>True while the mod takes her out itself, so Danger lets her go.</summary>
     public static bool IsLeaving { get; private set; }
 
-    /// <summary>True from a home map's load until the next map starts loading. Her panel works only then.</summary>
+    /// <summary>True from a home map's load until the next map starts loading or you leave for the main menu. Her panel works only then.</summary>
     public static bool IsHomeLoaded { get; private set; }
 
     /// <summary>The run as the move-in check sees it now, null before a map has loaded.</summary>
@@ -71,6 +71,9 @@ internal static class GameCompanion
 
         hooks.Patch(typeof(GameCompanion), typeof(BattleLogicWorld), nameof(BattleLogicWorld.StartBattle),
             prefix: nameof(AddHerRow), postfix: nameof(AfterMapLoaded), consequence: IfMissed);
+
+        hooks.Patch(typeof(GameCompanion), typeof(GameSaveManager), nameof(GameSaveManager.BattleToMain), null,
+            postfix: nameof(AfterLeave), consequence: "her panel opens on the main menu");
 
         // The game makes every agent again on each load, then hands this call the map from old ids to new ones.
         hooks.Patch(typeof(GameCompanion), typeof(PowerManager), nameof(PowerManager.RemapInstanceIds), new[] { typeof(IdMap) },
@@ -121,6 +124,7 @@ internal static class GameCompanion
             if (world?._TagManager == null) return;
 
             JobRunner.Cancel();
+            JobRunner.StopNeed();
             TakeOut(world);
             world._TagManager.AddTags(Tags(MovedOutTag));
             _log?.Write("she moved out");
@@ -194,6 +198,8 @@ internal static class GameCompanion
             _hooks?.Fail("adding her row", ex);
         }
     }
+
+    private static void AfterLeave() => IsHomeLoaded = false;
 
     private static void BeforeRemap(IdMap __0)
     {
@@ -312,6 +318,7 @@ internal static class GameCompanion
         var rotation = at.Rotation;
 
         JobRunner.Cancel();
+        JobRunner.StopNeed();
         TakeOut(world);
 
         if (Make(world, agents, position, rotation) is { } again) stats?.WriteTo(again);

@@ -16,7 +16,7 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.1.11";
+    private const string Version = "0.1.12";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -82,6 +82,7 @@ public sealed class Plugin : BasePlugin
 
         // Before the work's own home load, so its first look at the chores knows her benches.
         GameCompanion.HomeLoaded += craft.OnHomeLoaded;
+        GameCompanion.HomeLoaded += sleep.OnHomeLoaded;
 
         session = new CompanionSession(page, work, new PanelData(work, home, settings, parts, log), settings);
         work.Hook();

@@ -86,7 +86,9 @@ public static class CookPicker
 
         foreach (var stat in Stats)
         {
-            var best = Ready(stat, kitchen, pantry).FirstOrDefault();
+            var ready = Ready(stat, kitchen, pantry).ToList();
+            // Best cooks only on a stove with heat, so the card shows that dish. With no such stove it shows what she could cook.
+            var best = ready.FirstOrDefault(recipe => kitchen.Stoves.Any(stove => stove.IsReady && stove.Allows(recipe))) ?? ready.FirstOrDefault();
             var near = Near(stat, kitchen, pantry, best?.Dish.Gain(stat) ?? 0);
             var option = best == null ? new CookOption(stat.ToString(), "", "", 0, "", 0) : Card(stat, best, kitchen, pantry);
 

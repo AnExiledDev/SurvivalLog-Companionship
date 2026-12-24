@@ -30,6 +30,17 @@ public sealed class HerBenches
         return started;
     }
 
+    /// <summary>
+    /// A bench starts. True when the start is hers and stays hidden from you. Your start on a bench she used before makes
+    /// it yours, so you see it and its result.
+    /// </summary>
+    public bool Hides(long benchId, bool isHerStart)
+    {
+        if (!isHerStart) _benches.Remove(benchId);
+
+        return _benches.Contains(benchId);
+    }
+
     public void Forget(long benchId) => _benches.Remove(benchId);
 
     public bool IsHers(long benchId) => _benches.Contains(benchId);

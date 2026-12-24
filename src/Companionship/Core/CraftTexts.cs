@@ -5,7 +5,7 @@ namespace Companionship.Core;
 /// <summary>The words for the Craft job in Up next and Where things went, in English and Simplified Chinese.</summary>
 public static class CraftTexts
 {
-    public static readonly Phrase Low = new("Storage has {0}. You want {1}.", "储物里有 {0} 个，你想要 {1} 个。");
+    public static readonly Phrase Low = new("Storage and the shopping bags have {0}. You want {1}.", "储物家具和购物袋里共有 {0} 个，你想要 {1} 个。");
     public static readonly Phrase NotLearned = new("You haven't learned the recipe yet.", "你还没学会这个配方。");
     public static readonly Phrase NoMaterials = new(
         "Tagged storage doesn't have the materials.",

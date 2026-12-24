@@ -90,9 +90,9 @@ public class FarmPicksTests
     [InlineData(false, true, true, false, false)]
     [InlineData(false, true, false, true, true)]
     [InlineData(false, false, true, true, false)]
-    public void CompostTakesWhatTheSettingsSay(bool isSpoiled, bool canSpoil, bool useSpoiled, bool useFresh, bool goes)
+    public void CompostTakesWhatTheSettingsSay(bool isSpoiled, bool isFreshCrop, bool useSpoiled, bool useFresh, bool goes)
     {
-        Assert.Equal(goes, FarmPicks.IsForCompost(isSpoiled, canSpoil, useSpoiled, useFresh));
+        Assert.Equal(goes, FarmPicks.IsForCompost(isSpoiled, isFreshCrop, useSpoiled, useFresh));
     }
 
     [Theory]

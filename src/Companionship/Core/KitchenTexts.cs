@@ -11,8 +11,8 @@ public static class KitchenTexts
     // Cooking. In DishesLow {0} is how many dishes she keeps ready, {1} how many there are and {2} the Dishes tag's
     // name. {0} in NoDishStorage is the tag's name too.
     public static readonly Counted DishesLow = new(
-        new("Storage tagged {2} has {1} of {0} dish.", "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。"),
-        new("Storage tagged {2} has {1} of {0} dishes.", "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。"));
+        new("{1} of {0} dish is ready or cooking.", "已做好或正在做的菜：{1}/{0} 份。"),
+        new("{1} of {0} dishes are ready or cooking.", "已做好或正在做的菜：{1}/{0} 份。"));
     public static readonly Phrase NoDishStorage = new("No storage is tagged {0}.", "没有贴着「{0}」标签的储物家具。");
     public static readonly Phrase NothingToCook = new("She can't make any dish she knows from the food in tagged storage.", "用有标签的储物家具里的食物，她会做的菜一道也做不了。");
     public static readonly Phrase NoStove = new("Every stove is busy.", "灶台都在用。");
@@ -37,6 +37,7 @@ public static class KitchenTexts
     public static readonly Phrase NoBottleStorage = new("No storage is tagged for {0}.", "没有标签对应{0}的储物家具。");
     public static readonly Phrase BarrelStarts = new("She fills {0} and starts brewing.", "她往{0}里放好食材，开始酿造。");
     public static readonly Phrase BarrelBottles = new("She bottles what's in {0}.", "她把{0}里酿好的装瓶。");
+    public static readonly Phrase BarrelInUse = new("There is already food in it.", "里面已经有食物了。");
     public static readonly Phrase BarrelNotStarted = new("The barrel didn't start.", "酿酒桶没有开始酿造。");
     public static readonly Phrase BarrelNotDone = new("The brew isn't done.", "还没酿好。");
 

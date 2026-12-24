@@ -72,7 +72,10 @@ internal sealed class CompanionSession
                 _refresh.Changed();
                 break;
             case PageCommand.Set set:
+                // The page already shows the new value, so it gets a view back even when the setting stayed as it was.
                 _settings.TrySet(set.Setting.Section, set.Setting.Key, set.Value);
+                _page.ForgetView();
+                _refresh.Changed();
                 break;
             case PageCommand.DoNow doNow:
                 _work.DoNow(doNow.Key);

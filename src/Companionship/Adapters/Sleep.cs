@@ -26,7 +26,7 @@ internal sealed class Sleep
     private readonly Action<string> _log;
     private readonly HashSet<string> _reported = new();
 
-    private long? _sleptNight;
+    private long? _wentToBedAt;
 
     public Sleep(ISettings settings, Action<string> log)
     {
@@ -38,6 +38,12 @@ internal sealed class Sleep
     private sealed record Bed(BedSpot Spot, int SleepButton, int NapButton)
     {
         public int Button(SleepKind kind) => kind == SleepKind.Nap ? NapButton : SleepButton;
+    }
+
+    /// <summary>A home map loaded. It may be a save from before she last went to bed.</summary>
+    public void OnHomeLoaded()
+    {
+        if (GameTime.Read() is { } time) _wentToBedAt = SleepRule.BedtimeAfterLoad(_wentToBedAt, time.Now);
     }
 
     /// <summary>Puts her to bed or down for a nap when it is time. True when it started.</summary>
@@ -54,7 +60,7 @@ internal sealed class Sleep
 
             if (HerStats.Read(her) is not { } stats || GameTime.Read() is not { } time) return false;
 
-            var kind = SleepRule.Want(time.Now, stats.Stamina, _sleptNight, _settings);
+            var kind = SleepRule.Want(time.Now, stats.Stamina, _wentToBedAt is { } wentAt ? SleepRule.NightOf(wentAt) : null, _settings);
 
             if (kind == SleepKind.None) return false;
 
@@ -64,7 +70,7 @@ internal sealed class Sleep
 
             if (!JobRunner.StartNeed(plan)) return false;
 
-            if (kind == SleepKind.Sleep) _sleptNight = SleepRule.NightOf(time.Now);
+            if (kind == SleepKind.Sleep) _wentToBedAt = time.Now;
 
             return true;
         }

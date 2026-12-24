@@ -43,6 +43,12 @@ public static class SleepRule
         return sinceMorning >= 0 ? sinceMorning / GameClock.Day : -1;
     }
 
+    /// <summary>
+    /// When she last went to bed, once a save has loaded. A save from before that is one where she hasn't been to bed
+    /// yet, so it is forgotten and she sleeps that night.
+    /// </summary>
+    public static long? BedtimeAfterLoad(long? wentToBedAt, long now) => wentToBedAt <= now ? wentToBedAt : null;
+
     /// <summary>What she should do now. SleptNight is the night she last went to bed for, or null.</summary>
     public static SleepKind Want(long now, int stamina, long? sleptNight, ISettings settings)
     {
@@ -62,19 +68,28 @@ public static class SleepRule
         return effectName.StartsWith("Action/Sleep_1Hour", System.StringComparison.Ordinal) ? SleepKind.Nap : SleepKind.Sleep;
     }
 
-    /// <summary>The bed she goes to, or null to sleep where she stands.</summary>
+    /// <summary>
+    /// The bed she goes to, or null to sleep where she stands. When you share, it is the double bed you are in, or the
+    /// first double bed when you aren't in one.
+    /// </summary>
     public static BedSpot? Bed(IReadOnlyList<BedSpot> beds, ISettings settings)
     {
         var isSharing = settings.IsOn(Settings.SleepShareBed);
+        BedSpot? shared = null;
         BedSpot? free = null;
 
         foreach (var bed in beds)
         {
-            if (isSharing && bed.IsDouble) return bed;
+            if (isSharing && bed.IsDouble)
+            {
+                if (!bed.IsFree) return bed;
+
+                shared ??= bed;
+            }
 
             if (free == null && bed.IsFree && bed.IsOnHerFloor && (isSharing || !bed.IsDouble)) free = bed;
         }
 
-        return free;
+        return shared ?? free;
     }
 }

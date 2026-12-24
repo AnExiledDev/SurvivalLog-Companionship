@@ -42,6 +42,9 @@ internal abstract class PotButtonJob : IChoreJob
     /// <summary>The keys of the planters that are due now, out of the ones that need it. Every one, unless a setting holds some back.</summary>
     protected virtual IReadOnlyCollection<string> Due(FarmScene scene, IReadOnlyList<string> needKeys, ISettings settings) => needKeys;
 
+    /// <summary>Why she leaves a planter that needs it until you do something, or null when she can go. Most have no such reason.</summary>
+    protected virtual string? Blocked(FarmScene scene, Pot pot, ISettings settings) => null;
+
     /// <summary>Where things went for one run. Most planter buttons move nothing.</summary>
     protected virtual IReadOnlyList<WentEntry> Went() => Array.Empty<WentEntry>();
 
@@ -73,7 +76,7 @@ internal abstract class PotButtonJob : IChoreJob
 
         var due = new HashSet<string>(Due(scene, needy.Select(entry => entry.Key).ToList(), settings), StringComparer.Ordinal);
 
-        foreach (var (pot, button, key) in needy) checks.Add(CheckPot(scene, pot, button, key, what, due.Contains(key)));
+        foreach (var (pot, button, key) in needy) checks.Add(CheckPot(scene, pot, button, key, what, due.Contains(key), settings));
 
         return checks;
     }
@@ -83,6 +86,8 @@ internal abstract class PotButtonJob : IChoreJob
         if (!GameFarm.TryId(check.Key, _button, PotWord, out var potId)) return null;
 
         if (GameFarm.Scene() is not { } scene || !CanStart(scene, potId)) return null;
+
+        if (GameFarm.FindPot(scene, potId) is { } pot && Blocked(scene, pot, settings) != null) return null;
 
         return new JobPlan(potId, _button) { OnArrive = () => GameFarm.Scene() is { } now && CanStart(now, potId) };
     }
@@ -113,7 +118,7 @@ internal abstract class PotButtonJob : IChoreJob
     /// One planter's row. A locked button waits with the game's reason. A cure the storage can't pay for waits on you.
     /// A planter a setting holds back shows as not due.
     /// </summary>
-    private JobCheck CheckPot(FarmScene scene, Pot pot, ButtonState button, string key, string what, bool isDue)
+    private JobCheck CheckPot(FarmScene scene, Pot pot, ButtonState button, string key, string what, bool isDue, ISettings settings)
     {
         var isChinese = scene.IsChinese;
 
@@ -132,6 +137,8 @@ internal abstract class PotButtonJob : IChoreJob
 
             return new JobCheck(_button, key, JobState.Waiting, what, pot.Where, shortWhy) { NeedsYou = true };
         }
+
+        if (Blocked(scene, pot, settings) is { } blockedWhy) return new JobCheck(_button, key, JobState.Waiting, what, pot.Where, blockedWhy) { NeedsYou = true };
 
         if (!isDue) return new JobCheck(_button, key, JobState.NotDue, what, pot.Where, Why.Pick(isChinese));
 

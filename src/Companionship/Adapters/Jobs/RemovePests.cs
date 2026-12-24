@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Companionship.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
@@ -17,4 +18,7 @@ internal sealed class RemovePests : PotButtonJob
     protected override Phrase Why => FarmTexts.Pests;
 
     protected override PlantAnomaly? Cure => PlantAnomaly.Pest;
+
+    /// <summary>The bugs that dropped.</summary>
+    protected override IReadOnlyList<WentEntry> Went() => FarmHooks.TakeHarvested();
 }

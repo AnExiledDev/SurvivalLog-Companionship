@@ -6,9 +6,9 @@
   "machine": true,
   "entries": {
     "Companionship.CraftTexts.Low": {
-      "en": "Storage has {0}. You want {1}.",
-      "zh": "储物里有 {0} 个，你想要 {1} 个。",
-      "text": "보관함에 {0}개 있습니다. 목표는 {1}개입니다."
+      "en": "Storage and the shopping bags have {0}. You want {1}.",
+      "zh": "储物家具和购物袋里共有 {0} 个，你想要 {1} 个。",
+      "text": "보관함과 쇼핑백에 {0}개 있습니다. 목표는 {1}개입니다."
     },
     "Companionship.CraftTexts.NotLearned": {
       "en": "You haven't learned the recipe yet.",
@@ -527,16 +527,16 @@
       "text": "{0} 먹이 {1}일분에서 {2}일분"
     },
     "Companionship.KitchenTexts.DishesLow.One": {
-      "en": "Storage tagged {2} has {1} of {0} dish.",
-      "zh": "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。",
-      "text": "'{2}' 태그가 붙은 보관함에 요리가 {0}개 중 {1}개 있습니다."
+      "en": "{1} of {0} dish is ready or cooking.",
+      "zh": "已做好或正在做的菜：{1}/{0} 份。",
+      "text": "요리 {0}개 중 {1}개가 완성되었거나 조리 중입니다."
     },
     "Companionship.KitchenTexts.DishesLow.Many": {
-      "en": "Storage tagged {2} has {1} of {0} dishes.",
-      "zh": "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。",
-      "text": "'{2}' 태그가 붙은 보관함에 요리가 {0}개 중 {1}개 있습니다.",
+      "en": "{1} of {0} dishes are ready or cooking.",
+      "zh": "已做好或正在做的菜：{1}/{0} 份。",
+      "text": "요리 {0}개 중 {1}개가 완성되었거나 조리 중입니다.",
       "counts": {
-        "other": "'{2}' 태그가 붙은 보관함에 요리가 {0}개 중 {1}개 있습니다."
+        "other": "요리 {0}개 중 {1}개가 완성되었거나 조리 중입니다."
       }
     },
     "Companionship.KitchenTexts.NoDishStorage": {
@@ -646,6 +646,11 @@
       "en": "She bottles what's in {0}.",
       "zh": "她把{0}里酿好的装瓶。",
       "text": "동반자가 {0}에 든 술을 병에 담습니다."
+    },
+    "Companionship.KitchenTexts.BarrelInUse": {
+      "en": "There is already food in it.",
+      "zh": "里面已经有食物了。",
+      "text": "이미 음식이 들어 있습니다."
     },
     "Companionship.KitchenTexts.BarrelNotStarted": {
       "en": "The barrel didn't start.",

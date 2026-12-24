@@ -89,9 +89,11 @@ internal sealed class CompanionPage
         if ((IsOpen || IsMenuOpen) && Input.GetKeyDown(KeyCode.Escape)) Close();
     }
 
-    /// <summary>Opens the panel on a tab ("today" when null), or switches to it.</summary>
+    /// <summary>Opens the panel on a tab ("today" when null), or switches to it. Away from home there is nothing to show.</summary>
     public void Open(string? tab = null)
     {
+        if (!_isLive) return;
+
         if (tab != null && PageCommand.Tabs.Contains(tab)) Tab = tab;
 
         Shown(isOpen: true, isMenuOpen: false);
@@ -107,6 +109,9 @@ internal sealed class CompanionPage
 
         if (_page.Call($"show({json})")) _shownView = json;
     }
+
+    /// <summary>Sends the next view even when it is the same as the last one. The page shows a changed setting before the plugin has kept it.</summary>
+    public void ForgetView() => _shownView = "";
 
     /// <summary>The click menu at the mouse, with the rows there is something to do for. Shuts the panel. Send a view first.</summary>
     public void OpenMenu(ClickMenuView menu)
@@ -195,12 +200,18 @@ internal sealed class CompanionPage
         _page.Call($"live({Bool(_isLive)},{Bool(_isButtonShown)},{Bool(_isBadgeShown)},{JsText.Literal(keyName)})");
     }
 
-    /// <summary>The page's messages since the last frame, in the order sent; one the plugin can't read is dropped.</summary>
+    /// <summary>The page's messages since the last frame, in the order sent; one the plugin can't read does nothing.</summary>
     private void TakeMessages()
     {
         while (_messages.TryTake(out var message))
         {
-            if (PageCommand.Parse(message) is not { } command) continue;
+            if (PageCommand.Parse(message) is not { } command)
+            {
+                // It may have been a setting with a value she can't use, which the page is showing now.
+                ForgetView();
+
+                continue;
+            }
 
             try
             {
@@ -233,8 +244,9 @@ internal sealed class CompanionPage
                 _log("page script ready");
                 _watch.Answered();
                 _page.ForgetWords();
-                _shownView = "";
-                // A reloaded page has no click menu, so nothing may keep holding the clicks for it.
+                ForgetView();
+                // A reloaded page has no text box and no click menu, so nothing may keep holding the keys and the clicks for them.
+                _keyboard.Release();
                 Shown(IsOpen, isMenuOpen: false);
                 SendLive();
                 _page.Call($"badge({_badge})");

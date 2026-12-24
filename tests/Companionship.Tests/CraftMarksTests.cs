@@ -38,24 +38,28 @@ public sealed class CraftMarksTests
 
     [Fact]
     public void ABenchFromBeforeALoadIsClearedWhileHerThingsAreOnIt() =>
-        Assert.Equal(HerBenchNow.ToClear, CraftMarks.Now(isFromBeforeLoad: true, isIdle: true, isMaking: false, holdsAnything: true));
+        Assert.Equal(HerBenchNow.ToClear, CraftMarks.Now(isFromBeforeLoad: true, isMarked: true, isIdle: true, isMaking: false, holdsAnything: true));
 
     [Theory]
     [InlineData(true, false, false)]
     [InlineData(false, true, true)]
     [InlineData(false, false, true)]
     public void ABenchFromBeforeALoadIsYoursOnceYouUsedIt(bool isIdle, bool isMaking, bool holdsAnything) =>
-        Assert.Equal(HerBenchNow.NotHers, CraftMarks.Now(isFromBeforeLoad: true, isIdle, isMaking, holdsAnything));
+        Assert.Equal(HerBenchNow.NotHers, CraftMarks.Now(isFromBeforeLoad: true, isMarked: true, isIdle, isMaking, holdsAnything));
 
     [Fact]
     public void ACraftIsLeftAloneWhileItRuns() =>
-        Assert.Equal(HerBenchNow.Busy, CraftMarks.Now(isFromBeforeLoad: false, isIdle: false, isMaking: true, holdsAnything: true));
+        Assert.Equal(HerBenchNow.Busy, CraftMarks.Now(isFromBeforeLoad: false, isMarked: true, isIdle: false, isMaking: true, holdsAnything: true));
 
     [Fact]
     public void AFinishedCraftIsTakenOff() =>
-        Assert.Equal(HerBenchNow.ToClear, CraftMarks.Now(isFromBeforeLoad: false, isIdle: false, isMaking: false, holdsAnything: true));
+        Assert.Equal(HerBenchNow.ToClear, CraftMarks.Now(isFromBeforeLoad: false, isMarked: true, isIdle: false, isMaking: false, holdsAnything: true));
 
     [Fact]
     public void ABenchYouEmptiedIsNotHersEvenWithYourThingsOnIt() =>
-        Assert.Equal(HerBenchNow.NotHers, CraftMarks.Now(isFromBeforeLoad: false, isIdle: true, isMaking: false, holdsAnything: true));
+        Assert.Equal(HerBenchNow.NotHers, CraftMarks.Now(isFromBeforeLoad: false, isMarked: true, isIdle: true, isMaking: false, holdsAnything: true));
+
+    [Fact]
+    public void ABenchYouStartedACraftOnIsYours() =>
+        Assert.Equal(HerBenchNow.NotHers, CraftMarks.Now(isFromBeforeLoad: false, isMarked: false, isIdle: false, isMaking: false, holdsAnything: true));
 }

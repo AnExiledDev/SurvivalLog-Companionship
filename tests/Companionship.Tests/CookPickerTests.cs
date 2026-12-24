@@ -190,4 +190,15 @@ public class CookPickerTests
         Assert.Equal(10, CookPicker.Minutes(CornSoup, Stove));
         Assert.Equal(7, CookPicker.Minutes(CornSoup, Stove with { SpeedRate = 1.5 }));
     }
+
+    [Fact]
+    public void The_meal_card_shows_the_dish_a_ready_stove_can_cook()
+    {
+        // The better dish needs the big stove, and that one has no fuel.
+        var bigOnly = new CookStove(500, "Big Stove", new[] { SteakDinner.Id }, false, 1);
+        var small = new CookStove(501, "Small Stove", new[] { CornSoup.Id }, true, 1);
+        var kitchen = Kitchen(new[] { Stack(1, Corn, 3), Stack(3, Salt), Stack(4, Steak) }, 5, new[] { bigOnly, small }, CornSoup, SteakDinner);
+
+        Assert.Equal("Corn Soup", CookPicker.Options(kitchen, false)[0].Dish);
+    }
 }

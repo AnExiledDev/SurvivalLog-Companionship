@@ -51,11 +51,21 @@ internal static class SharedBed
 
             if (agents.GetAgent(__1) is not { } target || !IsDouble(target.AgentConfigId)) return;
 
+            if (IsHerInAnotherDoubleBed(agents, __1)) return;
+
             __2 -= Side(__3);
         }
         catch (Exception ex)
         {
             _hooks?.Fail("moving you to your side of the bed", ex);
         }
+    }
+
+    /// <summary>She is in the other double bed, so you have this one to yourself and lie in the middle.</summary>
+    private static bool IsHerInAnotherDoubleBed(AgentManager agents, long yourBedId)
+    {
+        var hers = GameSingleton.Existing<BattleLogicWorld>()?._ActionManager?.GetActionSource(GameCompanion.HerId)?.CurrentAction?.TargetId ?? 0;
+
+        return hers > 0 && hers != yourBedId && agents.GetAgent(hers) is { } target && IsDouble(target.AgentConfigId);
     }
 }

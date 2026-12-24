@@ -66,4 +66,27 @@ public sealed class HerBenchesTests
 
         Assert.False(benches.IsHers(54));
     }
+
+    [Fact]
+    public void HerStartIsHiddenFromYou()
+    {
+        var benches = new HerBenches();
+        var isHidden = false;
+
+        benches.Start(54, () => isHidden = benches.Hides(54, isHerStart: true));
+
+        Assert.True(isHidden);
+    }
+
+    /// <summary>Her craft was done and you used the bench before she came back for it. You must see your own craft.</summary>
+    [Fact]
+    public void YourStartOnHerBenchMakesItYours()
+    {
+        var benches = new HerBenches();
+
+        benches.Start(54, () => true);
+
+        Assert.False(benches.Hides(54, isHerStart: false));
+        Assert.False(benches.IsHers(54));
+    }
 }

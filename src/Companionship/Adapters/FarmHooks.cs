@@ -54,6 +54,7 @@ internal static class FarmHooks
         hooks.Patch(typeof(FarmHooks), typeof(ItemManager), nameof(ItemManager.BatchCostItems), prefix: nameof(CostFromStorage), consequence: "her farm and craft jobs use your items");
         hooks.Patch(typeof(FarmHooks), typeof(AttributeComponent), nameof(AttributeComponent.CostAttrValue), LongCost, prefix: nameof(MoveStamina), consequence: "her farm and craft jobs use your stamina");
         hooks.Patch(AccessTools.Method(typeof(AE_HarvestPlant.__c__DisplayClass0_0), "_Run_b__0"), "AE_HarvestPlant harvest delivery", typeof(FarmHooks), prefix: nameof(StoreHarvest), consequence: "her harvest goes to you");
+        hooks.Patch(typeof(FarmHooks), typeof(AE_CurePlantAnomaly), nameof(AE_CurePlantAnomaly.TryDropBugForLeadingRole), prefix: nameof(StoreBugs), consequence: "the bugs she takes off a plant go to you");
         hooks.Patch(typeof(FarmHooks), typeof(ToolTableManager), "TryCreateItem", prefix: nameof(BeforeCraftEnds), postfix: nameof(AfterCraftEnds), consequence: "her crafts pause the game");
         hooks.Patch(typeof(FarmHooks), typeof(LogicAdapter), "OnHandMadeResult", prefix: nameof(SkipHerResult), consequence: "her crafts open the craft result window");
         hooks.Patch(typeof(FarmHooks), typeof(LogicAdapter), "OnHandMadeCheckResult", prefix: nameof(SkipHerStart), consequence: "her crafts stop your workbench from laying out recipes");
@@ -65,7 +66,7 @@ internal static class FarmHooks
     /// <summary>The item a cure on this planter was short of the last time she tried, 0 when it wasn't. Reading it clears it.</summary>
     public static int TakeCureShort(long potId) => _cureShort.Remove(potId, out var itemId) ? itemId : 0;
 
-    /// <summary>Where her last harvest went. Reading it clears it.</summary>
+    /// <summary>Where her last harvest, or the bugs from her last pest job, went. Reading it clears it.</summary>
     public static IReadOnlyList<WentEntry> TakeHarvested()
     {
         var went = _harvested.ToArray();
@@ -237,15 +238,7 @@ internal static class FarmHooks
         {
             if (!Mark.IsMarked || _storage == null || __1 <= 0) return true;
 
-            var result = _storage.Add(__0, __1, TaggedPut.NoRoom.ShoppingBag);
-            var look = GameLooks.Item(__0);
-            var tags = _storage.TagsOf(__0);
-            var tag = tags.Count > 0 ? _storage.TagName(tags[0]) : "";
-            var bagWhy = StockWent.BagWhy(result.Reason, tag, GameLanguage.IsChinese());
-
-            _harvested.AddRange(StockWent.From(result, __0, look?.Name ?? "", look?.Icon ?? "", bagWhy));
-
-            var left = result.Count(TaggedPut.Where.Waiting);
+            var left = PutAway(_storage, __0, __1);
 
             if (left <= 0) return false;
 
@@ -259,6 +252,47 @@ internal static class FarmHooks
 
             return true;
         }
+    }
+
+    /// <summary>
+    /// Clearing pests sometimes drops a bug, and the game puts it in the player's bag. Hers goes the way of a harvest.
+    /// The roll is the game's RollBugDrop, the one its robots use, with the same odds.
+    /// </summary>
+    private static bool StoreBugs(AE_CurePlantAnomaly __instance)
+    {
+        // Once the roll is made, the game must not roll again for the player.
+        var hasRolled = false;
+
+        try
+        {
+            if (!Mark.IsMarked || _storage == null) return true;
+
+            hasRolled = true;
+
+            if (__instance.RollBugDrop(out var itemId, out var count) && itemId > 0 && count > 0) PutAway(_storage, itemId, count);
+
+            return false;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("storing the bugs she found", ex);
+
+            return !hasRolled;
+        }
+    }
+
+    /// <summary>Puts something she picked into tagged storage, then a shopping bag, and notes where it went. Returns how many had no room in either.</summary>
+    private static int PutAway(TaggedStorage storage, int itemId, int count)
+    {
+        var result = storage.Add(itemId, count, TaggedPut.NoRoom.ShoppingBag);
+        var look = GameLooks.Item(itemId);
+        var tags = storage.TagsOf(itemId);
+        var tag = tags.Count > 0 ? storage.TagName(tags[0]) : "";
+        var bagWhy = StockWent.BagWhy(result.Reason, tag, GameLanguage.IsChinese());
+
+        _harvested.AddRange(StockWent.From(result, itemId, look?.Name ?? "", look?.Icon ?? "", bagWhy));
+
+        return result.Count(TaggedPut.Where.Waiting);
     }
 
     private static void BeforeCraftEnds(long __0)
@@ -304,13 +338,14 @@ internal static class FarmHooks
 
     /// <summary>
     /// The game sends a craft start to your open workbench screen whatever bench it was on. Hers would set your screen
-    /// to crafting, and then the game ignores your recipe clicks until you close it.
+    /// to crafting, and then the game ignores your recipe clicks until you close it. Her starts run under the mark, so
+    /// one without it is yours.
     /// </summary>
     private static bool SkipHerStart(long __0)
     {
         try
         {
-            return !_herBenches.IsHers(__0);
+            return !_herBenches.Hides(__0, Mark.IsMarked);
         }
         catch (Exception ex)
         {

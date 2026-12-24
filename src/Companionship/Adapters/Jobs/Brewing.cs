@@ -111,7 +111,7 @@ internal sealed class Brewing : IChoreJob
 
     /// <summary>
     /// A done brew waits for a storage tagged for drinks, or for you with BottleWhenDone off. A brewing barrel rests.
-    /// An idle one is filled when there is food for it.
+    /// An idle one is filled when there is food for it. One that already has food in it is yours, so she leaves it alone.
     /// </summary>
     private JobCheck CheckBarrel(Barrel barrel, string what, bool hasFood, ISettings settings, bool isChinese)
     {
@@ -128,7 +128,9 @@ internal sealed class Brewing : IChoreJob
             return new JobCheck(Button, key, JobState.Due, what, barrel.Name, KitchenTexts.BarrelDone.Pick(isChinese));
         }
 
-        if (!hasFood && !barrel.HoldsFood) return new JobCheck(Button, key, JobState.Waiting, what, barrel.Name, KitchenTexts.BarrelNoFood.Pick(isChinese));
+        if (barrel.HoldsFood) return new JobCheck(Button, key, JobState.NotDue, what, barrel.Name, KitchenTexts.BarrelInUse.Pick(isChinese));
+
+        if (!hasFood) return new JobCheck(Button, key, JobState.Waiting, what, barrel.Name, KitchenTexts.BarrelNoFood.Pick(isChinese));
 
         return new JobCheck(Button, key, JobState.Due, what, barrel.Name, KitchenTexts.BarrelEmpty.Say(isChinese, barrel.Name));
     }
@@ -142,6 +144,14 @@ internal sealed class Brewing : IChoreJob
         if (BarrelOf(barrelId) is not { } furniture || AgentTools.GetAgentComponent<BrewComponent>(furniture) is not { } brew || !brew.IsIdle() || furniture.IsBrewLocked())
         {
             _results[key] = new Result(null, Array.Empty<WentEntry>(), KitchenTexts.BarrelNotStarted);
+
+            return false;
+        }
+
+        // You may have put food in while she walked there.
+        if (GameSingleton.Existing<BattleLogicWorld>()?._ItemManager is { } items && HoldsAnything(items, barrelId))
+        {
+            _results[key] = new Result(null, Array.Empty<WentEntry>(), KitchenTexts.BarrelInUse);
 
             return false;
         }

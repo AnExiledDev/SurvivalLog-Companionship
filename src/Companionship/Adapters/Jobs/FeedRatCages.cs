@@ -208,6 +208,9 @@ internal sealed class FeedRatCages : IChoreJob
 
                 if (row == null || Reducer_Web_RatCage.RAT_CONFIG_IDS.Contains(item.ItemConfigId)) continue;
 
+                // A dish can sit in a storage that has another food tag too. Those are for you and her.
+                if (scene.World._CodexManager is { } codex && GameKitchen.IsDish(scene.Config, codex, item.ItemConfigId)) continue;
+
                 var each = cage.GetRatCageFoodSatiety(item);
 
                 if (each <= 0) continue;

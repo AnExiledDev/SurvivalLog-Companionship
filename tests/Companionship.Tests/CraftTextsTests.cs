@@ -12,8 +12,8 @@ public class CraftTextsTests
     [Fact]
     public void LowSaysHaveThenWant()
     {
-        Assert.Equal("Storage has 1. You want 4.", CraftTexts.Low.Say(false, 1, 4));
-        Assert.Equal("储物里有 1 个，你想要 4 个。", CraftTexts.Low.Say(true, 1, 4));
+        Assert.Equal("Storage and the shopping bags have 1. You want 4.", CraftTexts.Low.Say(false, 1, 4));
+        Assert.Equal("储物家具和购物袋里共有 1 个，你想要 4 个。", CraftTexts.Low.Say(true, 1, 4));
     }
 
     /// <summary>A wrong reason sends you to learn a recipe you already know when it is your level that is short.</summary>

@@ -184,7 +184,7 @@ internal sealed class Craft : IChoreJob
         var isChinese = scene.IsChinese;
         var key = GameFarm.Key(Button, ItemWord, item.Id);
         var name = GameFarm.ItemName(item.Id);
-        var stored = Count(have, item.Id);
+        var stored = Count(have, item.Id) + InBags(item.Id);
         var recipe = Recipe(scene, tables, item.Id, have);
         var what = CraftTexts.What.Say(isChinese, name, recipe?.Makes ?? 1);
         var where = free == null ? "" : Where(scene, free, item.Id);
@@ -390,7 +390,13 @@ internal sealed class Craft : IChoreJob
     // Shared reads
 
     private IReadOnlyList<ItemCount> LowIn(FarmScene scene, IReadOnlyDictionary<int, int> have) =>
-        StockCheck.Low(_settings.Counts(Settings.CraftKeepInStock), id => Count(have, id));
+        StockCheck.Low(_settings.Counts(Settings.CraftKeepInStock), id => Count(have, id) + InBags(id));
+
+    /// <summary>
+    /// How many are in the shopping bags. She puts a craft there when no tagged storage has room, so without them she
+    /// would make more every time. Only the stock counts them, since she takes materials from tagged storage alone.
+    /// </summary>
+    private int InBags(int itemId) => _storage.ShoppingBagStacks().Where(stack => stack.ItemConfigId == itemId).Sum(stack => stack.Count);
 
     /// <summary>What tagged storage holds of every item Keep in stock or a recipe for it needs. Read once per call.</summary>
     private Dictionary<int, int> StorageCounts(FarmScene scene)
@@ -471,7 +477,7 @@ internal sealed class Craft : IChoreJob
 
         var state = tables.GetToolTableState(benchId);
 
-        return CraftMarks.Now(_fromBeforeLoad.Contains(benchId), state == HandMadeState.Idle, state == HandMadeState.Making, GameFarm.AllStacks(scene.Items, benchId).Count > 0);
+        return CraftMarks.Now(_fromBeforeLoad.Contains(benchId), FarmHooks.IsHerBench(benchId), state == HandMadeState.Idle, state == HandMadeState.Making, GameFarm.AllStacks(scene.Items, benchId).Count > 0);
     }
 
     private bool IsReady(FarmScene scene, ToolTableManager tables, long benchId) => BenchNow(scene, tables, benchId) == HerBenchNow.ToClear;

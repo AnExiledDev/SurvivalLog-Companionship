@@ -395,7 +395,7 @@ public class PagePanelTests
     }
 
     [Fact]
-    public void A_view_that_changes_her_bars_draws_today_again()
+    public void A_view_that_changes_her_bars_moves_them_and_keeps_today()
     {
         var page = PanelOn("today");
         var view = SampleView.Home();
@@ -403,7 +403,8 @@ public class PagePanelTests
         MarkBody(page);
         page.Show(view with { Her = view.Her with { Satiety = 20 } });
 
-        Assert.False(IsBodyKept(page));
+        Assert.True(IsBodyKept(page), "the tab was drawn again for her bars");
+        Assert.Equal("20", page.Text("panel().querySelector('.stats').querySelector('b').textContent"));
     }
 
     [Fact]
@@ -417,6 +418,20 @@ public class PagePanelTests
 
         Assert.True(IsBodyKept(page));
         Assert.Contains("Sleeping", page.Text("panel().textContent"));
+    }
+
+    /// <summary>A setting the plugin refused comes back as it was, and the page has to stop showing the new value.</summary>
+    [Fact]
+    public void A_refused_setting_goes_back_to_what_it_was()
+    {
+        var page = PanelOn("farm");
+        page.Press("job", "1610");
+        var opened = page.Text("panel().querySelector('.wbody').textContent");
+        page.Press("choose", "Farm.Plant.What|FromMyList");
+        Assert.NotEqual(opened, page.Text("panel().querySelector('.wbody').textContent"));
+        page.Show(SampleView.Home());
+
+        Assert.Equal(opened, page.Text("panel().querySelector('.wbody').textContent"));
     }
 
     [Fact]
