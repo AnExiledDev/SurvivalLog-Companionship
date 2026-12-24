@@ -48,4 +48,12 @@ public class StockWentTests
         Assert.Contains("full", StockWent.BagWhy(TaggedPut.Reason.TaggedStorageFull, "Food", isChinese: false));
         Assert.Equal("", StockWent.BagWhy(TaggedPut.Reason.None, "Food", isChinese: false));
     }
+
+    /// <summary>With WaitForRoom the finished item would block the bench, and nothing would say why.</summary>
+    [Theory]
+    [InlineData(true, "WaitForRoom", true)]
+    [InlineData(false, "WaitForRoom", false)]
+    [InlineData(false, "ShoppingBag", true)]
+    public void WhatNoStorageIsTaggedForIsOnlyMadeWhenABagCanTakeIt(bool isStorageTagged, string choice, bool hasPlace) =>
+        Assert.Equal(hasPlace, StockWent.HasPlace(isStorageTagged, choice));
 }

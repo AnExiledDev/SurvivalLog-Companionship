@@ -21,7 +21,7 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `Below` | `40` | She eats when her Satiety drops below this number. |
-| `Order` | `CheapestFirst` | Which food she eats first, after any cooked dish. `CheapestFirst`: the food with the lowest trade value. `SpoilsSoonestFirst`: the food that will spoil first. `MostFillingFirst`: the food that gives the most Satiety. |
+| `Order` | `CheapestFirst` | Which food she eats first. `CheapestFirst`: the food with the lowest trade value. `SpoilsSoonestFirst`: the food that will spoil first. `MostFillingFirst`: the food that gives the most Satiety. |
 | `Tags` | `1020,1027,1002` | The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. `1020` is Ready-to-Eat, `1027` is Snacks and `1002` is Dishes. She eats a cooked dish before anything else. |
 | `Never` | `2526,2156` | Foods she never eats, even when they are in storage she may eat from. The default is Coffee and Dry Red Wine. |
 | `LeaveDishes` | `2` | How many dishes she leaves for you. She won't eat a dish from storage when it would leave fewer than this. |
@@ -53,8 +53,8 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `Hotkey` | `None` | Opens and closes the Companionship panel. Unbound by default: the heart button in the HUD's tool column opens it. Set a key here to open it from the keyboard too. The key does nothing while you type. |
-| `ShowButton` | `true` | When `true`, the heart button that opens the panel is in the HUD's tool column. Turn it off and set a `Hotkey` to open the panel with a key only. |
+| `Hotkey` | `None` | Key that opens and closes the Companionship panel. Unbound by default: the heart button in the HUD's tool column opens it. Set a key here to open it from the keyboard too. The key does nothing while you type. |
+| `ShowButton` | `true` | When `true`, the heart button that opens the panel is in the HUD's tool column. Turn it off and set a hotkey to open the panel with a key only. |
 | `ShowBadge` | `true` | When `true`, the heart button shows a count when she needs something from you. |
 
 ## Chore tabs
@@ -160,7 +160,7 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `UninstallPrep` | `false` | Turn this on at home before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete `Companionship.dll` from `BepInEx\plugins`. |
+| `UninstallPrep` | `false` | Turn this on at home before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete `Companionship.dll` from `BepInEx/plugins`. |
 
 ## Diagnostics
 

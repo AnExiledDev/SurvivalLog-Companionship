@@ -24,6 +24,8 @@ internal sealed class LightStove : IChoreJob
     private readonly Dictionary<int, int> _added = new();
     private string _stoveName = "";
     private bool _isLit;
+    private bool _hasFuel;
+    private bool _hadFuelToAdd;
 
     public LightStove(TaggedStorage storage) => _storage = storage;
 
@@ -51,6 +53,8 @@ internal sealed class LightStove : IChoreJob
 
         _added.Clear();
         _isLit = false;
+        _hasFuel = false;
+        _hadFuelToAdd = false;
         _stoveName = GameHouse.Name(scene, stove);
 
         return new JobPlan(stove.InstanceId, Job) { OnArrive = () => Light(id) };
@@ -63,7 +67,7 @@ internal sealed class LightStove : IChoreJob
 
         _added.Clear();
 
-        if (!_isLit) return new JobOutcome(false, went, went.Count > 0 ? HouseTexts.TookNothing.Pick(isChinese) : NoFuelText(isChinese));
+        if (!_isLit) return new JobOutcome(false, went, HouseTexts.WhyNotLit(_hasFuel, _hadFuelToAdd)?.Pick(isChinese) ?? NoFuelText(isChinese));
 
         return new JobOutcome(true, went, "") { Detail = HouseTexts.StoveLit.Say(isChinese, _stoveName) };
     }
@@ -110,6 +114,8 @@ internal sealed class LightStove : IChoreJob
         var queue = new Queue<FuelStack>(FuelOrder.Pick(GameHouse.Fuel(scene, _storage), "CheapestFirst"));
         var adds = 0;
 
+        _hadFuelToAdd = queue.Count > 0;
+
         while (!tray.IsFull() && queue.Count > 0 && adds < MaxAdds)
         {
             var stack = queue.Peek();
@@ -131,6 +137,7 @@ internal sealed class LightStove : IChoreJob
 
         if (tray.HasFuel() && scene.World._PowerManager is { } power && !power.GetGeneratorState(stoveId)) stove.OnHeaterToggle();
 
+        _hasFuel = tray.HasFuel();
         _isLit = IsBurning(scene, stove, tray);
 
         return false;

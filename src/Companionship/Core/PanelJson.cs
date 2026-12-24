@@ -46,7 +46,10 @@ public static class PanelJson
     public static IReadOnlyList<Setting> RowsOf(ChoreTab tab, Job job) =>
         Settings.All.Where(setting => setting.Section == tab.Section && setting.Key.StartsWith(job.Key + ".", StringComparison.Ordinal) && setting != Settings.EnabledOf(job)).ToList();
 
-    public static string Write(PanelView view) => Build(json => WriteView(json, view));
+    public static string Write(PanelView view) => Write(view, new PanelJsonParts());
+
+    /// <summary>The view as JSON, with the parts that are still the same objects as last time taken from parts.</summary>
+    public static string Write(PanelView view, PanelJsonParts parts) => Build(json => WriteView(json, view, parts));
 
     /// <summary>The click menu's extra rows. Item names come from the last view's items.</summary>
     public static string WriteMenu(ClickMenuView menu) => Build(json => WriteMenuRows(json, menu));
@@ -76,16 +79,18 @@ public static class PanelJson
         _ => "due",
     };
 
-    private static string Build(Action<Utf8JsonWriter> write)
+    private static string Build(Action<Utf8JsonWriter> write) => Encoding.UTF8.GetString(Bytes(write));
+
+    internal static byte[] Bytes(Action<Utf8JsonWriter> write)
     {
         using var stream = new MemoryStream();
 
         using (var json = new Utf8JsonWriter(stream)) write(json);
 
-        return Encoding.UTF8.GetString(stream.ToArray());
+        return stream.ToArray();
     }
 
-    private static void WriteView(Utf8JsonWriter json, PanelView view)
+    private static void WriteView(Utf8JsonWriter json, PanelView view, PanelJsonParts parts)
     {
         json.WriteStartObject();
         json.WriteNumber("day", view.Day);
@@ -94,26 +99,23 @@ public static class PanelJson
         WriteUpNext(json, view.UpNext);
         WriteWent(json, view.Went);
         WriteNeeds(json, view.Needs);
-        WriteStorages(json, view.Storages);
-        WriteBags(json, view.Bags);
+        parts.Write(json, "storages", view.Storages, WriteStorages);
+        parts.Write(json, "bags", view.Bags, WriteBags);
         WriteStrings(json, "settings", view.Settings);
         json.WritePropertyName("last");
         WriteByNumber(json, view.LastDone, (w, text) => w.WriteStringValue(text));
-        WriteTabs(json, view);
-        WriteRows(json);
-        json.WritePropertyName("items");
-        WriteByNumber(json, view.Items, (w, item) => WriteLook(w, item.Name, item.Icon));
-        json.WritePropertyName("tags");
-        WriteByNumber(json, view.Tags, WriteTag);
-        WriteModels(json, view.Models);
-        WriteCook(json, view.Cook);
+        parts.Write(json, "tabs", view.Jobs, WriteTabs);
+        parts.Write(json, "rows", Settings.All, WriteRows);
+        parts.Write(json, "items", view.Items, (w, items) => WriteByNumber(w, items, (x, item) => WriteLook(x, item.Name, item.Icon)));
+        parts.Write(json, "tags", view.Tags, (w, tags) => WriteByNumber(w, tags, WriteTag));
+        parts.Write(json, "models", view.Models, WriteModels);
+        parts.Write(json, "cook", view.Cook, WriteCook);
         json.WriteNumber("cookLevel", view.CookLevel);
         json.WriteString("dishesTo", view.DishesTo);
-        WriteTagUses(json, view.TagUses);
-        json.WritePropertyName("places");
-        WriteByNumber(json, view.Places, WritePlace);
+        parts.Write(json, "coverage", view.TagUses, WriteTagUses);
+        parts.Write(json, "places", view.Places, (w, places) => WriteByNumber(w, places, WritePlace));
         WriteMeal(json, view.NextMeal);
-        WriteFixes(json, view.Fixes);
+        parts.Write(json, "fixes", view.Fixes, WriteFixes);
         json.WriteString("saveNote", view.SaveNote);
         WriteNumbers(json, "foodTags", FoodTags);
         json.WritePropertyName("menu");
@@ -199,7 +201,7 @@ public static class PanelJson
 
     private static void WriteStorages(Utf8JsonWriter json, IReadOnlyList<StorageView> storages)
     {
-        json.WriteStartArray("storages");
+        json.WriteStartArray();
 
         foreach (var storage in storages)
         {
@@ -218,7 +220,7 @@ public static class PanelJson
 
     private static void WriteBags(Utf8JsonWriter json, IReadOnlyList<BagItem> bags)
     {
-        json.WriteStartArray("bags");
+        json.WriteStartArray();
 
         foreach (var bag in bags)
         {
@@ -233,9 +235,9 @@ public static class PanelJson
         json.WriteEndArray();
     }
 
-    private static void WriteTabs(Utf8JsonWriter json, PanelView view)
+    private static void WriteTabs(Utf8JsonWriter json, IReadOnlyDictionary<int, JobLook> looks)
     {
-        json.WriteStartArray("tabs");
+        json.WriteStartArray();
 
         foreach (var tab in Chores.Tabs)
         {
@@ -245,7 +247,7 @@ public static class PanelJson
             json.WriteString("priority", Settings.PriorityOf(tab).Name);
             json.WriteStartArray("jobs");
 
-            foreach (var job in tab.Jobs) WriteJob(json, view, tab, job);
+            foreach (var job in tab.Jobs) WriteJob(json, looks, tab, job);
 
             json.WriteEndArray();
             json.WriteEndObject();
@@ -254,9 +256,9 @@ public static class PanelJson
         json.WriteEndArray();
     }
 
-    private static void WriteJob(Utf8JsonWriter json, PanelView view, ChoreTab tab, Job job)
+    private static void WriteJob(Utf8JsonWriter json, IReadOnlyDictionary<int, JobLook> looks, ChoreTab tab, Job job)
     {
-        var look = view.Jobs.TryGetValue(job.ActionId, out var found) ? found : new JobLook(job.Name, "", "");
+        var look = looks.TryGetValue(job.ActionId, out var found) ? found : new JobLook(job.Name, "", "");
 
         json.WriteStartObject();
         json.WriteNumber("id", job.ActionId);
@@ -273,11 +275,11 @@ public static class PanelJson
         json.WriteEndObject();
     }
 
-    private static void WriteRows(Utf8JsonWriter json)
+    private static void WriteRows(Utf8JsonWriter json, IReadOnlyList<Setting> settings)
     {
-        json.WriteStartObject("rows");
+        json.WriteStartObject();
 
-        foreach (var setting in Settings.All)
+        foreach (var setting in settings)
         {
             json.WriteStartObject(setting.Name);
             json.WriteString("kind", setting.Kind.ToString());
@@ -315,7 +317,7 @@ public static class PanelJson
 
     private static void WriteModels(Utf8JsonWriter json, IReadOnlyList<ModelCard> models)
     {
-        json.WriteStartArray("models");
+        json.WriteStartArray();
 
         foreach (var model in models)
         {
@@ -333,7 +335,7 @@ public static class PanelJson
 
     private static void WriteCook(Utf8JsonWriter json, IReadOnlyList<CookOption> options)
     {
-        json.WriteStartArray("cook");
+        json.WriteStartArray();
 
         foreach (var option in options)
         {
@@ -374,7 +376,7 @@ public static class PanelJson
 
     private static void WriteTagUses(Utf8JsonWriter json, IReadOnlyList<TagUse> uses)
     {
-        json.WriteStartArray("coverage");
+        json.WriteStartArray();
 
         foreach (var use in uses)
         {
@@ -411,7 +413,7 @@ public static class PanelJson
 
     private static void WriteFixes(Utf8JsonWriter json, IReadOnlyList<FixView> fixes)
     {
-        json.WriteStartArray("fixes");
+        json.WriteStartArray();
 
         foreach (var fix in fixes)
         {

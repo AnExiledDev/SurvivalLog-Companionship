@@ -15,8 +15,8 @@ namespace Companionship.Adapters.Jobs;
 /// Disinfect, button 2006 on a storage during the food mold crisis. The game sprays one cell at a time
 /// (FoodPollutionManager.OnSprayRequest): a moldy item gets cleaned, an empty moldy cell gets sprayed with the cells
 /// around it, and a moldy cell with clean food on it is refused. So she cleans the moldy food when CleanFood is on,
-/// moves everything on a moldy cell to tagged storage, then sprays the empty moldy cells until none are left or the
-/// spray runs out. The button opens the storage, so the work happens when she gets there.
+/// moves what is on a moldy cell to tagged storage, then sprays the empty moldy cells. SprayPlan keeps her from
+/// moving food when there is no spray left for the cells under it. The button opens the storage, so the work happens when she gets there.
 /// </summary>
 internal sealed class Disinfect : IChoreJob
 {
@@ -40,8 +40,8 @@ internal sealed class Disinfect : IChoreJob
     /// <summary>Where the food she moved went, or why she couldn't spray.</summary>
     private sealed record Result(IReadOnlyList<WentEntry> Went, Phrase? Failed);
 
-    /// <summary>A storage with mold: how many moldy items, clean items on mold and empty moldy cells it has.</summary>
-    private sealed record MoldyStorage(long Id, string Name, int MoldyFood, int CleanOnMold, int EmptyMold);
+    /// <summary>A storage with mold. HasWork is false when all of it is under moldy food she leaves alone, HasSpray when there is too little spray to do any of it.</summary>
+    private sealed record MoldyStorage(long Id, string Name, bool HasWork, bool HasSpray);
 
     private sealed record Scene(BattleLogicWorld World, ConfigManager Config, AgentManager Agents, ItemManager Items, FoodPollutionManager Mold);
 
@@ -55,12 +55,11 @@ internal sealed class Disinfect : IChoreJob
 
         var isChinese = GameLanguage.IsChinese();
         var what = GameLooks.JobName(Button);
-        var hasSpray = Safe("spray count", () => game.Mold.CountSprayCharges() >= FoodPollutionManager.GetSprayItemCost(), false);
         var isCleaning = settings.IsOn(Settings.DisinfectCleanFood);
 
-        foreach (var storage in Safe("mold read", () => Storages(game), new List<MoldyStorage>()))
+        foreach (var storage in Safe("mold read", () => Storages(game, isCleaning), new List<MoldyStorage>()))
         {
-            checks.Add(CheckStorage(storage, what, hasSpray, isCleaning, isChinese));
+            checks.Add(CheckStorage(storage, what, isChinese));
         }
 
         return checks;
@@ -90,14 +89,13 @@ internal sealed class Disinfect : IChoreJob
     }
 
     /// <summary>Waits when the only mold left is under moldy food she leaves alone, or for you when the spray runs out.</summary>
-    private JobCheck CheckStorage(MoldyStorage storage, string what, bool hasSpray, bool isCleaning, bool isChinese)
+    private JobCheck CheckStorage(MoldyStorage storage, string what, bool isChinese)
     {
         var key = StorageStart + storage.Id;
-        var canWork = storage.CleanOnMold > 0 || storage.EmptyMold > 0 || (isCleaning && storage.MoldyFood > 0);
 
-        if (!canWork) return new JobCheck(Button, key, JobState.Waiting, what, storage.Name, KitchenTexts.MoldyFoodOnly.Say(isChinese, storage.Name));
+        if (!storage.HasWork) return new JobCheck(Button, key, JobState.Waiting, what, storage.Name, KitchenTexts.MoldyFoodOnly.Say(isChinese, storage.Name));
 
-        if (!hasSpray) return new JobCheck(Button, key, JobState.Waiting, what, storage.Name, KitchenTexts.NoSpray.Say(isChinese, GameKitchen.Look(SprayItem).Name)) { NeedsYou = true };
+        if (!storage.HasSpray) return new JobCheck(Button, key, JobState.Waiting, what, storage.Name, KitchenTexts.NoSpray.Say(isChinese, GameKitchen.Look(SprayItem).Name)) { NeedsYou = true };
 
         return new JobCheck(Button, key, JobState.Due, what, storage.Name, KitchenTexts.Moldy.Say(isChinese, storage.Name));
     }
@@ -112,9 +110,11 @@ internal sealed class Disinfect : IChoreJob
             return false;
         }
 
-        if (settings.IsOn(Settings.DisinfectCleanFood)) CleanMoldyFood(game, storageId);
+        var plan = PlanFor(game, storageId, settings.IsOn(Settings.DisinfectCleanFood));
 
-        var went = MoveOffMold(game, storageId, settings);
+        CleanMoldyFood(game, storageId, plan.Clean);
+
+        var went = MoveOffMold(game, storageId, plan.Move, settings);
         var isSprayed = SprayEmptyCells(game, storageId);
 
         _results[key] = new Result(went, isSprayed ? null : KitchenTexts.NotSprayed);
@@ -123,9 +123,9 @@ internal sealed class Disinfect : IChoreJob
     }, false);
 
     /// <summary>One spray on each moldy item. The cells under it stay moldy until it is moved.</summary>
-    private static void CleanMoldyFood(Scene game, long storageId)
+    private static void CleanMoldyFood(Scene game, long storageId, IReadOnlyList<long> ids)
     {
-        foreach (var item in Held(game.Items, storageId).Where(item => item.Polluted))
+        foreach (var item in Held(game.Items, storageId).Where(item => item.Polluted && ids.Contains(item.InstanceId)))
         {
             var cell = item.BagPos;
 
@@ -133,12 +133,12 @@ internal sealed class Disinfect : IChoreJob
         }
     }
 
-    /// <summary>Everything on a moldy cell that isn't moldy itself goes to tagged storage, so the cell can be sprayed.</summary>
-    private List<WentEntry> MoveOffMold(Scene game, long storageId, ISettings settings)
+    /// <summary>The planned items go to tagged storage, so the moldy cells under them can be sprayed. One that is still moldy stays.</summary>
+    private List<WentEntry> MoveOffMold(Scene game, long storageId, IReadOnlyList<long> ids, ISettings settings)
     {
         var went = new List<WentEntry>();
         var isChinese = GameLanguage.IsChinese();
-        var onMold = Held(game.Items, storageId).Where(item => !item.Polluted && game.Mold.IsItemOnPollutedCells(item)).ToList();
+        var onMold = Held(game.Items, storageId).Where(item => !item.Polluted && ids.Contains(item.InstanceId)).ToList();
 
         foreach (var item in onMold)
         {
@@ -178,7 +178,7 @@ internal sealed class Disinfect : IChoreJob
     }
 
     /// <summary>The storages at home with mold, minus the ones the game won't spray.</summary>
-    private static List<MoldyStorage> Storages(Scene game)
+    private static List<MoldyStorage> Storages(Scene game, bool isCleaning)
     {
         var storages = new List<MoldyStorage>();
         var found = game.Agents.GetFurnituresWithBag(game.Agents.GetHomeMapId(), true, true);
@@ -194,13 +194,34 @@ internal sealed class Disinfect : IChoreJob
 
             if (MoldCount(game, id, size) == 0 && moldyFood == 0) continue;
 
-            var cleanOnMold = held.Count(item => !item.Polluted && game.Mold.IsItemOnPollutedCells(item));
-            var emptyMold = EmptyMoldyCells(game, id, size).Count;
+            var hasWork = (isCleaning && moldyFood > 0) || held.Any(item => !item.Polluted && game.Mold.IsItemOnPollutedCells(item)) || EmptyMoldyCells(game, id, size).Count > 0;
 
-            storages.Add(new MoldyStorage(id, GameKitchen.FurnitureName(game.Config, furniture), moldyFood, cleanOnMold, emptyMold));
+            storages.Add(new MoldyStorage(id, GameKitchen.FurnitureName(game.Config, furniture), hasWork, hasWork && PlanFor(game, id, isCleaning).HasWork));
         }
 
         return storages;
+    }
+
+    /// <summary>What the spray at home is enough for in this storage.</summary>
+    private static SprayPlan PlanFor(Scene game, long ownerId, bool isCleaning)
+    {
+        var size = game.Items.GetOwnerBagSize(ownerId);
+        var mold = new List<(int X, int Y)>();
+
+        if (Cells(game, ownerId) is { } cells)
+        {
+            for (var y = 0; y < size.y; y++)
+            {
+                for (var x = 0; x < size.x; x++)
+                {
+                    if (cells.Contains(new Vector2Int(x, y))) mold.Add((x, y));
+                }
+            }
+        }
+
+        var items = Held(game.Items, ownerId).Select(item => new MoldItem(item.InstanceId, item.Polluted, Covered(new[] { item }).ToList())).ToList();
+
+        return SprayPlan.Make(mold, items, game.Mold.CountSprayCharges(), FoodPollutionManager.GetSprayItemCost(), FoodPollutionManager.GetSprayRadius(), isCleaning);
     }
 
     /// <summary>The moldy cells no item covers, by the footprint FoodPollutionManager.BuildOccupancy gives each item.</summary>

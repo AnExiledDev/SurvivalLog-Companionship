@@ -129,4 +129,18 @@ public class PanelJsonTests
         Assert.Equal("Corn \"Sweet\" Seeds", items[0].GetProperty("name").GetString());
         Assert.Equal("corn.png", items[0].GetProperty("icon").GetString());
     }
+
+    [Fact]
+    public void KeptPartsGiveTheSameJsonAsWritingEverythingAgain()
+    {
+        var parts = new PanelJsonParts();
+        var first = SampleView.Home();
+
+        Assert.Equal(PanelJson.Write(first), PanelJson.Write(first, parts));
+
+        var later = first with { Time = "23:59", Storages = Array.Empty<StorageView>(), Items = new Dictionary<int, ItemLook> { [7] = new("Rope", "") } };
+
+        Assert.Equal(PanelJson.Write(later), PanelJson.Write(later, parts));
+        Assert.NotEqual(PanelJson.Write(first), PanelJson.Write(later, parts));
+    }
 }

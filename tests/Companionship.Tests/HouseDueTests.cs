@@ -94,4 +94,13 @@ public sealed class HouseDueTests
     }
 
     private static RatFood Food(long id, float days, int trade, float each = 5, int count = 2) => new(id, 100, 20000 + (int)id, count, each, days, trade);
+
+    /// <summary>"No fuel" sends you to look for fuel, so it only shows when there is none.</summary>
+    [Fact]
+    public void AStoveWithFuelInItNeverSaysThereIsNoFuel()
+    {
+        Assert.Equal(HouseTexts.StoveNotLit, HouseTexts.WhyNotLit(stoveHasFuel: true, hadFuelToAdd: false));
+        Assert.Equal(HouseTexts.TookNothing, HouseTexts.WhyNotLit(stoveHasFuel: false, hadFuelToAdd: true));
+        Assert.Null(HouseTexts.WhyNotLit(stoveHasFuel: false, hadFuelToAdd: false));
+    }
 }

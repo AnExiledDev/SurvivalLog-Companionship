@@ -75,6 +75,13 @@ public static class FarmPicks
         isSpoiled ? useSpoiled : isFreshCrop && useFresh;
 
     /// <summary>
+    /// A bin with fertilizer in it that she can't do anything at: Wait for room is set, no storage has room for the
+    /// fertilizer, and there is no food to add or the bin has no space for it.
+    /// </summary>
+    public static bool IsBinStuck(bool waitsForRoom, bool hasRoomForFertilizer, bool hasFood, bool binHasSpace) =>
+        waitsForRoom && !hasRoomForFertilizer && !(hasFood && binHasSpace);
+
+    /// <summary>
     /// Food a compost bin can turn into fertilizer: it has a shelf life and the game lists what it rots into. Seeds
     /// (Category 10) and fertilizer (11) are what the farm needs, so they never go in, and Category 16 is the spoiled
     /// kind, which IsForCompost counts on its own.

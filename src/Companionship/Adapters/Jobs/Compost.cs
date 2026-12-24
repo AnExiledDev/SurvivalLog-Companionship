@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Companionship.Core;
+using ExiledToolkit;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
 using GameCore.HotUpdate;
@@ -44,9 +45,20 @@ internal sealed class Compost : IChoreJob
 
         foreach (var (bin, button) in bins)
         {
-            var hasFertilizer = Fertilizer(scene, bin).Count > 0;
+            var fertilizer = Fertilizer(scene, bin);
+            var hasFertilizer = fertilizer.Count > 0;
 
             if (!hasFertilizer && food.Count == 0) continue;
+
+            var stuckId = StuckFertilizer(scene, bin, fertilizer, food.Count > 0, settings);
+
+            if (stuckId > 0 && !button.IsLocked)
+            {
+                var where = GameFarm.FurnitureName(scene.Config, bin.AgentConfigId);
+
+                checks.Add(new JobCheck(Button, GameFarm.Key(Button, BinWord, bin.InstanceId), JobState.Waiting, what, where, FarmTexts.NoRoomFor.Say(scene.IsChinese, GameFarm.ItemName(stuckId))) { NeedsYou = true });
+                continue;
+            }
 
             checks.Add(CheckBin(scene, bin, button, what, hasFertilizer ? FarmTexts.FertilizerToTakeOut : why));
         }
@@ -93,9 +105,22 @@ internal sealed class Compost : IChoreJob
 
         if (went.Count > 0) return new JobOutcome(true, went, "");
 
-        var why = food.Count > 0 ? FarmTexts.BinFull.Pick(isChinese) : leftId > 0 ? FarmTexts.NoRoomFor.Say(isChinese, GameFarm.ItemName(leftId)) : "";
+        var why = leftId > 0 ? FarmTexts.NoRoomFor.Say(isChinese, GameFarm.ItemName(leftId)) : food.Count > 0 ? FarmTexts.BinFull.Pick(isChinese) : "";
 
         return new JobOutcome(false, went, why);
+    }
+
+    /// <summary>The fertilizer that keeps her from doing anything at this bin, 0 when there is something she can do.</summary>
+    private int StuckFertilizer(FarmScene scene, Furniture bin, List<ItemData> fertilizer, bool hasFood, ISettings settings)
+    {
+        if (fertilizer.Count == 0) return 0;
+
+        var waits = StockWent.NoRoom(settings.Choice(Settings.StorageNoRoom)) == TaggedPut.NoRoom.WaitForRoom;
+        var size = scene.Items.GetOwnerBagSize(bin.InstanceId);
+        var used = GameFarm.AllStacks(scene.Items, bin.InstanceId).Sum(stack => stack.ItemSize.x * stack.ItemSize.y);
+        var hasRoom = fertilizer.Any(stack => GameFarm.HasRoom(_storage, scene, stack.ItemConfigId));
+
+        return FarmPicks.IsBinStuck(waits, hasRoom, hasFood, used < size.x * size.y) ? fertilizer[0].ItemConfigId : 0;
     }
 
     /// <summary>A stack in tagged storage that goes in the bin, where it is, and whether it is the spoiled kind.</summary>

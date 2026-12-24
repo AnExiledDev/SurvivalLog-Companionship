@@ -19,6 +19,9 @@ public static class StockWent
                 : new WentEntry(0, "", 0, itemId, part.Count, what, icon, "", bagWhy))
             .ToList();
 
+    /// <summary>With WaitForRoom, something no storage is tagged for would wait forever, so she doesn't make it. Otherwise it goes in a shopping bag.</summary>
+    public static bool HasPlace(bool isStorageTagged, string choice) => isStorageTagged || NoRoom(choice) != TaggedPut.NoRoom.WaitForRoom;
+
     /// <summary>The Storage When there's no room setting as the Toolkit reads it. Anything but WaitForRoom is a shopping bag.</summary>
     public static TaggedPut.NoRoom NoRoom(string choice) =>
         choice == nameof(TaggedPut.NoRoom.WaitForRoom) ? TaggedPut.NoRoom.WaitForRoom : TaggedPut.NoRoom.ShoppingBag;

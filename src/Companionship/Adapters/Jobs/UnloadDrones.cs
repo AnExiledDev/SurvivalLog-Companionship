@@ -13,17 +13,14 @@ namespace Companionship.Adapters.Jobs;
 /// Unload the Drones. A drone that is back holds its cargo in its own bag until someone presses Retrieve Supplies
 /// (button 1753, action 9010, which opens that bag for the player). A Drone Control Hub's bay holds what its drones
 /// unloaded on their own (button 5, Organize Supplies). She walks to the drone or the hub and moves what it holds into
-/// tagged storage in code. Once a drone's bag is empty she finishes its retrieve the way action 9010 does
-/// (StrangerTradeActiveManager.RetrieveDroneCargo, without opening the bag) and tells the game's events about it.
+/// tagged storage in code. Once a drone's bag is empty she confirms its receipt with the method action 9010 calls
+/// (StrangerTradeActiveManager.ConfirmDroneReceipt) and tells the game's events about it.
 /// </summary>
 internal sealed class UnloadDrones : IChoreJob
 {
     private const int Job = 1753;
     private const int Drone = 9054;
     private const int BayButton = 5;
-
-    /// <summary>The tag the game's retrieve sets (StrangerTradeActiveManager.RetrieveDroneCargo).</summary>
-    private const string CargoRetrievedTag = "StrangerTradeCargoRetrieved";
 
     /// <summary>Retrieve Supplies, the action events such as "Conduct Drone trade and retrieve supplies" wait for.</summary>
     private const int RetrieveSuppliesAction = 9010;
@@ -130,9 +127,9 @@ internal sealed class UnloadDrones : IChoreJob
     }
 
     /// <summary>
-    /// The game's retrieve for a drone she emptied, without opening its bag: the hub log, the trip reset, the busy tags,
-    /// the cue over the drone and the hub panel. Then the events hear about action 9010. A failure is logged and the
-    /// drone keeps offering its retrieve.
+    /// Finishes the retrieve of a drone she emptied, without opening its bag. ConfirmDroneReceipt does the hub log, the
+    /// trip reset, the tags and the cue over the drone. The hub panel and the events that wait for action 9010 are told
+    /// separately. A failure is logged and the drone keeps offering its retrieve.
     /// </summary>
     private void FinishRetrieve(HomeScene scene, long droneId)
     {
@@ -144,14 +141,7 @@ internal sealed class UnloadDrones : IChoreJob
 
             if (trade == null || trade.IsLocked || drone == null || trip == null || !trade.IsDroneReturned(droneId)) return;
 
-            trade.RecordHubUnloaded(trip.HubLogId, true);
-            trip.ResetTrip();
-            trade.SyncBusyTags();
-
-            if (scene.World._TagManager is { } tags) StrangerTradeActiveManager.SetTag(tags, CargoRetrievedTag, true);
-
-            EventDispatcherTools.NotifyInstance<string>(drone.ShowInstanceId, EnumNotify_Furniture.FurnitureHideDirectCue, GameKey.StrangerTrade_DroneCue);
-            scene.World._PhoneSMSManager?.TryRestoreRosterCue(drone);
+            trade.ConfirmDroneReceipt(drone, trip);
             trade.PushDroneHubUpdate();
             scene.World._DynamicEventManager?.OnActionCompleted(RetrieveSuppliesAction);
         }

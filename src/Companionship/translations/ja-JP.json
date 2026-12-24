@@ -496,6 +496,11 @@
       "zh": "她带的东西都放不进去。",
       "text": "彼女が持っている物は何も入りませんでした。"
     },
+    "Companionship.HouseTexts.StoveNotLit": {
+      "en": "The stove has fuel, but it didn't light.",
+      "zh": "炉子里有燃料，但是没点着。",
+      "text": "ストーブに燃料はありますが、火がつきませんでした。"
+    },
     "Companionship.HouseTexts.NoTaggedStorage": {
       "en": "No storage is tagged for it.",
       "zh": "没有贴了对应标签的储物柜。",
@@ -3070,9 +3075,9 @@
       "text": "作業台を空にする"
     },
     "Companionship.CraftTexts.Stopped": {
-      "en": "Loading a save or taking a trip stops her craft. She puts what's on the bench back in storage.",
-      "zh": "读取存档或外出会中断她的制作。她会把工作台上的东西放回储物柜。",
-      "text": "セーブデータを読み込むか外出すると、彼女の製作は中断されます。作業台にある物は収納に戻します。"
+      "en": "Loading a save or taking a trip stops her craft. She puts her things on the bench back in storage.",
+      "zh": "读取存档或外出会中断她的制作。她会把工作台上属于她的东西放回储物柜。",
+      "text": "セーブデータを読み込むか外出すると、彼女の製作は中断されます。作業台にある彼女の物は収納に戻します。"
     }
   }
 }

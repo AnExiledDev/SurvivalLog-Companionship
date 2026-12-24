@@ -41,6 +41,7 @@ internal sealed class CompanionPage
     private bool _isBadgeShown = true;
     private int _badge;
     private string _shownView = "";
+    private readonly PanelJsonParts _jsonParts = new();
 
     public CompanionPage(Action<string> log, bool canHearReloads)
     {
@@ -103,7 +104,7 @@ internal sealed class CompanionPage
     /// <summary>The panel's view. Sent only when it differs from the last one sent, open or not, so the click menu has it too.</summary>
     public void Show(PanelView view)
     {
-        var json = PanelJson.Write(view);
+        var json = PanelJson.Write(view, _jsonParts);
 
         if (json == _shownView) return;
 

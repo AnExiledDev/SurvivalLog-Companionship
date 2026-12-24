@@ -517,6 +517,11 @@
       "zh": "她带的东西都放不进去。",
       "text": "Ничего из того, что у неё было, туда не поместилось."
     },
+    "Companionship.HouseTexts.StoveNotLit": {
+      "en": "The stove has fuel, but it didn't light.",
+      "zh": "炉子里有燃料，但是没点着。",
+      "text": "В печи есть топливо, но она не зажглась."
+    },
     "Companionship.HouseTexts.NoTaggedStorage": {
       "en": "No storage is tagged for it.",
       "zh": "没有贴了对应标签的储物柜。",
@@ -3109,9 +3114,9 @@
       "text": "Освободить верстак"
     },
     "Companionship.CraftTexts.Stopped": {
-      "en": "Loading a save or taking a trip stops her craft. She puts what's on the bench back in storage.",
-      "zh": "读取存档或外出会中断她的制作。她会把工作台上的东西放回储物柜。",
-      "text": "Загрузка сохранения или вылазка прерывает её работу на верстаке. Она уберёт вещи с верстака обратно в хранилище."
+      "en": "Loading a save or taking a trip stops her craft. She puts her things on the bench back in storage.",
+      "zh": "读取存档或外出会中断她的制作。她会把工作台上属于她的东西放回储物柜。",
+      "text": "Загрузка сохранения или вылазка прерывает её работу на верстаке. Она уберёт свои вещи с верстака обратно в хранилище."
     }
   }
 }

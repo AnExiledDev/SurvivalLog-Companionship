@@ -117,4 +117,14 @@ public class FarmPicksTests
     {
         Assert.Equal(wants, FarmPicks.WantsFertilizer(isGrowing, rejects, isFedDaily, fertilizerId));
     }
+
+    /// <summary>Due with nothing she can do there makes her walk to the bin again and again.</summary>
+    [Theory]
+    [InlineData(true, false, false, true, true)]
+    [InlineData(true, false, true, false, true)]
+    [InlineData(true, false, true, true, false)]
+    [InlineData(true, true, false, false, false)]
+    [InlineData(false, false, false, false, false)]
+    public void ABinIsStuckWhenTheFertilizerHasNowhereToGo(bool waitsForRoom, bool hasRoom, bool hasFood, bool binHasSpace, bool isStuck) =>
+        Assert.Equal(isStuck, FarmPicks.IsBinStuck(waitsForRoom, hasRoom, hasFood, binHasSpace));
 }

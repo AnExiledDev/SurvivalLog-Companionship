@@ -31,7 +31,10 @@ internal sealed class Craft : IChoreJob
     private readonly ISettings _settings;
     private readonly Action<string> _log;
     private readonly Dictionary<long, int> _making = new();
-    private readonly HashSet<long> _fromBeforeLoad = new();
+
+    /// <summary>The benches a load stopped, and how many of each item on them are hers. Null until they have been counted.</summary>
+    private readonly Dictionary<long, IReadOnlyDictionary<int, int>?> _stopped = new();
+
     private readonly Dictionary<string, CraftStart> _planned = new();
     private readonly Dictionary<IntPtr, IReadOnlyList<RecipeRow>> _recipes = new();
 
@@ -65,7 +68,7 @@ internal sealed class Craft : IChoreJob
         foreach (var benchId in _making.Keys) FarmHooks.UnmarkBench(benchId);
 
         _making.Clear();
-        _fromBeforeLoad.Clear();
+        _stopped.Clear();
 
         var marks = GameCompanion.CraftTags();
 
@@ -73,14 +76,39 @@ internal sealed class Craft : IChoreJob
 
         GameCompanion.RemoveTags(marks);
 
-        foreach (var (benchId, productId) in CraftMarks.Follow(marks, GameCompanion.NewId))
+        foreach (var (benchId, bench) in CraftMarks.Follow(marks, GameCompanion.NewId))
         {
-            _making[benchId] = productId;
-            _fromBeforeLoad.Add(benchId);
-            GameCompanion.AddTag(CraftMarks.Of(benchId, productId));
+            _making[benchId] = bench.ProductId;
+            _stopped[benchId] = bench.Hers;
+            GameCompanion.AddTag(CraftMarks.Of(benchId, bench));
         }
 
+        if (GameFarm.Scene() is { } scene) CountHers(scene);
+
         _log($"craft: {_making.Count} of {marks.Count} benches she was using are here to clear");
+    }
+
+    /// <summary>
+    /// Counts what is on each bench a load stopped, before you can put anything there, and keeps it in the save. From
+    /// then on only that much is hers. A bench that shows nothing yet is counted at the next check.
+    /// </summary>
+    private void CountHers(FarmScene scene)
+    {
+        foreach (var benchId in _stopped.Where(bench => bench.Value == null).Select(bench => bench.Key).ToList())
+        {
+            var stacks = StacksOn(scene, benchId);
+
+            if (stacks.Count > 0) KeepHers(benchId, CraftMarks.CountOf(stacks));
+        }
+    }
+
+    private void KeepHers(long benchId, IReadOnlyDictionary<int, int> hers)
+    {
+        var old = CraftMarks.Of(benchId, new MarkedBench(_making[benchId], _stopped[benchId]));
+
+        _stopped[benchId] = hers;
+        GameCompanion.RemoveTags(new[] { old });
+        GameCompanion.AddTag(CraftMarks.Of(benchId, new MarkedBench(_making[benchId], hers)));
     }
 
     /// <summary>What Keep in stock is short of now, in the list's order. The click menu's Craft what's low reads it.</summary>
@@ -101,6 +129,7 @@ internal sealed class Craft : IChoreJob
 
         if (benches.Count == 0) return checks;
 
+        CountHers(scene);
         ForgetBenchesYouTook(scene, tables);
 
         foreach (var benchId in ReadyBenches(scene, tables)) checks.Add(ReadyCheck(scene, benchId));
@@ -167,7 +196,7 @@ internal sealed class Craft : IChoreJob
         var bench = scene.Agents.GetAgent(benchId)?.TryCast<Furniture>();
         var where = bench == null ? "" : GameFarm.FurnitureName(scene.Config, bench.AgentConfigId);
 
-        if (_fromBeforeLoad.Contains(benchId))
+        if (_stopped.ContainsKey(benchId))
         {
             return new JobCheck(Button, GameFarm.Key(Button, BenchWord, benchId), JobState.Due, CraftTexts.ClearBench.Pick(scene.IsChinese), where, CraftTexts.Stopped.Pick(scene.IsChinese));
         }
@@ -189,6 +218,8 @@ internal sealed class Craft : IChoreJob
         var what = CraftTexts.What.Say(isChinese, name, recipe?.Makes ?? 1);
         var where = free == null ? "" : Where(scene, free, item.Id);
 
+        if (!CanStore(item.Id)) return new JobCheck(Button, key, JobState.Waiting, what, where, HouseTexts.NoTaggedStorage.Pick(isChinese)) { NeedsYou = true };
+
         if (recipe == null) return new JobCheck(Button, key, JobState.Waiting, what, where, NoRecipeWhy(scene, tables, item.Id, have)) { NeedsYou = true };
 
         if (free == null) return new JobCheck(Button, key, JobState.Waiting, what, where, CraftTexts.NoBench.Pick(isChinese));
@@ -197,8 +228,18 @@ internal sealed class Craft : IChoreJob
 
         if (tired == CraftTired.You) return new JobCheck(Button, key, JobState.Waiting, what, where, CraftTexts.YouAreTired.Pick(isChinese)) { NeedsYou = true };
 
-        return new JobCheck(Button, key, JobState.Due, what, where, CraftTexts.Low.Say(isChinese, stored, stored + item.Count));
+        var low = CraftTexts.Low.Say(isChinese, stored, stored + item.Count);
+
+        if (!HasStorage(item.Id)) low = JoinTexts.Sentences(isChinese, new[] { low, HouseTexts.NoTaggedStorage.Pick(isChinese) });
+
+        return new JobCheck(Button, key, JobState.Due, what, where, low);
     }
+
+    private bool HasStorage(int itemId) => _storage.Rank(itemId).Count > 0;
+
+    /// <summary>With Wait for room set and no storage tagged for it, the craft would stay on the bench, so she doesn't start it.</summary>
+    private bool CanStore(int itemId) =>
+        StockWent.HasPlace(HasStorage(itemId), _settings.Choice(Settings.StorageNoRoom));
 
     /// <summary>"Workbench, then Material Rack": where she makes it and where it goes.</summary>
     private string Where(FarmScene scene, Furniture bench, int itemId)
@@ -229,6 +270,8 @@ internal sealed class Craft : IChoreJob
         var have = StorageCounts(scene);
 
         if (_making.ContainsValue(itemId) || !LowIn(scene, have).Any(item => item.Id == itemId)) return null;
+
+        if (!CanStore(itemId)) return null;
 
         if (Tired(scene, tables) != CraftTired.None || FreeBench(scene, tables, Benches(scene)) is not { } bench) return null;
 
@@ -285,7 +328,8 @@ internal sealed class Craft : IChoreJob
     }
 
     /// <summary>
-    /// Takes everything off a bench she finished and tells the game the bench is free again. With Wait for room set,
+    /// Takes everything off a bench she finished and tells the game the bench is free again. From a bench a load
+    /// stopped she takes only what is hers, and anything you put there stays. With Wait for room set,
     /// what no storage takes stays on the bench, and the bench stays hers until it is empty.
     /// </summary>
     private JobOutcome TakeOff(FarmScene scene, ToolTableManager tables, long benchId, bool isChinese)
@@ -295,18 +339,29 @@ internal sealed class Craft : IChoreJob
         var went = new List<WentEntry>();
         var leftId = 0;
 
-        foreach (var stack in GameFarm.AllStacks(scene.Items, benchId))
+        var isStopped = _stopped.TryGetValue(benchId, out var hers);
+        var before = StacksOn(scene, benchId);
+
+        foreach (var stack in CraftMarks.ToTake(before, hers))
         {
-            var (stored, left) = GameFarm.Store(_storage, stack.InstanceId, stack.ItemConfigId, benchId, _settings);
+            var isWhole = before.Any(whole => whole == stack);
+            var (stored, left) = isWhole ? GameFarm.Store(_storage, stack.Id, stack.ItemId, benchId, _settings) : StorePart(scene, benchId, stack);
 
             went.AddRange(stored);
 
-            if (left > 0) leftId = stack.ItemConfigId;
+            if (left > 0) leftId = stack.ItemId;
         }
 
-        if (GameFarm.AllStacks(scene.Items, benchId).Count > 0) return new JobOutcome(false, went, FarmTexts.NoRoomFor.Say(isChinese, GameFarm.ItemName(leftId)));
+        if (isStopped && hers != null)
+        {
+            hers = CraftMarks.After(hers, CraftMarks.After(CraftMarks.CountOf(before), CraftMarks.CountOf(StacksOn(scene, benchId))));
 
-        if (!_fromBeforeLoad.Contains(benchId)) tables.GetProduct(benchId, false);
+            if (hers.Count > 0) KeepHers(benchId, hers);
+        }
+
+        if (leftId > 0) return new JobOutcome(false, went, FarmTexts.NoRoomFor.Say(isChinese, GameFarm.ItemName(leftId)));
+
+        if (!isStopped) tables.GetProduct(benchId, false);
 
         Forget(benchId);
 
@@ -341,20 +396,54 @@ internal sealed class Craft : IChoreJob
 
                 if (want <= 0 || items.GetItemData(stackId) is not { } item) continue;
 
-                var held = GameFarm.HeldCount(items, benchId, itemId);
-
-                items.TryAddItemToBag(benchId, itemId, want, item.StartTime, item.TimeLeft, item.UseTimes, item.TimeScale, null, item.MaxUseTimes, item.InstanceVD, item.InstanceEffectEnd, item.OriginalTimeLeft, item.InstanceBurnValue, item.Polluted, item.IsMapPreset, item.NoPackage, true, item.InstanceWeight, item.AnimalState, item.Soaked);
-
-                var added = Math.Max(0, GameFarm.HeldCount(items, benchId, itemId) - held);
+                var added = CopyPart(items, item, place.OwnerId, benchId, want);
 
                 if (added == 0) return moved;
 
-                items.CostItem(place.OwnerId, stackId, added, true);
                 moved += added;
             }
         }
 
         return moved;
+    }
+
+    /// <summary>Moves some of a stack: copies them to the other owner, then takes as many as it took out of the stack.</summary>
+    private static int CopyPart(ItemManager items, ItemData item, long fromId, long toId, int count)
+    {
+        var itemId = item.ItemConfigId;
+        var held = GameFarm.HeldCount(items, toId, itemId);
+
+        items.TryAddItemToBag(toId, itemId, count, item.StartTime, item.TimeLeft, item.UseTimes, item.TimeScale, null, item.MaxUseTimes, item.InstanceVD, item.InstanceEffectEnd, item.OriginalTimeLeft, item.InstanceBurnValue, item.Polluted, item.IsMapPreset, item.NoPackage, true, item.InstanceWeight, item.AnimalState, item.Soaked);
+
+        var added = Math.Max(0, GameFarm.HeldCount(items, toId, itemId) - held);
+
+        if (added > 0) items.CostItem(fromId, item.InstanceId, added, true);
+
+        return added;
+    }
+
+    /// <summary>
+    /// Her part of a stack you added to goes to tagged storage. The rest stays on the bench, and so does what no storage
+    /// has room for: a shopping bag only takes whole stacks.
+    /// </summary>
+    private (IReadOnlyList<WentEntry> Went, int Left) StorePart(FarmScene scene, long benchId, BenchStack part)
+    {
+        var look = GameLooks.Item(part.ItemId);
+        var parts = new List<TaggedPut.Part>();
+        var left = part.Count;
+
+        foreach (var place in _storage.Rank(part.ItemId))
+        {
+            if (left <= 0 || scene.Items.GetItemData(part.Id) is not { } item) break;
+
+            var added = CopyPart(scene.Items, item, benchId, place.OwnerId, left);
+
+            if (added > 0) parts.Add(new TaggedPut.Part(TaggedPut.Where.Stored, added, place.OwnerId, place.Name));
+
+            left -= added;
+        }
+
+        return (StockWent.From(new TaggedPut.Result(parts, TaggedPut.Reason.None), part.ItemId, look?.Name ?? "", look?.Icon ?? "", ""), left);
     }
 
     /// <summary>Puts what is on the bench back in tagged storage. A shopping bag takes what no storage does, so nothing is left on it.</summary>
@@ -477,8 +566,11 @@ internal sealed class Craft : IChoreJob
 
         var state = tables.GetToolTableState(benchId);
 
-        return CraftMarks.Now(_fromBeforeLoad.Contains(benchId), FarmHooks.IsHerBench(benchId), state == HandMadeState.Idle, state == HandMadeState.Making, GameFarm.AllStacks(scene.Items, benchId).Count > 0);
+        return CraftMarks.Now(_stopped.TryGetValue(benchId, out var hers), FarmHooks.IsHerBench(benchId), state == HandMadeState.Idle, state == HandMadeState.Making, CraftMarks.ToTake(StacksOn(scene, benchId), hers).Count > 0);
     }
+
+    private static List<BenchStack> StacksOn(FarmScene scene, long benchId) =>
+        GameFarm.AllStacks(scene.Items, benchId).Select(stack => new BenchStack(stack.InstanceId, stack.ItemConfigId, stack.ItemCount)).ToList();
 
     private bool IsReady(FarmScene scene, ToolTableManager tables, long benchId) => BenchNow(scene, tables, benchId) == HerBenchNow.ToClear;
 
@@ -494,9 +586,10 @@ internal sealed class Craft : IChoreJob
 
     private void Forget(long benchId)
     {
-        if (_making.Remove(benchId, out var productId)) GameCompanion.RemoveTags(new[] { CraftMarks.Of(benchId, productId) });
+        _stopped.Remove(benchId, out var hers);
 
-        _fromBeforeLoad.Remove(benchId);
+        if (_making.Remove(benchId, out var productId)) GameCompanion.RemoveTags(new[] { CraftMarks.Of(benchId, new MarkedBench(productId, hers)) });
+
         FarmHooks.UnmarkBench(benchId);
     }
 

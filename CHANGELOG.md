@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.13
+
+- Disinfect now checks how much spray there is first. She only moves food off mold she has the spray to clear.
+- When a load or a trip stops her craft, she takes only her own things off the bench. What you put there stays.
+- Fixed you and her ending up in one single bed. When you go to sleep in the bed she is in, she gets up and finds another one.
+- The third double bed in the game now counts as a double bed, so she can share it with you.
+- Keep in stock now tells you when no storage is tagged for an item. With `NoRoom` on `WaitForRoom`, she waits until you tag one.
+- Fixed Compost showing as due when there is no room for the fertilizer. The panel now tells you.
+- Fixed Light the Stove saying there is no fuel when the stove is full of it.
+- Fixed four setting descriptions in CONFIG.md that didn't match the ones in game.
+- The panel does less work while it is open.
+
 ## 0.1.12
 
 - Made for Survival Log 1.2.25264.

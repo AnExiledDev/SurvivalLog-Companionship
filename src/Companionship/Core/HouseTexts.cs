@@ -71,11 +71,22 @@ public static class HouseTexts
     /// <summary>FailWhy when the tray or cage took nothing she brought.</summary>
     public static readonly Phrase TookNothing = new("It wouldn't take anything she had.", "她带的东西都放不进去。");
 
+    /// <summary>FailWhy when the stove has fuel but the game didn't turn it on.</summary>
+    public static readonly Phrase StoveNotLit = new("The stove has fuel, but it didn't light.", "炉子里有燃料，但是没点着。");
+
     /// <summary>FailWhy when nothing could be moved because no storage is tagged for it.</summary>
     public static readonly Phrase NoTaggedStorage = new("No storage is tagged for it.", "没有贴了对应标签的储物柜。");
 
     /// <summary>FailWhy when every storage tagged for it is full.</summary>
     public static readonly Phrase TaggedStorageFull = new("Its tagged storage is full.", "对应标签的储物柜满了。");
+
+    /// <summary>Why the stove isn't burning, or null when there is no fuel at all.</summary>
+    public static Phrase? WhyNotLit(bool stoveHasFuel, bool hadFuelToAdd)
+    {
+        if (stoveHasFuel) return StoveNotLit;
+
+        return hadFuelToAdd ? TookNothing : null;
+    }
 
     /// <summary>The Last line after Light the Stove. {0} is the stove's name.</summary>
     public static readonly Phrase StoveLit = new("{0} lit", "{0}已点着");

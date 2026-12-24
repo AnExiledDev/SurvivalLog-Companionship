@@ -28,6 +28,10 @@ internal sealed class Sleep
 
     private long? _wentToBedAt;
 
+    /// <summary>The bed she is in or on her way to, 0 for none, and whether it is for the night.</summary>
+    private long _bedId;
+    private bool _isForTheNight;
+
     public Sleep(ISettings settings, Action<string> log)
     {
         _settings = settings;
@@ -68,9 +72,12 @@ internal sealed class Sleep
             var spot = SleepRule.Bed(beds.Select(bed => bed.Spot).ToList(), _settings);
             var plan = spot == null ? WhereSheStands(kind) : InBed(world, config, agents, beds.First(bed => bed.Spot == spot), kind);
 
-            if (!JobRunner.StartNeed(plan)) return false;
+            if (!JobRunner.StartNeed(plan with { OnEnd = _ => _bedId = 0 })) return false;
 
-            if (kind == SleepKind.Sleep) _wentToBedAt = time.Now;
+            _bedId = spot?.Id ?? 0;
+            _isForTheNight = kind == SleepKind.Sleep;
+
+            if (_isForTheNight) _wentToBedAt = time.Now;
 
             return true;
         }
@@ -81,6 +88,23 @@ internal sealed class Sleep
             return false;
         }
     }
+
+    /// <summary>
+    /// You are going to sleep in this bed and she can't share it. If she is in it or on her way to it she gets up, and
+    /// finds another bed on her next think. If it was her night's sleep, she still has it to do.
+    /// </summary>
+    public void LeaveBed(long bedId)
+    {
+        if (_bedId == 0 || _bedId != bedId) return;
+
+        if (_isForTheNight) _wentToBedAt = null;
+
+        JobRunner.StopNeed();
+    }
+
+    /// <summary>Whether an action is lying down to sleep or nap, by its effect.</summary>
+    public static bool IsSleepAction(int actionId) =>
+        GameSingleton.Existing<ConfigManager>() is { } config && SleepRule.KindOf(ActionEffect(config, actionId)) != SleepKind.None;
 
     private static NeedPlan WhereSheStands(SleepKind kind)
     {
@@ -104,8 +128,8 @@ internal sealed class Sleep
     }
 
     /// <summary>
-    /// The beds at home: shown furniture on the home map with a Sleep or Nap button. A bed isn't free while your
-    /// action is on it. The sofas and the recliner use the bed's Nap action (button 314, action 7), so she naps on them
+    /// The beds at home: shown furniture on the home map with a Sleep or Nap button. A bed isn't free while an
+    /// action of yours is on it or waiting for it. The sofas and the recliner use the bed's Nap action (button 314, action 7), so she naps on them
     /// too.
     /// </summary>
     private static List<Bed> Beds(BattleLogicWorld world, ConfigManager config, AgentManager agents)
@@ -113,7 +137,7 @@ internal sealed class Sleep
         var beds = new List<Bed>();
         var all = agents.GetAllFurnitures();
         var herFloor = agents.GetAgentFloor(GameCompanion.HerId);
-        var yoursId = YourTarget(world, agents);
+        var yours = YourTargets(world, agents);
 
         for (var i = 0; all != null && i < all.Count; i++)
         {
@@ -126,7 +150,7 @@ internal sealed class Sleep
             if (sleepButton == 0 && napButton == 0) continue;
 
             var id = furniture.InstanceId;
-            var spot = new BedSpot(id, SharedBed.IsDouble(furniture.AgentConfigId), id != yoursId, agents.GetAgentFloor(id) == herFloor);
+            var spot = new BedSpot(id, SharedBed.IsDouble(furniture.AgentConfigId), !yours.Contains(id), agents.GetAgentFloor(id) == herFloor);
 
             beds.Add(new Bed(spot, sleepButton, napButton));
         }
@@ -154,17 +178,33 @@ internal sealed class Sleep
     {
         if (!config._Config_FurnitureFunc_Dict.TryGetValue(funcId, out var func) || func?.ActionIds is not { Count: > 0 } actionIds) return null;
 
-        if (!config._Config_Action_Dict.TryGetValue(actionIds[0], out var action) || action == null) return null;
+        return ActionEffect(config, actionIds[0]);
+    }
+
+    private static string? ActionEffect(ConfigManager config, int actionId)
+    {
+        if (!config._Config_Action_Dict.TryGetValue(actionId, out var action) || action == null) return null;
 
         return config._Config_Effect_Dict.TryGetValue(action.EffectConfigID, out var effect) ? effect?.ConfigName : null;
     }
 
-    /// <summary>What your current action is on, 0 for nothing.</summary>
-    private static long YourTarget(BattleLogicWorld world, AgentManager agents)
+    /// <summary>What your current action and the ones after it are on.</summary>
+    private static HashSet<long> YourTargets(BattleLogicWorld world, AgentManager agents)
     {
+        var targets = new HashSet<long>();
         var you = agents.GetLeadingRole();
+        var source = you == null ? null : world._ActionManager?.GetActionSource(you.InstanceId);
 
-        return you == null ? 0 : world._ActionManager?.GetActionSource(you.InstanceId)?.CurrentAction?.TargetId ?? 0;
+        if (source == null) return targets;
+
+        if (source.CurrentAction is { } current) targets.Add(current.TargetId);
+
+        for (var i = 0; source.ActionList != null && i < source.ActionList.Count; i++)
+        {
+            if (source.ActionList[i] is { } action) targets.Add(action.TargetId);
+        }
+
+        return targets;
     }
 
     private static string Label(SleepKind kind) => kind == SleepKind.Nap ? "a nap" : "her sleep";

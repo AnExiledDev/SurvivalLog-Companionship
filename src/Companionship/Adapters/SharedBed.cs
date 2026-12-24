@@ -13,17 +13,21 @@ namespace Companionship.Adapters;
 /// Two people in a double bed. Every bed has one sleeping spot, so without this you and she would lie in the same
 /// place (game/world-and-agents.md). With ShareBed on she lies on one side of it (Sleep) and this moves you to the
 /// other: a prefix on ActionCacheComponent.AddAction, where every click of yours queues its actions with the spot
-/// to stand on, shifts the spot when the action is on a double bed. AddAction passes the Dobby rule.
+/// to stand on, shifts the spot when the action is on a double bed. When you go to sleep in a bed she can't share with
+/// you, the same prefix gets her out of it. AddAction passes the Dobby rule.
 /// </summary>
 internal static class SharedBed
 {
-    /// <summary>The double beds, furniture 80072 and 371.</summary>
-    private static readonly int[] DoubleBeds = { 80072, 371 };
+    /// <summary>The double beds, furniture 80072, 371 and 9076.</summary>
+    private static readonly int[] DoubleBeds = { 80072, 371, 9076 };
 
     /// <summary>How far each sleeper lies from the middle, in metres.</summary>
     private const float HalfWidth = 0.4f;
 
     private static PatchKit? _hooks;
+
+    /// <summary>Gets her out of the bed with this id (Sleep.LeaveBed).</summary>
+    public static Action<long>? YouTakeBed { get; set; }
 
     public static void Apply(PatchKit hooks, ModLog log)
     {
@@ -38,18 +42,25 @@ internal static class SharedBed
     /// <summary>Her side of a bed whose sleeper faces this way. Yours is the opposite.</summary>
     public static Vector3 Side(Quaternion rotation) => rotation * Vector3.right * HalfWidth;
 
-    private static void BeforeAddAction(ActionCacheComponent __instance, long __1, ref Vector3 __2, Quaternion __3)
+    private static void BeforeAddAction(ActionCacheComponent __instance, int __0, long __1, ref Vector3 __2, Quaternion __3)
     {
         try
         {
-            if (GameCompanion.HerId == 0 || GameCompanion.Settings?.IsOn(Settings.SleepShareBed) != true || __1 <= 0) return;
+            if (GameCompanion.HerId == 0 || GameCompanion.Settings is not { } settings || __1 <= 0) return;
 
             var agents = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager;
             var you = agents?.GetLeadingRole();
 
             if (agents == null || you == null || __instance.ownerInstanceId != you.InstanceId) return;
 
-            if (agents.GetAgent(__1) is not { } target || !IsDouble(target.AgentConfigId)) return;
+            if (agents.GetAgent(__1) is not { } target) return;
+
+            if (!IsDouble(target.AgentConfigId) || !settings.IsOn(Settings.SleepShareBed))
+            {
+                if (Sleep.IsSleepAction(__0)) YouTakeBed?.Invoke(__1);
+
+                return;
+            }
 
             if (IsHerInAnotherDoubleBed(agents, __1)) return;
 
