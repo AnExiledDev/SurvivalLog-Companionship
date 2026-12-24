@@ -54,6 +54,7 @@
     <AssemblyMetadata Include="ModManager.GameVersion" Value="1.2.25264" />
     <AssemblyMetadata Include="ModManager.Settings" Value="Live" />
     <AssemblyMetadata Include="ModManager.GitHub" Value="AnExiledDev/SurvivalLog-Companionship" />
+    <AssemblyMetadata Include="ModManager.NexusId" Value="172" />
     <AssemblyMetadata Include="ModManager.Changelog" Value="https://github.com/AnExiledDev/SurvivalLog-Companionship/blob/main/CHANGELOG.md" />
   </ItemGroup>
 
