@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Companionship.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
@@ -6,6 +7,7 @@ using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using UnityEngine;
 using DynamicNpc = GameCore.HotUpdate.Battle.Logic.DynamicNpc;
+using IdMap = Il2CppSystem.Collections.Generic.Dictionary<long, long>;
 using Il2CppStrings = Il2CppSystem.Collections.Generic.List<string>;
 
 namespace Companionship.Adapters;
@@ -28,6 +30,7 @@ internal static class GameCompanion
     private static ISettings? _settings;
     private static RunFacts _run = new(0, false, 0, false);
     private static HerModel? _model;
+    private static Dictionary<long, long> _newIds = new();
 
     /// <summary>A home map finished loading. She is in it by now if she lives here.</summary>
     public static event Action? HomeLoaded;
@@ -68,6 +71,10 @@ internal static class GameCompanion
 
         hooks.Patch(typeof(GameCompanion), typeof(BattleLogicWorld), nameof(BattleLogicWorld.StartBattle),
             prefix: nameof(AddHerRow), postfix: nameof(AfterMapLoaded), consequence: IfMissed);
+
+        // The game makes every agent again on each load, then hands this call the map from old ids to new ones.
+        hooks.Patch(typeof(GameCompanion), typeof(PowerManager), nameof(PowerManager.RemapInstanceIds), new[] { typeof(IdMap) },
+            prefix: nameof(BeforeRemap), consequence: "a craft she had going when the game loads stays on the bench");
     }
 
     /// <summary>Her card, or null when she isn't here.</summary>
@@ -178,12 +185,31 @@ internal static class GameCompanion
 
             HerId = 0;
             IsHomeLoaded = false;
+            _newIds = new Dictionary<long, long>();
             _run = new RunFacts(__0.PlayerSelectId, __0.IsCasualEndless, __0.EndlessOriginEnding, GameKey.IsCatEpisodeSave(__0));
             WriteRow(config);
         }
         catch (Exception ex)
         {
             _hooks?.Fail("adding her row", ex);
+        }
+    }
+
+    private static void BeforeRemap(IdMap __0)
+    {
+        try
+        {
+            if (__0 == null) return;
+
+            var newIds = new Dictionary<long, long>();
+
+            foreach (var pair in __0) newIds[pair.Key] = pair.Value;
+
+            _newIds = newIds;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("following her benches to their new ids", ex);
         }
     }
 
@@ -357,6 +383,32 @@ internal static class GameCompanion
         if (JobRunner.Current is { } job) return job.Check.What;
 
         return action == null ? HerTexts.Idle.Pick(isChinese) : HerTexts.Busy.Pick(isChinese);
+    }
+
+    /// <summary>The id an agent in the save has since the last load, null when it isn't on this map.</summary>
+    internal static long? NewId(long savedId) => _newIds.TryGetValue(savedId, out var id) ? id : null;
+
+    /// <summary>The marks in the save for benches she started.</summary>
+    internal static IReadOnlyList<string> CraftTags()
+    {
+        var found = new List<string>();
+        var tags = GameSingleton.Existing<BattleLogicWorld>()?._TagManager?.GetTagKeys();
+
+        for (var i = 0; tags != null && i < tags.Count; i++)
+        {
+            if (tags[i] is { } tag && CraftMarks.IsMark(tag)) found.Add(tag);
+        }
+
+        return found;
+    }
+
+    internal static void AddTag(string tag) => GameSingleton.Existing<BattleLogicWorld>()?._TagManager?.AddTags(Tags(tag));
+
+    internal static void RemoveTags(IEnumerable<string> tags)
+    {
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+
+        foreach (var tag in tags) world?._TagManager?.RemoveTags(Tags(tag));
     }
 
     internal static Il2CppStrings Tags(string tag)

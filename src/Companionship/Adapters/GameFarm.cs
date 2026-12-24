@@ -127,6 +127,20 @@ internal static class GameFarm
         return new ButtonState(data.IsLocked, data.LockTipText ?? "");
     }
 
+    /// <summary>
+    /// The storages tagged for an item that she may take it from. Stoves and barrels are left out, since taking food out
+    /// of one stops what is cooking or brewing in it.
+    /// </summary>
+    public static IEnumerable<TaggedPut.Place> PlacesWith(TaggedStorage storage, int itemConfigId)
+    {
+        if (GameSingleton.Existing<BattleLogicWorld>()?._AgentManager is not { } agents) yield break;
+
+        foreach (var place in storage.Rank(itemConfigId))
+        {
+            if (!GameKitchen.IsStoveOrBarrel(agents, place.OwnerId)) yield return place;
+        }
+    }
+
     /// <summary>How many of an item sit in the storages tagged for it.</summary>
     public static int Tagged(TaggedStorage storage, ItemManager items, int itemConfigId)
     {
@@ -135,7 +149,7 @@ internal static class GameFarm
         var total = 0;
         var seen = new HashSet<long>();
 
-        foreach (var place in storage.Rank(itemConfigId))
+        foreach (var place in PlacesWith(storage, itemConfigId))
         {
             if (seen.Add(place.OwnerId)) total += HeldCount(items, place.OwnerId, itemConfigId);
         }
@@ -148,7 +162,7 @@ internal static class GameFarm
     {
         var taken = 0;
 
-        foreach (var place in storage.Rank(itemConfigId))
+        foreach (var place in PlacesWith(storage, itemConfigId))
         {
             foreach (var stack in Stacks(items, place.OwnerId, itemConfigId))
             {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11
+
+- Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- Fixed her not using a workbench again after you loaded a save or took a trip while she was crafting. The game stops the craft, and she now puts what's on the bench back in storage. A bench that got stuck this way before this version still has to be emptied by hand once.
+- She no longer takes food out of a stove or a brewing barrel for a craft or the compost bin.
+
 ## 0.1.10
 
 - Made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.39.0 or newer.

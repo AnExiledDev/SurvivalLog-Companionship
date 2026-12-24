@@ -150,7 +150,7 @@ internal sealed class Compost : IChoreJob
 
         foreach (var place in _storage.Storages())
         {
-            if (place.Tags.Count == 0 || binIds.Contains(place.OwnerId)) continue;
+            if (place.Tags.Count == 0 || binIds.Contains(place.OwnerId) || GameKitchen.IsStoveOrBarrel(scene.Agents, place.OwnerId)) continue;
 
             foreach (var stack in GameFarm.AllStacks(scene.Items, place.OwnerId))
             {

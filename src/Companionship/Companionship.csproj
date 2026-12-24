@@ -57,4 +57,7 @@
     <AssemblyMetadata Include="ModManager.Changelog" Value="https://github.com/AnExiledDev/SurvivalLog-Companionship/blob/main/CHANGELOG.md" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="translations\*.json" LogicalName="Companionship.translations.%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

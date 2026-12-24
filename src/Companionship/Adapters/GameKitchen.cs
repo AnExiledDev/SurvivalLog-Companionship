@@ -597,7 +597,7 @@ internal sealed class GameKitchen
     private IEnumerable<TaggedPut.Storage> Pantries(Scene game) =>
         _tagged.Storages().Where(storage => storage.Tags.Count > 0 && !IsStoveOrBarrel(game.Agents, storage.OwnerId));
 
-    private static bool IsStoveOrBarrel(AgentManager agents, long ownerId)
+    internal static bool IsStoveOrBarrel(AgentManager agents, long ownerId)
     {
         if (Furniture.IsBrewBarrelOwner(ownerId)) return true;
 

@@ -25,6 +25,8 @@ Press the heart button in the tool column on the left of the screen to open her 
 
 Anything she made stays in your storage.
 
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+
 ## Requirements
 
 - Survival Log 1.2.24806.

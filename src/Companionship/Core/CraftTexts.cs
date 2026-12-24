@@ -22,6 +22,10 @@ public static class CraftTexts
         "你太累了。开始制作前，游戏会看你的精力。");
     public static readonly Phrase What = new("Craft: {0} x{1}", "制作：{0} x{1}");
     public static readonly Phrase TakeOff = new("Take off the bench: {0}", "从工作台取出：{0}");
+    public static readonly Phrase ClearBench = new("Clear the workbench", "清空工作台");
+    public static readonly Phrase Stopped = new(
+        "Loading a save or taking a trip stops her craft. She puts what's on the bench back in storage.",
+        "读取存档或外出会中断她的制作。她会把工作台上的东西放回储物柜。");
     public static readonly Phrase Then = new("{0}, then {1}", "{0}，然后{1}");
     public static readonly Phrase BenchFull = new("The workbench has no room for the materials.", "工作台放不下这些材料。");
 

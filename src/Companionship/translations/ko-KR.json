@@ -1,0 +1,3073 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Companionship.CraftTexts.Low": {
+      "en": "Storage has {0}. You want {1}.",
+      "zh": "储物里有 {0} 个，你想要 {1} 个。",
+      "text": "보관함에 {0}개 있습니다. 목표는 {1}개입니다."
+    },
+    "Companionship.CraftTexts.NotLearned": {
+      "en": "You haven't learned the recipe yet.",
+      "zh": "你还没学会这个配方。",
+      "text": "아직 레시피를 배우지 않았습니다."
+    },
+    "Companionship.CraftTexts.NoMaterials": {
+      "en": "Tagged storage doesn't have the materials.",
+      "zh": "贴了标签的储物家具里材料不够。",
+      "text": "태그가 붙은 보관함에 재료가 부족합니다."
+    },
+    "Companionship.CraftTexts.NoBench": {
+      "en": "No workbench is free.",
+      "zh": "没有空闲的工作台。",
+      "text": "비어 있는 작업대가 없습니다."
+    },
+    "Companionship.CraftTexts.Failed": {
+      "en": "The craft failed.",
+      "zh": "制作失败了。",
+      "text": "제작에 실패했습니다."
+    },
+    "Companionship.CraftTexts.Made": {
+      "en": "Made {0}",
+      "zh": "做了{0}",
+      "text": "생성: {0}"
+    },
+    "Companionship.CraftTexts.Started": {
+      "en": "Started {0}",
+      "zh": "开始做{0}",
+      "text": "{0} 제작 시작"
+    },
+    "Companionship.CraftTexts.Ready": {
+      "en": "It's done. She takes it off the bench.",
+      "zh": "做好了，她去工作台取出来。",
+      "text": "완성되었습니다. 동반자가 작업대에서 꺼냅니다."
+    },
+    "Companionship.CraftTexts.LevelTooLow": {
+      "en": "Your crafting level is too low for this recipe.",
+      "zh": "你的制作等级不够做这个。",
+      "text": "제작 레벨이 낮아 이 레시피를 만들 수 없습니다."
+    },
+    "Companionship.CraftTexts.TooTired": {
+      "en": "She's too tired to craft.",
+      "zh": "她太累了，做不了。",
+      "text": "동반자가 너무 지쳐서 제작할 수 없습니다."
+    },
+    "Companionship.CraftTexts.YouAreTired": {
+      "en": "You're too tired. The game checks your stamina before a craft starts.",
+      "zh": "你太累了。开始制作前，游戏会看你的精力。",
+      "text": "너무 지쳤습니다. 게임은 제작을 시작하기 전에 플레이어의 스태미나를 확인합니다."
+    },
+    "Companionship.CraftTexts.What": {
+      "en": "Craft: {0} x{1}",
+      "zh": "制作：{0} x{1}",
+      "text": "제작: {0} x{1}"
+    },
+    "Companionship.CraftTexts.TakeOff": {
+      "en": "Take off the bench: {0}",
+      "zh": "从工作台取出：{0}",
+      "text": "작업대에서 꺼내기: {0}"
+    },
+    "Companionship.CraftTexts.Then": {
+      "en": "{0}, then {1}",
+      "zh": "{0}，然后{1}",
+      "text": "{0}, 그다음 {1}"
+    },
+    "Companionship.CraftTexts.BenchFull": {
+      "en": "The workbench has no room for the materials.",
+      "zh": "工作台放不下这些材料。",
+      "text": "작업대에 재료를 넣을 자리가 없습니다."
+    },
+    "Companionship.FarmTexts.Dry": {
+      "en": "The soil is dry.",
+      "zh": "土壤缺水了。",
+      "text": "흙이 말랐습니다."
+    },
+    "Companionship.FarmTexts.Weeds": {
+      "en": "Weeds are growing.",
+      "zh": "长杂草了。",
+      "text": "잡초가 자라고 있습니다."
+    },
+    "Companionship.FarmTexts.Pests": {
+      "en": "There are pests.",
+      "zh": "有虫害。",
+      "text": "해충이 있습니다."
+    },
+    "Companionship.FarmTexts.Ripe": {
+      "en": "It's ripe.",
+      "zh": "成熟了。",
+      "text": "다 익었습니다."
+    },
+    "Companionship.FarmTexts.Empty": {
+      "en": "The planter is empty.",
+      "zh": "种植盆空着。",
+      "text": "화분이 비어 있습니다."
+    },
+    "Companionship.FarmTexts.NoFertilizerYet": {
+      "en": "It has no fertilizer yet.",
+      "zh": "还没有施肥。",
+      "text": "아직 비료를 주지 않았습니다."
+    },
+    "Companionship.FarmTexts.WornOut": {
+      "en": "The soil is worn out.",
+      "zh": "土壤贫瘠了。",
+      "text": "흙이 척박해졌습니다."
+    },
+    "Companionship.FarmTexts.SpoiledToCompost": {
+      "en": "There's spoiled food to compost.",
+      "zh": "有变质的食物可以堆肥。",
+      "text": "퇴비로 만들 상한 음식이 있습니다."
+    },
+    "Companionship.FarmTexts.FoodToCompost": {
+      "en": "There's food to compost.",
+      "zh": "有食物可以堆肥。",
+      "text": "퇴비로 만들 음식이 있습니다."
+    },
+    "Companionship.FarmTexts.FertilizerToTakeOut": {
+      "en": "There's fertilizer to take out.",
+      "zh": "堆肥箱里有肥料可以取出。",
+      "text": "꺼낼 비료가 있습니다."
+    },
+    "Companionship.FarmTexts.NoSeeds": {
+      "en": "No seeds to plant. Put seeds in a storage tagged for them.",
+      "zh": "没有可种的种子。把种子放进贴了对应标签的储物家具。",
+      "text": "심을 씨앗이 없습니다. 씨앗 태그가 붙은 보관함에 씨앗을 넣으세요."
+    },
+    "Companionship.FarmTexts.NoFertilizer": {
+      "en": "Not enough fertilizer. Put some in a storage tagged for it.",
+      "zh": "肥料不够。把肥料放进贴了对应标签的储物家具。",
+      "text": "비료가 부족합니다. 비료 태그가 붙은 보관함에 비료를 넣으세요."
+    },
+    "Companionship.FarmTexts.ShortOf": {
+      "en": "Not enough {0} in tagged storage.",
+      "zh": "贴了标签的储物家具里「{0}」不够。",
+      "text": "태그가 붙은 보관함에 {0}이(가) 부족합니다."
+    },
+    "Companionship.FarmTexts.NoRoomFor": {
+      "en": "No tagged storage has room for {0}.",
+      "zh": "贴了标签的储物家具都放不下「{0}」了。",
+      "text": "태그가 붙은 보관함에 {0}을(를) 넣을 자리가 없습니다."
+    },
+    "Companionship.FarmTexts.NoStorageTagged": {
+      "en": "no storage is tagged {0}",
+      "zh": "没有储物家具贴着「{0}」标签",
+      "text": "'{0}' 태그가 붙은 보관함이 없음"
+    },
+    "Companionship.FarmTexts.StorageFull": {
+      "en": "the {0} storage is full",
+      "zh": "「{0}」储物家具满了",
+      "text": "'{0}' 보관함이 가득 참"
+    },
+    "Companionship.FarmTexts.Locked": {
+      "en": "The game doesn't let her do this yet.",
+      "zh": "游戏现在还不让她做这个。",
+      "text": "게임에서 아직 이 작업을 할 수 없습니다."
+    },
+    "Companionship.FarmTexts.BinFull": {
+      "en": "The compost bin is full.",
+      "zh": "堆肥箱满了。",
+      "text": "퇴비통이 가득 찼습니다."
+    },
+    "Companionship.FarmTexts.DidNotTake": {
+      "en": "It didn't work. The planter is the same as before.",
+      "zh": "没有成功，种植盆和之前一样。",
+      "text": "잘되지 않았습니다. 화분이 전과 같습니다."
+    },
+    "Companionship.FarmTexts.Planters.One": {
+      "en": "{0} planter",
+      "zh": "{0} 个种植盆",
+      "text": "화분 {0}개"
+    },
+    "Companionship.FarmTexts.Planters.Many": {
+      "en": "{0} planters",
+      "zh": "{0} 个种植盆",
+      "text": "화분 {0}개",
+      "counts": {
+        "other": "화분 {0}개"
+      }
+    },
+    "Companionship.HerTexts.Idle": {
+      "en": "Free",
+      "zh": "空闲",
+      "text": "한가함"
+    },
+    "Companionship.HerTexts.Busy": {
+      "en": "Busy",
+      "zh": "忙碌中",
+      "text": "바쁨"
+    },
+    "Companionship.HerTexts.NotHere": {
+      "en": "She isn't home.",
+      "zh": "她不在家。",
+      "text": "동반자가 집에 없습니다."
+    },
+    "Companionship.HerTexts.Gone": {
+      "en": "That's no longer there.",
+      "zh": "那个东西已经不在了。",
+      "text": "그 대상이 이제 없습니다."
+    },
+    "Companionship.HerTexts.CouldNotStart": {
+      "en": "She couldn't start it.",
+      "zh": "她没能开始。",
+      "text": "동반자가 시작하지 못했습니다."
+    },
+    "Companionship.HerTexts.Stopped": {
+      "en": "Stopped.",
+      "zh": "已停止。",
+      "text": "중단되었습니다."
+    },
+    "Companionship.HerTexts.Interrupted": {
+      "en": "She was interrupted before she finished.",
+      "zh": "她还没做完就被打断了。",
+      "text": "끝내기 전에 방해를 받았습니다."
+    },
+    "Companionship.HerTexts.NotNeeded": {
+      "en": "It was already done when she got there.",
+      "zh": "她到的时候已经做好了。",
+      "text": "도착했을 때는 이미 끝나 있었습니다."
+    },
+    "Companionship.HerTexts.Error": {
+      "en": "Something went wrong. The log has the details.",
+      "zh": "出了点问题，详情见日志。",
+      "text": "문제가 생겼습니다. 자세한 내용은 로그에 있습니다."
+    },
+    "Companionship.HerTexts.MagazinesMessy": {
+      "en": "The magazines need tidying.",
+      "zh": "杂志需要整理。",
+      "text": "잡지를 정리해야 합니다."
+    },
+    "Companionship.HerTexts.MagazinesNotYet": {
+      "en": "Not now.",
+      "zh": "现在不行。",
+      "text": "지금은 안 됩니다."
+    },
+    "Companionship.HerTexts.Today": {
+      "en": "Today {0}",
+      "zh": "今天 {0}",
+      "text": "오늘 {0}"
+    },
+    "Companionship.HerTexts.Yesterday": {
+      "en": "Yesterday {0}",
+      "zh": "昨天 {0}",
+      "text": "어제 {0}"
+    },
+    "Companionship.HerTexts.OnDay": {
+      "en": "Day {0} {1}",
+      "zh": "第{0}天 {1}",
+      "text": "{0}일차 {1}"
+    },
+    "Companionship.HerTexts.WithDetail": {
+      "en": "{0}, {1}",
+      "zh": "{0}，{1}",
+      "text": "{0}, {1}"
+    },
+    "Companionship.HerTexts.Until": {
+      "en": "until {0}",
+      "zh": "到 {0}",
+      "text": "{0}까지"
+    },
+    "Companionship.HerTexts.UntilTomorrow": {
+      "en": "until {0} tomorrow",
+      "zh": "到明天 {0}",
+      "text": "내일 {0}까지"
+    },
+    "Companionship.HerTexts.UntilYouSay": {
+      "en": "until you say",
+      "zh": "直到你说继续",
+      "text": "다시 시키실 때까지"
+    },
+    "Companionship.HerTexts.AfterGirl": {
+      "en": "casual play after the Girl Next Door ending.",
+      "zh": "「女孩」结局后的休闲模式。",
+      "text": "'이웃집 소녀' 엔딩 이후의 캐주얼 플레이입니다."
+    },
+    "Companionship.HerTexts.AfterGuy": {
+      "en": "casual play after the Companionship ending.",
+      "zh": "「陪伴」结局后的休闲模式。",
+      "text": "'Companionship' 엔딩 이후의 캐주얼 플레이입니다."
+    },
+    "Companionship.HerTexts.AfterOther": {
+      "en": "casual play after another ending.",
+      "zh": "其他结局后的休闲模式。",
+      "text": "다른 엔딩 이후의 캐주얼 플레이입니다."
+    },
+    "Companionship.HerTexts.NormalRun": {
+      "en": "a normal run.",
+      "zh": "普通的一局。",
+      "text": "일반 플레이입니다."
+    },
+    "Companionship.HerTexts.LivesHere": {
+      "en": "She lives here.",
+      "zh": "她住在这里。",
+      "text": "동반자가 여기 살고 있습니다."
+    },
+    "Companionship.HerTexts.MovedOut": {
+      "en": "She moved out.",
+      "zh": "她已经搬走了。",
+      "text": "동반자가 이사를 나갔습니다."
+    },
+    "Companionship.HerTexts.NotThisRun": {
+      "en": "She won't move in on this run.",
+      "zh": "这一局她不会搬进来。",
+      "text": "이번 플레이에는 동반자가 이사 오지 않습니다."
+    },
+    "Companionship.HerTexts.HasLeft": {
+      "en": "She has left the house.",
+      "zh": "她已经离开家了。",
+      "text": "동반자가 집을 떠났습니다."
+    },
+    "Companionship.HerTexts.MovesInNext": {
+      "en": "She moves in next time you come home or load the save.",
+      "zh": "下次你回家或读取存档时她会搬进来。",
+      "text": "다음에 집에 돌아오거나 세이브를 불러오면 이사 옵니다."
+    },
+    "Companionship.HerTexts.GirlNote": {
+      "en": "Built for an NPC at home. She starts as this after the Girl Next Door ending.",
+      "zh": "为在家的 NPC 做的。达成「女孩」结局后她就是这个样子。",
+      "text": "집에 있는 NPC용 모델입니다. '이웃집 소녀' 엔딩 후에는 이 모습으로 시작합니다."
+    },
+    "Companionship.HerTexts.GuyNote": {
+      "en": "Built for an NPC at home. He starts as this after the Companionship ending.",
+      "zh": "为在家的 NPC 做的。达成「陪伴」结局后他就是这个样子。",
+      "text": "집에 있는 NPC용 모델입니다. 'Companionship' 엔딩 후에는 그가 이 모습으로 시작합니다."
+    },
+    "Companionship.HerTexts.PlayerNote": {
+      "en": "A player model.",
+      "zh": "玩家角色的模型。",
+      "text": "플레이어 모델입니다."
+    },
+    "Companionship.HerTexts.TownNote": {
+      "en": "Used for traders and people outside.",
+      "zh": "商人和外面的人用的模型。",
+      "text": "상인과 바깥 사람들에게 쓰는 모델입니다."
+    },
+    "Companionship.HouseTexts.BagsToPutAway.One": {
+      "en": "{0} thing in the bags has a storage.",
+      "zh": "袋子里有 {0} 样东西有地方放。",
+      "text": "쇼핑백 속 물건 {0}개를 넣을 보관함이 있습니다."
+    },
+    "Companionship.HouseTexts.BagsToPutAway.Many": {
+      "en": "{0} things in the bags have a storage.",
+      "zh": "袋子里有 {0} 样东西有地方放。",
+      "text": "쇼핑백 속 물건 {0}개를 넣을 보관함이 있습니다.",
+      "counts": {
+        "other": "쇼핑백 속 물건 {0}개를 넣을 보관함이 있습니다."
+      }
+    },
+    "Companionship.HouseTexts.BagsNoStorage": {
+      "en": "Nothing in the bags has a storage tagged for it.",
+      "zh": "袋子里的东西都没有贴了标签的储物柜。",
+      "text": "쇼핑백 속 물건에 맞는 태그가 붙은 보관함이 없습니다."
+    },
+    "Companionship.HouseTexts.RoomCold": {
+      "en": "{1} is {0}.",
+      "zh": "{1}现在是「{0}」。",
+      "text": "{1}: {0}."
+    },
+    "Companionship.HouseTexts.RoomFine": {
+      "en": "{1} is {0}. Warm enough.",
+      "zh": "{1}现在是「{0}」，够暖和。",
+      "text": "{1}: {0}. 충분히 따뜻합니다."
+    },
+    "Companionship.HouseTexts.StoveBurning": {
+      "en": "The stove is already burning.",
+      "zh": "暖炉已经在烧了。",
+      "text": "난로가 이미 타고 있습니다."
+    },
+    "Companionship.HouseTexts.NoFuel": {
+      "en": "No fuel in storage tagged {0}.",
+      "zh": "贴了「{0}」标签的储物柜里没有燃料。",
+      "text": "'{0}' 태그가 붙은 보관함에 연료가 없습니다."
+    },
+    "Companionship.HouseTexts.FuelLow.One": {
+      "en": "Only {0} hour of fuel left.",
+      "zh": "燃料只够 {0} 小时。",
+      "text": "연료가 {0}시간분밖에 남지 않았습니다."
+    },
+    "Companionship.HouseTexts.FuelLow.Many": {
+      "en": "Only {0} hours of fuel left.",
+      "zh": "燃料只够 {0} 小时。",
+      "text": "연료가 {0}시간분밖에 남지 않았습니다.",
+      "counts": {
+        "other": "연료가 {0}시간분밖에 남지 않았습니다."
+      }
+    },
+    "Companionship.HouseTexts.FuelFine.One": {
+      "en": "{0} hour of fuel left.",
+      "zh": "燃料还够 {0} 小时。",
+      "text": "연료가 {0}시간분 남았습니다."
+    },
+    "Companionship.HouseTexts.FuelFine.Many": {
+      "en": "{0} hours of fuel left.",
+      "zh": "燃料还够 {0} 小时。",
+      "text": "연료가 {0}시간분 남았습니다.",
+      "counts": {
+        "other": "연료가 {0}시간분 남았습니다."
+      }
+    },
+    "Companionship.HouseTexts.TrayFull": {
+      "en": "The fuel tray is full.",
+      "zh": "燃料槽满了。",
+      "text": "연료 칸이 가득 찼습니다."
+    },
+    "Companionship.HouseTexts.PowerLow": {
+      "en": "The batteries are at {0}%.",
+      "zh": "电池电量 {0}%。",
+      "text": "배터리가 {0}%입니다."
+    },
+    "Companionship.HouseTexts.PowerFine": {
+      "en": "The batteries are at {0}%. She charges them below {1}%.",
+      "zh": "电池电量 {0}%，低于 {1}% 时她才发电。",
+      "text": "배터리가 {0}%입니다. {1}% 미만이면 동반자가 충전합니다."
+    },
+    "Companionship.HouseTexts.NoBattery": {
+      "en": "There's no battery to charge.",
+      "zh": "没有可以充电的电池。",
+      "text": "충전할 배터리가 없습니다."
+    },
+    "Companionship.HouseTexts.CageLow.One": {
+      "en": "Food for only {0} day.",
+      "zh": "食物只够 {0} 天。",
+      "text": "먹이가 {0}일분밖에 없습니다."
+    },
+    "Companionship.HouseTexts.CageLow.Many": {
+      "en": "Food for only {0} days.",
+      "zh": "食物只够 {0} 天。",
+      "text": "먹이가 {0}일분밖에 없습니다.",
+      "counts": {
+        "other": "먹이가 {0}일분밖에 없습니다."
+      }
+    },
+    "Companionship.HouseTexts.CageFine.One": {
+      "en": "Food for {0} day.",
+      "zh": "食物还够 {0} 天。",
+      "text": "먹이가 {0}일분 있습니다."
+    },
+    "Companionship.HouseTexts.CageFine.Many": {
+      "en": "Food for {0} days.",
+      "zh": "食物还够 {0} 天。",
+      "text": "먹이가 {0}일분 있습니다.",
+      "counts": {
+        "other": "먹이가 {0}일분 있습니다."
+      }
+    },
+    "Companionship.HouseTexts.CageEmpty": {
+      "en": "There are no live rats in it.",
+      "zh": "笼子里没有活老鼠。",
+      "text": "안에 살아 있는 쥐가 없습니다."
+    },
+    "Companionship.HouseTexts.NoRatFood": {
+      "en": "No rat food in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里没有老鼠能吃的。",
+      "text": "음식 태그가 붙은 보관함에 쥐 먹이가 없습니다."
+    },
+    "Companionship.HouseTexts.CageHasRoom.One": {
+      "en": "{1} of {0} rat. She adds more from storage.",
+      "zh": "老鼠 {1}/{0} 只，她会从储物柜里补。",
+      "text": "쥐 {0}마리 중 {1}마리. 동반자가 보관함에서 더 넣습니다."
+    },
+    "Companionship.HouseTexts.CageHasRoom.Many": {
+      "en": "{1} of {0} rats. She adds more from storage.",
+      "zh": "老鼠 {1}/{0} 只，她会从储物柜里补。",
+      "text": "쥐 {0}마리 중 {1}마리. 동반자가 보관함에서 더 넣습니다.",
+      "counts": {
+        "other": "쥐 {0}마리 중 {1}마리. 동반자가 보관함에서 더 넣습니다."
+      }
+    },
+    "Companionship.HouseTexts.DroneBack": {
+      "en": "A drone is back.",
+      "zh": "无人机回来了。",
+      "text": "드론이 돌아왔습니다."
+    },
+    "Companionship.HouseTexts.BayFull": {
+      "en": "There are things in the drone bay.",
+      "zh": "无人机货舱里有东西。",
+      "text": "드론 화물칸에 물건이 있습니다."
+    },
+    "Companionship.HouseTexts.NothingToUnload": {
+      "en": "Nothing to unload.",
+      "zh": "没有东西要取。",
+      "text": "내릴 물건이 없습니다."
+    },
+    "Companionship.HouseTexts.TookNothing": {
+      "en": "It wouldn't take anything she had.",
+      "zh": "她带的东西都放不进去。",
+      "text": "동반자가 가진 것이 하나도 들어가지 않았습니다."
+    },
+    "Companionship.HouseTexts.NoTaggedStorage": {
+      "en": "No storage is tagged for it.",
+      "zh": "没有贴了对应标签的储物柜。",
+      "text": "맞는 태그가 붙은 보관함이 없습니다."
+    },
+    "Companionship.HouseTexts.TaggedStorageFull": {
+      "en": "Its tagged storage is full.",
+      "zh": "对应标签的储物柜满了。",
+      "text": "맞는 태그가 붙은 보관함이 가득 찼습니다."
+    },
+    "Companionship.HouseTexts.StoveLit": {
+      "en": "{0} lit",
+      "zh": "{0}已点着",
+      "text": "{0} 켜짐"
+    },
+    "Companionship.HouseTexts.Fuelled": {
+      "en": "{0} {1}h to {2}h",
+      "zh": "{0} {1} 小时到 {2} 小时",
+      "text": "{0} {1}시간에서 {2}시간"
+    },
+    "Companionship.HouseTexts.Charged": {
+      "en": "Power {0}% to {1}%",
+      "zh": "电量 {0}% 到 {1}%",
+      "text": "전력 {0}%에서 {1}%"
+    },
+    "Companionship.HouseTexts.Fed": {
+      "en": "{0} {1} to {2} days of food",
+      "zh": "{0} 食物 {1} 天到 {2} 天",
+      "text": "{0} 먹이 {1}일분에서 {2}일분"
+    },
+    "Companionship.KitchenTexts.DishesLow.One": {
+      "en": "Storage tagged {2} has {1} of {0} dish.",
+      "zh": "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。",
+      "text": "'{2}' 태그가 붙은 보관함에 요리가 {0}개 중 {1}개 있습니다."
+    },
+    "Companionship.KitchenTexts.DishesLow.Many": {
+      "en": "Storage tagged {2} has {1} of {0} dishes.",
+      "zh": "贴着「{2}」标签的储物家具里有 {1}/{0} 份菜。",
+      "text": "'{2}' 태그가 붙은 보관함에 요리가 {0}개 중 {1}개 있습니다.",
+      "counts": {
+        "other": "'{2}' 태그가 붙은 보관함에 요리가 {0}개 중 {1}개 있습니다."
+      }
+    },
+    "Companionship.KitchenTexts.NoDishStorage": {
+      "en": "No storage is tagged {0}.",
+      "zh": "没有贴着「{0}」标签的储物家具。",
+      "text": "'{0}' 태그가 붙은 보관함이 없습니다."
+    },
+    "Companionship.KitchenTexts.NothingToCook": {
+      "en": "She can't make any dish she knows from the food in tagged storage.",
+      "zh": "用有标签的储物家具里的食物，她会做的菜一道也做不了。",
+      "text": "태그가 붙은 보관함의 음식으로는 동반자가 아는 요리를 만들 수 없습니다."
+    },
+    "Companionship.KitchenTexts.NoStove": {
+      "en": "Every stove is busy.",
+      "zh": "灶台都在用。",
+      "text": "모든 화로가 사용 중입니다."
+    },
+    "Companionship.KitchenTexts.NoHeat": {
+      "en": "The stove has no fuel or power.",
+      "zh": "灶台没有燃料，也没有电。",
+      "text": "화로에 연료나 전력이 없습니다."
+    },
+    "Companionship.KitchenTexts.Cooks": {
+      "en": "She cooks {0} on {1}.",
+      "zh": "她在{1}上做{0}。",
+      "text": "동반자가 {1}에서 {0}을(를) 요리합니다."
+    },
+    "Companionship.KitchenTexts.DishReady": {
+      "en": "{0} is ready on {1}.",
+      "zh": "{1}上的{0}做好了。",
+      "text": "{1}의 {0}이(가) 완성되었습니다."
+    },
+    "Companionship.KitchenTexts.NotCooked": {
+      "en": "The stove didn't start.",
+      "zh": "灶台没有开始烹饪。",
+      "text": "화로가 켜지지 않았습니다."
+    },
+    "Companionship.KitchenTexts.PotEmpty": {
+      "en": "The hot pot is empty.",
+      "zh": "火锅空了。",
+      "text": "전골냄비가 비어 있습니다."
+    },
+    "Companionship.KitchenTexts.PotNoFood": {
+      "en": "Tagged food storage has no food for a hot pot.",
+      "zh": "有标签的食物储物家具里没有能煮火锅的食材。",
+      "text": "태그가 붙은 음식 보관함에 전골 재료가 없습니다."
+    },
+    "Companionship.KitchenTexts.PotNoPower": {
+      "en": "The hot pot has no power.",
+      "zh": "火锅没有电。",
+      "text": "전골냄비에 전력이 없습니다."
+    },
+    "Companionship.KitchenTexts.PotInUse": {
+      "en": "The hot pot has food in it.",
+      "zh": "火锅里有食材。",
+      "text": "전골냄비에 음식이 들어 있습니다."
+    },
+    "Companionship.KitchenTexts.PotCooks": {
+      "en": "She fills {0} and starts cooking.",
+      "zh": "她往{0}里放好食材，开始煮。",
+      "text": "동반자가 {0}을(를) 채우고 요리를 시작합니다."
+    },
+    "Companionship.KitchenTexts.PotNotStarted": {
+      "en": "The hot pot didn't start.",
+      "zh": "火锅没有开始煮。",
+      "text": "전골냄비가 켜지지 않았습니다."
+    },
+    "Companionship.KitchenTexts.BarrelEmpty": {
+      "en": "{0} is empty.",
+      "zh": "{0}是空的。",
+      "text": "{0}이(가) 비어 있습니다."
+    },
+    "Companionship.KitchenTexts.BarrelNoFood": {
+      "en": "Tagged food storage has nothing she can brew.",
+      "zh": "有标签的食物储物家具里没有能酿造的东西。",
+      "text": "태그가 붙은 음식 보관함에 양조할 재료가 없습니다."
+    },
+    "Companionship.KitchenTexts.BarrelBrewing.One": {
+      "en": "{0} hour left.",
+      "zh": "还剩 {0} 小时。",
+      "text": "{0}시간 남았습니다."
+    },
+    "Companionship.KitchenTexts.BarrelBrewing.Many": {
+      "en": "{0} hours left.",
+      "zh": "还剩 {0} 小时。",
+      "text": "{0}시간 남았습니다.",
+      "counts": {
+        "other": "{0}시간 남았습니다."
+      }
+    },
+    "Companionship.KitchenTexts.BarrelDone": {
+      "en": "The brew is done.",
+      "zh": "酿好了。",
+      "text": "양조가 끝났습니다."
+    },
+    "Companionship.KitchenTexts.NoBottleStorage": {
+      "en": "No storage is tagged for {0}.",
+      "zh": "没有标签对应{0}的储物家具。",
+      "text": "{0}에 맞는 태그가 붙은 보관함이 없습니다."
+    },
+    "Companionship.KitchenTexts.BarrelStarts": {
+      "en": "She fills {0} and starts brewing.",
+      "zh": "她往{0}里放好食材，开始酿造。",
+      "text": "동반자가 {0}을(를) 채우고 양조를 시작합니다."
+    },
+    "Companionship.KitchenTexts.BarrelBottles": {
+      "en": "She bottles what's in {0}.",
+      "zh": "她把{0}里酿好的装瓶。",
+      "text": "동반자가 {0}에 든 술을 병에 담습니다."
+    },
+    "Companionship.KitchenTexts.BarrelNotStarted": {
+      "en": "The barrel didn't start.",
+      "zh": "酿酒桶没有开始酿造。",
+      "text": "양조통이 시작되지 않았습니다."
+    },
+    "Companionship.KitchenTexts.BarrelNotDone": {
+      "en": "The brew isn't done.",
+      "zh": "还没酿好。",
+      "text": "양조가 아직 끝나지 않았습니다."
+    },
+    "Companionship.KitchenTexts.Moldy": {
+      "en": "{0} has mold.",
+      "zh": "{0}长霉了。",
+      "text": "{0}에 곰팡이가 있습니다."
+    },
+    "Companionship.KitchenTexts.NoSpray": {
+      "en": "She needs {0}.",
+      "zh": "她需要{0}。",
+      "text": "{0}이(가) 필요합니다."
+    },
+    "Companionship.KitchenTexts.MoldyFoodOnly": {
+      "en": "{0} has moldy food. Turn on Clean moldy food too if you want her to clean it.",
+      "zh": "{0}里有发霉的食物。想让她清理的话，打开「也清理发霉的食物」。",
+      "text": "{0}에 곰팡이 핀 음식이 있습니다. 동반자가 닦게 하려면 '곰팡이 핀 음식도 닦기'를 켜세요."
+    },
+    "Companionship.KitchenTexts.Sprays": {
+      "en": "She sprays {0}.",
+      "zh": "她给{0}消毒。",
+      "text": "동반자가 {0}을(를) 소독합니다."
+    },
+    "Companionship.KitchenTexts.NotSprayed": {
+      "en": "She couldn't spray it.",
+      "zh": "她没能消毒。",
+      "text": "동반자가 소독하지 못했습니다."
+    },
+    "Companionship.KitchenTexts.NoTaggedStorage": {
+      "en": "no storage is tagged for it",
+      "zh": "没有对应标签的储物家具",
+      "text": "맞는 태그가 붙은 보관함이 없음"
+    },
+    "Companionship.KitchenTexts.TaggedStorageFull": {
+      "en": "the storage tagged for it is full",
+      "zh": "对应标签的储物家具满了",
+      "text": "맞는 태그가 붙은 보관함이 가득 참"
+    },
+    "Companionship.PanelTexts.Page.title": {
+      "en": "Companionship",
+      "zh": "陪伴",
+      "text": "Companionship"
+    },
+    "Companionship.PanelTexts.Page.tip": {
+      "en": "Her panel: chores, food, sleep and her look.",
+      "zh": "她的面板：家务、吃饭、睡觉和外貌。",
+      "text": "동반자 패널: 집안일, 음식, 수면, 외모."
+    },
+    "Companionship.PanelTexts.Page.tab.today": {
+      "en": "Today",
+      "zh": "今天",
+      "text": "오늘"
+    },
+    "Companionship.PanelTexts.Page.tab.farm": {
+      "en": "Farm",
+      "zh": "种田",
+      "text": "농사"
+    },
+    "Companionship.PanelTexts.Page.tab.repairs": {
+      "en": "Repairs",
+      "zh": "维修",
+      "text": "수리"
+    },
+    "Companionship.PanelTexts.Page.tab.house": {
+      "en": "Housework",
+      "zh": "家务",
+      "text": "살림"
+    },
+    "Companionship.PanelTexts.Page.tab.kitchen": {
+      "en": "Kitchen",
+      "zh": "厨房",
+      "text": "주방"
+    },
+    "Companionship.PanelTexts.Page.tab.workshop": {
+      "en": "Workshop",
+      "zh": "工坊",
+      "text": "창작마당"
+    },
+    "Companionship.PanelTexts.Page.tab.her": {
+      "en": "Her",
+      "zh": "她",
+      "text": "동반자"
+    },
+    "Companionship.PanelTexts.Page.tab.settings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "설정"
+    },
+    "Companionship.PanelTexts.Page.tabOff": {
+      "en": "off",
+      "zh": "关",
+      "text": "꺼짐"
+    },
+    "Companionship.PanelTexts.Page.headDay": {
+      "en": "Day {0}, {1}",
+      "zh": "第{0}天 {1}",
+      "text": "{0}일차, {1}"
+    },
+    "Companionship.PanelTexts.Page.footer": {
+      "en": "Every change saves and applies right away. Mod Manager shows the same settings.",
+      "zh": "每项改动都会马上保存并生效。Mod Manager 里也有同样的设置。",
+      "text": "바꾼 내용은 바로 저장되고 적용됩니다. Mod Manager에도 같은 설정이 있습니다."
+    },
+    "Companionship.PanelTexts.Page.escClose": {
+      "en": "close",
+      "zh": "关闭",
+      "text": "닫기"
+    },
+    "Companionship.PanelTexts.Page.on": {
+      "en": "On",
+      "zh": "开",
+      "text": "켜짐"
+    },
+    "Companionship.PanelTexts.Page.off": {
+      "en": "Off",
+      "zh": "关",
+      "text": "끄기"
+    },
+    "Companionship.PanelTexts.Page.none": {
+      "en": "None",
+      "zh": "无",
+      "text": "없음"
+    },
+    "Companionship.PanelTexts.Page.and": {
+      "en": "{0} and {1}",
+      "zh": "{0}和{1}",
+      "text": "{0} 및 {1}"
+    },
+    "Companionship.PanelTexts.Page.listSep": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "Companionship.PanelTexts.Page.whereWhy": {
+      "en": "{0}. {1}",
+      "zh": "{0}。{1}",
+      "text": "{0}. {1}"
+    },
+    "Companionship.PanelTexts.Page.itemCount": {
+      "en": "{0} x{1}",
+      "zh": "{0} x{1}",
+      "text": "{0} x{1}"
+    },
+    "Companionship.PanelTexts.Page.durHM": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分钟",
+      "text": "{0}시간 {1}분"
+    },
+    "Companionship.PanelTexts.Page.durH": {
+      "en": "{0}h",
+      "zh": "{0}小时",
+      "text": "{0}시간"
+    },
+    "Companionship.PanelTexts.Page.durM": {
+      "en": "{0}m",
+      "zh": "{0}分钟",
+      "text": "{0}분"
+    },
+    "Companionship.PanelTexts.Page.now": {
+      "en": "Now",
+      "zh": "现在",
+      "text": "지금"
+    },
+    "Companionship.PanelTexts.Page.where": {
+      "en": "Where",
+      "zh": "位置",
+      "text": "위치"
+    },
+    "Companionship.PanelTexts.Page.next": {
+      "en": "Next",
+      "zh": "接下来",
+      "text": "다음"
+    },
+    "Companionship.PanelTexts.Page.nothingDue": {
+      "en": "Nothing is due",
+      "zh": "没有要做的事",
+      "text": "지금 할 일 없음"
+    },
+    "Companionship.PanelTexts.Page.notHome": {
+      "en": "She hasn't moved in yet. When she moves in is on the Her tab.",
+      "zh": "她还没有搬进来。什么时候搬进来，在「她」分页里设置。",
+      "text": "아직 이사 오지 않았습니다. 이사 오는 시기는 '동반자' 탭에 있습니다."
+    },
+    "Companionship.PanelTexts.Page.stat.Satiety": {
+      "en": "Satiety",
+      "zh": "饱腹",
+      "text": "포만감"
+    },
+    "Companionship.PanelTexts.Page.stat.Stamina": {
+      "en": "Stamina",
+      "zh": "精力",
+      "text": "스태미나"
+    },
+    "Companionship.PanelTexts.Page.stat.Morale": {
+      "en": "Morale",
+      "zh": "心态",
+      "text": "사기"
+    },
+    "Companionship.PanelTexts.Page.stat.Life": {
+      "en": "Life",
+      "zh": "生命",
+      "text": "생명력"
+    },
+    "Companionship.PanelTexts.Page.herNote": {
+      "en": "She eats when Satiety drops below {0} and naps when Stamina drops below {1}. She can't be hurt.",
+      "zh": "饱腹低于{0}时她会吃东西，精力低于{1}时会小睡。她不会受伤。",
+      "text": "포만감이 {0} 아래로 떨어지면 먹고, 스태미나가 {1} 아래로 떨어지면 낮잠을 잡니다. 다치지 않습니다."
+    },
+    "Companionship.PanelTexts.Page.pauseTitle": {
+      "en": "Pause chores",
+      "zh": "暂停家务",
+      "text": "집안일 쉬기"
+    },
+    "Companionship.PanelTexts.Page.paused": {
+      "en": "Chores paused {0}. She still eats and sleeps.",
+      "zh": "家务已暂停（{0}）。她照常吃饭睡觉。",
+      "text": "{0} 집안일을 쉽니다. 식사와 수면은 계속합니다."
+    },
+    "Companionship.PanelTexts.Page.pauseNote": {
+      "en": "She stops every chore. She still eats and sleeps.",
+      "zh": "她会停下所有家务，但照常吃饭睡觉。",
+      "text": "모든 집안일을 멈춥니다. 식사와 수면은 계속합니다."
+    },
+    "Companionship.PanelTexts.Page.resume": {
+      "en": "Resume",
+      "zh": "继续",
+      "text": "다시 시작"
+    },
+    "Companionship.PanelTexts.Page.pause.TwoHours": {
+      "en": "For 2 hours",
+      "zh": "2小时",
+      "text": "2시간 동안"
+    },
+    "Companionship.PanelTexts.Page.pause.Tomorrow": {
+      "en": "Until tomorrow",
+      "zh": "到明天",
+      "text": "내일까지"
+    },
+    "Companionship.PanelTexts.Page.pause.UntilISay": {
+      "en": "Until I say",
+      "zh": "直到我说",
+      "text": "다시 시킬 때까지"
+    },
+    "Companionship.PanelTexts.Page.choresTitle": {
+      "en": "Chores",
+      "zh": "家务",
+      "text": "집안일"
+    },
+    "Companionship.PanelTexts.Page.jobsOn": {
+      "en": "{0} of {1} jobs on",
+      "zh": "已开启 {0}/{1} 项",
+      "text": "작업 {1}개 중 {0}개 켜짐"
+    },
+    "Companionship.PanelTexts.Page.upNext": {
+      "en": "Up next",
+      "zh": "接下来",
+      "text": "다음 할 일"
+    },
+    "Companionship.PanelTexts.Page.upNextHover": {
+      "en": "Hover a job to move it up or skip it",
+      "zh": "把鼠标移到一项上，可以提前或跳过",
+      "text": "작업에 마우스를 올리면 앞으로 옮기거나 건너뛸 수 있습니다"
+    },
+    "Companionship.PanelTexts.Page.upNextNote": {
+      "en": "What's due now, in the order she'll do it: what you asked for first, then tab priority, then the order of jobs on a tab.",
+      "zh": "现在要做的事，按她做的顺序排列：先做你吩咐的，再看分页的优先级，最后按分页里的顺序。",
+      "text": "지금 해야 할 일을 동반자가 할 순서대로 보여 줍니다. 직접 시킨 일이 먼저이고, 그다음은 탭 우선순위, 그다음은 탭 안의 작업 순서입니다."
+    },
+    "Companionship.PanelTexts.Page.upNextPaused": {
+      "en": "Paused {0}. Nothing here runs until then, except eating and sleep.",
+      "zh": "已暂停（{0}）。在那之前，除了吃饭和睡觉，这里的事都不会做。",
+      "text": "{0} 쉽니다. 그때까지 식사와 수면 말고는 아무것도 하지 않습니다."
+    },
+    "Companionship.PanelTexts.Page.upNextEmpty": {
+      "en": "Nothing is due. She rests until something comes up.",
+      "zh": "没有要做的事。她会休息，直到有事可做。",
+      "text": "지금 할 일이 없습니다. 할 일이 생길 때까지 쉽니다."
+    },
+    "Companionship.PanelTexts.Page.pill.now": {
+      "en": "Doing now",
+      "zh": "正在做",
+      "text": "하는 중"
+    },
+    "Companionship.PanelTexts.Page.pill.skip": {
+      "en": "Skipped today",
+      "zh": "今天跳过",
+      "text": "오늘 건너뜀"
+    },
+    "Companionship.PanelTexts.Page.pill.wait": {
+      "en": "Waiting",
+      "zh": "等待中",
+      "text": "대기 중"
+    },
+    "Companionship.PanelTexts.Page.pill.asked": {
+      "en": "You asked",
+      "zh": "你吩咐的",
+      "text": "직접 시킴"
+    },
+    "Companionship.PanelTexts.Page.doNext": {
+      "en": "Do it next",
+      "zh": "下一个做",
+      "text": "다음에 하기"
+    },
+    "Companionship.PanelTexts.Page.skipToday": {
+      "en": "Skip today",
+      "zh": "今天跳过",
+      "text": "오늘 건너뛰기"
+    },
+    "Companionship.PanelTexts.Page.undo": {
+      "en": "Undo",
+      "zh": "撤销",
+      "text": "실행 취소"
+    },
+    "Companionship.PanelTexts.Page.needsTitle": {
+      "en": "Needs you",
+      "zh": "需要你处理",
+      "text": "조치 필요"
+    },
+    "Companionship.PanelTexts.Page.needsNone": {
+      "en": "Nothing needs you right now.",
+      "zh": "现在没有要你处理的事。",
+      "text": "지금은 할 일이 없습니다."
+    },
+    "Companionship.PanelTexts.Page.wentTitle": {
+      "en": "Where things went",
+      "zh": "东西去哪了",
+      "text": "물건이 간 곳"
+    },
+    "Companionship.PanelTexts.Page.wentNone": {
+      "en": "Nothing yet today.",
+      "zh": "今天还没有。",
+      "text": "오늘은 아직 없습니다."
+    },
+    "Companionship.PanelTexts.Page.did": {
+      "en": "Did: ",
+      "zh": "做了：",
+      "text": "한 일: "
+    },
+    "Companionship.PanelTexts.Page.toBag": {
+      "en": "to a shopping bag",
+      "zh": "放进了购物袋",
+      "text": "쇼핑백으로"
+    },
+    "Companionship.PanelTexts.Page.toStorage": {
+      "en": "to {0}",
+      "zh": "放到了{0}",
+      "text": "{0}까지"
+    },
+    "Companionship.PanelTexts.Page.prio": {
+      "en": "Priority",
+      "zh": "优先级",
+      "text": "우선순위"
+    },
+    "Companionship.PanelTexts.Page.ch.prio.High": {
+      "en": "High",
+      "zh": "高",
+      "text": "높음"
+    },
+    "Companionship.PanelTexts.Page.ch.prio.Normal": {
+      "en": "Normal",
+      "zh": "中",
+      "text": "보통"
+    },
+    "Companionship.PanelTexts.Page.ch.prio.Low": {
+      "en": "Low",
+      "zh": "低",
+      "text": "부족"
+    },
+    "Companionship.PanelTexts.Page.prioNote.High": {
+      "en": "Its jobs go before Normal and Low tabs.",
+      "zh": "这里的活排在「中」和「低」分页之前。",
+      "text": "이 탭의 작업을 '보통'과 '낮음' 탭보다 먼저 합니다."
+    },
+    "Companionship.PanelTexts.Page.prioNote.Normal": {
+      "en": "Its jobs go after High tabs and before Low ones.",
+      "zh": "这里的活排在「高」分页之后，「低」分页之前。",
+      "text": "이 탭의 작업을 '높음' 탭 다음, '낮음' 탭보다 먼저 합니다."
+    },
+    "Companionship.PanelTexts.Page.prioNote.Low": {
+      "en": "Its jobs wait while High and Normal tabs have work.",
+      "zh": "「高」和「中」分页有活时，这里的活要等。",
+      "text": "'높음'과 '보통' 탭에 할 일이 있으면 이 탭의 작업은 기다립니다."
+    },
+    "Companionship.PanelTexts.Page.tabWhat.farm": {
+      "en": "farm jobs",
+      "zh": "种田的活",
+      "text": "농사 작업"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.repairs": {
+      "en": "repair jobs",
+      "zh": "维修的活",
+      "text": "수리 작업"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.house": {
+      "en": "housework",
+      "zh": "家务",
+      "text": "살림"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.kitchen": {
+      "en": "kitchen jobs",
+      "zh": "厨房的活",
+      "text": "주방 작업"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.workshop": {
+      "en": "workshop jobs",
+      "zh": "工坊的活",
+      "text": "작업장 작업"
+    },
+    "Companionship.PanelTexts.Page.tabSumOff": {
+      "en": "Off. She does no {0}. Your settings are kept for when you turn it back on.",
+      "zh": "已关闭。她不做{0}。你的设置会保留，重新打开时照旧。",
+      "text": "꺼짐. {0}을(를) 하지 않습니다. 다시 켤 때를 위해 설정은 그대로 남습니다."
+    },
+    "Companionship.PanelTexts.Page.tabSumNone": {
+      "en": "Every job on this tab is off.",
+      "zh": "这个分页的活都关了。",
+      "text": "이 탭의 작업이 모두 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.tabSum": {
+      "en": "She {0}.",
+      "zh": "她会{0}。",
+      "text": "하는 일: {0}."
+    },
+    "Companionship.PanelTexts.Page.last": {
+      "en": "Last: {0}",
+      "zh": "上次：{0}",
+      "text": "최근: {0}"
+    },
+    "Companionship.PanelTexts.Page.gameTip": {
+      "en": "Game tip:",
+      "zh": "游戏提示：",
+      "text": "게임 팁:"
+    },
+    "Companionship.PanelTexts.Page.details": {
+      "en": "Details",
+      "zh": "详情",
+      "text": "자세히"
+    },
+    "Companionship.PanelTexts.Page.fUses": {
+      "en": "Uses",
+      "zh": "消耗",
+      "text": "소모"
+    },
+    "Companionship.PanelTexts.Page.fTo": {
+      "en": "Results go to",
+      "zh": "放到",
+      "text": "결과물 보관"
+    },
+    "Companionship.PanelTexts.Page.fNoRoom": {
+      "en": "When there's no room",
+      "zh": "没地方时",
+      "text": "자리가 없을 때"
+    },
+    "Companionship.PanelTexts.Page.fLimit": {
+      "en": "Limit",
+      "zh": "限制",
+      "text": "제한"
+    },
+    "Companionship.PanelTexts.Page.fLast": {
+      "en": "Last done",
+      "zh": "上次完成",
+      "text": "마지막 작업"
+    },
+    "Companionship.PanelTexts.Page.never": {
+      "en": "Never",
+      "zh": "从未",
+      "text": "생기지 않음"
+    },
+    "Companionship.PanelTexts.Page.noRoom.ShoppingBag": {
+      "en": "A shopping bag by the front door.",
+      "zh": "放进门口的购物袋。",
+      "text": "현관문 옆 쇼핑백에 넣습니다."
+    },
+    "Companionship.PanelTexts.Page.noRoom.WaitForRoom": {
+      "en": "She waits until there's room.",
+      "zh": "她会等到有地方再做。",
+      "text": "자리가 날 때까지 기다립니다."
+    },
+    "Companionship.PanelTexts.Page.change": {
+      "en": "Change",
+      "zh": "更改",
+      "text": "변경"
+    },
+    "Companionship.PanelTexts.Page.destNoStorage": {
+      "en": "No storage has this tag, so it goes in a shopping bag.",
+      "zh": "没有储物柜贴了这个标签，所以会放进购物袋。",
+      "text": "이 태그가 붙은 보관함이 없어서 쇼핑백에 넣습니다."
+    },
+    "Companionship.PanelTexts.Page.destNoStorageWait": {
+      "en": "No storage has this tag, so she waits until one does.",
+      "zh": "没有储物柜贴了这个标签，她会等到有了再做。",
+      "text": "이 태그가 붙은 보관함이 없어서 생길 때까지 기다립니다."
+    },
+    "Companionship.PanelTexts.Page.keepInStock": {
+      "en": "Keep in stock",
+      "zh": "保持库存",
+      "text": "재고 유지"
+    },
+    "Companionship.PanelTexts.Page.keepInStockNote": {
+      "en": "She crafts more when you have fewer than this",
+      "zh": "少于这个数时她会再做",
+      "text": "이 수보다 적으면 더 제작합니다"
+    },
+    "Companionship.PanelTexts.Page.colItem": {
+      "en": "Item",
+      "zh": "物品",
+      "text": "아이템"
+    },
+    "Companionship.PanelTexts.Page.colKeep": {
+      "en": "Keep",
+      "zh": "保持",
+      "text": "유지"
+    },
+    "Companionship.PanelTexts.Page.colNow": {
+      "en": "Have",
+      "zh": "现有",
+      "text": "보유"
+    },
+    "Companionship.PanelTexts.Page.colGoes": {
+      "en": "Goes to",
+      "zh": "放到",
+      "text": "보관 위치"
+    },
+    "Companionship.PanelTexts.Page.have": {
+      "en": "Have {0}",
+      "zh": "有 {0}",
+      "text": "{0}개 있음"
+    },
+    "Companionship.PanelTexts.Page.makes": {
+      "en": "Makes {0}",
+      "zh": "做 {0}",
+      "text": "{0}개 제작"
+    },
+    "Companionship.PanelTexts.Page.shoppingBag": {
+      "en": "Shopping bag",
+      "zh": "购物袋",
+      "text": "쇼핑백"
+    },
+    "Companionship.PanelTexts.Page.noTagStorage": {
+      "en": "(no {0} storage)",
+      "zh": "（没有「{0}」储物柜）",
+      "text": "('{0}' 보관함 없음)"
+    },
+    "Companionship.PanelTexts.Page.stockEmpty": {
+      "en": "Nothing to keep in stock yet.",
+      "zh": "还没有要保持库存的东西。",
+      "text": "재고를 유지할 물건이 아직 없습니다."
+    },
+    "Companionship.PanelTexts.Page.add.seeds": {
+      "en": "+ Add a seed",
+      "zh": "+ 添加种子",
+      "text": "+ 씨앗 추가"
+    },
+    "Companionship.PanelTexts.Page.add.craftable": {
+      "en": "+ Add something to keep in stock",
+      "zh": "+ 添加要保持库存的东西",
+      "text": "+ 재고를 유지할 물건 추가"
+    },
+    "Companionship.PanelTexts.Page.add.foods": {
+      "en": "+ Add",
+      "zh": "+ 添加",
+      "text": "+ 추가"
+    },
+    "Companionship.PanelTexts.Page.listEmpty": {
+      "en": "Your list is empty.",
+      "zh": "列表是空的。",
+      "text": "목록이 비어 있습니다."
+    },
+    "Companionship.PanelTexts.Page.eachFix": {
+      "en": "Each fix",
+      "zh": "每项修理",
+      "text": "수리 항목"
+    },
+    "Companionship.PanelTexts.Page.cookNow": {
+      "en": "Right now that's {0}, +{1} {2}, from {3}. {4} on the {5}.",
+      "zh": "现在是{0}，{2}+{1}，用{3}。在{5}上要{4}。",
+      "text": "지금은 {0}, {2} +{1}, 재료는 {3}에서 가져옵니다. {5}에서 {4}."
+    },
+    "Companionship.PanelTexts.Page.cookNowHere": {
+      "en": "Right now that's {0}, +{1} {2}. {3} on the {4}.",
+      "zh": "现在是{0}，{2}+{1}。在{4}上要{3}。",
+      "text": "지금은 {0}, {2} +{1}. {4}에서 {3}."
+    },
+    "Companionship.PanelTexts.Page.cookNone": {
+      "en": "Right now she can't cook anything for {0} with what's in storage.",
+      "zh": "现在用储物柜里的东西，做不出补{0}的料理。",
+      "text": "지금 보관함에 있는 것으로는 {0}에 좋은 요리를 만들 수 없습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1615": {
+      "en": "Waters every planter that hasn't been watered today.",
+      "zh": "给今天还没浇过水的种植盆浇水。",
+      "text": "오늘 물을 주지 않은 모든 화분에 물을 줍니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1615": {
+      "en": "Her Stamina",
+      "zh": "她的精力",
+      "text": "동반자의 스태미나"
+    },
+    "Companionship.PanelTexts.Page.limit.1615": {
+      "en": "Once a day for each planter.",
+      "zh": "每个种植盆每天一次。",
+      "text": "화분마다 하루 한 번."
+    },
+    "Companionship.PanelTexts.Page.desc.1614": {
+      "en": "Pulls weeds out of a planter.",
+      "zh": "拔掉种植盆里的杂草。",
+      "text": "화분의 잡초를 뽑습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1613": {
+      "en": "Gets rid of pests on a plant.",
+      "zh": "清除植物上的虫害。",
+      "text": "작물의 해충을 없앱니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1617": {
+      "en": "Picks a ripe crop. When you harvest, the crop comes to you. When she does, it goes to storage.",
+      "zh": "收获成熟的作物。你收获时作物归你，她收获时作物放进储物柜。",
+      "text": "익은 작물을 수확합니다. 직접 수확하면 작물이 플레이어에게 오고, 동반자가 수확하면 보관함으로 갑니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1610": {
+      "en": "Plants a seed in an empty planter.",
+      "zh": "在空的种植盆里播种。",
+      "text": "빈 화분에 씨앗을 심습니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1610": {
+      "en": "Seeds from tagged storage",
+      "zh": "有标签的储物柜里的种子",
+      "text": "태그가 붙은 보관함의 씨앗"
+    },
+    "Companionship.PanelTexts.Page.desc.1611": {
+      "en": "Puts fertilizer on a planter.",
+      "zh": "给种植盆施肥。",
+      "text": "화분에 비료를 줍니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1611": {
+      "en": "Fertilizer from tagged storage",
+      "zh": "有标签的储物柜里的肥料",
+      "text": "태그가 붙은 보관함의 비료"
+    },
+    "Companionship.PanelTexts.Page.why.1618": {
+      "en": "Off at first because it resets a planter and can't be undone.",
+      "zh": "默认关闭，因为它会重置种植盆，而且无法撤销。",
+      "text": "화분을 초기화하고 되돌릴 수 없어서 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1618": {
+      "en": "Resets a planter's soil.",
+      "zh": "重置种植盆的土壤。",
+      "text": "화분의 흙을 초기화합니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1704": {
+      "en": "Fills the compost bin and takes out the fertilizer.",
+      "zh": "往堆肥箱里放东西，再把做好的肥料取出来。",
+      "text": "퇴비통을 채우고 비료를 꺼냅니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1704": {
+      "en": "Spoiled food",
+      "zh": "腐败的食物",
+      "text": "상한 음식"
+    },
+    "Companionship.PanelTexts.Page.desc.30": {
+      "en": "Fixes a door.",
+      "zh": "修理门。",
+      "text": "문을 수리합니다."
+    },
+    "Companionship.PanelTexts.Page.desc.44": {
+      "en": "Repairs a window.",
+      "zh": "修理窗户。",
+      "text": "창문을 수리합니다."
+    },
+    "Companionship.PanelTexts.Page.desc.9121": {
+      "en": "Repairs traps and barriers.",
+      "zh": "修理陷阱和路障。",
+      "text": "함정과 방책을 수리합니다."
+    },
+    "Companionship.PanelTexts.Page.uses.9121": {
+      "en": "Materials from your home, more for more damage",
+      "zh": "家里的材料，损坏越多用得越多",
+      "text": "집에 있는 재료. 손상이 클수록 더 많이 듭니다"
+    },
+    "Companionship.PanelTexts.Page.desc.221": {
+      "en": "Uses a Door Repair Kit or a Window Repair Kit to restore durability.",
+      "zh": "用门板修补材料或窗户修补材料恢复耐久。",
+      "text": "문 수리 키트나 창문 수리 키트를 써서 내구도를 회복합니다."
+    },
+    "Companionship.PanelTexts.Page.uses.221": {
+      "en": "Door Repair Kit or Window Repair Kit from your home",
+      "zh": "家里的门板修补材料或窗户修补材料",
+      "text": "집에 있는 문 수리 키트 또는 창문 수리 키트"
+    },
+    "Companionship.PanelTexts.Page.desc.220": {
+      "en": "Fixes the workbench, the stairs and the entrance once each, when she has what each fix needs.",
+      "zh": "材料够的时候，把工作台、楼梯和入口各修一次。",
+      "text": "필요한 것이 있으면 작업대, 계단, 입구를 한 번씩 수리합니다."
+    },
+    "Companionship.PanelTexts.Page.uses.220": {
+      "en": "What each fix asks for",
+      "zh": "每项修理要的东西",
+      "text": "각 수리에 필요한 것"
+    },
+    "Companionship.PanelTexts.Page.limit.220": {
+      "en": "Once for each fix.",
+      "zh": "每项只修一次。",
+      "text": "항목마다 한 번."
+    },
+    "Companionship.PanelTexts.Page.why.218": {
+      "en": "Off at first because it uses up Scrap Metal.",
+      "zh": "默认关闭，因为它会消耗铁皮。",
+      "text": "고철을 소모하므로 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.218": {
+      "en": "Uses 1 Scrap Metal for 50 more max durability on a door.",
+      "zh": "用 1 块铁皮让门的耐久上限加 50。",
+      "text": "고철 1개로 문의 최대 내구도를 50 늘립니다."
+    },
+    "Companionship.PanelTexts.Page.uses.218": {
+      "en": "Scrap Metal from your home",
+      "zh": "家里的铁皮",
+      "text": "집에 있는 고철"
+    },
+    "Companionship.PanelTexts.Page.why.2126": {
+      "en": "Off at first because it uses up Broken Glass.",
+      "zh": "默认关闭，因为它会消耗碎玻璃。",
+      "text": "깨진 유리를 소모하므로 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.2126": {
+      "en": "Uses 1 Broken Glass for 50 more max durability on a window.",
+      "zh": "用 1 块碎玻璃让窗户的耐久上限加 50。",
+      "text": "깨진 유리 1개로 창문의 최대 내구도를 50 늘립니다."
+    },
+    "Companionship.PanelTexts.Page.uses.2126": {
+      "en": "Broken Glass from your home",
+      "zh": "家里的碎玻璃",
+      "text": "집에 있는 깨진 유리"
+    },
+    "Companionship.PanelTexts.Page.desc.1654": {
+      "en": "Puts what's in the shopping bags by the front door into storage. She uses tagged storage only, so anything with no tagged storage stays in the bag.",
+      "zh": "把门口购物袋里的东西放进储物柜。她只用有标签的储物柜，所以没有对应储物柜的东西会留在袋子里。",
+      "text": "현관문 옆 쇼핑백에 든 것을 보관함에 넣습니다. 태그가 붙은 보관함만 쓰므로, 맞는 보관함이 없는 물건은 쇼핑백에 남습니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1654": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "없음"
+    },
+    "Companionship.PanelTexts.Page.desc.217": {
+      "en": "Tidies the magazines.",
+      "zh": "整理杂志。",
+      "text": "잡지를 정리합니다."
+    },
+    "Companionship.PanelTexts.Page.limit.217": {
+      "en": "Once a day. The game allows no more.",
+      "zh": "每天一次，游戏只允许这么多。",
+      "text": "하루 한 번. 게임에서 그 이상은 할 수 없습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1776": {
+      "en": "Lights the heating stove when the room is colder than the word you pick. These are the words the game shows for how warm a room is.",
+      "zh": "房间比你选的那一档冷时，她会点燃暖炉。这些是游戏里显示房间冷暖用的词。",
+      "text": "방이 고른 단계보다 추우면 난로를 켭니다. 게임이 방의 온도를 나타낼 때 쓰는 말입니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1776": {
+      "en": "Fuel from tagged storage",
+      "zh": "有标签的储物柜里的燃料",
+      "text": "태그가 붙은 보관함의 연료"
+    },
+    "Companionship.PanelTexts.Page.why.1755": {
+      "en": "Off at first because fuel in a generator burns whenever it runs.",
+      "zh": "默认关闭，因为发电机运行时会一直烧燃料。",
+      "text": "발전기가 돌아가는 동안 연료가 계속 타므로 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1755": {
+      "en": "Adds fuel to each generator that's running low. She takes fuel from tagged storage only, so books and notes never get burned. With a battery, the generator's Auto Start turns it on and off.",
+      "zh": "给燃料不多的发电机加燃料。她只从有标签的储物柜拿燃料，所以书和笔记不会被烧掉。有电池时，发电机的「自动开启」会自己开关。",
+      "text": "연료가 부족한 발전기에 연료를 넣습니다. 태그가 붙은 보관함의 연료만 쓰므로 책과 쪽지는 타지 않습니다. 배터리가 있으면 발전기의 자동 가동 기능이 발전기를 켜고 끕니다."
+    },
+    "Companionship.PanelTexts.Page.why.1703": {
+      "en": "Off at first because it costs her Stamina and Satiety.",
+      "zh": "默认关闭，因为它会消耗她的精力和饱腹。",
+      "text": "동반자의 스태미나와 포만감이 들어서 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1703": {
+      "en": "Makes power by hand.",
+      "zh": "手动发电。",
+      "text": "직접 손으로 발전합니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1703": {
+      "en": "Her Stamina and Satiety",
+      "zh": "她的精力和饱腹",
+      "text": "동반자의 스태미나와 포만감"
+    },
+    "Companionship.PanelTexts.Page.why.1790": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "음식을 소모하므로 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1790": {
+      "en": "Keeps food in every rat cage so the rats keep making power. The cage panel shows how many days of power its food is good for, and she keeps it at least this high.",
+      "zh": "给每个老鼠笼放食物，让老鼠一直发电。笼子的面板会显示食物还够发几天电，她会让它至少保持这么多天。",
+      "text": "쥐가 계속 발전하도록 모든 쥐장에 먹이를 채워 둡니다. 쥐장 패널에 먹이로 며칠 동안 발전할 수 있는지 나오며, 동반자가 최소 이만큼 유지합니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1790": {
+      "en": "Food from tagged food storage, and live rats",
+      "zh": "有标签的食物储物柜里的食物，还有活老鼠",
+      "text": "태그가 붙은 음식 보관함의 음식, 살아 있는 쥐"
+    },
+    "Companionship.PanelTexts.Page.desc.1753": {
+      "en": "Empties the drone hub's cargo bay into tagged storage. A drone back from a trip only unloads into the bay when its load fits, and it can't trade again until it has.",
+      "zh": "把无人机货舱里的东西放进有标签的储物柜。无人机回来时，货装得下才会卸进货舱，卸完之前它不能再去交易。",
+      "text": "드론 허브의 화물칸을 비워 태그가 붙은 보관함에 넣습니다. 돌아온 드론은 짐이 화물칸에 들어갈 때만 짐을 내리며, 내리기 전에는 다시 거래할 수 없습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1700": {
+      "en": "Cooks on a stove whenever the storage for dishes has fewer dishes than you set. She picks the dish the same way Cook a Meal does.",
+      "zh": "放料理的储物柜里少于你设的数量时，她会用灶台做饭。选料理的方法和「做一顿饭」一样。",
+      "text": "요리 보관함의 요리가 정한 수보다 적으면 화로에서 요리합니다. 요리를 고르는 방식은 '식사 만들기'와 같습니다."
+    },
+    "Companionship.PanelTexts.Page.uses.1700": {
+      "en": "Ingredients from tagged food storage",
+      "zh": "有标签的食物储物柜里的食材",
+      "text": "태그가 붙은 음식 보관함의 재료"
+    },
+    "Companionship.PanelTexts.Page.why.2123": {
+      "en": "Off at first because it uses a lot of ingredients.",
+      "zh": "默认关闭，因为它会用掉很多食材。",
+      "text": "재료를 많이 쓰므로 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.2123": {
+      "en": "Cooks food in the hot pot. You both eat from it one serving at a time until it's empty.",
+      "zh": "在火锅里做饭。你们俩一次吃一份，直到吃完。",
+      "text": "전골냄비로 음식을 만듭니다. 다 비울 때까지 둘이 한 번에 1인분씩 먹습니다."
+    },
+    "Companionship.PanelTexts.Page.uses.2123": {
+      "en": "Ingredients from tagged food storage, and power while there's food in the pot",
+      "zh": "有标签的食物储物柜里的食材，锅里有吃的时还要用电",
+      "text": "태그가 붙은 음식 보관함의 재료, 냄비에 음식이 있는 동안의 전력"
+    },
+    "Companionship.PanelTexts.Page.why.1706": {
+      "en": "Off at first because it ties up ingredients for days.",
+      "zh": "默认关闭，因为它会占用食材好几天。",
+      "text": "재료가 며칠 동안 묶이므로 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.1706": {
+      "en": "Starts a brew in the brewing barrel and bottles it when it's done.",
+      "zh": "在酿酒桶里开始酿造，酿好后装瓶。",
+      "text": "양조통에서 양조를 시작하고, 끝나면 병에 담습니다."
+    },
+    "Companionship.PanelTexts.Page.why.2006": {
+      "en": "Off at first because it uses up disinfectant.",
+      "zh": "默认关闭，因为它会消耗消毒剂。",
+      "text": "소독제를 소모하므로 처음에는 꺼져 있습니다."
+    },
+    "Companionship.PanelTexts.Page.desc.2006": {
+      "en": "Only during the mold crisis. She moves clean food off moldy spots and sprays the spots, then cleans the moldy food and moves it to storage with no mold.",
+      "zh": "只在霉菌危机期间做。她会把干净的食物从发霉的格子挪走并喷消毒剂，再清理发霉的食物，放到没有霉菌的储物柜。",
+      "text": "곰팡이 위기 때만 합니다. 곰팡이 핀 칸에서 깨끗한 음식을 옮기고 그 칸을 소독합니다. 그다음 곰팡이 핀 음식을 닦아 곰팡이가 없는 보관함으로 옮깁니다."
+    },
+    "Companionship.PanelTexts.Page.uses.2006": {
+      "en": "Disinfectant from tagged storage",
+      "zh": "有标签的储物柜里的消毒剂",
+      "text": "태그가 붙은 보관함의 소독제"
+    },
+    "Companionship.PanelTexts.Page.desc.37": {
+      "en": "Crafts at the workbench to keep things in stock. Each thing goes to storage tagged for it.",
+      "zh": "在工作台制作东西，保持库存。做好的东西放进对应标签的储物柜。",
+      "text": "재고를 유지하도록 작업대에서 제작합니다. 만든 물건은 맞는 태그가 붙은 보관함으로 갑니다."
+    },
+    "Companionship.PanelTexts.Page.uses.37": {
+      "en": "Materials from tagged storage",
+      "zh": "有标签的储物柜里的材料",
+      "text": "태그가 붙은 보관함의 재료"
+    },
+    "Companionship.PanelTexts.Page.sum.1615": {
+      "en": "waters dry planters",
+      "zh": "给缺水的种植盆浇水",
+      "text": "마른 화분에 물 주기"
+    },
+    "Companionship.PanelTexts.Page.sum.1614": {
+      "en": "pulls weeds",
+      "zh": "除草",
+      "text": "잡초 뽑기"
+    },
+    "Companionship.PanelTexts.Page.sum.1613": {
+      "en": "gets rid of pests",
+      "zh": "除虫",
+      "text": "해충 없애기"
+    },
+    "Companionship.PanelTexts.Page.sum.1617": {
+      "en": "picks ripe crops",
+      "zh": "收获成熟的作物",
+      "text": "익은 작물 수확"
+    },
+    "Companionship.PanelTexts.Page.sum.1610.SameCropAgain": {
+      "en": "replants the same crop",
+      "zh": "重新种原来的作物",
+      "text": "같은 작물 다시 심기"
+    },
+    "Companionship.PanelTexts.Page.sum.1610.FromMyList": {
+      "en": "plants seeds from your list",
+      "zh": "按你的列表播种",
+      "text": "목록의 씨앗 심기"
+    },
+    "Companionship.PanelTexts.Page.sum.1611": {
+      "en": "fertilizes new plants",
+      "zh": "给新种的作物施肥",
+      "text": "새 작물에 비료 주기"
+    },
+    "Companionship.PanelTexts.Page.sum.1618.OnlyEmptyOnes": {
+      "en": "tills empty planters",
+      "zh": "翻整空的种植盆",
+      "text": "빈 화분 경작"
+    },
+    "Companionship.PanelTexts.Page.sum.1618.OnlyOnesIPick": {
+      "en": "tills the planters you pick",
+      "zh": "翻整你选的种植盆",
+      "text": "고른 화분 경작"
+    },
+    "Companionship.PanelTexts.Page.sum.1704": {
+      "en": "turns spoiled food into fertilizer",
+      "zh": "把腐败的食物做成肥料",
+      "text": "상한 음식으로 비료 만들기"
+    },
+    "Companionship.PanelTexts.Page.sum.30": {
+      "en": "fixes doors below {0}%",
+      "zh": "修理耐久低于{0}%的门",
+      "text": "내구도 {0}% 미만인 문 수리"
+    },
+    "Companionship.PanelTexts.Page.sum.44": {
+      "en": "repairs windows below {0}%",
+      "zh": "修理耐久低于{0}%的窗户",
+      "text": "내구도 {0}% 미만인 창문 수리"
+    },
+    "Companionship.PanelTexts.Page.sum.9121": {
+      "en": "repairs traps and barriers below {0}%",
+      "zh": "修理耐久低于{0}%的陷阱和路障",
+      "text": "내구도 {0}% 미만인 함정과 방책 수리"
+    },
+    "Companionship.PanelTexts.Page.sum.221": {
+      "en": "uses repair materials on anything below {0}%",
+      "zh": "给耐久低于{0}%的东西用维修耗材",
+      "text": "내구도 {0}% 미만인 것에 수리 키트 쓰기"
+    },
+    "Companionship.PanelTexts.Page.sum.220": {
+      "en": "fixes the workbench, stairs and entrance",
+      "zh": "修好工作台、楼梯和入口",
+      "text": "작업대, 계단, 입구 수리"
+    },
+    "Companionship.PanelTexts.Page.sum.218": {
+      "en": "reinforces doors",
+      "zh": "加固房门",
+      "text": "문 강화"
+    },
+    "Companionship.PanelTexts.Page.sum.2126": {
+      "en": "reinforces windows",
+      "zh": "加固窗户",
+      "text": "창문 강화"
+    },
+    "Companionship.PanelTexts.Page.sum.1654": {
+      "en": "puts the shopping bags away",
+      "zh": "把购物袋收好",
+      "text": "쇼핑백 정리"
+    },
+    "Companionship.PanelTexts.Page.sum.217": {
+      "en": "tidies the magazines",
+      "zh": "整理杂志",
+      "text": "잡지 정리"
+    },
+    "Companionship.PanelTexts.Page.sum.1776": {
+      "en": "lights the stove when the room is colder than {0}",
+      "zh": "房间比「{0}」冷时点燃暖炉",
+      "text": "방이 '{0}'보다 추우면 난로 켜기"
+    },
+    "Companionship.PanelTexts.Page.sum.1755": {
+      "en": "keeps the generators fueled",
+      "zh": "给发电机加燃料",
+      "text": "발전기 연료 채우기"
+    },
+    "Companionship.PanelTexts.Page.sum.1703": {
+      "en": "makes power by hand when it runs low",
+      "zh": "电量不足时手动发电",
+      "text": "전력이 부족하면 직접 발전하기"
+    },
+    "Companionship.PanelTexts.Page.sum.1753": {
+      "en": "empties the drone bay when a drone is back",
+      "zh": "无人机回来时清空货舱",
+      "text": "드론이 돌아오면 화물칸 비우기"
+    },
+    "Companionship.PanelTexts.Page.sum.2123": {
+      "en": "keeps food in the hot pot",
+      "zh": "让火锅里一直有吃的",
+      "text": "전골냄비에 음식 채워 두기"
+    },
+    "Companionship.PanelTexts.Page.sum.1706": {
+      "en": "keeps the brewing barrel going",
+      "zh": "让酿酒桶一直在酿",
+      "text": "양조통 계속 돌리기"
+    },
+    "Companionship.PanelTexts.Page.sum.2006": {
+      "en": "cleans up mold during the mold crisis",
+      "zh": "在霉菌危机期间清理霉菌",
+      "text": "곰팡이 위기 때 곰팡이 닦기"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Plant.What": {
+      "en": "What to plant",
+      "zh": "种什么",
+      "text": "심을 것"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Plant.What.SameCropAgain": {
+      "en": "The same crop again",
+      "zh": "原来那种",
+      "text": "같은 작물 다시"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Plant.What.FromMyList": {
+      "en": "From my list",
+      "zh": "从我的列表里选",
+      "text": "내 목록에서"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Plant.List": {
+      "en": "My list",
+      "zh": "我的列表",
+      "text": "내 목록"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Plant.KeepAtLeast": {
+      "en": "Keep at least",
+      "zh": "至少留下",
+      "text": "최소로 남길 양"
+    },
+    "Companionship.PanelTexts.Page.unit.Farm.Plant.KeepAtLeast": {
+      "en": "of each seed in storage",
+      "zh": "颗每种种子在储物柜里",
+      "text": "개 (보관함의 씨앗마다)"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Fertilize.Which": {
+      "en": "Which fertilizer",
+      "zh": "用哪种肥料",
+      "text": "쓸 비료"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Fertilize.Which.CheapestFirst": {
+      "en": "Cheapest first",
+      "zh": "最便宜的先用",
+      "text": "싼 것부터"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Fertilize.Which.BestFirst": {
+      "en": "Best first",
+      "zh": "最好的先用",
+      "text": "좋은 것부터"
+    },
+    "Companionship.PanelTexts.Page.unit.Farm.Fertilize.KeepAtLeast": {
+      "en": "in storage",
+      "zh": "份在储物柜里",
+      "text": "개 (보관함)"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.TillSoil.Which": {
+      "en": "Which planters",
+      "zh": "哪些种植盆",
+      "text": "대상 화분"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.TillSoil.Which.OnlyEmptyOnes": {
+      "en": "Only empty ones",
+      "zh": "只翻空的",
+      "text": "빈 화분만"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.TillSoil.Which.OnlyOnesIPick": {
+      "en": "Only ones I pick",
+      "zh": "只翻我选的",
+      "text": "내가 고른 것만"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Compost.UseSpoiled": {
+      "en": "Use spoiled food",
+      "zh": "用腐败的食物",
+      "text": "상한 음식 쓰기"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Compost.UseFresh": {
+      "en": "Use fresh produce too",
+      "zh": "也用新鲜的农产品",
+      "text": "신선한 농산물도 쓰기"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.FixDoor.Below": {
+      "en": "Fix doors below",
+      "zh": "门的耐久低于这个值时修",
+      "text": "문 수리 기준"
+    },
+    "Companionship.PanelTexts.Page.unit.Repairs.FixDoor.Below": {
+      "en": "% durability",
+      "zh": "% 耐久",
+      "text": "% 내구도 미만"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.RepairWindow.Below": {
+      "en": "Repair windows below",
+      "zh": "窗户的耐久低于这个值时修",
+      "text": "창문 수리 기준"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.Repair.Below": {
+      "en": "Repair below",
+      "zh": "耐久低于这个值时修",
+      "text": "수리 기준"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.AdvancedRepair.Below": {
+      "en": "Use it below",
+      "zh": "耐久低于这个值时使用",
+      "text": "사용 기준"
+    },
+    "Companionship.PanelTexts.Page.unit.Repairs.AdvancedRepair.KeepAtLeast": {
+      "en": "repair materials in storage",
+      "zh": "份维修耗材在储物柜里",
+      "text": "개 (보관함의 수리 키트)"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.LightStove.KeepAtLeast": {
+      "en": "Keep the room at least",
+      "zh": "房间至少保持",
+      "text": "방 온도 최소"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.LightStove.KeepAtLeast.SlightChill": {
+      "en": "Slight Chill",
+      "zh": "微寒",
+      "text": "약간 추움"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.LightStove.KeepAtLeast.Warm": {
+      "en": "Warm",
+      "zh": "温暖",
+      "text": "따뜻함"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.LightStove.KeepAtLeast.Comfortable": {
+      "en": "Comfortable",
+      "zh": "舒适",
+      "text": "쾌적함"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FuelGenerators.HoursLeft": {
+      "en": "Add fuel when it has less than",
+      "zh": "燃料少于这个时长时加",
+      "text": "연료 추가 기준"
+    },
+    "Companionship.PanelTexts.Page.unit.Housework.FuelGenerators.HoursLeft": {
+      "en": "hours left",
+      "zh": "小时",
+      "text": "시간 미만 남음"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FuelGenerators.Which": {
+      "en": "Which fuel",
+      "zh": "用哪种燃料",
+      "text": "쓸 연료"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.FuelGenerators.Which.MostHeatFirst": {
+      "en": "Most heat first",
+      "zh": "最耐烧的先用",
+      "text": "오래 타는 것부터"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.ManualPower.Below": {
+      "en": "Only when stored power is below",
+      "zh": "只在储存的电量低于这个值时",
+      "text": "저장된 전력이 이보다 낮을 때만"
+    },
+    "Companionship.PanelTexts.Page.unit.Housework.ManualPower.Below": {
+      "en": "%",
+      "zh": "%",
+      "text": "%"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FeedRatCages.Days": {
+      "en": "Keep food for at least",
+      "zh": "食物至少够",
+      "text": "먹이 최소 유지량"
+    },
+    "Companionship.PanelTexts.Page.unit.Housework.FeedRatCages.Days": {
+      "en": "days of power",
+      "zh": "天的电",
+      "text": "일분의 전력"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FeedRatCages.Food": {
+      "en": "Which food",
+      "zh": "用哪种食物",
+      "text": "쓸 먹이"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.FeedRatCages.Food.SpoilsSoonestFirst": {
+      "en": "Spoils soonest first",
+      "zh": "最快腐败的先用",
+      "text": "빨리 상하는 것부터"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FeedRatCages.AddRats": {
+      "en": "Put live rats in empty spots",
+      "zh": "把活老鼠放进空位",
+      "text": "빈자리에 살아 있는 쥐 넣기"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Cooking.KeepReady": {
+      "en": "Keep ready",
+      "zh": "准备好",
+      "text": "준비해 둘 양"
+    },
+    "Companionship.PanelTexts.Page.unit.Kitchen.Cooking.KeepReady": {
+      "en": "dishes in storage",
+      "zh": "份料理在储物柜里",
+      "text": "개 (보관함의 요리)"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Cooking.BestFor": {
+      "en": "Cook the best for",
+      "zh": "做最补哪项的",
+      "text": "우선할 능력치"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Cooking.SpoilsSoonestFirst": {
+      "en": "Use what spoils soonest first",
+      "zh": "先用最快腐败的",
+      "text": "빨리 상하는 것부터 쓰기"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Brewing.BottleWhenDone": {
+      "en": "Bottle it as soon as it's done",
+      "zh": "一酿好就装瓶",
+      "text": "완성되면 바로 병에 담기"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Disinfect.CleanFood": {
+      "en": "Clean moldy food too",
+      "zh": "也清理发霉的食物",
+      "text": "곰팡이 핀 음식도 닦기"
+    },
+    "Companionship.PanelTexts.Page.herLook": {
+      "en": "Her look",
+      "zh": "她的外貌",
+      "text": "동반자의 외모"
+    },
+    "Companionship.PanelTexts.Page.lookDefault": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "기본"
+    },
+    "Companionship.PanelTexts.Page.lookNote": {
+      "en": "She starts as the partner from the ending she moved in with. Changing her look takes her out of the house for a moment and brings her back.",
+      "zh": "她一开始是她搬进来时那个结局里的伴侣。换外貌时她会出门一下，再回来。",
+      "text": "처음에는 이사 올 때의 엔딩에 나온 파트너 모습입니다. 외모를 바꾸면 잠깐 집을 나갔다가 다시 돌아옵니다."
+    },
+    "Companionship.PanelTexts.Page.moreLooks": {
+      "en": "More looks, not tried yet",
+      "zh": "更多外貌，还没试过",
+      "text": "다른 외모, 아직 시험 안 함"
+    },
+    "Companionship.PanelTexts.Page.moreNote": {
+      "en": "These might be missing the animations for chores at home. We'll only keep the ones that look right.",
+      "zh": "这些可能缺少在家做家务的动作。我们只会留下看起来正常的。",
+      "text": "집에서 집안일을 하는 동작이 없을 수 있습니다. 제대로 보이는 것만 남길 예정입니다."
+    },
+    "Companionship.PanelTexts.Page.safe": {
+      "en": "Safe",
+      "zh": "可用",
+      "text": "안전"
+    },
+    "Companionship.PanelTexts.Page.notTried": {
+      "en": "Not tried yet",
+      "zh": "还没试过",
+      "text": "아직 시험 안 함"
+    },
+    "Companionship.PanelTexts.Page.eating": {
+      "en": "Eating",
+      "zh": "吃饭",
+      "text": "식사"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Below": {
+      "en": "Eat when her Satiety drops below",
+      "zh": "饱腹低于这个值时吃东西",
+      "text": "포만감이 이보다 낮으면 식사"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Order": {
+      "en": "Which food first",
+      "zh": "先吃哪种",
+      "text": "먼저 먹을 음식"
+    },
+    "Companionship.PanelTexts.Page.ch.Eating.Order.CheapestFirst": {
+      "en": "Cheapest food",
+      "zh": "最便宜的先吃",
+      "text": "싼 음식"
+    },
+    "Companionship.PanelTexts.Page.ch.Eating.Order.SpoilsSoonestFirst": {
+      "en": "Spoils soonest",
+      "zh": "最快腐败的先吃",
+      "text": "빨리 상하는 음식"
+    },
+    "Companionship.PanelTexts.Page.ch.Eating.Order.MostFillingFirst": {
+      "en": "Most filling food",
+      "zh": "最顶饱的先吃",
+      "text": "포만감이 큰 음식"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Tags": {
+      "en": "Food she may eat",
+      "zh": "她可以吃的食物",
+      "text": "먹어도 되는 음식"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Never": {
+      "en": "Never eat",
+      "zh": "不要吃",
+      "text": "절대 먹지 않기"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.LeaveDishes": {
+      "en": "Leave at least",
+      "zh": "至少留下",
+      "text": "최소로 남길 양"
+    },
+    "Companionship.PanelTexts.Page.unit.Eating.LeaveDishes": {
+      "en": "dishes for you",
+      "zh": "份料理给你",
+      "text": "개 (플레이어 몫의 요리)"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.HotPot": {
+      "en": "Eat from the hot pot first when it has food",
+      "zh": "火锅里有吃的时先吃火锅",
+      "text": "전골냄비에 음식이 있으면 먼저 먹기"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.CookForHerself": {
+      "en": "Cook for herself when there's nothing she may eat",
+      "zh": "没有可吃的东西时自己做饭",
+      "text": "먹어도 되는 음식이 없으면 직접 요리하기"
+    },
+    "Companionship.PanelTexts.Page.rightNow": {
+      "en": "Right now",
+      "zh": "现在",
+      "text": "지금"
+    },
+    "Companionship.PanelTexts.Page.mealNext": {
+      "en": "Next time she eats: {0} from the {1}",
+      "zh": "她下次吃：{1}里的{0}",
+      "text": "다음 식사: {0}, {1}에서"
+    },
+    "Companionship.PanelTexts.Page.mealGain": {
+      "en": "+{0} Satiety, worth {1}",
+      "zh": "饱腹+{0}，价值{1}",
+      "text": "포만감 +{0}, 가치 {1}"
+    },
+    "Companionship.PanelTexts.Page.mealNone": {
+      "en": "Nothing she may eat is in storage.",
+      "zh": "储物柜里没有她可以吃的东西。",
+      "text": "보관함에 동반자가 먹어도 되는 음식이 없습니다."
+    },
+    "Companionship.PanelTexts.Page.mealCookOwn": {
+      "en": "She'll cook something for herself.",
+      "zh": "她会自己做点吃的。",
+      "text": "동반자가 직접 요리해서 먹습니다."
+    },
+    "Companionship.PanelTexts.Page.mealWait": {
+      "en": "She won't eat until there is.",
+      "zh": "有了之前她不会吃东西。",
+      "text": "생길 때까지 먹지 않습니다."
+    },
+    "Companionship.PanelTexts.Page.eatNote": {
+      "en": "She only takes food from storage tagged for it, the same rule as everything else. The food tags above match your storage tags.",
+      "zh": "她只从有对应标签的储物柜里拿食物，和其他东西一样。上面的食物标签就是你储物柜用的标签。",
+      "text": "다른 물건과 마찬가지로 맞는 태그가 붙은 보관함에서만 음식을 꺼냅니다. 위의 음식 태그는 보관함 태그와 같습니다."
+    },
+    "Companionship.PanelTexts.Page.sleep": {
+      "en": "Sleep",
+      "zh": "睡觉",
+      "text": "수면"
+    },
+    "Companionship.PanelTexts.Page.row.Sleep.ShareBed": {
+      "en": "Share your double bed",
+      "zh": "和你睡双人床",
+      "text": "더블 침대 같이 쓰기"
+    },
+    "Companionship.PanelTexts.Page.row.Sleep.NapBelow": {
+      "en": "Nap when her Stamina drops below",
+      "zh": "精力低于这个值时小睡",
+      "text": "스태미나가 이보다 낮으면 낮잠"
+    },
+    "Companionship.PanelTexts.Page.sleepNote": {
+      "en": "No double bed? She sleeps in any free bed, or wherever she can.",
+      "zh": "没有双人床？她会睡任意空床，或者找个地方睡。",
+      "text": "더블 침대가 없으면 비어 있는 침대나 잘 수 있는 곳에서 잡니다."
+    },
+    "Companionship.PanelTexts.Page.moveIn": {
+      "en": "When she moves in",
+      "zh": "她什么时候搬进来",
+      "text": "이사 오는 시기"
+    },
+    "Companionship.PanelTexts.Page.ch.MoveIn.When.AfterEnding": {
+      "en": "After an ending",
+      "zh": "达成结局后",
+      "text": "엔딩 후"
+    },
+    "Companionship.PanelTexts.Page.ch.MoveIn.When.FromStart": {
+      "en": "From the start of a run",
+      "zh": "从开局起",
+      "text": "플레이 시작부터"
+    },
+    "Companionship.PanelTexts.Page.moveInAfter": {
+      "en": "She moves in when you pick casual play after the {0} or {1} ending. Later runs don't get her.",
+      "zh": "达成「{0}」或「{1}」结局后，选择继续休闲游玩时她会搬进来。之后的新一轮不会有她。",
+      "text": "{0} 또는 {1} 엔딩 후 캐주얼 플레이를 고르면 이사 옵니다. 그 뒤의 새 플레이에는 오지 않습니다."
+    },
+    "Companionship.PanelTexts.Page.endingGirl": {
+      "en": "Girl Next Door",
+      "zh": "女孩",
+      "text": "이웃집 소녀"
+    },
+    "Companionship.PanelTexts.Page.moveInStart": {
+      "en": "She moves in on day 1 of every new run, as your character's neighbor.",
+      "zh": "每一轮新游戏的第1天，她会以你邻居的身份搬进来。",
+      "text": "새 플레이마다 1일차에 캐릭터의 이웃으로 이사 옵니다."
+    },
+    "Companionship.PanelTexts.Page.thisSave": {
+      "en": "This save:",
+      "zh": "这个存档：",
+      "text": "이 세이브:"
+    },
+    "Companionship.PanelTexts.Page.whereTitle": {
+      "en": "Where things go",
+      "zh": "东西放哪",
+      "text": "물건을 넣는 곳"
+    },
+    "Companionship.PanelTexts.Page.whereRule": {
+      "en": "She puts things only in storage {0} for them. Storage with no tags or other tags is never used, so nothing ends up forgotten in a box you don't open.",
+      "zh": "她只把东西放进{0}的储物柜。没有标签或标签不对的储物柜她从不用，所以东西不会被忘在你不开的箱子里。",
+      "text": "물건은 맞는 {0} 보관함에만 넣습니다. 태그가 없거나 다른 태그가 붙은 보관함은 절대 쓰지 않으므로, 열지 않는 상자에 물건이 묻히는 일이 없습니다."
+    },
+    "Companionship.PanelTexts.Page.tagged": {
+      "en": "tagged",
+      "zh": "贴了对应标签",
+      "text": "태그가 붙은"
+    },
+    "Companionship.PanelTexts.Page.row.Storage.NoRoom": {
+      "en": "When no tagged storage has room",
+      "zh": "有标签的储物柜都满了时",
+      "text": "태그가 붙은 보관함에 자리가 없을 때"
+    },
+    "Companionship.PanelTexts.Page.ch.Storage.NoRoom.WaitForRoom": {
+      "en": "Wait for room",
+      "zh": "等有地方",
+      "text": "자리가 날 때까지 대기"
+    },
+    "Companionship.PanelTexts.Page.noRoomNote.ShoppingBag": {
+      "en": "It goes in a shopping bag by the front door, where your deliveries land. {0} puts it away later.",
+      "zh": "东西会放进门口的购物袋，就是快递送到的地方。之后「{0}」会把它收好。",
+      "text": "배달 물건이 놓이는 현관문 옆 쇼핑백에 넣습니다. 나중에 '{0}' 작업으로 정리합니다."
+    },
+    "Companionship.PanelTexts.Page.noRoomNote.WaitForRoom": {
+      "en": "She leaves that job until a tagged storage has room. Nothing she makes or picks gets left lying around.",
+      "zh": "她会先不做那件事，等有标签的储物柜有地方再做。她做出或收获的东西不会随手乱放。",
+      "text": "태그가 붙은 보관함에 자리가 날 때까지 그 작업을 미룹니다. 만들거나 수확한 것이 바닥에 놓이는 일은 없습니다."
+    },
+    "Companionship.PanelTexts.Page.covTitle": {
+      "en": "Storage tags her jobs use",
+      "zh": "她的活用到的储物标签",
+      "text": "작업에 쓰는 보관함 태그"
+    },
+    "Companionship.PanelTexts.Page.covTag": {
+      "en": "Tag",
+      "zh": "标签",
+      "text": "태그"
+    },
+    "Companionship.PanelTexts.Page.covWho": {
+      "en": "Filled by",
+      "zh": "谁放进去",
+      "text": "채우는 작업"
+    },
+    "Companionship.PanelTexts.Page.covStorage": {
+      "en": "Storage",
+      "zh": "储物柜",
+      "text": "보관함"
+    },
+    "Companionship.PanelTexts.Page.covRoom": {
+      "en": "Room",
+      "zh": "空间",
+      "text": "공간"
+    },
+    "Companionship.PanelTexts.Page.cov.ok": {
+      "en": "OK",
+      "zh": "正常",
+      "text": "확인"
+    },
+    "Companionship.PanelTexts.Page.cov.full": {
+      "en": "Almost full",
+      "zh": "快满了",
+      "text": "거의 가득 참"
+    },
+    "Companionship.PanelTexts.Page.cov.none": {
+      "en": "No storage",
+      "zh": "没有储物柜",
+      "text": "보관함 없음"
+    },
+    "Companionship.PanelTexts.Page.covNote": {
+      "en": "Tag storage the usual way, from the storage's menu.",
+      "zh": "像平常一样，在储物柜的菜单里贴标签。",
+      "text": "평소처럼 보관함 메뉴에서 태그를 붙이세요."
+    },
+    "Companionship.PanelTexts.Page.bagsTitle": {
+      "en": "Shopping bags now",
+      "zh": "现在的购物袋",
+      "text": "지금 쇼핑백"
+    },
+    "Companionship.PanelTexts.Page.bagsWhere": {
+      "en": "by the front door",
+      "zh": "在门口",
+      "text": "현관문 옆"
+    },
+    "Companionship.PanelTexts.Page.bagsNone": {
+      "en": "The shopping bags are empty.",
+      "zh": "购物袋是空的。",
+      "text": "쇼핑백이 비어 있습니다."
+    },
+    "Companionship.PanelTexts.Page.box": {
+      "en": "box {0}",
+      "zh": "第{0}个箱子",
+      "text": "상자 {0}"
+    },
+    "Companionship.PanelTexts.Page.bagGoes": {
+      "en": "Goes to {0}",
+      "zh": "会放到{0}",
+      "text": "{0}(으)로 감"
+    },
+    "Companionship.PanelTexts.Page.bagStays": {
+      "en": "Stays: no {0} storage",
+      "zh": "留着：没有「{0}」储物柜",
+      "text": "남음: '{0}' 보관함 없음"
+    },
+    "Companionship.PanelTexts.Page.bagStaysHere": {
+      "en": "Stays in the bag",
+      "zh": "留在购物袋里",
+      "text": "쇼핑백에 남음"
+    },
+    "Companionship.PanelTexts.Page.bagsAsk": {
+      "en": "Ask her to put them away",
+      "zh": "让她收好",
+      "text": "정리해 달라고 하기"
+    },
+    "Companionship.PanelTexts.Page.toastsTitle": {
+      "en": "Toasts",
+      "zh": "提示",
+      "text": "알림"
+    },
+    "Companionship.PanelTexts.Page.row.Toasts.Bag": {
+      "en": "When something goes in a shopping bag",
+      "zh": "有东西放进购物袋时",
+      "text": "쇼핑백에 물건을 넣을 때"
+    },
+    "Companionship.PanelTexts.Page.row.Toasts.NeedsYou": {
+      "en": "When she needs something from you",
+      "zh": "她需要你帮忙时",
+      "text": "동반자가 도움이 필요할 때"
+    },
+    "Companionship.PanelTexts.Page.row.Toasts.JobDone": {
+      "en": "When she finishes a job",
+      "zh": "她做完一件事时",
+      "text": "동반자가 작업을 마쳤을 때"
+    },
+    "Companionship.PanelTexts.Page.panelTitle": {
+      "en": "Panel",
+      "zh": "面板",
+      "text": "패널"
+    },
+    "Companionship.PanelTexts.Page.row.Panel.Hotkey": {
+      "en": "Hotkey to open this panel",
+      "zh": "打开面板的快捷键",
+      "text": "이 패널을 여는 단축키"
+    },
+    "Companionship.PanelTexts.Page.pressKey": {
+      "en": "Press a key",
+      "zh": "按一个键",
+      "text": "키를 누르세요"
+    },
+    "Companionship.PanelTexts.Page.notSet": {
+      "en": "Not set",
+      "zh": "未设置",
+      "text": "지정 안 됨"
+    },
+    "Companionship.PanelTexts.Page.setKey": {
+      "en": "Set",
+      "zh": "设置",
+      "text": "설정"
+    },
+    "Companionship.PanelTexts.Page.clearKey": {
+      "en": "Clear",
+      "zh": "清除",
+      "text": "비우기"
+    },
+    "Companionship.PanelTexts.Page.row.Panel.ShowButton": {
+      "en": "Show the button on screen",
+      "zh": "在屏幕上显示按钮",
+      "text": "화면에 버튼 표시"
+    },
+    "Companionship.PanelTexts.Page.row.Panel.ShowBadge": {
+      "en": "Show a count on it when she needs you",
+      "zh": "她需要你时在按钮上显示数字",
+      "text": "도움이 필요하면 버튼에 숫자 표시"
+    },
+    "Companionship.PanelTexts.Page.panelNote": {
+      "en": "The hotkey is ignored while you type.",
+      "zh": "打字时快捷键不会生效。",
+      "text": "입력 중에는 단축키가 작동하지 않습니다."
+    },
+    "Companionship.PanelTexts.Page.uninstallTitle": {
+      "en": "Uninstall",
+      "zh": "卸载",
+      "text": "분리"
+    },
+    "Companionship.PanelTexts.Page.row.Uninstall.UninstallPrep": {
+      "en": "Get the save ready to remove the mod",
+      "zh": "准备好存档，以便移除模组",
+      "text": "모드를 제거할 수 있게 세이브 준비"
+    },
+    "Companionship.PanelTexts.Page.uninstallOn": {
+      "en": "On.",
+      "zh": "已开启。",
+      "text": "켜짐."
+    },
+    "Companionship.PanelTexts.Page.uninstallHow": {
+      "en": "To remove the mod:",
+      "zh": "移除模组的步骤：",
+      "text": "모드 제거 방법:"
+    },
+    "Companionship.PanelTexts.Page.twoSentences": {
+      "en": "{0} {1}",
+      "zh": "{0}{1}",
+      "text": "{0} {1}"
+    },
+    "Companionship.PanelTexts.Page.uninstall1": {
+      "en": "Turn this on while you're at home.",
+      "zh": "在家时打开这一项。",
+      "text": "집에 있을 때 이 설정을 켜세요."
+    },
+    "Companionship.PanelTexts.Page.uninstall2": {
+      "en": "Save, then quit to the menu.",
+      "zh": "存档，然后退回主菜单。",
+      "text": "저장한 다음 메인 메뉴로 나가세요."
+    },
+    "Companionship.PanelTexts.Page.uninstall3": {
+      "en": "Delete Companionship.dll from BepInEx/plugins.",
+      "zh": "从 BepInEx/plugins 删除 Companionship.dll。",
+      "text": "BepInEx/plugins에서 Companionship.dll을 삭제하세요."
+    },
+    "Companionship.PanelTexts.Page.uninstallKeep": {
+      "en": "Anything she made stays in your storage.",
+      "zh": "她做的东西都会留在你的储物柜里。",
+      "text": "동반자가 만든 것은 모두 보관함에 남습니다."
+    },
+    "Companionship.PanelTexts.Page.cookMeal": {
+      "en": "Cook a Meal",
+      "zh": "做一顿饭",
+      "text": "식사 만들기"
+    },
+    "Companionship.PanelTexts.Page.cookMealSub": {
+      "en": "Pick what it should be best for",
+      "zh": "选这顿饭最该补什么",
+      "text": "어디에 좋은 요리로 할지 고르세요"
+    },
+    "Companionship.PanelTexts.Page.repairNow": {
+      "en": "Repair now",
+      "zh": "马上维修",
+      "text": "지금 수리"
+    },
+    "Companionship.PanelTexts.Page.harvestNow": {
+      "en": "Harvest now",
+      "zh": "马上收获",
+      "text": "지금 수확"
+    },
+    "Companionship.PanelTexts.Page.craftLow": {
+      "en": "Craft what's low",
+      "zh": "补做缺的东西",
+      "text": "부족한 것 제작"
+    },
+    "Companionship.PanelTexts.Page.craftLowSub": {
+      "en": "Short on {0}",
+      "zh": "缺{0}",
+      "text": "부족: {0}"
+    },
+    "Companionship.PanelTexts.Page.bagsAway": {
+      "en": "Put the shopping bags away",
+      "zh": "把购物袋收好",
+      "text": "쇼핑백 정리하기"
+    },
+    "Companionship.PanelTexts.Page.backToWork": {
+      "en": "Back to work",
+      "zh": "回去干活",
+      "text": "다시 일하기"
+    },
+    "Companionship.PanelTexts.Page.backSub": {
+      "en": "Chores are paused",
+      "zh": "家务已暂停",
+      "text": "집안일을 쉬는 중"
+    },
+    "Companionship.PanelTexts.Page.takeBreak": {
+      "en": "Take a break",
+      "zh": "休息一下",
+      "text": "잠깐 쉬기"
+    },
+    "Companionship.PanelTexts.Page.breakSub": {
+      "en": "She stops chores until you say",
+      "zh": "她会停下家务，直到你让她继续",
+      "text": "다시 시킬 때까지 집안일을 멈춥니다"
+    },
+    "Companionship.PanelTexts.Page.openPanel": {
+      "en": "Open Companionship",
+      "zh": "打开陪伴",
+      "text": "Companionship 열기"
+    },
+    "Companionship.PanelTexts.Page.openSub": {
+      "en": "All chores and settings",
+      "zh": "所有家务和设置",
+      "text": "모든 집안일과 설정"
+    },
+    "Companionship.PanelTexts.Page.cookSub": {
+      "en": "She cooks the best dish she can for what you pick. It goes to the {0} ({1}).",
+      "zh": "她会按你选的，做出能做的最好的料理，放到{0}（{1}）。",
+      "text": "고른 항목에 가장 좋은 요리를 만듭니다. 완성되면 {0}({1})에 넣습니다."
+    },
+    "Companionship.PanelTexts.Page.cookSubBag": {
+      "en": "She cooks the best dish she can for what you pick. It goes in a shopping bag.",
+      "zh": "她会按你选的，做出能做的最好的料理，放进购物袋。",
+      "text": "고른 항목에 가장 좋은 요리를 만듭니다. 완성되면 쇼핑백에 넣습니다."
+    },
+    "Companionship.PanelTexts.Page.kind.Satiety": {
+      "en": "Most filling",
+      "zh": "最顶饱",
+      "text": "포만감에 가장 좋음"
+    },
+    "Companionship.PanelTexts.Page.kind.Stamina": {
+      "en": "Best for Stamina",
+      "zh": "最补精力",
+      "text": "스태미나에 가장 좋음"
+    },
+    "Companionship.PanelTexts.Page.kind.Morale": {
+      "en": "Best for Morale",
+      "zh": "最提心态",
+      "text": "사기에 가장 좋음"
+    },
+    "Companionship.PanelTexts.Page.kind.Life": {
+      "en": "Best for Life",
+      "zh": "最补生命",
+      "text": "생명력에 가장 좋음"
+    },
+    "Companionship.PanelTexts.Page.onThe": {
+      "en": "{0} on the {1}",
+      "zh": "在{1}上要{0}",
+      "text": "{1}에서 {0}"
+    },
+    "Companionship.PanelTexts.Page.nothingElse": {
+      "en": "Nothing else",
+      "zh": "没有别的",
+      "text": "다른 것 없음"
+    },
+    "Companionship.PanelTexts.Page.oneShort": {
+      "en": "One short of {0} (+{1}): needs {2}",
+      "zh": "差一样就能做{0}（+{1}）：还要{2}",
+      "text": "재료 하나 부족: {0} (+{1}), {2} 필요"
+    },
+    "Companionship.PanelTexts.Page.cookNothing": {
+      "en": "Nothing she can cook with what's in storage.",
+      "zh": "用储物柜里的东西做不出料理。",
+      "text": "보관함에 있는 것으로 만들 수 있는 요리가 없습니다."
+    },
+    "Companionship.PanelTexts.Page.cookFoot": {
+      "en": "Uses your Cooking level ({0}), your stoves and what's in tagged food storage. Dishes show Good quality.",
+      "zh": "按你的烹饪等级（{0}）、你的灶台和有标签的食物储物柜来做。料理显示为优良品质。",
+      "text": "플레이어의 요리 레벨({0}), 화로, 태그가 붙은 음식 보관함의 재료를 씁니다. 요리는 '좋음' 품질로 표시됩니다."
+    },
+    "Companionship.PanelTexts.Page.tiesCheaper": {
+      "en": "Ties go to the cheaper ingredients.",
+      "zh": "效果一样时用更便宜的食材。",
+      "text": "효과가 같으면 더 싼 재료를 씁니다."
+    },
+    "Companionship.PanelTexts.Page.pick.seeds": {
+      "en": "Add a seed",
+      "zh": "添加种子",
+      "text": "씨앗 추가"
+    },
+    "Companionship.PanelTexts.Page.pick.craftable": {
+      "en": "Add something to keep in stock",
+      "zh": "添加要保持库存的东西",
+      "text": "재고를 유지할 물건 추가"
+    },
+    "Companionship.PanelTexts.Page.pick.foods": {
+      "en": "Add a food she never eats",
+      "zh": "添加她不吃的食物",
+      "text": "절대 먹지 않을 음식 추가"
+    },
+    "Companionship.PanelTexts.Page.search": {
+      "en": "Search",
+      "zh": "搜索",
+      "text": "검색"
+    },
+    "Companionship.PanelTexts.Page.pickLoading": {
+      "en": "Loading the list",
+      "zh": "正在载入列表",
+      "text": "목록 불러오는 중"
+    },
+    "Companionship.PanelTexts.Page.pickNone": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配的。",
+      "text": "일치하는 항목이 없습니다."
+    },
+    "Companionship.PanelTexts.Page.pickHave": {
+      "en": "In your list",
+      "zh": "已在列表里",
+      "text": "목록에 있음"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1790.One": {
+      "en": "keeps {0} day of food in the rat cages",
+      "zh": "让老鼠笼里的食物够{0}天",
+      "text": "쥐장에 먹이 {0}일분 유지"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1790.Many": {
+      "en": "keeps {0} days of food in the rat cages",
+      "zh": "让老鼠笼里的食物够{0}天",
+      "text": "쥐장에 먹이 {0}일분 유지",
+      "counts": {
+        "other": "쥐장에 먹이 {0}일분 유지"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1700.One": {
+      "en": "keeps {0} dish best for {1} ready",
+      "zh": "准备好{0}份最补{1}的料理",
+      "text": "{1}에 가장 좋은 요리 {0}개 준비해 두기"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1700.Many": {
+      "en": "keeps {0} dishes best for {1} ready",
+      "zh": "准备好{0}份最补{1}的料理",
+      "text": "{1}에 가장 좋은 요리 {0}개 준비해 두기",
+      "counts": {
+        "other": "{1}에 가장 좋은 요리 {0}개 준비해 두기"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.37.One": {
+      "en": "crafts to keep {0} thing in stock",
+      "zh": "制作东西，保持{0}样的库存",
+      "text": "물건 {0}종의 재고를 유지하도록 제작"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.37.Many": {
+      "en": "crafts to keep {0} things in stock",
+      "zh": "制作东西，保持{0}样的库存",
+      "text": "물건 {0}종의 재고를 유지하도록 제작",
+      "counts": {
+        "other": "물건 {0}종의 재고를 유지하도록 제작"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.bagsCount.One": {
+      "en": "{0} thing in the bags",
+      "zh": "购物袋里有{0}样东西",
+      "text": "쇼핑백에 물건 {0}개"
+    },
+    "Companionship.PanelTexts.PageCounts.bagsCount.Many": {
+      "en": "{0} things in the bags",
+      "zh": "购物袋里有{0}样东西",
+      "text": "쇼핑백에 물건 {0}개",
+      "counts": {
+        "other": "쇼핑백에 물건 {0}개"
+      }
+    },
+    "Companionship.PickerTexts.InBagTitle": {
+      "en": "{0} is in a shopping bag",
+      "zh": "{0} 在购物袋里",
+      "text": "{0}이(가) 쇼핑백에 있습니다"
+    },
+    "Companionship.PickerTexts.InBagText": {
+      "en": "No storage is tagged {0}, so she can't put it away. Tag a storage {0} and she will.",
+      "zh": "没有储物家具贴着「{0}」标签，所以她没法收起来。给一个储物家具贴上「{0}」标签，她就会放过去。",
+      "text": "'{0}' 태그가 붙은 보관함이 없어서 정리할 수 없습니다. 보관함에 '{0}' 태그를 붙이면 동반자가 정리합니다."
+    },
+    "Companionship.PickerTexts.FullTitle": {
+      "en": "{0}: {1} of {2} full",
+      "zh": "{0}：已放 {1}/{2}",
+      "text": "{0}: {2} 중 {1} 사용"
+    },
+    "Companionship.PickerTexts.FullText": {
+      "en": "{0} put {1} here. Once it's full, new {1} goes in a shopping bag.",
+      "zh": "{0} 用来放「{1}」。放满后，新的「{1}」会放进购物袋。",
+      "text": "{0} 작업으로 '{1}' 물건을 여기에 넣습니다. 가득 차면 새로 생긴 '{1}' 물건은 쇼핑백으로 갑니다."
+    },
+    "Companionship.PickerTexts.SeeStorageTags": {
+      "en": "See storage tags",
+      "zh": "查看储物标签",
+      "text": "보관함 태그 보기"
+    },
+    "Companionship.PickerTexts.OpenTab": {
+      "en": "Open {0}",
+      "zh": "打开「{0}」",
+      "text": "'{0}' 열기"
+    },
+    "Companionship.PickerTexts.WhereAndWhy": {
+      "en": "{0}. {1}.",
+      "zh": "{0}。{1}。",
+      "text": "{0}. {1}."
+    },
+    "Companionship.PickerTexts.WentTo": {
+      "en": "{0}: {1} to {2}",
+      "zh": "{0}：{1} 放到了 {2}",
+      "text": "{0}: {1}, {2}(으)로"
+    },
+    "Companionship.PickerTexts.WentToBag": {
+      "en": "{0}: {1} to a shopping bag ({2})",
+      "zh": "{0}：{1} 放进了购物袋（{2}）",
+      "text": "{0}: {1}, 쇼핑백으로 ({2})"
+    },
+    "Companionship.PickerTexts.BagToast": {
+      "en": "{0} went in a shopping bag",
+      "zh": "{0} 放进了购物袋",
+      "text": "{0}을(를) 쇼핑백에 넣었습니다"
+    },
+    "Companionship.PickerTexts.JobDoneToast": {
+      "en": "She finished {0}",
+      "zh": "她做完了{0}",
+      "text": "동반자가 '{0}' 작업을 마쳤습니다"
+    },
+    "Companionship.PickerTexts.AskedNextToast": {
+      "en": "She'll do {0} next.",
+      "zh": "她接下来会做{0}。",
+      "text": "동반자가 다음에 '{0}' 작업을 합니다."
+    },
+    "Companionship.PickerTexts.Floor": {
+      "en": "the floor where she stood",
+      "zh": "她站的地上",
+      "text": "동반자가 서 있던 바닥"
+    },
+    "Companionship.RepairTexts.Worn": {
+      "en": "It's at {0}%.",
+      "zh": "耐久剩 {0}%。",
+      "text": "내구도가 {0}%입니다."
+    },
+    "Companionship.RepairTexts.AboveLine": {
+      "en": "It's at {0}%. She fixes it below {1}%.",
+      "zh": "耐久 {0}%，低于 {1}% 时她才修。",
+      "text": "내구도가 {0}%입니다. {1}% 미만이면 동반자가 수리합니다."
+    },
+    "Companionship.RepairTexts.Needs": {
+      "en": "Needs {0} x{1}.",
+      "zh": "需要「{0}」x{1}。",
+      "text": "{0} x{1} 필요."
+    },
+    "Companionship.RepairTexts.NeedsMaterials": {
+      "en": "Not enough materials.",
+      "zh": "材料不够。",
+      "text": "재료가 부족합니다."
+    },
+    "Companionship.RepairTexts.KeepingSome": {
+      "en": "Keeping at least {1} {0}.",
+      "zh": "至少留 {1} 个「{0}」。",
+      "text": "{0}을(를) 최소 {1}개 남겨 둡니다."
+    },
+    "Companionship.RepairTexts.CanReinforce": {
+      "en": "It can be reinforced.",
+      "zh": "可以加固。",
+      "text": "강화할 수 있습니다."
+    },
+    "Companionship.RepairTexts.Broken": {
+      "en": "It's broken.",
+      "zh": "坏了。",
+      "text": "파손되었습니다."
+    },
+    "Companionship.RepairTexts.DoneOnDay": {
+      "en": "Done Day {0}",
+      "zh": "第 {0} 天修好",
+      "text": "{0}일차에 완료"
+    },
+    "Companionship.RepairTexts.Done": {
+      "en": "Done",
+      "zh": "已修好",
+      "text": "완료"
+    },
+    "Companionship.RepairTexts.NotFixedYet": {
+      "en": "Not fixed yet",
+      "zh": "还没修",
+      "text": "아직 수리 안 함"
+    },
+    "Companionship.RepairTexts.Fixed": {
+      "en": "{0} {1}% to {2}%",
+      "zh": "{0} {1}% 到 {2}%",
+      "text": "{0} {1}%에서 {2}%"
+    },
+    "Companionship.RepairTexts.Reinforced": {
+      "en": "{0} max {1} to {2}",
+      "zh": "{0} 上限 {1} 到 {2}",
+      "text": "{0} 최대 {1}에서 {2}"
+    },
+    "Companionship.RepairTexts.FixedThing": {
+      "en": "{0} fixed",
+      "zh": "{0} 已修好",
+      "text": "{0} 수리됨"
+    },
+    "Companionship.RepairTexts.DidNotTake": {
+      "en": "The repair didn't take.",
+      "zh": "没修上。",
+      "text": "수리가 되지 않았습니다."
+    },
+    "Companionship.about.Name": {
+      "en": "Companionship",
+      "zh": "陪伴",
+      "text": "Companionship"
+    },
+    "Companionship.about.Description": {
+      "en": "A companion moves into your home. She eats, sleeps and looks after herself, and does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes or picks goes into storage tagged for it. Open her panel with the heart button in the HUD to turn each chore on or off and set how she does it. Click her for jobs on demand, like Cook a Meal.",
+      "zh": "一位伙伴搬进你的家。她自己吃饭、睡觉、照顾自己，还会主动做家务：种田、维修、打理家里、做饭和制作。她做出或收获的东西都会放进对应标签的储物柜。点 HUD 中的爱心按钮打开她的面板，可以开关每项家务并设置做法。点她可以让她马上做事，比如「做一顿饭」。",
+      "text": "동반자가 집으로 이사 옵니다. 혼자서 먹고 자고 자기 일을 챙기며, 농사, 수리, 살림, 요리, 제작 같은 집안일을 알아서 합니다. 만들거나 수확한 것은 모두 맞는 태그가 붙은 보관함에 넣습니다. HUD의 하트 버튼으로 동반자 패널을 열어 집안일마다 켜고 끄고 방식을 정하세요. 동반자를 클릭하면 '식사 만들기' 같은 일을 바로 시킬 수 있습니다."
+    },
+    "Companionship.config.Diagnostics.LogToFile": {
+      "en": "When true, what Companionship does is also written to BepInEx\\companionship.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，Companionship 的操作也会写入 BepInEx\\companionship.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "true면 Companionship이 한 일을 BepInEx\\companionship.log에도 기록하며, 이 파일은 게임을 다시 시작해도 남습니다. 문제를 신고할 때 켜세요."
+    },
+    "Companionship.config.Eating.Below": {
+      "en": "She eats when her Satiety drops below this number.",
+      "zh": "她的饱腹低于这个数值时去吃东西。",
+      "text": "포만감이 이 값 아래로 떨어지면 동반자가 먹습니다."
+    },
+    "Companionship.config.Eating.Order": {
+      "en": "Which food she eats first. CheapestFirst: the food with the lowest trade value. SpoilsSoonestFirst: the food that will spoil first. MostFillingFirst: the food that gives the most Satiety.",
+      "zh": "她先吃哪种食物。CheapestFirst：交易价值最低的。SpoilsSoonestFirst：最快腐败的。MostFillingFirst：饱腹最多的。",
+      "text": "동반자가 먼저 먹을 음식입니다. CheapestFirst: 거래 가치가 가장 낮은 음식. SpoilsSoonestFirst: 가장 먼저 상할 음식. MostFillingFirst: 포만감을 가장 많이 주는 음식."
+    },
+    "Companionship.config.Eating.Tags": {
+      "en": "The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. 1020 is Ready-to-Eat, 1027 is Snacks and 1002 is Dishes. She eats a cooked dish before anything else.",
+      "zh": "她可以从哪些储物标签里拿食物，填标签编号，用逗号隔开。她只吃贴着这些标签的储物家具里的食物。1020 是「即食」，1027 是「零食」，1002 是「菜品」。她会先吃做好的菜，再吃别的。",
+      "text": "동반자가 음식을 꺼내도 되는 보관함 태그입니다. 태그 id를 쉼표로 구분해 적습니다. 이 태그 중 하나가 붙은 보관함의 음식만 먹습니다. 1020은 즉석식품, 1027은 간식, 1002는 요리입니다. 조리된 요리를 다른 것보다 먼저 먹습니다."
+    },
+    "Companionship.config.Eating.Never": {
+      "en": "Foods she never eats, even when they are in storage she may eat from.",
+      "zh": "她绝不吃的食物，就算放在她可以拿食物的储物家具里也不吃。",
+      "text": "동반자가 절대 먹지 않는 음식입니다. 먹어도 되는 보관함에 있어도 먹지 않습니다."
+    },
+    "Companionship.config.Eating.LeaveDishes": {
+      "en": "How many dishes she leaves for you. She won't eat a dish from storage when it would leave fewer than this.",
+      "zh": "给你留几份菜。如果吃掉一份会让储物里的菜少于这个数，她就不吃。",
+      "text": "플레이어 몫으로 남겨 두는 요리의 수입니다. 먹었을 때 보관함의 요리가 이보다 적어지면 먹지 않습니다."
+    },
+    "Companionship.config.Eating.HotPot": {
+      "en": "When true, she eats from the hot pot first when it has food in it.",
+      "zh": "设为 true 时，火锅里有吃的，她会先吃火锅。",
+      "text": "true면 전골냄비에 음식이 있을 때 그것부터 먹습니다."
+    },
+    "Companionship.config.Eating.CookForHerself": {
+      "en": "When true, she cooks something for herself when there is nothing she may eat. When false, she waits until there is.",
+      "zh": "设为 true 时，没有她能吃的东西时，她会给自己做点吃的。设为 false 时，她会等到有吃的再吃。",
+      "text": "true면 먹어도 되는 음식이 없을 때 직접 요리해서 먹습니다. false면 생길 때까지 기다립니다."
+    },
+    "Companionship.config.Farm.Enabled": {
+      "en": "When true, she does the jobs on the Farm tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「种田」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "true면 '농사' 탭에서 켜진 작업을 합니다. false면 직접 시키지 않는 한 하나도 하지 않습니다."
+    },
+    "Companionship.config.Farm.Priority": {
+      "en": "How soon the Farm tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「种田」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "다른 탭과 비교해 '농사' 탭의 작업을 얼마나 먼저 할지 정합니다. High: Normal과 Low 탭보다 먼저 합니다. Normal: High 탭 다음, Low 탭보다 먼저 합니다. Low: High와 Normal 탭에 할 일이 있으면 기다립니다."
+    },
+    "Companionship.config.Farm.Water.Enabled": {
+      "en": "When true, she waters every planter that hasn't been watered today. The game allows one watering a day for each planter.",
+      "zh": "设为 true 时，她会给今天还没浇水的种植盆浇水。游戏里每个种植盆每天只能浇一次水。",
+      "text": "true면 오늘 물을 주지 않은 모든 화분에 물을 줍니다. 게임에서는 화분마다 하루 한 번만 물을 줄 수 있습니다."
+    },
+    "Companionship.config.Farm.RemoveWeeds.Enabled": {
+      "en": "When true, she pulls the weeds out of a planter.",
+      "zh": "设为 true 时，她会给种植盆除草。",
+      "text": "true면 화분의 잡초를 뽑습니다."
+    },
+    "Companionship.config.Farm.RemovePests.Enabled": {
+      "en": "When true, she gets rid of the pests on a plant.",
+      "zh": "设为 true 时，她会给作物除虫。",
+      "text": "true면 작물의 해충을 없앱니다."
+    },
+    "Companionship.config.Farm.Harvest.Enabled": {
+      "en": "When true, she picks ripe crops. What she picks goes to storage tagged for it.",
+      "zh": "设为 true 时，她会收获成熟的作物。收获的东西放进贴着对应标签的储物家具。",
+      "text": "true면 익은 작물을 수확합니다. 수확한 것은 맞는 태그가 붙은 보관함으로 갑니다."
+    },
+    "Companionship.config.Farm.Plant.Enabled": {
+      "en": "When true, she plants a seed in an empty planter. She takes seeds from storage tagged for them.",
+      "zh": "设为 true 时，她会在空的种植盆里种下种子。种子从贴着对应标签的储物家具里拿。",
+      "text": "true면 빈 화분에 씨앗을 심습니다. 씨앗은 맞는 태그가 붙은 보관함에서 꺼냅니다."
+    },
+    "Companionship.config.Farm.Plant.What": {
+      "en": "What she plants. SameCropAgain: the crop the planter had last. FromMyList: the first seed from Plant.List that she has.",
+      "zh": "她种什么。SameCropAgain：种植盆上次种的作物。FromMyList：从 Plant.List 里按顺序种她有的第一种种子。",
+      "text": "무엇을 심을지 정합니다. SameCropAgain: 그 화분에 마지막으로 있던 작물. FromMyList: Plant.List에서 동반자가 가진 첫 번째 씨앗."
+    },
+    "Companionship.config.Farm.Plant.List": {
+      "en": "The seeds she plants when Plant.What is FromMyList, in order.",
+      "zh": "Plant.What 设为 FromMyList 时她种的种子，按顺序来。",
+      "text": "Plant.What이 FromMyList일 때 심는 씨앗이며, 적힌 순서대로 심습니다."
+    },
+    "Companionship.config.Farm.Plant.KeepAtLeast": {
+      "en": "She doesn't plant a seed when it would leave fewer than this many of it in storage.",
+      "zh": "如果种下会让储物里的这种种子少于这个数，她就不种。",
+      "text": "심었을 때 보관함의 그 씨앗이 이 수보다 적어지면 심지 않습니다."
+    },
+    "Companionship.config.Farm.Fertilize.Enabled": {
+      "en": "When true, she puts fertilizer on a planter. She takes fertilizer from storage tagged for it.",
+      "zh": "设为 true 时，她会给种植盆追肥。肥料从贴着对应标签的储物家具里拿。",
+      "text": "true면 화분에 비료를 줍니다. 비료는 맞는 태그가 붙은 보관함에서 꺼냅니다."
+    },
+    "Companionship.config.Farm.Fertilize.Which": {
+      "en": "Which fertilizer she uses. CheapestFirst: the one with the lowest trade value. BestFirst: the best one she has.",
+      "zh": "她用哪种肥料。CheapestFirst：交易价值最低的。BestFirst：她有的最好的。",
+      "text": "어떤 비료를 쓸지 정합니다. CheapestFirst: 거래 가치가 가장 낮은 것. BestFirst: 가진 것 중 가장 좋은 것."
+    },
+    "Companionship.config.Farm.Fertilize.KeepAtLeast": {
+      "en": "She doesn't use a fertilizer when it would leave fewer than this many of it in storage.",
+      "zh": "如果用掉会让储物里的这种肥料少于这个数，她就不用。",
+      "text": "썼을 때 보관함의 그 비료가 이 수보다 적어지면 쓰지 않습니다."
+    },
+    "Companionship.config.Farm.TillSoil.Enabled": {
+      "en": "When true, she resets a planter's soil. Off by default because it can't be undone.",
+      "zh": "设为 true 时，她会给种植盆翻土重置。默认关闭，因为翻土后不能撤销。",
+      "text": "true면 화분의 흙을 초기화합니다. 되돌릴 수 없으므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Farm.TillSoil.Which": {
+      "en": "Which planters she resets. OnlyEmptyOnes: planters with nothing growing. OnlyOnesIPick: only the planters you pick in her panel.",
+      "zh": "她给哪些种植盆翻土。OnlyEmptyOnes：没有种东西的种植盆。OnlyOnesIPick：只翻你在她的面板上选的种植盆。",
+      "text": "어떤 화분을 초기화할지 정합니다. OnlyEmptyOnes: 아무것도 자라지 않는 화분. OnlyOnesIPick: 동반자 패널에서 고른 화분만."
+    },
+    "Companionship.config.Farm.Compost.Enabled": {
+      "en": "When true, she fills the Compost Bin and takes out the fertilizer. The fertilizer goes to storage tagged for it.",
+      "zh": "设为 true 时，她会往堆肥箱里放东西，再把肥料取出来。肥料放进贴着对应标签的储物家具。",
+      "text": "true면 퇴비통을 채우고 비료를 꺼냅니다. 비료는 맞는 태그가 붙은 보관함으로 갑니다."
+    },
+    "Companionship.config.Farm.Compost.UseSpoiled": {
+      "en": "When true, she puts spoiled food in the Compost Bin.",
+      "zh": "设为 true 时，她会把已腐败的食物放进堆肥箱。",
+      "text": "true면 상한 음식을 퇴비통에 넣습니다."
+    },
+    "Companionship.config.Farm.Compost.UseFresh": {
+      "en": "When true, she puts fresh produce in the Compost Bin too.",
+      "zh": "设为 true 时，她也会把新鲜的农作物放进堆肥箱。",
+      "text": "true면 신선한 농산물도 퇴비통에 넣습니다."
+    },
+    "Companionship.config.Housework.Enabled": {
+      "en": "When true, she does the jobs on the Housework tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「家务」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "true면 '살림' 탭에서 켜진 작업을 합니다. false면 직접 시키지 않는 한 하나도 하지 않습니다."
+    },
+    "Companionship.config.Housework.Priority": {
+      "en": "How soon the Housework tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「家务」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "다른 탭과 비교해 '살림' 탭의 작업을 얼마나 먼저 할지 정합니다. High: Normal과 Low 탭보다 먼저 합니다. Normal: High 탭 다음, Low 탭보다 먼저 합니다. Low: High와 Normal 탭에 할 일이 있으면 기다립니다."
+    },
+    "Companionship.config.Housework.OrganizeBags.Enabled": {
+      "en": "When true, she puts what's in the shopping bags by the front door into storage. She only uses storage tagged for each item, so anything with no tagged storage stays in the bag.",
+      "zh": "设为 true 时，她会把门口购物袋里的东西收进储物。她只用贴着对应标签的储物家具，没有对应标签的东西会留在袋子里。",
+      "text": "true면 현관문 옆 쇼핑백에 든 것을 보관함에 넣습니다. 각 물건에 맞는 태그가 붙은 보관함만 쓰므로, 맞는 보관함이 없는 물건은 쇼핑백에 남습니다."
+    },
+    "Companionship.config.Housework.TidyMagazines.Enabled": {
+      "en": "When true, she tidies the Pile of Books. The game allows it once a day.",
+      "zh": "设为 true 时，她会整理书堆。游戏里每天只能整理一次。",
+      "text": "true면 책 더미를 정리합니다. 게임에서는 하루 한 번만 할 수 있습니다."
+    },
+    "Companionship.config.Housework.LightStove.Enabled": {
+      "en": "When true, she lights the Heating Stove when the room gets cold.",
+      "zh": "设为 true 时，房间冷了她会点燃暖炉。",
+      "text": "true면 방이 추워질 때 난로를 켭니다."
+    },
+    "Companionship.config.Housework.LightStove.KeepAtLeast": {
+      "en": "She lights the stove when the room is colder than this. These are the words the game shows for a room, from cold to warm: SlightChill, Warm, Comfortable.",
+      "zh": "房间比这个更冷时，她去生火。这是游戏显示的房间冷暖，从冷到暖：SlightChill 是「微寒」，Warm 是「温暖」，Comfortable 是「舒适」。",
+      "text": "방이 이보다 추우면 난로를 켭니다. 게임이 방에 표시하는 말이며, 추운 쪽부터 SlightChill(약간 추움), Warm(따뜻함), Comfortable(쾌적함)입니다."
+    },
+    "Companionship.config.Housework.FuelGenerators.Enabled": {
+      "en": "When true, she adds fuel to each generator that's running low. She only takes fuel from storage tagged Fuel, so books and notes never get burned. Off by default because fuel in a generator burns whenever it runs.",
+      "zh": "设为 true 时，她会给快没油的发电机加燃料。她只从贴着「燃料」标签的储物家具里拿燃料，所以书和笔记不会被烧掉。默认关闭，因为发电机运转时会一直烧燃料。",
+      "text": "true면 연료가 부족한 발전기에 연료를 넣습니다. '연료' 태그가 붙은 보관함의 연료만 쓰므로 책과 쪽지는 타지 않습니다. 발전기가 돌아가는 동안 연료가 계속 타므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Housework.FuelGenerators.HoursLeft": {
+      "en": "She adds fuel when a generator has less than this many hours left.",
+      "zh": "发电机剩余时间少于这么多小时时，她去加燃料。",
+      "text": "발전기에 남은 시간이 이보다 적으면 연료를 넣습니다."
+    },
+    "Companionship.config.Housework.FuelGenerators.Which": {
+      "en": "Which fuel she uses. CheapestFirst: the one with the lowest trade value. MostHeatFirst: the one that burns longest.",
+      "zh": "她用哪种燃料。CheapestFirst：交易价值最低的。MostHeatFirst：烧得最久的。",
+      "text": "어떤 연료를 쓸지 정합니다. CheapestFirst: 거래 가치가 가장 낮은 것. MostHeatFirst: 가장 오래 타는 것."
+    },
+    "Companionship.config.Housework.ManualPower.Enabled": {
+      "en": "When true, she makes power on the manual generator. Off by default because it costs her Stamina and Satiety.",
+      "zh": "设为 true 时，她会手动发电。默认关闭，因为会消耗她的精力和饱腹。",
+      "text": "true면 수동 발전기로 전력을 만듭니다. 동반자의 스태미나와 포만감이 들므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Housework.ManualPower.Below": {
+      "en": "She only makes power by hand when the stored power is below this percent.",
+      "zh": "储存的电量低于这个百分比时，她才手动发电。",
+      "text": "저장된 전력이 이 퍼센트보다 낮을 때만 직접 발전합니다."
+    },
+    "Companionship.config.Housework.FeedRatCages.Enabled": {
+      "en": "When true, she keeps food in every rat cage so the rats keep making power. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会给每个老鼠笼添食物，让老鼠一直发电。默认关闭，因为会用掉食物。",
+      "text": "true면 쥐가 계속 발전하도록 모든 쥐장에 먹이를 채워 둡니다. 음식을 소모하므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Housework.FeedRatCages.Days": {
+      "en": "She adds food when a cage has food for fewer days of power than this. The cage panel shows the days.",
+      "zh": "老鼠笼里的食物够发电的天数少于这个数时，她去添食物。老鼠笼面板上能看到天数。",
+      "text": "쥐장의 먹이로 발전할 수 있는 날이 이보다 적으면 먹이를 넣습니다. 날수는 쥐장 패널에 나옵니다."
+    },
+    "Companionship.config.Housework.FeedRatCages.Food": {
+      "en": "Which food she puts in the cages. SpoilsSoonestFirst: the food that will spoil first. CheapestFirst: the food with the lowest trade value.",
+      "zh": "她往老鼠笼里放哪种食物。SpoilsSoonestFirst：最快腐败的。CheapestFirst：交易价值最低的。",
+      "text": "쥐장에 어떤 먹이를 넣을지 정합니다. SpoilsSoonestFirst: 가장 먼저 상할 음식. CheapestFirst: 거래 가치가 가장 낮은 음식."
+    },
+    "Companionship.config.Housework.FeedRatCages.AddRats": {
+      "en": "When true, she puts live rats in a cage's empty spots.",
+      "zh": "设为 true 时，她会把活老鼠放进老鼠笼的空位。",
+      "text": "true면 쥐장의 빈자리에 살아 있는 쥐를 넣습니다."
+    },
+    "Companionship.config.Housework.UnloadDrones.Enabled": {
+      "en": "When true, she empties the Drone Control Hub's cargo bay into tagged storage. A drone back from a trip only unloads into the bay when its load fits, and it can't trade again until it has.",
+      "zh": "设为 true 时，她会把无人机中控台货仓里的东西放进对应标签的储物家具。无人机回来后，货仓放得下才会卸货，卸货前不能再去交易。",
+      "text": "true면 드론 허브의 화물칸을 비워 태그가 붙은 보관함에 넣습니다. 돌아온 드론은 짐이 화물칸에 들어갈 때만 짐을 내리며, 내리기 전에는 다시 거래할 수 없습니다."
+    },
+    "Companionship.config.Kitchen.Enabled": {
+      "en": "When true, she does the jobs on the Kitchen tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「厨房」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "true면 '주방' 탭에서 켜진 작업을 합니다. false면 직접 시키지 않는 한 하나도 하지 않습니다."
+    },
+    "Companionship.config.Kitchen.Priority": {
+      "en": "How soon the Kitchen tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「厨房」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "다른 탭과 비교해 '주방' 탭의 작업을 얼마나 먼저 할지 정합니다. High: Normal과 Low 탭보다 먼저 합니다. Normal: High 탭 다음, Low 탭보다 먼저 합니다. Low: High와 Normal 탭에 할 일이 있으면 기다립니다."
+    },
+    "Companionship.config.Kitchen.Cooking.Enabled": {
+      "en": "When true, she cooks on a stove whenever storage tagged Dishes has fewer dishes than you set. She takes the ingredients from tagged food storage, and the dish goes to storage tagged Dishes.",
+      "zh": "设为 true 时，贴着「菜品」标签的储物家具里的菜少于你设的数量，她就去灶台做饭。食材从对应标签的储物家具里拿，做好的菜放进贴着「菜品」标签的储物家具。",
+      "text": "true면 '요리' 태그가 붙은 보관함의 요리가 정한 수보다 적을 때 화로에서 요리합니다. 재료는 태그가 붙은 음식 보관함에서 꺼내고, 완성된 요리는 '요리' 태그가 붙은 보관함에 넣습니다."
+    },
+    "Companionship.config.Kitchen.Cooking.KeepReady": {
+      "en": "How many dishes she keeps ready in storage tagged Dishes.",
+      "zh": "她在贴着「菜品」标签的储物家具里备好几份菜。",
+      "text": "'요리' 태그가 붙은 보관함에 준비해 두는 요리의 수입니다."
+    },
+    "Companionship.config.Kitchen.Cooking.BestFor": {
+      "en": "Which dish she cooks: the best one she can make for this stat. Satiety, Stamina, Morale or Life.",
+      "zh": "她做哪道菜：她能做的对这项属性最好的菜。Satiety 是饱腹，Stamina 是精力，Morale 是心态，Life 是生命。",
+      "text": "어떤 요리를 할지 정합니다. 만들 수 있는 것 중 이 능력치에 가장 좋은 요리를 고릅니다. Satiety(포만감), Stamina(스태미나), Morale(사기), Life(생명력) 중 하나입니다."
+    },
+    "Companionship.config.Kitchen.Cooking.SpoilsSoonestFirst": {
+      "en": "When true, she uses the ingredients that will spoil soonest first.",
+      "zh": "设为 true 时，她先用最快腐败的食材。",
+      "text": "true면 가장 먼저 상할 재료부터 씁니다."
+    },
+    "Companionship.config.Kitchen.CookHotPot.Enabled": {
+      "en": "When true, she cooks a hot pot in the Electric Hot Pot. You both eat from it, a serving at a time, until it's empty. Off by default because it uses a lot of ingredients.",
+      "zh": "设为 true 时，她会用电火锅煮火锅。你们俩一次吃一份，直到吃完。默认关闭，因为会用掉很多食材。",
+      "text": "true면 전기 전골냄비로 전골을 만듭니다. 다 비울 때까지 둘이 한 번에 1인분씩 먹습니다. 재료를 많이 쓰므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Kitchen.Brewing.Enabled": {
+      "en": "When true, she starts a brew in the Brewing Barrel. Off by default because it uses up ingredients for days.",
+      "zh": "设为 true 时，她会用酿酒桶酿造。默认关闭，因为会占用食材好几天。",
+      "text": "true면 양조통에서 양조를 시작합니다. 재료가 며칠 동안 묶이므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Kitchen.Brewing.BottleWhenDone": {
+      "en": "When true, she bottles a brew as soon as it's done. What she bottles goes to storage tagged for it.",
+      "zh": "设为 true 时，酿好后她马上装瓶。装好的放进贴着对应标签的储物家具。",
+      "text": "true면 양조가 끝나자마자 병에 담습니다. 병에 담은 것은 맞는 태그가 붙은 보관함으로 갑니다."
+    },
+    "Companionship.config.Kitchen.Disinfect.Enabled": {
+      "en": "When true, during the mold crisis she moves clean food off moldy spots and sprays the spots with Disinfectant Spray. Off by default because it uses up Disinfectant Spray.",
+      "zh": "设为 true 时，霉菌危机期间她会把干净的食物从长霉的格子移开，再用消毒喷雾消毒。默认关闭，因为会用掉消毒喷雾。",
+      "text": "true면 곰팡이 위기 때 곰팡이 핀 칸에서 깨끗한 음식을 옮기고 그 칸에 소독 스프레이를 뿌립니다. 소독 스프레이를 소모하므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Kitchen.Disinfect.CleanFood": {
+      "en": "When true, she cleans the moldy food too and moves it to storage with no mold.",
+      "zh": "设为 true 时，她也会清理发霉的食物，再把它放进没有霉菌的储物家具。",
+      "text": "true면 곰팡이 핀 음식도 닦아서 곰팡이가 없는 보관함으로 옮깁니다."
+    },
+    "Companionship.config.Model.Model": {
+      "en": "Which model she uses. Auto: the partner from the ending she moved in after, or your character's neighbor when she moves in from the start. GirlNextDoor and WageSlave are made for people who live at home. Student, WarehouseManager and Veteran are the player models. Town1 to Town12 are people you meet outside, and they might be missing some animations at home.",
+      "zh": "她用哪个模型。Auto：她搬进来时那个结局里的伴侣；如果从开局就搬进来，就是你角色的邻居。GirlNextDoor 和 WageSlave 是给住在家里的人物做的模型。Student、WarehouseManager 和 Veteran 是玩家角色的模型。Town1 到 Town12 是在外面遇到的人，在家里可能缺少一些动作。",
+      "text": "동반자가 쓰는 모델입니다. Auto: 이사 올 때의 엔딩에 나온 파트너이며, 처음부터 이사 온 경우에는 캐릭터의 이웃입니다. GirlNextDoor와 WageSlave는 집에 사는 사람용 모델입니다. Student, WarehouseManager, Veteran은 플레이어 모델입니다. Town1부터 Town12까지는 밖에서 만나는 사람들이며, 집에서 쓰는 동작 일부가 없을 수 있습니다."
+    },
+    "Companionship.config.MoveIn.When": {
+      "en": "When she moves in. AfterEnding: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. FromStart: she moves in on day 1 of every new run, as your character's neighbor. She never moves in when you play as the Kitten.",
+      "zh": "她什么时候搬进来。AfterEnding：在邻居女孩或陪伴结局后选择休闲模式时搬进来，之后的新周目不会有她。FromStart：每个新周目的第 1 天就搬进来，作为你角色的邻居。用小猫开局时她不会搬进来。",
+      "text": "이사 오는 시기입니다. AfterEnding: '이웃집 소녀' 또는 'Companionship' 엔딩 후 캐주얼 플레이를 고르면 이사 오며, 그 뒤의 새 플레이에는 오지 않습니다. FromStart: 새 플레이마다 1일차에 캐릭터의 이웃으로 이사 옵니다. 새끼 고양이로 플레이하면 절대 이사 오지 않습니다."
+    },
+    "Companionship.config.Panel.Hotkey": {
+      "en": "Key that opens and closes the Companionship panel. Unbound by default: the heart button in the HUD's tool column opens it. Set a key here to open it from the keyboard too. The key does nothing while you type.",
+      "zh": "打开和关闭陪伴面板的按键。默认不绑定：HUD 工具栏中的爱心按钮可以打开面板。在这里设置按键后，也可以用键盘打开。打字时按键不起作用。",
+      "text": "Companionship 패널을 열고 닫는 키입니다. 기본값은 지정 안 됨이며, HUD 도구 열의 하트 버튼으로 엽니다. 키보드로도 열려면 여기에 키를 지정하세요. 입력 중에는 키가 작동하지 않습니다."
+    },
+    "Companionship.config.Panel.ShowButton": {
+      "en": "When true, the heart button that opens the panel is in the HUD's tool column. Turn it off and set a hotkey to open the panel with a key only.",
+      "zh": "设为 true 时，HUD 工具栏中有打开面板的爱心按钮。关掉它并设置按键，就只用按键打开面板。",
+      "text": "true면 패널을 여는 하트 버튼이 HUD 도구 열에 표시됩니다. 키로만 패널을 열려면 이 설정을 끄고 단축키를 지정하세요."
+    },
+    "Companionship.config.Panel.ShowBadge": {
+      "en": "When true, the heart button shows a count when she needs something from you.",
+      "zh": "设为 true 时，她需要你帮忙时，爱心按钮上会显示数量。",
+      "text": "true면 동반자가 도움이 필요할 때 하트 버튼에 숫자가 표시됩니다."
+    },
+    "Companionship.config.Repairs.Enabled": {
+      "en": "When true, she does the jobs on the Repairs tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「维修」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "true면 '수리' 탭에서 켜진 작업을 합니다. false면 직접 시키지 않는 한 하나도 하지 않습니다."
+    },
+    "Companionship.config.Repairs.Priority": {
+      "en": "How soon the Repairs tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「维修」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "다른 탭과 비교해 '수리' 탭의 작업을 얼마나 먼저 할지 정합니다. High: Normal과 Low 탭보다 먼저 합니다. Normal: High 탭 다음, Low 탭보다 먼저 합니다. Low: High와 Normal 탭에 할 일이 있으면 기다립니다."
+    },
+    "Companionship.config.Repairs.FixDoor.Enabled": {
+      "en": "When true, she fixes doors, using her Stamina.",
+      "zh": "设为 true 时，她会消耗精力修补房门。",
+      "text": "true면 동반자의 스태미나를 써서 문을 수리합니다."
+    },
+    "Companionship.config.Repairs.FixDoor.Below": {
+      "en": "She fixes a door when its durability drops below this percent.",
+      "zh": "房门耐久低于这个百分比时，她去修补。",
+      "text": "문의 내구도가 이 퍼센트 아래로 떨어지면 수리합니다."
+    },
+    "Companionship.config.Repairs.RepairWindow.Enabled": {
+      "en": "When true, she repairs windows. It costs her Stamina.",
+      "zh": "设为 true 时，她会修复窗户。会消耗她的精力。",
+      "text": "true면 창문을 수리합니다. 동반자의 스태미나가 듭니다."
+    },
+    "Companionship.config.Repairs.RepairWindow.Below": {
+      "en": "She repairs a window when its durability drops below this percent.",
+      "zh": "窗户耐久低于这个百分比时，她去修复。",
+      "text": "창문의 내구도가 이 퍼센트 아래로 떨어지면 수리합니다."
+    },
+    "Companionship.config.Repairs.Repair.Enabled": {
+      "en": "When true, she repairs traps and barriers, like the Electric Trap, Mechanical Chainsaw, Sandbags and Spike Barrier. The game takes the materials from your home, the same as when you repair it.",
+      "zh": "设为 true 时，她会修理陷阱和路障，比如电击陷阱、机械电锯、沙袋和尖刺路障。游戏会从家里拿材料，和你自己修的时候一样。",
+      "text": "true면 전기 함정, 기계식 전기톱, 모래주머니, 가시 방책 같은 함정과 방책을 수리합니다. 직접 수리할 때와 마찬가지로 게임이 집에 있는 재료를 씁니다."
+    },
+    "Companionship.config.Repairs.Repair.Below": {
+      "en": "She repairs a trap or barrier when its durability drops below this percent.",
+      "zh": "陷阱或路障耐久低于这个百分比时，她去修理。",
+      "text": "함정이나 방책의 내구도가 이 퍼센트 아래로 떨어지면 수리합니다."
+    },
+    "Companionship.config.Repairs.AdvancedRepair.Enabled": {
+      "en": "When true, she uses Advanced Repair on badly damaged doors and windows. It uses a Door Repair Kit or a Window Repair Kit from your home.",
+      "zh": "设为 true 时，她会对损坏严重的门窗进行高级修理。会用掉家里的门板修补材料或窗户修补材料。",
+      "text": "true면 심하게 손상된 문과 창문에 고급 수리를 합니다. 집에 있는 문 수리 키트나 창문 수리 키트를 씁니다."
+    },
+    "Companionship.config.Repairs.AdvancedRepair.Below": {
+      "en": "She uses Advanced Repair when the durability drops below this percent.",
+      "zh": "耐久低于这个百分比时，她进行高级修理。",
+      "text": "내구도가 이 퍼센트 아래로 떨어지면 고급 수리를 합니다."
+    },
+    "Companionship.config.Repairs.AdvancedRepair.KeepAtLeast": {
+      "en": "She doesn't use Advanced Repair when it would leave your home with fewer than this many of that repair kit.",
+      "zh": "如果修理会让家里的这种修补材料少于这个数，她就不进行高级修理。",
+      "text": "고급 수리를 했을 때 집에 있는 그 수리 키트가 이 수보다 적어지면 하지 않습니다."
+    },
+    "Companionship.config.Repairs.RepairFixtures.Enabled": {
+      "en": "When true, she fixes the workbench, the stairs and the entrance, once each, when she has what each fix needs.",
+      "zh": "设为 true 时，她会修好工作台、楼梯和入口，每样修一次，前提是她有修理需要的东西。",
+      "text": "true면 필요한 것이 있을 때 작업대, 계단, 입구를 한 번씩 수리합니다."
+    },
+    "Companionship.config.Repairs.ReinforceDoor.Enabled": {
+      "en": "When true, she reinforces doors, using 1 Scrap Metal for +50 max durability on a door. Off by default because it uses up Scrap Metal.",
+      "zh": "设为 true 时，她会加固房门，每次用 1 块铁皮让房门最大耐久 +50。默认关闭，因为会用掉铁皮。",
+      "text": "true면 고철 1개로 문의 최대 내구도를 +50 늘려 문을 강화합니다. 고철을 소모하므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Repairs.ReinforceDoor.KeepAtLeast": {
+      "en": "She doesn't reinforce a door when it would leave your home with fewer than this much Scrap Metal.",
+      "zh": "如果加固会让家里的铁皮少于这个数，她就不加固房门。",
+      "text": "강화했을 때 집에 있는 고철이 이 수보다 적어지면 문을 강화하지 않습니다."
+    },
+    "Companionship.config.Repairs.ReinforceWindow.Enabled": {
+      "en": "When true, she reinforces windows, using 1 Broken Glass for +50 max durability on a window. Off by default because it uses up Broken Glass.",
+      "zh": "设为 true 时，她会加固窗户，每次用 1 块碎玻璃让窗户最大耐久 +50。默认关闭，因为会用掉碎玻璃。",
+      "text": "true면 깨진 유리 1개로 창문의 최대 내구도를 +50 늘려 창문을 강화합니다. 깨진 유리를 소모하므로 기본값은 꺼짐입니다."
+    },
+    "Companionship.config.Repairs.ReinforceWindow.KeepAtLeast": {
+      "en": "She doesn't reinforce a window when it would leave your home with fewer than this much Broken Glass.",
+      "zh": "如果加固会让家里的碎玻璃少于这个数，她就不加固窗户。",
+      "text": "강화했을 때 집에 있는 깨진 유리가 이 수보다 적어지면 창문을 강화하지 않습니다."
+    },
+    "Companionship.config.Sleep.ShareBed": {
+      "en": "When true, she sleeps on the other side of the double bed you use. With no double bed, she sleeps in any free bed, or wherever she can.",
+      "zh": "设为 true 时，她睡在你用的双人床的另一边。没有双人床时，她会睡任何空着的床，实在没有就找地方睡。",
+      "text": "true면 플레이어가 쓰는 더블 침대의 다른 쪽에서 잡니다. 더블 침대가 없으면 비어 있는 침대나 잘 수 있는 곳에서 잡니다."
+    },
+    "Companionship.config.Sleep.NapBelow": {
+      "en": "She takes a nap when her Stamina drops below this number.",
+      "zh": "她的精力低于这个数值时去小睡一会儿。",
+      "text": "스태미나가 이 값 아래로 떨어지면 낮잠을 잡니다."
+    },
+    "Companionship.config.Storage.NoRoom": {
+      "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",
+      "zh": "当贴着对应标签的储物家具都放不下她做出或收获的东西时怎么办。她只把东西放进贴着对应标签的储物家具。ShoppingBag：放进门口的购物袋。WaitForRoom：这项工作先放着，等有对应标签的储物家具有空位再做。",
+      "text": "만들거나 수확한 물건에 맞는 태그가 붙은 보관함에 자리가 없을 때 어떻게 할지 정합니다. 물건은 맞는 태그가 붙은 보관함에만 넣습니다. ShoppingBag: 현관문 옆 쇼핑백에 넣습니다. WaitForRoom: 태그가 붙은 보관함에 자리가 날 때까지 그 작업을 미룹니다."
+    },
+    "Companionship.config.Toasts.Bag": {
+      "en": "When true, a toast tells you when something she made or picked goes in a shopping bag, and why.",
+      "zh": "设为 true 时，她做出或收获的东西放进购物袋时会弹出提示，并说明原因。",
+      "text": "true면 동반자가 만들거나 수확한 것을 쇼핑백에 넣을 때 그 이유와 함께 알림을 표시합니다."
+    },
+    "Companionship.config.Toasts.NeedsYou": {
+      "en": "When true, a toast tells you when she needs something from you, once for each thing.",
+      "zh": "设为 true 时，她需要你帮忙时会弹出提示，每件事只提示一次。",
+      "text": "true면 동반자가 도움이 필요할 때 알림을 표시하며, 같은 일은 한 번만 알립니다."
+    },
+    "Companionship.config.Toasts.JobDone": {
+      "en": "When true, a toast tells you each time she finishes a job.",
+      "zh": "设为 true 时，她每做完一项工作都会弹出提示。",
+      "text": "true면 동반자가 작업을 마칠 때마다 알림을 표시합니다."
+    },
+    "Companionship.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on at home before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete Companionship.dll from BepInEx/plugins.",
+      "zh": "移除陪伴模组之前，请在家时打开此项。她会离开家，并从当前存档中移除。然后存档、退出到主菜单，再从 BepInEx/plugins 删除 Companionship.dll。",
+      "text": "Companionship을 제거하기 전에 집에서 이 설정을 켜세요. 동반자가 집을 떠나고 불러온 세이브에서 빠집니다. 그다음 게임을 저장하고 메인 메뉴로 나간 뒤 BepInEx/plugins에서 Companionship.dll을 삭제하세요."
+    },
+    "Companionship.config.Workshop.Enabled": {
+      "en": "When true, she does the jobs on the Workshop tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「工坊」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "true면 '작업장' 탭에서 켜진 작업을 합니다. false면 직접 시키지 않는 한 하나도 하지 않습니다."
+    },
+    "Companionship.config.Workshop.Priority": {
+      "en": "How soon the Workshop tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「工坊」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "다른 탭과 비교해 '작업장' 탭의 작업을 얼마나 먼저 할지 정합니다. High: Normal과 Low 탭보다 먼저 합니다. Normal: High 탭 다음, Low 탭보다 먼저 합니다. Low: High와 Normal 탭에 할 일이 있으면 기다립니다."
+    },
+    "Companionship.config.Workshop.Craft.Enabled": {
+      "en": "When true, she crafts at the Workbench or Tool Bench to keep things in stock. She takes the materials from storage tagged for them, and each thing she makes goes to storage tagged for it.",
+      "zh": "设为 true 时，她会在工作台或工具台制作东西，保持库存。材料从贴着对应标签的储物家具里拿，做好的东西放进贴着对应标签的储物家具。",
+      "text": "true면 재고를 유지하도록 작업대나 공구 작업대에서 제작합니다. 재료는 맞는 태그가 붙은 보관함에서 꺼내고, 만든 물건도 맞는 태그가 붙은 보관함에 넣습니다."
+    },
+    "Companionship.config.Workshop.Craft.KeepInStock": {
+      "en": "What she keeps in stock and how many of each. She crafts one when storage has fewer than that.",
+      "zh": "她要保持库存的东西和每样的数量。储物里少于这个数时，她就做一个。",
+      "text": "재고를 유지할 물건과 물건마다 유지할 수입니다. 보관함에 그보다 적게 있으면 하나 제작합니다."
+    },
+    "Companionship.CraftTexts.ClearBench": {
+      "en": "Clear the workbench",
+      "zh": "清空工作台",
+      "text": "작업대 비우기"
+    },
+    "Companionship.CraftTexts.Stopped": {
+      "en": "Loading a save or taking a trip stops her craft. She puts what's on the bench back in storage.",
+      "zh": "读取存档或外出会中断她的制作。她会把工作台上的东西放回储物柜。",
+      "text": "세이브를 불러오거나 외출하면 동반자의 제작이 중단됩니다. 작업대에 있는 물건은 보관함에 다시 넣습니다."
+    }
+  }
+}

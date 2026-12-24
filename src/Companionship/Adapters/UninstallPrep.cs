@@ -13,8 +13,8 @@ namespace Companionship.Adapters;
 
 /// <summary>
 /// [Uninstall] UninstallPrep. It runs when the setting turns on and when a home map loads while it is on. Her chore
-/// stops, her bag goes into storage, she is taken out of the house, and her move-in mark and her saved entries are
-/// removed from the save.
+/// stops, her bag goes into storage, she is taken out of the house, and her move-in mark, the marks on her benches and
+/// her saved entries are removed from the save.
 ///
 /// What the game keeps of her: AgentManager.SaveGame rebuilds the current chapter's ChapterAgentMap list from the
 /// agents in the world, so once she is out the next save drops her there. Her bag is saved inside her AgentSave, so
@@ -103,6 +103,8 @@ internal sealed class UninstallPrep
         }
 
         var hadMark = Try("removing her move-in mark", () => ForgetMoveIn(world), false);
+        Try("removing the marks on her benches", () => GameCompanion.RemoveTags(GameCompanion.CraftTags()));
+
         var saved = Try("removing her from the save", RemoveFromSave, 0);
 
         _log.Write($"uninstall prep: she {(her != null ? "left the house" : "was not in the house")}, move-in mark {(hadMark ? "removed" : "not there")}, {saved} saved entries removed. Save the game, then remove Companionship.dll.");

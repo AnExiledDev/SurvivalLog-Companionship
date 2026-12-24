@@ -22,7 +22,7 @@ Press the heart button in the tool column on the left of the screen to open her 
 [*][b]Her model[/b]: she looks like your partner from the ending, or your character's neighbor when she moves in from the start. You can pick another model in her panel.[/*]
 [/list]
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 None known.
@@ -86,7 +86,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [*][b]她的模型[/b]：她的样子是结局里你的伴侣；如果从开局就搬进来，就是你角色的邻居。你可以在面板里换成别的模型。[/*]
 [/list]
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 暂无。

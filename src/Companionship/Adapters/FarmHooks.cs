@@ -172,6 +172,9 @@ internal static class FarmHooks
     /// <summary>While she works, what the game takes from the player comes out of tagged storage.</summary>
     private static bool CostFromStorage(long __0, Il2CppCounts __1)
     {
+        // Once taking has started, the game must not charge the same items to the player too.
+        var hasStarted = false;
+
         try
         {
             if (!Mark.IsMarked || _storage == null || __1 == null || GameFarm.Scene() is not { } scene || !Mark.IsPlayersShare(__0, GameFarm.LeaderId(scene.Agents))) return true;
@@ -184,6 +187,8 @@ internal static class FarmHooks
             {
                 if (count <= 0) continue;
 
+                hasStarted = true;
+
                 var taken = GameFarm.Take(_storage, scene.Items, itemId, count);
 
                 if (taken < count) _hooks?.Fail("taking from tagged storage for her", new InvalidOperationException($"took {taken} of {count} of item {itemId}"));
@@ -195,7 +200,7 @@ internal static class FarmHooks
         {
             _hooks?.Fail("taking from tagged storage for her", ex);
 
-            return true;
+            return !hasStarted;
         }
     }
 

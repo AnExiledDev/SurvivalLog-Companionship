@@ -31,6 +31,7 @@ internal sealed class Craft : IChoreJob
     private readonly ISettings _settings;
     private readonly Action<string> _log;
     private readonly Dictionary<long, int> _making = new();
+    private readonly HashSet<long> _fromBeforeLoad = new();
     private readonly Dictionary<string, CraftStart> _planned = new();
     private readonly Dictionary<IntPtr, IReadOnlyList<RecipeRow>> _recipes = new();
 
@@ -42,6 +43,45 @@ internal sealed class Craft : IChoreJob
     }
 
     public int ActionId => Button;
+
+    /// <summary>
+    /// Runs when home has loaded. The game has stopped every craft by then and left the materials on the bench, so she
+    /// clears the benches the save marks as hers. The game never finishes those crafts, so they need no result hook.
+    /// </summary>
+    public void OnHomeLoaded()
+    {
+        try
+        {
+            FindHerBenches();
+        }
+        catch (Exception ex)
+        {
+            _log($"craft: finding the benches she was using failed: {ex}");
+        }
+    }
+
+    private void FindHerBenches()
+    {
+        foreach (var benchId in _making.Keys) FarmHooks.UnmarkBench(benchId);
+
+        _making.Clear();
+        _fromBeforeLoad.Clear();
+
+        var marks = GameCompanion.CraftTags();
+
+        if (marks.Count == 0) return;
+
+        GameCompanion.RemoveTags(marks);
+
+        foreach (var (benchId, productId) in CraftMarks.Follow(marks, GameCompanion.NewId))
+        {
+            _making[benchId] = productId;
+            _fromBeforeLoad.Add(benchId);
+            GameCompanion.AddTag(CraftMarks.Of(benchId, productId));
+        }
+
+        _log($"craft: {_making.Count} of {marks.Count} benches she was using are here to clear");
+    }
 
     /// <summary>What Keep in stock is short of now, in the list's order. The click menu's Craft what's low reads it.</summary>
     public IReadOnlyList<ItemCount> Low()
@@ -61,9 +101,9 @@ internal sealed class Craft : IChoreJob
 
         if (benches.Count == 0) return checks;
 
-        ForgetBenchesYouTook(tables);
+        ForgetBenchesYouTook(scene, tables);
 
-        foreach (var benchId in ReadyBenches(tables)) checks.Add(ReadyCheck(scene, benchId));
+        foreach (var benchId in ReadyBenches(scene, tables)) checks.Add(ReadyCheck(scene, benchId));
 
         var have = StorageCounts(scene);
         var free = FreeBench(scene, tables, benches);
@@ -85,9 +125,9 @@ internal sealed class Craft : IChoreJob
 
         if (GameFarm.TryId(check.Key, Button, BenchWord, out var readyId))
         {
-            if (!IsReady(tables, readyId)) return null;
+            if (!IsReady(scene, tables, readyId)) return null;
 
-            return new JobPlan(readyId, BenchRow) { OnArrive = () => GameFarm.Scene()?.World._ToolTableManager is { } now && IsReady(now, readyId) };
+            return new JobPlan(readyId, BenchRow) { OnArrive = () => GameFarm.Scene() is { } now && now.World._ToolTableManager is { } benches && IsReady(now, benches, readyId) };
         }
 
         if (!GameFarm.TryId(check.Key, Button, ItemWord, out var itemId) || Startable(scene, tables, (int)itemId) is not { } start) return null;
@@ -126,6 +166,11 @@ internal sealed class Craft : IChoreJob
         var name = _making.TryGetValue(benchId, out var productId) ? GameFarm.ItemName(productId) : "";
         var bench = scene.Agents.GetAgent(benchId)?.TryCast<Furniture>();
         var where = bench == null ? "" : GameFarm.FurnitureName(scene.Config, bench.AgentConfigId);
+
+        if (_fromBeforeLoad.Contains(benchId))
+        {
+            return new JobCheck(Button, GameFarm.Key(Button, BenchWord, benchId), JobState.Due, CraftTexts.ClearBench.Pick(scene.IsChinese), where, CraftTexts.Stopped.Pick(scene.IsChinese));
+        }
 
         return new JobCheck(Button, GameFarm.Key(Button, BenchWord, benchId), JobState.Due, CraftTexts.TakeOff.Say(scene.IsChinese, name), where, CraftTexts.Ready.Pick(scene.IsChinese));
     }
@@ -227,6 +272,7 @@ internal sealed class Craft : IChoreJob
         if (started)
         {
             _making[start.BenchId] = start.ProductId;
+            GameCompanion.AddTag(CraftMarks.Of(start.BenchId, start.ProductId));
 
             return new JobOutcome(true, Array.Empty<WentEntry>(), "") { Detail = CraftTexts.Started.Say(isChinese, GameFarm.ItemName(start.ProductId)) };
         }
@@ -244,7 +290,7 @@ internal sealed class Craft : IChoreJob
     /// </summary>
     private JobOutcome TakeOff(FarmScene scene, ToolTableManager tables, long benchId, bool isChinese)
     {
-        if (!IsReady(tables, benchId)) return Failed("");
+        if (!IsReady(scene, tables, benchId)) return Failed("");
 
         var went = new List<WentEntry>();
         var leftId = 0;
@@ -260,9 +306,9 @@ internal sealed class Craft : IChoreJob
 
         if (GameFarm.AllStacks(scene.Items, benchId).Count > 0) return new JobOutcome(false, went, FarmTexts.NoRoomFor.Say(isChinese, GameFarm.ItemName(leftId)));
 
-        tables.GetProduct(benchId, false);
-        FarmHooks.UnmarkBench(benchId);
-        _making.Remove(benchId);
+        if (!_fromBeforeLoad.Contains(benchId)) tables.GetProduct(benchId, false);
+
+        Forget(benchId);
 
         return new JobOutcome(true, went, "");
     }
@@ -285,7 +331,7 @@ internal sealed class Craft : IChoreJob
     {
         var moved = 0;
 
-        foreach (var place in _storage.Rank(itemId))
+        foreach (var place in GameFarm.PlacesWith(_storage, itemId))
         {
             foreach (var stackId in GameFarm.Stacks(items, place.OwnerId, itemId))
             {
@@ -419,22 +465,33 @@ internal sealed class Craft : IChoreJob
     private bool IsFree(FarmScene scene, ToolTableManager tables, long benchId) =>
         !_making.ContainsKey(benchId) && tables.GetToolTableState(benchId) == HandMadeState.Idle && GameFarm.AllStacks(scene.Items, benchId).Count == 0;
 
-    private bool IsReady(ToolTableManager tables, long benchId) =>
-        _making.ContainsKey(benchId) && tables.GetToolTableState(benchId) is HandMadeState.WaitingReceive or HandMadeState.NoReceive;
+    private HerBenchNow BenchNow(FarmScene scene, ToolTableManager tables, long benchId)
+    {
+        if (!_making.ContainsKey(benchId)) return HerBenchNow.NotHers;
 
-    private IEnumerable<long> ReadyBenches(ToolTableManager tables) => _making.Keys.Where(benchId => IsReady(tables, benchId)).ToList();
+        var state = tables.GetToolTableState(benchId);
+
+        return CraftMarks.Now(_fromBeforeLoad.Contains(benchId), state == HandMadeState.Idle, state == HandMadeState.Making, GameFarm.AllStacks(scene.Items, benchId).Count > 0);
+    }
+
+    private bool IsReady(FarmScene scene, ToolTableManager tables, long benchId) => BenchNow(scene, tables, benchId) == HerBenchNow.ToClear;
+
+    private IEnumerable<long> ReadyBenches(FarmScene scene, ToolTableManager tables) => _making.Keys.Where(benchId => IsReady(scene, tables, benchId)).ToList();
 
     /// <summary>
-    /// A bench of hers that is Idle again was emptied by you. It stops being hers, so your next craft there gets its
-    /// result window back.
+    /// A bench of hers that you emptied or used stops being hers, so your next craft there gets its result window back.
     /// </summary>
-    private void ForgetBenchesYouTook(ToolTableManager tables)
+    private void ForgetBenchesYouTook(FarmScene scene, ToolTableManager tables)
     {
-        foreach (var benchId in _making.Keys.Where(benchId => tables.GetToolTableState(benchId) == HandMadeState.Idle).ToList())
-        {
-            _making.Remove(benchId);
-            FarmHooks.UnmarkBench(benchId);
-        }
+        foreach (var benchId in _making.Keys.Where(benchId => BenchNow(scene, tables, benchId) == HerBenchNow.NotHers).ToList()) Forget(benchId);
+    }
+
+    private void Forget(long benchId)
+    {
+        if (_making.Remove(benchId, out var productId)) GameCompanion.RemoveTags(new[] { CraftMarks.Of(benchId, productId) });
+
+        _fromBeforeLoad.Remove(benchId);
+        FarmHooks.UnmarkBench(benchId);
     }
 
     /// <summary>Her stamina against the craft's cost, and yours, because the game checks yours before it starts.</summary>
