@@ -10,9 +10,10 @@ namespace Companionship.Adapters;
 /// <summary>
 /// Her meals, from the [Eating] settings, in place of the stock neighbor's hunger branch. HerBrain asks first after
 /// each think. When her Satiety is under Below she eats, in this order: a full hot pot (HotPot on, through its Enjoy
-/// Hot Pot button), the dish she cooked for herself, then the food FoodPick picks from tagged storage, eaten through
-/// the item's own use action. With nothing she may eat and CookForHerself on, she cooks the dish best for Satiety and
-/// eats it once it is done. Main thread only. Fails soft: a failure is logged once and she doesn't eat that think.
+/// Hot Pot button), the dish she cooked for herself wherever it went at home (OwnDish), then the food FoodPick picks
+/// from tagged storage, eaten through the item's own use action. With nothing she may eat and CookForHerself on, she
+/// cooks the dish best for Satiety and eats it once it is done. Main thread only. Fails soft: a failure is logged once
+/// and she doesn't eat that think.
 /// </summary>
 internal sealed class Eating
 {
@@ -22,11 +23,11 @@ internal sealed class Eating
     private readonly ISettings _settings;
     private readonly Action<string> _log;
     private readonly HashSet<string> _reported = new();
-
-    /// <summary>The stove cooking her own dish, 0 for none.</summary>
-    private long _ownStove;
+    private readonly OwnDish _own = new();
 
     private bool _hasSaidNothing;
+    private bool _hasSaidCantEat;
+    private bool _hasSaidNoMoreCooking;
 
     public Eating(GameKitchen kitchen, ISettings settings, Action<string> log)
     {
@@ -44,7 +45,7 @@ internal sealed class Eating
 
             if (HotPotPlan() is { } pot) return JobRunner.StartNeed(pot);
 
-            if (IsOwnDishInPlay(out var own)) return own != null && JobRunner.StartNeed(own);
+            if (OwnDishPlan(out var own)) return own != null && JobRunner.StartNeed(own);
 
             if (FoodPick.Pick(_kitchen.EatStock(), _settings) is { } food) return JobRunner.StartNeed(StoragePlan(food));
 
@@ -69,9 +70,19 @@ internal sealed class Eating
 
         var isHungry = FoodPick.IsHungry(stats.Satiety, _settings);
 
-        if (!isHungry) _hasSaidNothing = false;
+        if (!isHungry) Full();
 
         return isHungry;
+    }
+
+    /// <summary>She isn't hungry: what she cooked is a dish like any other now, and she may cook again next time.</summary>
+    private void Full()
+    {
+        Release();
+        _own.Reset();
+        _hasSaidNothing = false;
+        _hasSaidCantEat = false;
+        _hasSaidNoMoreCooking = false;
     }
 
     /// <summary>A full hot pot, eaten through its Enjoy Hot Pot button the way your click runs it.</summary>
@@ -85,51 +96,105 @@ internal sealed class Eating
     }
 
     /// <summary>
-    /// The dish she cooked for herself. True while it is still hers to eat: Plan eats it once it is done, and is null
-    /// while the stove still cooks, so she waits. False when there is none, or the stove stopped with no dish on it
-    /// (put away, eaten by you, or a reloaded save), and she looks for food again.
+    /// The dish she cooked for herself. True while it is still hers to deal with: plan eats it once it is done, and is
+    /// null while the stove still cooks, so she waits, or when she may not eat it. False when there is none or it is
+    /// gone, and she looks for other food.
     /// </summary>
-    private bool IsOwnDishInPlay(out NeedPlan? plan)
+    private bool OwnDishPlan(out NeedPlan? plan)
     {
         plan = null;
 
-        if (_ownStove == 0) return false;
+        var stoveId = _own.StoveId;
 
-        var stoveId = _ownStove;
-        var dish = _kitchen.WaitingDishes().FirstOrDefault(found => found.StoveId == stoveId);
-        var useAction = dish == null ? 0 : _kitchen.UseAction(dish.ItemId);
+        if (stoveId == 0) return false;
 
-        if (dish != null && useAction > 0)
+        var look = _own.Next(_kitchen.IsCooking(stoveId), _kitchen.HomeFood(stoveId), _settings);
+
+        switch (look.Step)
         {
-            plan = new NeedPlan("her own dish on stove " + stoveId, stoveId, 0)
-            {
-                Work = new[] { (useAction, dish.InstanceId) },
-                OnEnd = ranToEnd => { if (ranToEnd) Release(stoveId); },
-            };
+            case OwnDishStep.Wait:
+                return true;
+            case OwnDishStep.Eat when look.Food is { } food:
+                plan = OwnMealPlan(food, stoveId);
 
-            return true;
+                return true;
+            case OwnDishStep.CantEat:
+                Release();
+
+                if (!_hasSaidCantEat) _log($"she won't eat the dish she cooked for herself ({look.Why}), so she won't cook again until she has eaten");
+
+                _hasSaidCantEat = true;
+
+                // She may still eat something else from storage.
+                return false;
+            case OwnDishStep.Gone:
+                _kitchen.ReleaseForHer(stoveId);
+                _log($"the dish she cooked for herself on stove {stoveId} is gone");
+
+                return false;
+            default:
+                return false;
         }
+    }
 
-        if (dish == null && _kitchen.IsCooking(stoveId)) return true;
+    /// <summary>
+    /// She walks to where her dish is and eats it. The log line names the place and whether it is tagged for her
+    /// meals, so a dish put away somewhere she wouldn't take food from shows up in the log.
+    /// </summary>
+    private NeedPlan OwnMealPlan(EatFood food, long stoveId)
+    {
+        var where = food.OwnerId == stoveId ? "on stove " + stoveId : $"in {food.Storage}{(IsTaggedForMeals(food) ? "" : ", which isn't tagged for her meals")}";
 
-        Release(stoveId);
+        return new NeedPlan($"her own {food.Name} {where}", food.OwnerId, 0)
+        {
+            Work = new[] { (_kitchen.UseAction(food.ItemId), food.InstanceId) },
+            OnEnd = ranToEnd => { if (ranToEnd) Ate(); },
+        };
+    }
 
-        return false;
+    private bool IsTaggedForMeals(EatFood food)
+    {
+        var tags = _settings.Ids(Settings.EatTags);
+
+        return food.Tags.Any(tags.Contains);
     }
 
     /// <summary>She walks to the storage and eats the food there through its use action. EatStock lists only food that has one.</summary>
     private NeedPlan StoragePlan(EatFood food) => new("a meal of item " + food.ItemId + " from storage " + food.OwnerId, food.OwnerId, 0)
     {
         Work = new[] { (_kitchen.UseAction(food.ItemId), food.InstanceId) },
+        OnEnd = ranToEnd => { if (ranToEnd) Ate(); },
     };
+
+    /// <summary>She ate: if she is still hungry, she may cook for herself again.</summary>
+    private void Ate()
+    {
+        Release();
+        _own.Reset();
+        _hasSaidCantEat = false;
+        _hasSaidNoMoreCooking = false;
+    }
 
     /// <summary>
     /// She cooks the dish best for Satiety on a free stove, the way the Cooking job does, and keeps the stove for
-    /// herself so the dish isn't put away. The food is read again when she gets there.
+    /// herself so the dish isn't put away. She skips a dish that could turn out as a food on her Never list. The food
+    /// is read again when she gets there.
     /// </summary>
     private bool CookForHerself()
     {
-        if (_kitchen.Best(CookStat.Satiety) is not { } choice)
+        // A dish she won't eat is still there, and OwnDishPlan already said why.
+        if (_own.StoveId != 0) return false;
+
+        if (!_own.MayCook)
+        {
+            if (!_hasSaidNoMoreCooking) _log($"she is hungry, but she has cooked {_own.Cooks} times for herself without eating, so she won't cook again until she has eaten");
+
+            _hasSaidNoMoreCooking = true;
+
+            return false;
+        }
+
+        if (_kitchen.Best(CookStat.Satiety, MayCook) is not { } choice)
         {
             if (!_hasSaidNothing) _log("she is hungry and has nothing she may eat or cook");
 
@@ -144,20 +209,21 @@ internal sealed class Eating
         return JobRunner.StartNeed(plan);
     }
 
+    private bool MayCook(CookRecipe recipe) => OwnDish.MayCookDish(_kitchen.Makes(recipe.Id), _settings);
+
     private bool CookOn(long stoveId)
     {
-        if (_kitchen.BestOn(CookStat.Satiety, stoveId) is not { } choice || !_kitchen.Start(choice)) return false;
+        if (!_own.MayCook || _kitchen.BestOn(CookStat.Satiety, stoveId, MayCook) is not { } choice || !_kitchen.Start(choice)) return false;
 
-        _ownStove = stoveId;
+        _own.Cooked(stoveId, _kitchen.Makes(choice.Recipe.Id));
         _kitchen.KeepForHer(stoveId);
 
         return true;
     }
 
-    private void Release(long stoveId)
+    /// <summary>Lets the Cooking job put away what is on her stove again.</summary>
+    private void Release()
     {
-        _kitchen.ReleaseForHer(stoveId);
-
-        if (_ownStove == stoveId) _ownStove = 0;
+        if (_own.StoveId != 0) _kitchen.ReleaseForHer(_own.StoveId);
     }
 }

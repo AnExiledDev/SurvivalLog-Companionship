@@ -72,15 +72,18 @@ internal sealed class GameKitchen
     public IReadOnlyList<CookOption> Options(bool isChinese) => Safe("cook cards", () =>
         Kitchen(isChinese) is { } kitchen ? CookPicker.Options(kitchen, SpoilsFirst) : (IReadOnlyList<CookOption>)Array.Empty<CookOption>(), Array.Empty<CookOption>());
 
-    /// <summary>The dish she would cook now for this stat, or null.</summary>
-    public CookChoice? Best(CookStat stat) => Safe("pick a dish", () =>
-        Kitchen(GameLanguage.IsChinese()) is { } kitchen ? CookPicker.Best(stat, kitchen, SpoilsFirst) : null, null);
+    /// <summary>The dish she would cook now for this stat, or null. Keep, when given, says which recipes she may pick.</summary>
+    public CookChoice? Best(CookStat stat, Func<CookRecipe, bool>? keep = null) => Safe("pick a dish", () =>
+        Kitchen(GameLanguage.IsChinese()) is { } kitchen ? CookPicker.Best(stat, Only(kitchen, keep), SpoilsFirst) : null, null);
 
     /// <summary>The dish she would cook now for this stat on one stove, or null. Used when she gets to the stove, since the food may have moved.</summary>
-    public CookChoice? BestOn(CookStat stat, long stoveId) => Safe("pick a dish", () =>
+    public CookChoice? BestOn(CookStat stat, long stoveId, Func<CookRecipe, bool>? keep = null) => Safe("pick a dish", () =>
         Kitchen(GameLanguage.IsChinese()) is { } kitchen
-            ? CookPicker.Best(stat, kitchen with { Stoves = kitchen.Stoves.Where(stove => stove.Id == stoveId).ToList() }, SpoilsFirst)
+            ? CookPicker.Best(stat, Only(kitchen, keep) with { Stoves = kitchen.Stoves.Where(stove => stove.Id == stoveId).ToList() }, SpoilsFirst)
             : null, null);
+
+    private static CookKitchen Only(CookKitchen kitchen, Func<CookRecipe, bool>? keep) =>
+        keep == null ? kitchen : kitchen with { Recipes = kitchen.Recipes.Where(keep).ToList() };
 
     /// <summary>Marks a stove whose dish is her own meal, so the Cooking job leaves it for her.</summary>
     public void KeepForHer(long stoveId) => _forHer.Add(stoveId);
@@ -178,17 +181,44 @@ internal sealed class GameKitchen
 
     /// <summary>Every stack of food in home storage with its storage's tags, for her meals. Spoiled food is listed; FoodPick skips it.</summary>
     public IReadOnlyList<EatFood> EatStock() => Safe<IReadOnlyList<EatFood>>("meal read", () =>
+        Game() is { } game ? EatFoodIn(game, Pantries(game).Select(storage => new FoodOwner(storage.OwnerId, storage.Name, storage.Tags))) : (IReadOnlyList<EatFood>)Array.Empty<EatFood>(), Array.Empty<EatFood>());
+
+    /// <summary>
+    /// Every stack of food with an eating action at home, for finding the dish she cooked for herself wherever it went:
+    /// her stove, and every home storage, tagged or not.
+    /// </summary>
+    public IReadOnlyList<EatFood> HomeFood(long stoveId) => Safe<IReadOnlyList<EatFood>>("home food read", () =>
+    {
+        if (Game() is not { } game) return Array.Empty<EatFood>();
+
+        var storages = _tagged.Storages()
+            .Where(storage => !IsStoveOrBarrel(game.Agents, storage.OwnerId))
+            .Select(storage => new FoodOwner(storage.OwnerId, storage.Name, storage.Tags));
+        var owners = storages.Prepend(new FoodOwner(stoveId, FurnitureOf(game.Agents, stoveId) is { } stove ? FurnitureName(game.Config, stove) : "", Array.Empty<int>()));
+
+        return EatFoodIn(game, owners);
+    }, Array.Empty<EatFood>());
+
+    /// <summary>The items a recipe can turn out, one per quality, since the game rolls the quality when the dish is done.</summary>
+    public IReadOnlyList<int> Makes(int recipeId) => Safe<IReadOnlyList<int>>("recipe dishes", () =>
+    {
+        if (Game() is not { } game || RecipeRow(game.Config, recipeId) is not { } row) return Array.Empty<int>();
+
+        return new[] { row.PerfectItemID, row.GoodItemID, row.NormalItemID, row.FailItemID }.Where(id => id > 0).Distinct().ToList();
+    }, Array.Empty<int>());
+
+    /// <summary>A place food sits in, with its name and its storage tags (none for a stove).</summary>
+    private sealed record FoodOwner(long OwnerId, string Name, IReadOnlyList<int> Tags);
+
+    private static List<EatFood> EatFoodIn(Scene game, IEnumerable<FoodOwner> owners)
     {
         var food = new List<EatFood>();
-
-        if (Game() is not { } game) return food;
-
         var codex = game.World._CodexManager;
         var now = Furniture.GetCompressorNowHours();
 
-        foreach (var storage in Pantries(game))
+        foreach (var (ownerId, name, tags) in owners)
         {
-            var held = game.Items.GetItemDataList(storage.OwnerId);
+            var held = game.Items.GetItemDataList(ownerId);
 
             for (var i = 0; held != null && i < held.Count; i++)
             {
@@ -197,12 +227,12 @@ internal sealed class GameKitchen
                 var look = GameLooks.Item(row.ID);
                 var isDish = codex != null && IsDish(game.Config, codex, row.ID);
 
-                food.Add(new EatFood(item.InstanceId, row.ID, look?.Name ?? "", look?.Icon ?? "", storage.OwnerId, storage.Name, storage.Tags, Satiety(row), Worth(row), DaysLeft(row.Life, item, now), isDish) { Count = item.ItemCount });
+                food.Add(new EatFood(item.InstanceId, row.ID, look?.Name ?? "", look?.Icon ?? "", ownerId, name, tags, Satiety(row), Worth(row), DaysLeft(row.Life, item, now), isDish) { Count = item.ItemCount });
             }
         }
 
         return food;
-    }, Array.Empty<EatFood>());
+    }
 
     /// <summary>What her eating action is for an item: its Config_Item UseAction, 0 for none.</summary>
     public int UseAction(int itemId) => Safe("use action", () => Game() is { } game ? ItemRow(game.Config, itemId)?.UseAction ?? 0 : 0, 0);
