@@ -5,6 +5,8 @@
 - When she's free, she can now read a book at a bookshelf, or sit on a free sofa or armchair on her floor. Reading gives her nothing and doesn't use up your reads for the day.
 - She steps aside when you go to use the shelf or seat she's using.
 - New `[Pastimes]` settings `Read` and `Sit`, both on, on the Her tab under "When she's free".
+- Fixed her cooking for herself over and over without eating when the dish was moved off her stove, by Cooking Hub for example. She now finds and eats her own dish anywhere at home. If her dish goes missing twice or she can't eat it, she waits 12 game hours before she cooks for herself again, or less if she eats something else.
+- She won't cook a dish for herself that could turn out as something on her Never list.
 - The Workshop tab now has the right name in Korean, Japanese and French.
 
 ## 0.1.16
