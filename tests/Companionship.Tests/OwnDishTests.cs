@@ -139,6 +139,36 @@ public class OwnDishTests
         Assert.Equal(0, own.StoveId);
     }
 
+    [Theory]
+    [InlineData(100, false)]
+    [InlineData(111.9, false)]
+    [InlineData(112, true)]
+    [InlineData(50, true)]
+    public void A_dish_she_can_not_eat_stops_her_cooking_for_twelve_hours_and_not_for_good(double now, bool mayStartOver)
+    {
+        var own = new OwnDish();
+
+        own.Cooked(Stove, EggTart, nowHours: 100);
+        own.Next(isStoveCooking: false, new[] { Stack(1, 13068, Fridge, daysLeft: 0) }, new TestSettings());
+
+        Assert.Equal(mayStartOver, own.MayStartOver(now));
+    }
+
+    [Fact]
+    public void She_starts_over_twelve_hours_after_her_second_missing_dish()
+    {
+        var own = new OwnDish();
+
+        foreach (var hour in new[] { 100, 105 })
+        {
+            own.Cooked(Stove, EggTart, hour);
+            own.Next(isStoveCooking: false, Array.Empty<EatFood>(), new TestSettings());
+        }
+
+        Assert.False(own.MayStartOver(113));
+        Assert.True(own.MayStartOver(117));
+    }
+
     [Fact]
     public void She_does_not_cook_while_a_dish_of_hers_is_in_play()
     {

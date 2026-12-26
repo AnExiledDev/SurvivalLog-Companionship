@@ -78,11 +78,8 @@ internal sealed class Eating
     /// <summary>She isn't hungry: what she cooked is a dish like any other now, and she may cook again next time.</summary>
     private void Full()
     {
-        Release();
-        _own.Reset();
+        Forget();
         _hasSaidNothing = false;
-        _hasSaidCantEat = false;
-        _hasSaidNoMoreCooking = false;
     }
 
     /// <summary>A full hot pot, eaten through its Enjoy Hot Pot button the way your click runs it.</summary>
@@ -121,7 +118,7 @@ internal sealed class Eating
             case OwnDishStep.CantEat:
                 Release();
 
-                if (!_hasSaidCantEat) _log($"she won't eat the dish she cooked for herself ({look.Why}), so she won't cook again until she has eaten");
+                if (!_hasSaidCantEat) _log($"she won't eat the dish she cooked for herself ({look.Why}), so she won't cook again until she has eaten or {OwnDish.RetryHours} game hours after cooking it");
 
                 _hasSaidCantEat = true;
 
@@ -148,7 +145,7 @@ internal sealed class Eating
         return new NeedPlan($"her own {food.Name} {where}", food.OwnerId, 0)
         {
             Work = new[] { (_kitchen.UseAction(food.ItemId), food.InstanceId) },
-            OnEnd = ranToEnd => { if (ranToEnd) Ate(); },
+            OnEnd = ranToEnd => { if (ranToEnd) Forget(); },
         };
     }
 
@@ -163,11 +160,11 @@ internal sealed class Eating
     private NeedPlan StoragePlan(EatFood food) => new("a meal of item " + food.ItemId + " from storage " + food.OwnerId, food.OwnerId, 0)
     {
         Work = new[] { (_kitchen.UseAction(food.ItemId), food.InstanceId) },
-        OnEnd = ranToEnd => { if (ranToEnd) Ate(); },
+        OnEnd = ranToEnd => { if (ranToEnd) Forget(); },
     };
 
-    /// <summary>She ate: if she is still hungry, she may cook for herself again.</summary>
-    private void Ate()
+    /// <summary>She ate, or waited long enough: if she is still hungry, she may cook for herself again.</summary>
+    private void Forget()
     {
         Release();
         _own.Reset();
@@ -182,12 +179,15 @@ internal sealed class Eating
     /// </summary>
     private bool CookForHerself()
     {
+        // Only reached when no dish of hers is cooking or ready to eat, so there is nothing to lose by starting over.
+        if (_own.MayStartOver(_kitchen.NowHours())) Forget();
+
         // A dish she won't eat is still there, and OwnDishPlan already said why.
         if (_own.StoveId != 0) return false;
 
         if (!_own.MayCook)
         {
-            if (!_hasSaidNoMoreCooking) _log($"she is hungry, but she has cooked {_own.Cooks} times for herself without eating, so she won't cook again until she has eaten");
+            if (!_hasSaidNoMoreCooking) _log($"she is hungry, but she has cooked {_own.Cooks} times for herself without eating, so she won't cook again until she has eaten or {OwnDish.RetryHours} game hours after the last one");
 
             _hasSaidNoMoreCooking = true;
 
@@ -215,7 +215,7 @@ internal sealed class Eating
     {
         if (!_own.MayCook || _kitchen.BestOn(CookStat.Satiety, stoveId, MayCook) is not { } choice || !_kitchen.Start(choice)) return false;
 
-        _own.Cooked(stoveId, _kitchen.Makes(choice.Recipe.Id));
+        _own.Cooked(stoveId, _kitchen.Makes(choice.Recipe.Id), _kitchen.NowHours());
         _kitchen.KeepForHer(stoveId);
 
         return true;

@@ -234,6 +234,9 @@ internal sealed class GameKitchen
         return food;
     }
 
+    /// <summary>The game's clock in hours, the one food spoils by.</summary>
+    public double NowHours() => Safe("clock", () => Furniture.GetCompressorNowHours(), 0.0);
+
     /// <summary>What her eating action is for an item: its Config_Item UseAction, 0 for none.</summary>
     public int UseAction(int itemId) => Safe("use action", () => Game() is { } game ? ItemRow(game.Config, itemId)?.UseAction ?? 0 : 0, 0);
 

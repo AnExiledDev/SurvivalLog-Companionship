@@ -30,15 +30,20 @@ public sealed record OwnDishLook(OwnDishStep Step, EatFood? Food = null, string 
 /// the dish is done, so she looks for any of the items the recipe can make. Cooking Hub, or you, may move the dish off
 /// the stove, so she looks for it in every storage at home, tagged for her meals or not. It is her own extra dish, so
 /// the dishes she leaves for you don't count against it, but she never eats a food on the Never list. She cooks once
-/// for a hunger. When that dish goes missing she may cook once more, and then no more until she has eaten or is full,
-/// so she can't cook over and over without eating.
+/// for a hunger. When that dish goes missing she may cook once more. After that, or when her dish is there but she
+/// may not eat it, she cooks again only once she has eaten, is full, or RetryHours have passed, so she can't cook
+/// over and over without eating and doesn't go hungry for good either.
 /// </summary>
 public sealed class OwnDish
 {
     public const int CooksPerHunger = 2;
 
+    /// <summary>Game hours after her last cook when she may start over.</summary>
+    public const double RetryHours = 12;
+
     private IReadOnlyCollection<int> _makes = Array.Empty<int>();
     private int _cooks;
+    private double _cookedAt;
 
     /// <summary>The stove cooking her dish, 0 when no dish of hers is in play.</summary>
     public long StoveId { get; private set; }
@@ -57,9 +62,16 @@ public sealed class OwnDish
         return !makes.Any(never.Contains);
     }
 
+    /// <summary>
+    /// True when she has cooked, can't cook again yet, and her last cook is RetryHours old. A clock that went back means
+    /// another save was loaded, so that counts too. Ask only when her stove isn't cooking.
+    /// </summary>
+    public bool MayStartOver(double nowHours) => _cooks > 0 && !MayCook && (nowHours - _cookedAt >= RetryHours || nowHours < _cookedAt);
+
     /// <summary>She started a stove for herself. Makes is every item the recipe can turn out, one per quality.</summary>
-    public void Cooked(long stoveId, IReadOnlyCollection<int> makes)
+    public void Cooked(long stoveId, IReadOnlyCollection<int> makes, double nowHours = 0)
     {
+        _cookedAt = nowHours;
         StoveId = stoveId;
         _makes = makes;
         _cooks++;
