@@ -334,7 +334,7 @@ public static class PanelTexts
         W("row.Pastimes.Rest", "Nap on a free sofa", "在空沙发上小睡"),
         W("row.Pastimes.Window", "Look out a window", "到窗边看看"),
         W("row.Pastimes.Read", "Read a book at a bookshelf", "在书架前看会儿书"),
-        W("row.Pastimes.Sit", "Sit on a free sofa or armchair", "坐在空着的沙发或扶手椅上"),
+        W("row.Pastimes.Sit", "Sit on a free sofa, chair or stool", "坐在空着的沙发、椅子或凳子上"),
         W("pastimesNote", "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.", "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的沙发、椅子或书架时，她会让给你。"),
         W("moveIn", "When she moves in", "她什么时候搬进来"),
         W("ch.MoveIn.When.AfterNeighborQuest", "After helping your neighbor", "帮助邻居之后"),

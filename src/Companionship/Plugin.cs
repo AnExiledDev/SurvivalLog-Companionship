@@ -16,7 +16,7 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.1.17";
+    private const string Version = "0.1.18";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -47,6 +47,7 @@ public sealed class Plugin : BasePlugin
         FarmHooks.Use(storage);
         FarmHooks.Apply(hooks, log);
         SharedBed.Apply(hooks, log);
+        YouMove.Apply(hooks);
 
         var kitchen = new GameKitchen(storage, settings, log.Write);
         var eating = new Eating(kitchen, settings, log.Write);
@@ -60,6 +61,7 @@ public sealed class Plugin : BasePlugin
         HerBrain.Pastime = pastime.TryStart;
         SharedBed.YouTakeBed = sleep.LeaveBed;
         SharedBed.YouUse = pastime.YouUse;
+        YouMove.YouUse = pastime.YouUse;
         settings.Changed += pastime.OnSettingChanged;
 
         var went = new WentLog();

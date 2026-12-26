@@ -48,9 +48,11 @@ public static class PastimeRows
     /// <summary>
     /// A seat she can sit on: a sofa, or furniture with a button that sits you down, whose model has a SitPoint. The
     /// first half keeps her off toilets, computers, the treadmill and the massage chair, which have a SitPoint too.
-    /// Plain chairs and stools have none, so nobody can be lined up on them. The model is only looked at when the
-    /// first half passes.
+    /// Plain chairs and stools have none; those are IsChair. The model is only looked at when the first half passes.
     /// </summary>
     public static bool IsSeat(string? modelName, IEnumerable<int> buttonShows, Func<bool> hasSeatPoint) =>
         ((modelName ?? "").Contains("Sofa", StringComparison.Ordinal) || buttonShows.Contains(SittingShow)) && hasSeatPoint();
+
+    /// <summary>A plain chair or stool from ChairSeats. The mod gives its model a SitPoint before she sits on it.</summary>
+    public static bool IsChair(string? modelName) => ChairSeats.Find(modelName) != null;
 }

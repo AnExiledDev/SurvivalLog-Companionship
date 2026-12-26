@@ -2058,9 +2058,9 @@
       "text": "책장 앞에서 책 읽기"
     },
     "Companionship.PanelTexts.Page.row.Pastimes.Sit": {
-      "en": "Sit on a free sofa or armchair",
-      "zh": "坐在空着的沙发或扶手椅上",
-      "text": "빈 소파나 안락의자에 앉기"
+      "en": "Sit on a free sofa, chair or stool",
+      "zh": "坐在空着的沙发、椅子或凳子上",
+      "text": "빈 소파나 의자, 스툴에 앉기"
     },
     "Companionship.PanelTexts.Page.pastimesNote": {
       "en": "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.",
@@ -3100,9 +3100,9 @@
       "text": "true면 책장 앞에서 책을 읽습니다. 그녀는 아무것도 얻지 않고, 플레이어의 하루 독서 횟수도 쓰지 않습니다. 플레이어가 책장을 쓰려고 하면 비켜 줍니다."
     },
     "Companionship.config.Pastimes.Sit": {
-      "en": "When true, she sits on a free sofa or armchair on her floor. She never takes one you are using, and gets up when you want it.",
-      "zh": "设为 true 时，她会坐到同一层空着的沙发或扶手椅上。她不会占你在用的，你要用时她会起来让给你。",
-      "text": "true면 같은 층의 비어 있는 소파나 안락의자에 앉습니다. 플레이어가 쓰는 것은 쓰지 않고, 플레이어가 쓰려고 하면 일어납니다."
+      "en": "When true, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it.",
+      "zh": "设为 true 时，她会坐到同一层空着的沙发、椅子或凳子上。她不会占你在用的，你要用时她会起来让给你。",
+      "text": "true면 같은 층의 비어 있는 소파나 의자, 스툴에 앉습니다. 플레이어가 쓰는 것은 쓰지 않고, 플레이어가 쓰려고 하면 일어납니다."
     },
     "Companionship.config.Storage.NoRoom": {
       "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",

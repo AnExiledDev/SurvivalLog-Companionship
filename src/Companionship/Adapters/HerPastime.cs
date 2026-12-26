@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Companionship.Core;
+using Quaternion = UnityEngine.Quaternion;
+using Vector3 = UnityEngine.Vector3;
 
 namespace Companionship.Adapters;
 
@@ -56,8 +58,8 @@ internal sealed class HerPastime
                 PastimeKind.Walk => WalkPlan(home),
                 PastimeKind.Rest => RestPlan(seats),
                 PastimeKind.Window => WindowPlan(home),
-                PastimeKind.Read => ActionPlan(PastimeKind.Read, shelves, ref _lastShelf),
-                PastimeKind.Sit => ActionPlan(PastimeKind.Sit, chairs, ref _lastChair),
+                PastimeKind.Read => ActionPlan(PastimeKind.Read, home, shelves, ref _lastShelf),
+                PastimeKind.Sit => ActionPlan(PastimeKind.Sit, home, chairs, ref _lastChair),
                 _ => null,
             };
 
@@ -119,9 +121,10 @@ internal sealed class HerPastime
 
     /// <summary>
     /// Reading at a shelf or sitting in a seat: the walk there the way a click on it walks you, then her own action
-    /// on it. Never the one she used last when there is another.
+    /// on it. Never the one she used last when there is another. A plain chair has no spot of its own to walk to, so
+    /// she goes to the front of its seat, and it gets a SitPoint first (PastimeFurniture.GiveSeatPoint).
     /// </summary>
-    private NeedPlan? ActionPlan(PastimeKind kind, IReadOnlyList<long> free, ref long lastUsed)
+    private NeedPlan? ActionPlan(PastimeKind kind, HomeSpots home, IReadOnlyList<long> free, ref long lastUsed)
     {
         if (Pastimes.PickFurniture(free, lastUsed, _random.Next) is not { } id) return null;
 
@@ -133,11 +136,22 @@ internal sealed class HerPastime
         }
 
         var (action, label) = kind == PastimeKind.Read ? (PastimeRows.ReadId, "reading at") : (PastimeRows.SitId, "a sit on");
+        var plan = new NeedPlan($"{label} {id}", id, 0) { Work = new[] { (action, id) } };
+        var chair = kind == PastimeKind.Sit ? PastimeFurniture.ChairStand(id) : null;
+
+        if (chair != null && !PastimeFurniture.GiveSeatPoint(id)) return null;
 
         lastUsed = id;
 
-        return new NeedPlan($"{label} {id}", id, 0) { Work = new[] { (action, id) } };
+        return chair is { } at ? plan with { StandAt = InFrontOf(home, at) } : plan;
     }
+
+    /// <summary>
+    /// The spot in front of a chair when she can get there. Otherwise the game picks a free side, as it does for a
+    /// click on the chair, and the pose still puts her on the seat.
+    /// </summary>
+    private static (Vector3 Position, Quaternion Facing)? InFrontOf(HomeSpots home, (Vector3 Stand, Quaternion Facing) chair) =>
+        home.Reachable(chair.Stand) is { } spot ? (spot, chair.Facing) : null;
 
     private NeedPlan? WalkPlan(HomeSpots home)
     {

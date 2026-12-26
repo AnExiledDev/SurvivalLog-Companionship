@@ -50,7 +50,26 @@ public sealed class PastimeRowsTests
     [Fact]
     public void ModelIsOnlyLookedAtForASofaOrASitButton()
     {
-        Assert.False(PastimeRows.IsSeat("P_Chair_015", new[] { 5 }, Never));
+        Assert.False(PastimeRows.IsSeat("P_Table_009_S1_M01", new[] { 5 }, Never));
+    }
+
+    [Fact]
+    public void CozyCabinSeatsPassTheSeatCheck()
+    {
+        // Both are built on a stock sofa and keep its SitPoint, moved onto their own seat. The Log Sofa passes by its
+        // name and the Rocking Chair by its Relax button, which plays the sofa's sitting pose.
+        Assert.True(PastimeRows.IsSeat("P_CozyCabin_LogSofa", new[] { 5 }, () => true));
+        Assert.True(PastimeRows.IsSeat("P_CozyCabin_RockingChair", new[] { PastimeRows.SittingShow }, () => true));
+        Assert.False(PastimeRows.IsChair("P_CozyCabin_RockingChair"));
+    }
+
+    [Fact]
+    public void PlainChairsAreChairs()
+    {
+        Assert.True(PastimeRows.IsChair("P_Chair_015_S1_M01"));
+        Assert.True(PastimeRows.IsChair("P_Stool_001_S1_M03"));
+        Assert.False(PastimeRows.IsChair("P_Sofa_001_S1_M01"));
+        Assert.False(PastimeRows.IsChair(null));
     }
 
     [Fact]

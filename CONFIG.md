@@ -45,7 +45,7 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 | `Rest` | `true` | When `true`, she takes a short nap on a free sofa or lounge chair. She never takes one you are using, and gets up when you want it. |
 | `Window` | `true` | When `true`, she goes and looks out a window. |
 | `Read` | `true` | When `true`, she reads a book at a bookshelf. It gives her nothing and doesn't use up your reads for the day. She steps aside when you want the shelf. |
-| `Sit` | `true` | When `true`, she sits on a free sofa or armchair on her floor. She never takes one you are using, and gets up when you want it. |
+| `Sit` | `true` | When `true`, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it. |
 
 ## Storage
 

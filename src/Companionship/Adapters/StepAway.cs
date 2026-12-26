@@ -11,10 +11,10 @@ using Vector3 = UnityEngine.Vector3;
 namespace Companionship.Adapters;
 
 /// <summary>
-/// Gets her out of the way of a bed or sofa she just left. Getting up leaves her on the spot you would walk to for it,
-/// so on her next think (HerBrain asks before anything else) she walks a couple of metres off to a spot by other
-/// furniture, or straight back from it when there is none. Main thread only. Fails soft: a failure is logged once and
-/// she stays where she is.
+/// Gets her out of the way of a bed, sofa or chair she just left. Getting up leaves her on the spot you would walk to
+/// for it (for a plain chair, the front of its seat), so on her next think (HerBrain asks before anything else) she
+/// walks a couple of metres off to a spot by other furniture, or straight back from it when there is none. Main
+/// thread only. Fails soft: a failure is logged once and she stays where she is.
 /// </summary>
 internal sealed class StepAway
 {
@@ -45,6 +45,7 @@ internal sealed class StepAway
             if (!config._Config_Furniture_Dict.TryGetValue(furniture.AgentConfigId, out var row) || row == null) return;
 
             if (HomeSpots.ActionSpot(world, furnitureId, row) is { } spot) _from = (furnitureId, spot.Position, spot.Facing);
+            else if (PastimeFurniture.ChairStand(furnitureId) is { } chair) _from = (furnitureId, chair.Stand, chair.Facing);
         }
         catch (Exception ex)
         {

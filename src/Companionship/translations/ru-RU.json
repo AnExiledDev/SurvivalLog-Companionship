@@ -2085,9 +2085,9 @@
       "text": "Читать книгу у книжного шкафа"
     },
     "Companionship.PanelTexts.Page.row.Pastimes.Sit": {
-      "en": "Sit on a free sofa or armchair",
-      "zh": "坐在空着的沙发或扶手椅上",
-      "text": "Сидеть на свободном диване или в кресле"
+      "en": "Sit on a free sofa, chair or stool",
+      "zh": "坐在空着的沙发、椅子或凳子上",
+      "text": "Сидеть на свободном диване, стуле или табурете"
     },
     "Companionship.PanelTexts.Page.pastimesNote": {
       "en": "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.",
@@ -3139,9 +3139,9 @@
       "text": "При true она читает книгу у книжного шкафа. Ей это ничего не даёт и не тратит ваши чтения на день. Она отходит, когда шкаф нужен вам."
     },
     "Companionship.config.Pastimes.Sit": {
-      "en": "When true, she sits on a free sofa or armchair on her floor. She never takes one you are using, and gets up when you want it.",
-      "zh": "设为 true 时，她会坐到同一层空着的沙发或扶手椅上。她不会占你在用的，你要用时她会起来让给你。",
-      "text": "При true она садится на свободный диван или в кресло на своём этаже. Она не занимает то, чем пользуетесь вы, и встаёт, когда это нужно вам."
+      "en": "When true, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it.",
+      "zh": "设为 true 时，她会坐到同一层空着的沙发、椅子或凳子上。她不会占你在用的，你要用时她会起来让给你。",
+      "text": "При true она садится на свободный диван, стул или табурет на своём этаже. Она не занимает то, чем пользуетесь вы, и встаёт, когда это нужно вам."
     },
     "Companionship.config.Storage.NoRoom": {
       "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",

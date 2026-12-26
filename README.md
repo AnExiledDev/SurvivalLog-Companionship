@@ -11,7 +11,7 @@ If you say no, the storyline goes on, and they move in when you pick casual play
 ## Features
 
 - **She lives with you**: she walks around the home, eats when she's hungry, naps in a bed or on a sofa when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.
-- **When she's free**: with nothing to do, she walks around the house, naps or sits on a free sofa, reads at a bookshelf or looks out a window, and stands still for a bit in between. She gets off a sofa or away from a shelf when you want it, and out of a bed you go to sleep in. You can turn each one off in her panel.
+- **When she's free**: with nothing to do, she walks around the house, naps on a free sofa, sits on a free sofa, chair or stool, reads at a bookshelf or looks out a window, and stands still for a bit in between. She gets up from a seat or away from a shelf when you want it, and out of a bed you go to sleep in. You can turn each one off in her panel.
 - **She eats what you let her**: she only takes food from storage with the tags you pick, Ready-to-Eat and Snacks at first. She never eats a food you tell her not to, and she leaves as many dishes for you as you set. When there's nothing she may eat, she cooks for herself.
 - **Chores on her own**: five tabs of chores, each with its own on/off and priority. Every job on a tab has its own on/off and settings. Jobs that use things up or can't be undone start off.
 - **Click her for quick jobs**: Cook a Meal shows the best dish she can make right now for Satiety, Stamina, Morale and Life. Repair now, Harvest now, Craft what's low and Put the shopping bags away show up when there's something to do.

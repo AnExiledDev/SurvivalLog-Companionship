@@ -19,7 +19,7 @@ public enum PastimeKind
     /// <summary>She reads a book at a bookshelf.</summary>
     Read,
 
-    /// <summary>She sits on a free sofa or armchair on her floor.</summary>
+    /// <summary>She sits on a free sofa, armchair, chair or stool on her floor.</summary>
     Sit,
 }
 

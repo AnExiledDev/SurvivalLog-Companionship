@@ -21,6 +21,12 @@ internal sealed record NeedPlan(string Label, long FurnitureId, int Button)
 
     public Vector3 Offset { get; init; }
 
+    /// <summary>
+    /// Where she stands for the furniture and the way she faces there, in place of its own spot. For furniture with no
+    /// spot of its own, where the game would pick any free side.
+    /// </summary>
+    public (Vector3 Position, Quaternion Facing)? StandAt { get; init; }
+
     /// <summary>A spot to walk to, with no furniture. Used with no button and no work.</summary>
     public Vector3? WalkTo { get; init; }
 
@@ -105,7 +111,7 @@ internal static class JobRunner
         try
         {
             var plan = job.Plan(check, settings);
-            var run = plan == null ? null : Queue(plan.FurnitureId, plan.FurnitureActionId, null, default, plan.OnArrive != null);
+            var run = plan == null ? null : Queue(plan.FurnitureId, plan.FurnitureActionId, null, default, null, plan.OnArrive != null);
 
             if (plan == null || run == null)
             {
@@ -138,7 +144,7 @@ internal static class JobRunner
 
         try
         {
-            var run = plan.WalkTo is { } spot ? QueueWalk(spot, plan.Facing) : Queue(plan.FurnitureId, plan.Button, plan.Work, plan.Offset, plan.OnArrive != null);
+            var run = plan.WalkTo is { } spot ? QueueWalk(spot, plan.Facing) : Queue(plan.FurnitureId, plan.Button, plan.Work, plan.Offset, plan.StandAt, plan.OnArrive != null);
 
             if (run == null)
             {
@@ -226,9 +232,12 @@ internal static class JobRunner
 
     /// <summary>
     /// Queues the walk to the furniture (or nothing, to stay where she stands) and then the work: the button's
-    /// actions on the furniture, or the exact actions given. Null when there is nothing to queue.
+    /// actions on the furniture, or the exact actions given. StandAt, when given, replaces the furniture's own spot.
+    /// Null when there is nothing to queue.
     /// </summary>
-    private static HerRun? Queue(long furnitureId, int button, IReadOnlyList<(int ActionId, long TargetId)>? exact, Vector3 offset, bool dropScreens)
+    private static HerRun? Queue(
+        long furnitureId, int button, IReadOnlyList<(int ActionId, long TargetId)>? exact, Vector3 offset,
+        (Vector3 Position, Quaternion Facing)? standAt, bool dropScreens)
     {
         var world = GameSingleton.Existing<BattleLogicWorld>();
         var config = GameSingleton.Existing<ConfigManager>();
@@ -248,7 +257,7 @@ internal static class JobRunner
 
         if (work.Count == 0 && spot.Approach <= 0) return null;
 
-        var position = spot.Position + offset;
+        var (position, rotation) = standAt ?? (spot.Position + offset, spot.Rotation);
         var mode = cache.Mode;
 
         try
@@ -258,9 +267,9 @@ internal static class JobRunner
 
             if (button > 0) cache.PendingClickedFuncId = button;
 
-            if (spot.Approach > 0) cache.AddAction(spot.Approach, furnitureId, position, spot.Rotation);
+            if (spot.Approach > 0) cache.AddAction(spot.Approach, furnitureId, position, rotation);
 
-            foreach (var step in work) cache.AddAction(step.ActionId, step.TargetId, position, spot.Rotation);
+            foreach (var step in work) cache.AddAction(step.ActionId, step.TargetId, position, rotation);
 
             var listId = cache.DoActionCache(ActionSourceType.AIDriven);
             var workIds = work.ConvertAll(step => step.ActionId);

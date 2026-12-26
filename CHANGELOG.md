@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.18
+
+- She now sits on plain chairs and stools too, not only sofas and armchairs.
+- When you pick Move on a seat she's on, she gets up right away.
+
 ## 0.1.17
 
 - When she's free, she can now read a book at a bookshelf, or sit on a free sofa or armchair on her floor. Reading gives her nothing and doesn't use up your reads for the day.
