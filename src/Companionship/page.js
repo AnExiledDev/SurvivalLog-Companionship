@@ -1460,7 +1460,8 @@
 
   function pastimeBox() {
     return put(box(say('pastimes'), null, { marginTop: '10px' }), settingRow('Pastimes.Enabled'), settingRow('Pastimes.Chance'),
-      settingRow('Pastimes.Walk'), settingRow('Pastimes.Rest'), settingRow('Pastimes.Window'), note(say('pastimesNote'), { marginTop: '8px' }));
+      settingRow('Pastimes.Walk'), settingRow('Pastimes.Rest'), settingRow('Pastimes.Window'), settingRow('Pastimes.Read'),
+      settingRow('Pastimes.Sit'), note(say('pastimesNote'), { marginTop: '8px' }));
   }
 
   function moveInBox() {

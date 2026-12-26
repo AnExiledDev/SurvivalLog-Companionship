@@ -218,7 +218,7 @@ internal sealed class Sleep
     }
 
     /// <summary>What your current action and the ones after it are on.</summary>
-    private static HashSet<long> YourTargets(BattleLogicWorld world, AgentManager agents)
+    internal static HashSet<long> YourTargets(BattleLogicWorld world, AgentManager agents)
     {
         var targets = new HashSet<long>();
         var you = agents.GetLeadingRole();

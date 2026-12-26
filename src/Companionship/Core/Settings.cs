@@ -89,6 +89,8 @@ public static class Settings
     public static readonly Setting PastimeWalk = OnOff("Pastimes", "Walk", true);
     public static readonly Setting PastimeRest = OnOff("Pastimes", "Rest", true);
     public static readonly Setting PastimeWindow = OnOff("Pastimes", "Window", true);
+    public static readonly Setting PastimeRead = OnOff("Pastimes", "Read", true);
+    public static readonly Setting PastimeSit = OnOff("Pastimes", "Sit", true);
 
     // Where things go, toasts, the panel
     public static readonly Setting StorageNoRoom = Choice("Storage", "NoRoom", "ShoppingBag", "ShoppingBag", "WaitForRoom");

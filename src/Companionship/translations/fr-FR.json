@@ -744,7 +744,7 @@
     "Companionship.PanelTexts.Page.tab.workshop": {
       "en": "Workshop",
       "zh": "工坊",
-      "text": "Workshop"
+      "text": "Atelier"
     },
     "Companionship.PanelTexts.Page.tab.her": {
       "en": "Her",
@@ -2061,10 +2061,20 @@
       "zh": "到窗边看看",
       "text": "Regarder par une fenêtre"
     },
+    "Companionship.PanelTexts.Page.row.Pastimes.Read": {
+      "en": "Read a book at a bookshelf",
+      "zh": "在书架前看会儿书",
+      "text": "Lire un livre devant une bibliothèque"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Sit": {
+      "en": "Sit on a free sofa or armchair",
+      "zh": "坐在空着的沙发或扶手椅上",
+      "text": "S'asseoir sur un canapé ou un fauteuil libre"
+    },
     "Companionship.PanelTexts.Page.pastimesNote": {
-      "en": "A meal, sleep, a chore or anything you ask for comes first. She gets off a sofa when you want it.",
-      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用沙发时她会起来让给你。",
-      "text": "Un repas, le sommeil, une tâche ou ce que vous lui demandez passe en premier. Elle libère le canapé quand vous le voulez."
+      "en": "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.",
+      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的沙发、椅子或书架时，她会让给你。",
+      "text": "Un repas, le sommeil, une tâche ou ce que vous lui demandez passe en premier. Quand vous voulez le canapé, la chaise ou la bibliothèque qu'elle utilise, elle vous laisse la place."
     },
     "Companionship.PanelTexts.Page.moveIn": {
       "en": "When she moves in",
@@ -3096,6 +3106,16 @@
       "en": "When true, she goes and looks out a window.",
       "zh": "设为 true 时，她会走到窗边往外看看。",
       "text": "Si true, elle va regarder par une fenêtre."
+    },
+    "Companionship.config.Pastimes.Read": {
+      "en": "When true, she reads a book at a bookshelf. It gives her nothing and doesn't use up your reads for the day. She steps aside when you want the shelf.",
+      "zh": "设为 true 时，她会到书架前看会儿书。她不会因此得到任何东西，也不占你每天看书的次数。你要用书架时她会让开。",
+      "text": "Si true, elle lit un livre devant une bibliothèque. Ça ne lui donne rien et ne compte pas dans vos lectures du jour. Elle s'écarte quand vous voulez la bibliothèque."
+    },
+    "Companionship.config.Pastimes.Sit": {
+      "en": "When true, she sits on a free sofa or armchair on her floor. She never takes one you are using, and gets up when you want it.",
+      "zh": "设为 true 时，她会坐到同一层空着的沙发或扶手椅上。她不会占你在用的，你要用时她会起来让给你。",
+      "text": "Si true, elle s'assoit sur un canapé ou un fauteuil libre de son étage. Elle ne prend jamais celui que vous utilisez, et se lève quand vous le voulez."
     },
     "Companionship.config.Storage.NoRoom": {
       "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",

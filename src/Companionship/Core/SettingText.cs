@@ -80,6 +80,12 @@ public static class SettingText
         Add(Settings.PastimeWindow,
             "When true, she goes and looks out a window.",
             "设为 true 时，她会走到窗边往外看看。");
+        Add(Settings.PastimeRead,
+            "When true, she reads a book at a bookshelf. It gives her nothing and doesn't use up your reads for the day. She steps aside when you want the shelf.",
+            "设为 true 时，她会到书架前看会儿书。她不会因此得到任何东西，也不占你每天看书的次数。你要用书架时她会让开。");
+        Add(Settings.PastimeSit,
+            "When true, she sits on a free sofa or armchair on her floor. She never takes one you are using, and gets up when you want it.",
+            "设为 true 时，她会坐到同一层空着的沙发或扶手椅上。她不会占你在用的，你要用时她会起来让给你。");
 
         // Where things go, toasts, the panel
         Add(Settings.StorageNoRoom,

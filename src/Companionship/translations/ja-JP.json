@@ -735,7 +735,7 @@
     "Companionship.PanelTexts.Page.tab.workshop": {
       "en": "Workshop",
       "zh": "工坊",
-      "text": "ワークショップ"
+      "text": "作業場"
     },
     "Companionship.PanelTexts.Page.tab.her": {
       "en": "Her",
@@ -1065,7 +1065,7 @@
     "Companionship.PanelTexts.Page.tabWhat.workshop": {
       "en": "workshop jobs",
       "zh": "工坊的活",
-      "text": "工房の作業"
+      "text": "作業場の作業"
     },
     "Companionship.PanelTexts.Page.tabSumOff": {
       "en": "Off. She does no {0}. Your settings are kept for when you turn it back on.",
@@ -2052,10 +2052,20 @@
       "zh": "到窗边看看",
       "text": "窓の外を眺める"
     },
+    "Companionship.PanelTexts.Page.row.Pastimes.Read": {
+      "en": "Read a book at a bookshelf",
+      "zh": "在书架前看会儿书",
+      "text": "本棚の前で本を読む"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Sit": {
+      "en": "Sit on a free sofa or armchair",
+      "zh": "坐在空着的沙发或扶手椅上",
+      "text": "空いているソファかアームチェアに座る"
+    },
     "Companionship.PanelTexts.Page.pastimesNote": {
-      "en": "A meal, sleep, a chore or anything you ask for comes first. She gets off a sofa when you want it.",
-      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用沙发时她会起来让给你。",
-      "text": "食事、睡眠、家事、あなたが頼んだことが先です。あなたがソファを使いたいときは、彼女がどきます。"
+      "en": "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.",
+      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的沙发、椅子或书架时，她会让给你。",
+      "text": "食事、睡眠、家事、あなたが頼んだことが先です。彼女が使っているソファ、椅子、本棚をあなたが使いたいときは、彼女がどきます。"
     },
     "Companionship.PanelTexts.Page.moveIn": {
       "en": "When she moves in",
@@ -3084,6 +3094,16 @@
       "zh": "设为 true 时，她会走到窗边往外看看。",
       "text": "trueなら、窓辺に行って外を眺めます。"
     },
+    "Companionship.config.Pastimes.Read": {
+      "en": "When true, she reads a book at a bookshelf. It gives her nothing and doesn't use up your reads for the day. She steps aside when you want the shelf.",
+      "zh": "设为 true 时，她会到书架前看会儿书。她不会因此得到任何东西，也不占你每天看书的次数。你要用书架时她会让开。",
+      "text": "trueなら、本棚の前で本を読みます。彼女は何も得ず、あなたの1日の読書回数も減りません。あなたが本棚を使いたいときはどきます。"
+    },
+    "Companionship.config.Pastimes.Sit": {
+      "en": "When true, she sits on a free sofa or armchair on her floor. She never takes one you are using, and gets up when you want it.",
+      "zh": "设为 true 时，她会坐到同一层空着的沙发或扶手椅上。她不会占你在用的，你要用时她会起来让给你。",
+      "text": "trueなら、同じ階の空いているソファかアームチェアに座ります。あなたが使っているものは使わず、あなたが使いたいときは立って譲ります。"
+    },
     "Companionship.config.Storage.NoRoom": {
       "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",
       "zh": "当贴着对应标签的储物家具都放不下她做出或收获的东西时怎么办。她只把东西放进贴着对应标签的储物家具。ShoppingBag：放进门口的购物袋。WaitForRoom：这项工作先放着，等有对应标签的储物家具有空位再做。",
@@ -3112,12 +3132,12 @@
     "Companionship.config.Workshop.Enabled": {
       "en": "When true, she does the jobs on the Workshop tab that are turned on. When false, she does none of them unless you ask for one.",
       "zh": "设为 true 时，她会做「工坊」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
-      "text": "trueなら、「工房」タブでオンになっている作業をします。falseなら、あなたが頼まない限り何もしません。"
+      "text": "trueなら、「作業場」タブでオンになっている作業をします。falseなら、あなたが頼まない限り何もしません。"
     },
     "Companionship.config.Workshop.Priority": {
       "en": "How soon the Workshop tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
       "zh": "「工坊」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
-      "text": "「工房」タブの作業を、ほかのタブと比べてどれだけ先にするかを決めます。High：NormalとLowのタブより先にします。Normal：Highのタブの後、Lowのタブの前にします。Low：HighとNormalのタブに作業がある間は待ちます。"
+      "text": "「作業場」タブの作業を、ほかのタブと比べてどれだけ先にするかを決めます。High：NormalとLowのタブより先にします。Normal：Highのタブの後、Lowのタブの前にします。Low：HighとNormalのタブに作業がある間は待ちます。"
     },
     "Companionship.config.Workshop.Craft.Enabled": {
       "en": "When true, she crafts at the Workbench or Tool Bench to keep things in stock. She takes the materials from storage tagged for them, and each thing she makes goes to storage tagged for it.",

@@ -15,6 +15,12 @@ public enum PastimeKind
 
     /// <summary>She goes and stands at a window.</summary>
     Window,
+
+    /// <summary>She reads a book at a bookshelf.</summary>
+    Read,
+
+    /// <summary>She sits on a free sofa or armchair on her floor.</summary>
+    Sit,
 }
 
 /// <summary>A spot on the floor, seen from above, in metres.</summary>
@@ -56,13 +62,16 @@ public static class Pastimes
     public const int ShortestPause = 600;
     public const int LongestPause = 2400;
 
-    public static readonly IReadOnlyList<PastimeKind> Kinds = new[] { PastimeKind.Walk, PastimeKind.Rest, PastimeKind.Window };
+    public static readonly IReadOnlyList<PastimeKind> Kinds =
+        new[] { PastimeKind.Walk, PastimeKind.Rest, PastimeKind.Window, PastimeKind.Read, PastimeKind.Sit };
 
     public static Setting SettingOf(PastimeKind kind) => kind switch
     {
         PastimeKind.Walk => Settings.PastimeWalk,
         PastimeKind.Rest => Settings.PastimeRest,
         PastimeKind.Window => Settings.PastimeWindow,
+        PastimeKind.Read => Settings.PastimeRead,
+        PastimeKind.Sit => Settings.PastimeSit,
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 
@@ -124,7 +133,7 @@ public static class Pastimes
     }
 
     /// <summary>
-    /// The seat or window she uses, from the free ones on her floor. Not the one she used last, unless it is the only one.
+    /// The seat, shelf or window she uses, from the free ones she can reach. Not the one she used last, unless it is the only one.
     /// Null for none.
     /// </summary>
     public static long? PickFurniture(IReadOnlyList<long> free, long lastUsed, Func<int, int> roll)

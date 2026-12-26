@@ -9,7 +9,10 @@ namespace Companionship.Tests;
 /// </summary>
 public sealed class PastimesTests
 {
-    private static readonly PastimeKind[] Everything = { PastimeKind.Walk, PastimeKind.Rest, PastimeKind.Window };
+    private static readonly PastimeKind[] Everything =
+    {
+        PastimeKind.Walk, PastimeKind.Rest, PastimeKind.Window, PastimeKind.Read, PastimeKind.Sit,
+    };
 
     /// <summary>A roll that always comes up lowest, so the chance always passes and the first choice wins.</summary>
     private static int Lowest(int max) => 0;
@@ -75,6 +78,27 @@ public sealed class PastimesTests
         Assert.Equal(PastimeKind.Window, Pastimes.Pick(settings, Everything, null, Lowest));
         Assert.False(Pastimes.IsAllowed(PastimeKind.Walk, settings));
         Assert.True(Pastimes.IsAllowed(PastimeKind.Window, settings));
+    }
+
+    [Fact]
+    public void ReadingAndSittingEachHaveTheirOwnSwitch()
+    {
+        var noReading = new TestSettings().With(Settings.PastimeRead, false);
+        var noSitting = new TestSettings().With(Settings.PastimeSit, false);
+
+        Assert.False(Pastimes.IsAllowed(PastimeKind.Read, noReading));
+        Assert.True(Pastimes.IsAllowed(PastimeKind.Sit, noReading));
+        Assert.False(Pastimes.IsAllowed(PastimeKind.Sit, noSitting));
+        Assert.True(Pastimes.IsAllowed(PastimeKind.Read, noSitting));
+        Assert.Null(Pastimes.Pick(noReading, new[] { PastimeKind.Read }, null, Lowest));
+        Assert.Equal(PastimeKind.Read, Pastimes.Pick(noSitting, new[] { PastimeKind.Sit, PastimeKind.Read }, null, Lowest));
+    }
+
+    [Fact]
+    public void ReadingAndSittingStartOn()
+    {
+        Assert.True(Pastimes.IsAllowed(PastimeKind.Read, new TestSettings()));
+        Assert.True(Pastimes.IsAllowed(PastimeKind.Sit, new TestSettings()));
     }
 
     [Fact]

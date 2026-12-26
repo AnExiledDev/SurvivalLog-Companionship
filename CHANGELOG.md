@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.17
+
+- When she's free, she can now read a book at a bookshelf, or sit on a free sofa or armchair on her floor. Reading gives her nothing and doesn't use up your reads for the day.
+- She steps aside when you go to use the shelf or seat she's using.
+- New `[Pastimes]` settings `Read` and `Sit`, both on, on the Her tab under "When she's free".
+- The Workshop tab now has the right name in Korean, Japanese and French.
+
 ## 0.1.16
 
 - When she has nothing to do, she now walks around the house, naps on a free sofa or lounge chair, or looks out a window, instead of standing still. She doesn't do the same thing twice in a row, and stands still for a bit in between. A meal, sleep, a chore or anything you ask for comes first.
