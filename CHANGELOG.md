@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.19
+
+- When the power is out, she can now cook on Kitchen Expanded's Professional Stove if its fuel backup is on and has fuel.
+
 ## 0.1.18
 
 - She now sits on plain chairs and stools too, not only sofas and armchairs.

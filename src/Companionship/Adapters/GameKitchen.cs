@@ -34,8 +34,6 @@ internal sealed class GameKitchen
 
     private const int FoodCategory = 1;
     private const int HotPotMode = 1;
-    private const int BurnsFuelType = 1;
-    private const int UsesPowerType = 2;
     private const int CookHotPotButton = 2123;
     private const int EnjoyHotPotButton = 2124;
 
@@ -340,7 +338,7 @@ internal sealed class GameKitchen
                 name,
                 furniture.IsFurnitureFuncVisible(CookHotPotButton, chapter),
                 furniture.IsFurnitureFuncVisible(EnjoyHotPotButton, chapter),
-                HasHeat(game.World, cook, cooking),
+                HasHeat(game.World, furniture.InstanceId, cook, cooking),
                 cook.MaxFoodCount));
         }
 
@@ -673,19 +671,21 @@ internal sealed class GameKitchen
 
             for (var i = 0; cook.AllowedRecipes != null && i < cook.AllowedRecipes.Count; i++) allowed.Add(cook.AllowedRecipes[i]);
 
-            stoves.Add(new CookStove(furniture.InstanceId, name, allowed, HasHeat(game.World, cook, cooking), cook.SpeedRate) { MaxFood = cook.MaxFoodCount > 0 ? cook.MaxFoodCount : int.MaxValue });
+            stoves.Add(new CookStove(furniture.InstanceId, name, allowed, HasHeat(game.World, furniture.InstanceId, cook, cooking), cook.SpeedRate) { MaxFood = cook.MaxFoodCount > 0 ? cook.MaxFoodCount : int.MaxValue });
         }
 
         return stoves;
     }
 
-    /// <summary>The checks the Cook button makes before it starts: a fuel stove has fuel in, an electric one has power.</summary>
-    private static bool HasHeat(BattleLogicWorld world, Config_FurnitureCook cook, CookingComponent cooking)
+    private static bool HasHeat(BattleLogicWorld world, long furnitureId, Config_FurnitureCook cook, CookingComponent cooking)
     {
-        if (cook.CookType == UsesPowerType) return world._PowerManager is not { } power || !power.IsPowerOff();
+        var hasPower = world._PowerManager is not { } power || !power.IsPowerOff();
 
-        if (cook.CookType != BurnsFuelType) return true;
+        return StoveHeat.IsReady(cook.CookType, hasPower, HasFuel(cooking), !hasPower && StoveBackups.CanCook(furnitureId));
+    }
 
+    private static bool HasFuel(CookingComponent cooking)
+    {
         var slots = cooking.GetFuelSlots();
 
         for (var i = 0; slots != null && i < slots.Count; i++)
@@ -859,6 +859,29 @@ internal sealed class GameKitchen
                 var method = assembly.GetType("Stacking.UnitMoves", false)?.GetMethod("MoveOne", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(long), typeof(long), typeof(long) }, null);
 
                 if (method != null && method.ReturnType == typeof(bool?)) return (Func<long, long, long, bool?>)Delegate.CreateDelegate(typeof(Func<long, long, long, bool?>), method);
+            }
+
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Asks Kitchen Expanded whether its stove can cook now, on power or on its fuel backup. Found by name so this runs
+    /// without that mod; without it, or for any other stove, the answer is no.
+    /// </summary>
+    private static class StoveBackups
+    {
+        private static readonly Lazy<Func<long, bool>?> Asker = new(Find);
+
+        public static bool CanCook(long furnitureId) => Asker.Value?.Invoke(furnitureId) == true;
+
+        private static Func<long, bool>? Find()
+        {
+            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                var method = assembly.GetType("KitchenExpanded.StoveBackup", false)?.GetMethod("CanCook", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(long) }, null);
+
+                if (method != null && method.ReturnType == typeof(bool)) return (Func<long, bool>)Delegate.CreateDelegate(typeof(Func<long, bool>), method);
             }
 
             return null;
