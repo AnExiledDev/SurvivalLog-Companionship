@@ -35,6 +35,16 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 | `ShareBed` | `true` | When `true`, she sleeps on the other side of the double bed you use. With no double bed, she sleeps in any free bed, or wherever she can. |
 | `NapBelow` | `30` | She takes a nap when her Stamina drops below this number. |
 
+## Pastimes
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | When `true`, she finds something to do when no meal, sleep or chore is due, instead of standing still. |
+| `Chance` | `70` | How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more. |
+| `Walk` | `true` | When `true`, she walks around the house. She keeps away from doors, beds and stairs. |
+| `Rest` | `true` | When `true`, she takes a short nap on a free sofa or lounge chair. She never takes one you are using, and gets up when you want it. |
+| `Window` | `true` | When `true`, she goes and looks out a window. |
+
 ## Storage
 
 | Setting | Default | What it does |

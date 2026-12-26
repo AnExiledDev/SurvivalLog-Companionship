@@ -1392,7 +1392,7 @@
 
   function herTab() {
     return nodes(put(scrollBox('col', 'her1', { flex: '1' }), modelBox()), put(scrollBox('col', 'her2', { flex: '1.15' }), eatingBox()),
-      put(scrollBox('col', 'her3', { flex: '1' }), sleepBox(), moveInBox()));
+      put(scrollBox('col', 'her3', { flex: '1' }), sleepBox(), pastimeBox(), moveInBox()));
   }
 
   function modelBox() {
@@ -1456,6 +1456,11 @@
 
   function sleepBox() {
     return put(box(say('sleep')), settingRow('Sleep.ShareBed'), settingRow('Sleep.NapBelow'), note(say('sleepNote'), { marginTop: '8px' }));
+  }
+
+  function pastimeBox() {
+    return put(box(say('pastimes'), null, { marginTop: '10px' }), settingRow('Pastimes.Enabled'), settingRow('Pastimes.Chance'),
+      settingRow('Pastimes.Walk'), settingRow('Pastimes.Rest'), settingRow('Pastimes.Window'), note(say('pastimesNote'), { marginTop: '8px' }));
   }
 
   function moveInBox() {

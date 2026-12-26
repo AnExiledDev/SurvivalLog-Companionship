@@ -2017,6 +2017,46 @@
       "zh": "没有双人床？她会睡任意空床，或者找个地方睡。",
       "text": "더블 침대가 없으면 비어 있는 침대나 잘 수 있는 곳에서 잡니다."
     },
+    "Companionship.PanelTexts.Page.pastimes": {
+      "en": "When she's free",
+      "zh": "闲下来时",
+      "text": "한가할 때"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Enabled": {
+      "en": "Find something to do",
+      "zh": "找点事做",
+      "text": "할 일 찾기"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Chance": {
+      "en": "How often",
+      "zh": "频率",
+      "text": "얼마나 자주"
+    },
+    "Companionship.PanelTexts.Page.unit.Pastimes.Chance": {
+      "en": "% of the time",
+      "zh": "% 的时候",
+      "text": "% 확률"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Walk": {
+      "en": "Walk around the house",
+      "zh": "在屋里走走",
+      "text": "집 안 돌아다니기"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Rest": {
+      "en": "Nap on a free sofa",
+      "zh": "在空沙发上小睡",
+      "text": "빈 소파에서 낮잠"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Window": {
+      "en": "Look out a window",
+      "zh": "到窗边看看",
+      "text": "창밖 보기"
+    },
+    "Companionship.PanelTexts.Page.pastimesNote": {
+      "en": "A meal, sleep, a chore or anything you ask for comes first. She gets off a sofa when you want it.",
+      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用沙发时她会起来让给你。",
+      "text": "식사, 잠, 집안일, 플레이어가 시킨 일이 먼저입니다. 플레이어가 소파를 쓰려고 하면 비켜 줍니다."
+    },
     "Companionship.PanelTexts.Page.moveIn": {
       "en": "When she moves in",
       "zh": "她什么时候搬进来",
@@ -3018,6 +3058,31 @@
       "en": "She takes a nap when her Stamina drops below this number.",
       "zh": "她的精力低于这个数值时去小睡一会儿。",
       "text": "스태미나가 이 값 아래로 떨어지면 낮잠을 잡니다."
+    },
+    "Companionship.config.Pastimes.Enabled": {
+      "en": "When true, she finds something to do when no meal, sleep or chore is due, instead of standing still.",
+      "zh": "设为 true 时，没有饭要吃、没有觉要睡、也没有活要干时，她会找点事做，不会一直站着不动。",
+      "text": "true면 식사, 잠, 집안일이 없을 때 가만히 서 있지 않고 할 일을 찾습니다."
+    },
+    "Companionship.config.Pastimes.Chance": {
+      "en": "How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more.",
+      "zh": "她每次闲下来时起身找事做的几率，按百分比算。数值越低，她站着不动的时候越多。",
+      "text": "한가할 때마다 일어나서 뭔가 할 확률(퍼센트)입니다. 낮을수록 가만히 서 있는 때가 많아집니다."
+    },
+    "Companionship.config.Pastimes.Walk": {
+      "en": "When true, she walks around the house. She keeps away from doors, beds and stairs.",
+      "zh": "设为 true 时，她会在屋里走走。她不会停在门、床和楼梯旁边。",
+      "text": "true면 집 안을 돌아다닙니다. 문, 침대, 계단 근처에는 서지 않습니다."
+    },
+    "Companionship.config.Pastimes.Rest": {
+      "en": "When true, she takes a short nap on a free sofa or lounge chair. She never takes one you are using, and gets up when you want it.",
+      "zh": "设为 true 时，她会在空着的沙发或躺椅上小睡一会儿。她不会占你在用的，你要用时她会起来让给你。",
+      "text": "true면 비어 있는 소파나 라운지 체어에서 잠깐 낮잠을 잡니다. 플레이어가 쓰는 것은 쓰지 않고, 플레이어가 쓰려고 하면 일어납니다."
+    },
+    "Companionship.config.Pastimes.Window": {
+      "en": "When true, she goes and looks out a window.",
+      "zh": "设为 true 时，她会走到窗边往外看看。",
+      "text": "true면 창가에 가서 밖을 내다봅니다."
     },
     "Companionship.config.Storage.NoRoom": {
       "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",

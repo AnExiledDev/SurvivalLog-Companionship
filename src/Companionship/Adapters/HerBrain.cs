@@ -17,8 +17,9 @@ namespace Companionship.Adapters;
 ///
 /// Eating, sleep and chores don't come from the tree. After each of her thinks (DecideComponent.TriggerThink, on the
 /// game's think timer) she checks, when the game has her idle (HerQueue), whether she should eat (Eat), then sleep
-/// (Sleep), then takes the next job from NextJob. The JobRunner queues each through her ActionCacheComponent. Taking
-/// a break only stops NextJob, so she still eats and sleeps. LoadConfigs and TriggerThink pass the Dobby rule.
+/// (Sleep), then takes the next job from NextJob. With none of those due she picks a pastime (Pastime). The JobRunner
+/// queues each through her ActionCacheComponent. Taking a break only stops NextJob, so she still eats, sleeps and
+/// relaxes. LoadConfigs and TriggerThink pass the Dobby rule.
 /// </summary>
 internal static class HerBrain
 {
@@ -39,6 +40,12 @@ internal static class HerBrain
 
     /// <summary>Puts her to bed or down for a nap when it is time. True when it started.</summary>
     public static Func<bool>? Sleep { get; set; }
+
+    /// <summary>Walks her clear of the bed she just got out of, so she doesn't block it. True when it started.</summary>
+    public static Func<bool>? StepAway { get; set; }
+
+    /// <summary>Starts a pastime when nothing is due. True when one started.</summary>
+    public static Func<bool>? Pastime { get; set; }
 
     /// <summary>She thought. Raised before NextJob is asked, busy or not, so Up next can be checked again first.</summary>
     public static event Action? Thought;
@@ -64,14 +71,20 @@ internal static class HerBrain
     /// Makes her think on the next frame. An NPC thinks once per AIThinkTime (one game hour), so without this she
     /// would stand around for up to an hour after a chore ends or after you ask her for one.
     /// </summary>
-    public static void ThinkSoon()
+    public static void ThinkSoon() => ThinkAfter(0);
+
+    /// <summary>
+    /// Makes her think in this many game seconds, unless she was going to sooner. DecideComponent.Update adds the
+    /// game time to CurTime each frame and thinks once it reaches ThinkTime.
+    /// </summary>
+    public static void ThinkAfter(int gameSeconds)
     {
         try
         {
             var her = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(GameCompanion.HerId);
             var brain = her == null ? null : AgentTools.GetAgentComponent<DecideComponent>(her);
 
-            if (brain != null) brain.CurTime = brain.ThinkTime;
+            if (brain != null) brain.CurTime = Math.Max(brain.CurTime, brain.ThinkTime - gameSeconds);
         }
         catch (Exception ex)
         {
@@ -154,17 +167,24 @@ internal static class HerBrain
         JobRunner.CheckStillQueued(JobRunner.ReadQueue(world));
         Thought?.Invoke();
 
-        if (JobRunner.Current != null || JobRunner.IsNeedRunning) return (ThinkResult.OnOurWork, null);
+        if (JobRunner.Current != null || (JobRunner.IsNeedRunning && !JobRunner.IsPastimeRunning)) return (ThinkResult.OnOurWork, null);
 
         var queue = JobRunner.ReadQueue(world);
 
-        if (queue.IsBusy) return (ThinkResult.GameBusy, queue.Why);
-        if (Eat?.Invoke() == true || Sleep?.Invoke() == true) return (ThinkResult.StartedNeed, null);
-        if (NextJob?.Invoke() is not { } next) return (ThinkResult.NothingDue, null);
+        // A pastime is ours, so what she is on doesn't count as busy. A meal, sleep or chore takes over from it.
+        if (!JobRunner.IsPastimeRunning && queue.IsBusy) return (ThinkResult.GameBusy, queue.Why);
+        if (StepAway?.Invoke() == true || Eat?.Invoke() == true || Sleep?.Invoke() == true) return (ThinkResult.StartedNeed, null);
 
-        JobRunner.Start(next.Job, next.Check);
+        if (NextJob?.Invoke() is { } next)
+        {
+            JobRunner.Start(next.Job, next.Check);
 
-        return (ThinkResult.StartedJob, null);
+            return (ThinkResult.StartedJob, null);
+        }
+
+        if (JobRunner.IsPastimeRunning) return (ThinkResult.OnOurWork, null);
+
+        return Pastime?.Invoke() == true ? (ThinkResult.StartedPastime, null) : (ThinkResult.NothingDue, null);
     }
 }
 

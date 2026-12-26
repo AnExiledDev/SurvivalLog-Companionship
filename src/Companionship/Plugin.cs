@@ -16,7 +16,7 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.1.15";
+    private const string Version = "0.1.16";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -50,11 +50,17 @@ public sealed class Plugin : BasePlugin
 
         var kitchen = new GameKitchen(storage, settings, log.Write);
         var eating = new Eating(kitchen, settings, log.Write);
-        var sleep = new Sleep(settings, log.Write);
+        var stepAway = new StepAway(log.Write);
+        var sleep = new Sleep(settings, stepAway, log.Write);
+        var pastime = new HerPastime(settings, stepAway, log.Write);
 
+        HerBrain.StepAway = stepAway.TryStart;
         HerBrain.Eat = eating.TryStart;
         HerBrain.Sleep = sleep.TryStart;
+        HerBrain.Pastime = pastime.TryStart;
         SharedBed.YouTakeBed = sleep.LeaveBed;
+        SharedBed.YouUse = pastime.YouUse;
+        settings.Changed += pastime.OnSettingChanged;
 
         var went = new WentLog();
         var home = new HomeStorage(storage, settings, went);
@@ -85,6 +91,7 @@ public sealed class Plugin : BasePlugin
         // Before the work's own home load, so its first look at the chores knows her benches.
         GameCompanion.HomeLoaded += craft.OnHomeLoaded;
         GameCompanion.HomeLoaded += sleep.OnHomeLoaded;
+        GameCompanion.HomeLoaded += stepAway.Forget;
 
         session = new CompanionSession(page, work, new PanelData(work, home, settings, parts, log), settings);
         work.Hook();

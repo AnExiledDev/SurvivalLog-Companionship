@@ -83,6 +83,13 @@ public static class Settings
     public static readonly Setting SleepShareBed = OnOff("Sleep", "ShareBed", true);
     public static readonly Setting SleepNapBelow = Number("Sleep", "NapBelow", 30, 5, 80, 5);
 
+    // Pastimes
+    public static readonly Setting PastimesOn = OnOff("Pastimes", "Enabled", true);
+    public static readonly Setting PastimeChance = Number("Pastimes", "Chance", 70, 10, 100, 10);
+    public static readonly Setting PastimeWalk = OnOff("Pastimes", "Walk", true);
+    public static readonly Setting PastimeRest = OnOff("Pastimes", "Rest", true);
+    public static readonly Setting PastimeWindow = OnOff("Pastimes", "Window", true);
+
     // Where things go, toasts, the panel
     public static readonly Setting StorageNoRoom = Choice("Storage", "NoRoom", "ShoppingBag", "ShoppingBag", "WaitForRoom");
     public static readonly Setting ToastBag = OnOff("Toasts", "Bag", true);

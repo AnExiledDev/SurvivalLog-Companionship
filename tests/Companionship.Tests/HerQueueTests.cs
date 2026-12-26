@@ -86,4 +86,40 @@ public sealed class HerQueueTests
         // A chore from before a load points at a list in the old world. With no source it must count as gone.
         Assert.False(HerQueue.Empty.HasList(7));
     }
+
+    [Fact]
+    public void SleepLeftOverFromATakenOutListDoesNotHoldHer()
+    {
+        // You went to bed in her bed. Taking her sleep list out (list 7) leaves the Sleep action (1904) current until
+        // the game handles its end on a later frame. Waiting on it left her standing at the bed for up to an hour.
+        var queue = new HerQueue(1904, new int[0], new long[0], currentList: 7);
+
+        Assert.True(queue.IsLeftover);
+        Assert.False(queue.IsBusy);
+    }
+
+    [Fact]
+    public void ActionOfAListStillQueuedHoldsHer()
+    {
+        var queue = new HerQueue(1904, new int[0], new long[] { 7 }, currentList: 7);
+
+        Assert.False(queue.IsLeftover);
+        Assert.Equal("the game has her on action 1904", queue.Why);
+    }
+
+    [Fact]
+    public void ActionWithNoKnownListStillHoldsHer()
+    {
+        var queue = new HerQueue(1904, new int[0], new long[0]);
+
+        Assert.True(queue.IsBusy);
+    }
+
+    [Fact]
+    public void WorkQueuedBehindALeftoverStillHoldsHer()
+    {
+        var queue = new HerQueue(1904, new[] { Water }, new long[] { 8 }, currentList: 7);
+
+        Assert.Equal("the game has action 1610 queued for her", queue.Why);
+    }
 }

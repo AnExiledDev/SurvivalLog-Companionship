@@ -17,6 +17,9 @@ public enum ThinkResult
 
     /// <summary>She started a chore.</summary>
     StartedJob,
+
+    /// <summary>Nothing was due, so she started a pastime.</summary>
+    StartedPastime,
 }
 
 /// <summary>

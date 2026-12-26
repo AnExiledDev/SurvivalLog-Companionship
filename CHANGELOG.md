@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.16
+
+- When she has nothing to do, she now walks around the house, naps on a free sofa or lounge chair, or looks out a window, instead of standing still. She doesn't do the same thing twice in a row, and stands still for a bit in between. A meal, sleep, a chore or anything you ask for comes first.
+- She gets off a sofa or lounge chair when you go to use it.
+- New `[Pastimes]` settings, on the Her tab under "When she's free": one switch for all of it, how often she does something, and a switch for each kind.
+- Fixed her standing still next to a bed after you went to sleep in it, so you couldn't get to it. She now gets up, walks clear of the bed and finds another one or something else to do. If it was her night's sleep, she still gets it later.
+- Fixed her waiting up to an hour before doing anything else after her sleep or nap was cut short.
+- The Wooden Bed now counts as a double bed, so she can share it with you. So do the Memory Foam Bed, Heated Bed and Canopy Bed from Beds Expanded.
+
 ## 0.1.15
 
 - Cleaned up the description of the `[MoveIn] When` setting.

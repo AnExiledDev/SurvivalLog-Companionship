@@ -18,8 +18,11 @@ namespace Companionship.Adapters;
 /// </summary>
 internal static class SharedBed
 {
-    /// <summary>The double beds, furniture 80072, 371 and 9076.</summary>
-    private static readonly int[] DoubleBeds = { 80072, 371, 9076 };
+    /// <summary>
+    /// The double beds: furniture 80072, 371 and 9076, the Wooden Bed 20001, which uses a double bed model, and the
+    /// three beds Beds Expanded adds as copies of it (970001 to 970003). An id with no bed in the game does nothing.
+    /// </summary>
+    private static readonly int[] DoubleBeds = { 80072, 371, 9076, 20001, 970001, 970002, 970003 };
 
     /// <summary>How far each sleeper lies from the middle, in metres.</summary>
     private const float HalfWidth = 0.4f;
@@ -28,6 +31,9 @@ internal static class SharedBed
 
     /// <summary>Gets her out of the bed with this id (Sleep.LeaveBed).</summary>
     public static Action<long>? YouTakeBed { get; set; }
+
+    /// <summary>You queued an action on this furniture, so she gives it up if she is resting on it (HerPastime.YouUse).</summary>
+    public static Action<long>? YouUse { get; set; }
 
     public static void Apply(PatchKit hooks, ModLog log)
     {
@@ -54,6 +60,8 @@ internal static class SharedBed
             if (agents == null || you == null || __instance.ownerInstanceId != you.InstanceId) return;
 
             if (agents.GetAgent(__1) is not { } target) return;
+
+            YouUse?.Invoke(__1);
 
             if (!IsDouble(target.AgentConfigId) || !settings.IsOn(Settings.SleepShareBed))
             {

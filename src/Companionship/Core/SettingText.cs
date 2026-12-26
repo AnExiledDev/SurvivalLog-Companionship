@@ -64,6 +64,23 @@ public static class SettingText
             "She takes a nap when her Stamina drops below this number.",
             "她的精力低于这个数值时去小睡一会儿。");
 
+        // Pastimes
+        Add(Settings.PastimesOn,
+            "When true, she finds something to do when no meal, sleep or chore is due, instead of standing still.",
+            "设为 true 时，没有饭要吃、没有觉要睡、也没有活要干时，她会找点事做，不会一直站着不动。");
+        Add(Settings.PastimeChance,
+            "How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more.",
+            "她每次闲下来时起身找事做的几率，按百分比算。数值越低，她站着不动的时候越多。");
+        Add(Settings.PastimeWalk,
+            "When true, she walks around the house. She keeps away from doors, beds and stairs.",
+            "设为 true 时，她会在屋里走走。她不会停在门、床和楼梯旁边。");
+        Add(Settings.PastimeRest,
+            "When true, she takes a short nap on a free sofa or lounge chair. She never takes one you are using, and gets up when you want it.",
+            "设为 true 时，她会在空着的沙发或躺椅上小睡一会儿。她不会占你在用的，你要用时她会起来让给你。");
+        Add(Settings.PastimeWindow,
+            "When true, she goes and looks out a window.",
+            "设为 true 时，她会走到窗边往外看看。");
+
         // Where things go, toasts, the panel
         Add(Settings.StorageNoRoom,
             "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",

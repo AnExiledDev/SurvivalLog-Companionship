@@ -13,7 +13,8 @@ namespace Companionship.Adapters;
 /// Her sleep, from the [Sleep] settings. HerBrain asks after her meal check. She goes to bed once a night and naps
 /// when her Stamina drops under NapBelow (SleepRule). A bed is used through its own Sleep or Nap button, the way a
 /// click on it works. On a double bed she lies on one side and SharedBed moves you to the other. With no bed for it
-/// she sleeps where she stands, the bed's sleep action queued with no furniture. Main thread only. Fails soft: a
+/// she sleeps where she stands, the bed's sleep action queued with no furniture. When she gets up, StepAway walks her
+/// clear of the bed so she doesn't stand in your way. Main thread only. Fails soft: a
 /// failure is logged once and she doesn't sleep that think.
 /// </summary>
 internal sealed class Sleep
@@ -23,6 +24,7 @@ internal sealed class Sleep
     private const int NapAction = 7;
 
     private readonly ISettings _settings;
+    private readonly StepAway _stepAway;
     private readonly Action<string> _log;
     private readonly HashSet<string> _reported = new();
 
@@ -32,9 +34,10 @@ internal sealed class Sleep
     private long _bedId;
     private bool _isForTheNight;
 
-    public Sleep(ISettings settings, Action<string> log)
+    public Sleep(ISettings settings, StepAway stepAway, Action<string> log)
     {
         _settings = settings;
+        _stepAway = stepAway;
         _log = log;
     }
 
@@ -72,7 +75,7 @@ internal sealed class Sleep
             var spot = SleepRule.Bed(beds.Select(bed => bed.Spot).ToList(), _settings);
             var plan = spot == null ? WhereSheStands(kind) : InBed(world, config, agents, beds.First(bed => bed.Spot == spot), kind);
 
-            if (!JobRunner.StartNeed(plan with { OnEnd = _ => _bedId = 0 })) return false;
+            if (!JobRunner.StartNeed(plan with { OnEnd = _ => GotUp(plan.FurnitureId) })) return false;
 
             _bedId = spot?.Id ?? 0;
             _isForTheNight = kind == SleepKind.Sleep;
@@ -90,8 +93,26 @@ internal sealed class Sleep
     }
 
     /// <summary>
-    /// You are going to sleep in this bed and she can't share it. If she is in it or on her way to it she gets up, and
-    /// finds another bed on her next think. If it was her night's sleep, she still has it to do.
+    /// The free sofas and lounge chairs on her floor, with their Nap button: furniture with a Nap button and no Sleep
+    /// button that you aren't on or heading to.
+    /// </summary>
+    public static IReadOnlyList<(long Id, int NapButton)> FreeSeats()
+    {
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+        var config = GameSingleton.Existing<ConfigManager>();
+        var agents = world?._AgentManager;
+
+        if (world == null || config == null || agents == null || GameCompanion.HerId == 0) return Array.Empty<(long, int)>();
+
+        return Beds(world, config, agents)
+            .Where(bed => bed.SleepButton == 0 && bed.NapButton > 0 && bed.Spot.IsFree && bed.Spot.IsOnHerFloor)
+            .Select(bed => (bed.Spot.Id, bed.NapButton))
+            .ToList();
+    }
+
+    /// <summary>
+    /// You are going to sleep in this bed and she can't share it. If she is in it or on her way to it she gets up,
+    /// steps clear of it and finds another bed on her next think. If it was her night's sleep, she still has it to do.
     /// </summary>
     public void LeaveBed(long bedId)
     {
@@ -105,6 +126,14 @@ internal sealed class Sleep
     /// <summary>Whether an action is lying down to sleep or nap, by its effect.</summary>
     public static bool IsSleepAction(int actionId) =>
         GameSingleton.Existing<ConfigManager>() is { } config && SleepRule.KindOf(ActionEffect(config, actionId)) != SleepKind.None;
+
+    /// <summary>However her sleep ended, she is standing by the bed, so her next think walks her clear of it.</summary>
+    private void GotUp(long bedId)
+    {
+        _bedId = 0;
+
+        if (bedId > 0) _stepAway.From(bedId);
+    }
 
     private static NeedPlan WhereSheStands(SleepKind kind)
     {

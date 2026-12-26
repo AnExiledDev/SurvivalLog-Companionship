@@ -5,6 +5,7 @@ using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
+using Quaternion = UnityEngine.Quaternion;
 using Vector3 = UnityEngine.Vector3;
 
 namespace Companionship.Adapters;
@@ -19,6 +20,18 @@ internal sealed record NeedPlan(string Label, long FurnitureId, int Button)
     public IReadOnlyList<(int ActionId, long TargetId)>? Work { get; init; }
 
     public Vector3 Offset { get; init; }
+
+    /// <summary>A spot to walk to, with no furniture. Used with no button and no work.</summary>
+    public Vector3? WalkTo { get; init; }
+
+    /// <summary>Which way she faces at the end of the walk.</summary>
+    public Quaternion Facing { get; init; } = Quaternion.identity;
+
+    /// <summary>
+    /// Something she does for fun when nothing is due. A meal, sleep or chore replaces it. It doesn't make her think
+    /// again when it ends; its OnEnd says when she does.
+    /// </summary>
+    public bool IsPastime { get; init; }
 
     /// <summary>Called when she arrives; false cancels.</summary>
     public Func<bool>? OnArrive { get; init; }
@@ -50,11 +63,20 @@ internal static class JobRunner
     private static Running? _need;
     private static NeedPlan? _needPlan;
 
+    /// <summary>Whether a chore or need was being followed when the action now ending began to end.</summary>
+    private static bool _wasFollowing;
+
     /// <summary>The chore she is on, or null.</summary>
     public static (IChoreJob Job, JobCheck Check)? Current { get; private set; }
 
     /// <summary>True while she eats or sleeps for herself.</summary>
     public static bool IsNeedRunning => _needPlan != null;
+
+    /// <summary>True while she is on a pastime.</summary>
+    public static bool IsPastimeRunning => _needPlan?.IsPastime == true;
+
+    /// <summary>The furniture her pastime is at, 0 for none.</summary>
+    public static long PastimeFurnitureId => _needPlan is { IsPastime: true } plan ? plan.FurnitureId : 0;
 
     /// <summary>A chore ended, done or not. The outcome's FailWhy says why not.</summary>
     public static event Action<IChoreJob, JobCheck, JobOutcome>? Ended;
@@ -75,8 +97,9 @@ internal static class JobRunner
     /// <summary>Queues the job, or raises Ended right away with why it couldn't start.</summary>
     internal static void Start(IChoreJob job, JobCheck check)
     {
-        if (Current != null || IsNeedRunning || GameCompanion.Settings is not { } settings) return;
+        if (Current != null || (IsNeedRunning && !IsPastimeRunning) || GameCompanion.Settings is not { } settings) return;
 
+        StopPastime();
         Current = (job, check);
 
         try
@@ -101,14 +124,21 @@ internal static class JobRunner
         }
     }
 
-    /// <summary>Queues a meal or sleep. False when it couldn't start, so she can try something else.</summary>
+    /// <summary>
+    /// Queues a meal, sleep or pastime. A meal or sleep takes over from a pastime. False when it couldn't start, so she
+    /// can try something else.
+    /// </summary>
     internal static bool StartNeed(NeedPlan plan)
     {
-        if (Current != null || IsNeedRunning) return false;
+        var canReplace = IsPastimeRunning && !plan.IsPastime;
+
+        if (Current != null || (IsNeedRunning && !canReplace)) return false;
+
+        StopPastime();
 
         try
         {
-            var run = Queue(plan.FurnitureId, plan.Button, plan.Work, plan.Offset, plan.OnArrive != null);
+            var run = plan.WalkTo is { } spot ? QueueWalk(spot, plan.Facing) : Queue(plan.FurnitureId, plan.Button, plan.Work, plan.Offset, plan.OnArrive != null);
 
             if (run == null)
             {
@@ -140,6 +170,12 @@ internal static class JobRunner
 
         // The list hook ends it; this covers a list the game had already dropped.
         EndNeed(false);
+    }
+
+    /// <summary>Stops her pastime, if she is on one. A meal, sleep or chore stays.</summary>
+    internal static void StopPastime()
+    {
+        if (IsPastimeRunning) StopNeed();
     }
 
     /// <summary>
@@ -185,7 +221,7 @@ internal static class JobRunner
             if (parents[i] is { } parent) lists.Add(parent.ListId);
         }
 
-        return new HerQueue(source.CurrentAction?.ActionId, waiting, lists);
+        return new HerQueue(source.CurrentAction?.ActionId, waiting, lists, source.CurrentAction?.ParentId ?? 0);
     }
 
     /// <summary>
@@ -230,6 +266,41 @@ internal static class JobRunner
             var workIds = work.ConvertAll(step => step.ActionId);
 
             return listId > 0 ? new HerRun(listId, spot.Approach, workIds) : null;
+        }
+        catch (Exception)
+        {
+            cache.ClearActionCache();
+
+            throw;
+        }
+        finally
+        {
+            cache.InitMode(mode);
+        }
+    }
+
+    /// <summary>
+    /// Queues a plain walk to a spot, the way a click on the ground or the player stepping back from a blast does
+    /// (InputPositionComponent.SetInputPosition, Furniture.RetreatLeaderFromBlast): the move action with no target.
+    /// </summary>
+    private static HerRun? QueueWalk(Vector3 spot, Quaternion facing)
+    {
+        var her = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(GameCompanion.HerId);
+        var cache = her == null ? null : AgentTools.GetAgentComponent<ActionCacheComponent>(her);
+
+        if (cache == null) return null;
+
+        var mode = cache.Mode;
+
+        try
+        {
+            cache.ClearActionCache();
+            cache.InitMode(ActionMode.Default);
+            cache.AddAction(HerQueue.Move, -1, spot, facing);
+
+            var listId = cache.DoActionCache(ActionSourceType.AIDriven);
+
+            return listId > 0 ? new HerRun(listId, HerQueue.Move, Array.Empty<int>()) : null;
         }
         catch (Exception)
         {
@@ -312,7 +383,9 @@ internal static class JobRunner
 
             if (_need != null) _need.Step = RunStep.None;
 
-            if (__0 != GameCompanion.HerId || (_chore == null && _need == null)) return;
+            _wasFollowing = _chore != null || _need != null;
+
+            if (__0 != GameCompanion.HerId || !_wasFollowing) return;
 
             var source = __instance.GetActionSource(__0);
 
@@ -333,6 +406,16 @@ internal static class JobRunner
         try
         {
             if (__0 != GameCompanion.HerId) return;
+
+            // An action of hers ended that none of our runs follow, like the rest of a list we took out (HerQueue's
+            // leftover). Nothing else makes her think when it clears, so she would stand there until her next think.
+            // The game can end our list inside RemoveAction, so this asks whether a run was followed when it began.
+            if (!_wasFollowing)
+            {
+                HerBrain.ThinkSoon();
+
+                return;
+            }
 
             if (_chore is { } chore)
             {
@@ -439,7 +522,8 @@ internal static class JobRunner
         }
 
         _log?.Write(ranToEnd ? $"she finished {plan.Label}" : $"she stopped {plan.Label}");
-        HerBrain.ThinkSoon();
+
+        if (!plan.IsPastime) HerBrain.ThinkSoon();
     }
 
     private static JobOutcome Finish(IChoreJob job, JobCheck check, bool ranToEnd, Phrase why)

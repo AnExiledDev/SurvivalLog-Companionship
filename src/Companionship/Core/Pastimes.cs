@@ -1,0 +1,172 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Companionship.Core;
+
+/// <summary>What she does for fun when nothing is due.</summary>
+public enum PastimeKind
+{
+    /// <summary>A walk to another spot in the house.</summary>
+    Walk,
+
+    /// <summary>A rest on a free sofa or lounge chair, with its Nap button.</summary>
+    Rest,
+
+    /// <summary>She goes and stands at a window.</summary>
+    Window,
+}
+
+/// <summary>A spot on the floor, seen from above, in metres.</summary>
+public readonly record struct FloorSpot(float X, float Z)
+{
+    public float DistanceTo(FloorSpot other)
+    {
+        var x = X - other.X;
+        var z = Z - other.Z;
+
+        return MathF.Sqrt(x * x + z * z);
+    }
+}
+
+/// <summary>
+/// How she picks a pastime and where to go for it. She picks one only when nothing else is due, and not every time:
+/// Chance is the percent of her free thinks she gets up for something. She never does the same kind twice in a row,
+/// so with only one kind on she stands still for a turn between them (PastimeTurns). Roll(n) gives a whole number from
+/// 0 to n - 1; the game uses a random one, tests a fixed one.
+/// </summary>
+public static class Pastimes
+{
+    /// <summary>How close to a door, a bed or the stairs she may stop.</summary>
+    public const float KeepClear = 1.5f;
+
+    /// <summary>How far from the bed she walks when she gets out of it.</summary>
+    public const float StepAwayDistance = 2f;
+
+    /// <summary>How close to you she may stop.</summary>
+    public const float GiveYouRoom = 2f;
+
+    /// <summary>How far a walk has to take her to be worth it.</summary>
+    public const float WalkAtLeast = 2.5f;
+
+    /// <summary>
+    /// How long she stays put after a pastime before she thinks again, in game seconds: 10 to 40 game minutes, a few
+    /// seconds to half a minute of real time.
+    /// </summary>
+    public const int ShortestPause = 600;
+    public const int LongestPause = 2400;
+
+    public static readonly IReadOnlyList<PastimeKind> Kinds = new[] { PastimeKind.Walk, PastimeKind.Rest, PastimeKind.Window };
+
+    public static Setting SettingOf(PastimeKind kind) => kind switch
+    {
+        PastimeKind.Walk => Settings.PastimeWalk,
+        PastimeKind.Rest => Settings.PastimeRest,
+        PastimeKind.Window => Settings.PastimeWindow,
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
+    };
+
+    /// <summary>True when the setting is one of the pastime settings.</summary>
+    public static bool IsPastimeSetting(Setting setting) => setting.Section == Settings.PastimesOn.Section;
+
+    /// <summary>True when she may still do a pastime of this kind with the settings as they are.</summary>
+    public static bool IsAllowed(PastimeKind kind, ISettings settings) => settings.IsOn(Settings.PastimesOn) && settings.IsOn(SettingOf(kind));
+
+    /// <summary>
+    /// The kind of pastime she does now, or null to stay where she is this time. Kinds that have somewhere to do them
+    /// are in Possible. The one she did last is left out.
+    /// </summary>
+    public static PastimeKind? Pick(ISettings settings, IReadOnlyCollection<PastimeKind> possible, PastimeKind? last, Func<int, int> roll)
+    {
+        if (!settings.IsOn(Settings.PastimesOn)) return null;
+
+        var kinds = Kinds.Where(kind => kind != last && possible.Contains(kind) && settings.IsOn(SettingOf(kind))).ToList();
+
+        if (kinds.Count == 0 || roll(100) >= settings.Number(Settings.PastimeChance)) return null;
+
+        return kinds[roll(kinds.Count)];
+    }
+
+    /// <summary>
+    /// The spots she may walk to, in the order to try them, as indexes into Spots: none near a door, bed or stairs
+    /// (Avoid), none next to you, none where she stands or stopped last time. The order is shuffled so she goes
+    /// somewhere different each time.
+    /// </summary>
+    public static IReadOnlyList<int> WalkSpots(IReadOnlyList<FloorSpot> spots, FloorSpot her, FloorSpot? you, FloorSpot? last,
+        IReadOnlyList<FloorSpot> avoid, Func<int, int> roll)
+    {
+        var open = new List<int>();
+
+        for (var i = 0; i < spots.Count; i++)
+        {
+            var spot = spots[i];
+
+            if (spot.DistanceTo(her) < WalkAtLeast || IsNear(spot, last, 1f) || IsNear(spot, you, GiveYouRoom)) continue;
+
+            if (avoid.Any(place => spot.DistanceTo(place) < KeepClear)) continue;
+
+            open.Add(i);
+        }
+
+        return Shuffle(open, roll);
+    }
+
+    /// <summary>
+    /// Where she goes when she gets out of bed, as indexes into Spots in the order to try them: the nearest spots far
+    /// enough from the bed that you can get to it, and not near another bed, a door or the stairs (Avoid).
+    /// </summary>
+    public static IReadOnlyList<int> StepAwaySpots(IReadOnlyList<FloorSpot> spots, FloorSpot bed, IReadOnlyList<FloorSpot> avoid)
+    {
+        return Enumerable.Range(0, spots.Count)
+            .Where(i => spots[i].DistanceTo(bed) >= StepAwayDistance && !avoid.Any(place => spots[i].DistanceTo(place) < KeepClear))
+            .OrderBy(i => spots[i].DistanceTo(bed))
+            .ToList();
+    }
+
+    /// <summary>
+    /// The seat or window she uses, from the free ones on her floor. Not the one she used last, unless it is the only one.
+    /// Null for none.
+    /// </summary>
+    public static long? PickFurniture(IReadOnlyList<long> free, long lastUsed, Func<int, int> roll)
+    {
+        var choices = free.Where(id => id != lastUsed).ToList();
+
+        if (choices.Count == 0) choices = free.ToList();
+
+        return choices.Count == 0 ? null : choices[roll(choices.Count)];
+    }
+
+    /// <summary>How long she stays put after a pastime ends, in game seconds, picked fresh each time.</summary>
+    public static int PauseAfter(Func<int, int> roll) => ShortestPause + roll(LongestPause - ShortestPause + 1);
+
+    private static bool IsNear(FloorSpot spot, FloorSpot? other, float distance) => other is { } place && spot.DistanceTo(place) < distance;
+
+    private static List<int> Shuffle(List<int> items, Func<int, int> roll)
+    {
+        for (var i = items.Count - 1; i > 0; i--)
+        {
+            var j = roll(i + 1);
+
+            (items[i], items[j]) = (items[j], items[i]);
+        }
+
+        return items;
+    }
+}
+
+/// <summary>
+/// Her turns at a pastime, remembering the last one so she doesn't do it twice in a row. A turn where she stands still
+/// clears it, so with only one kind on she does it every other turn.
+/// </summary>
+public sealed class PastimeTurns
+{
+    public PastimeKind? Last { get; private set; }
+
+    /// <summary>The kind she does this turn, or null to stand still.</summary>
+    public PastimeKind? Next(ISettings settings, IReadOnlyCollection<PastimeKind> possible, Func<int, int> roll)
+    {
+        Last = Pastimes.Pick(settings, possible, Last, roll);
+
+        return Last;
+    }
+}
