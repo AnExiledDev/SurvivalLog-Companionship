@@ -14,7 +14,7 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.51.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe. Before you unsubscribe, read Uninstall below.[/*]
-[*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.3.25706. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Once you've helped the neighbor across the street get back on their feet (day 35 or later), a popup asks if they can move into your home. The girl moves in with the Wage Slave, and the man with the Student. This page says she for both.
@@ -52,7 +52,7 @@ For bugs, send BepInEx\LogOutput.log.
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.51.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]Mod Manager 会在你订阅时自动安装本模组，取消订阅时自动移除。取消订阅前，请先看下面的「卸载」。[/*]
-[*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.3.25706。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 帮对面的邻居重新站稳脚跟后（第 35 天或更晚），会弹出窗口问你要不要让对方搬进来。打工仔的邻居是女孩，大学生的邻居是男人，本页统一写作「她」。

@@ -10,6 +10,7 @@
 - Long lists draw a bit at a time as you scroll, and only the parts that changed are drawn again.
 - The menu you get when you click her, and the list you pick a dish from, have the new look too.
 - Needs Exiled's Toolkit 0.51.0 or newer.
+- Made for Survival Log 1.3.25706.
 
 ## 0.1.20
 

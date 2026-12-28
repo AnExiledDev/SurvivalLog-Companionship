@@ -34,7 +34,7 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 ## Requirements
 
-- Survival Log 1.2.25264.
+- Survival Log 1.3.25706.
 - BepInEx for Survival Log.
 - Exiled's Toolkit 0.51.0 or newer. Companionship does not load without it.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does. Without it, use her panel or edit the config file.
