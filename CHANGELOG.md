@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.20
+
+- Fixed her never putting fertilizer on a planter. She always said there wasn't enough, even with fertilizer in storage tagged for it.
+- When she can't fertilize because there's too little, "Needs you" now says how many the planter takes of one kind, how many you set her to keep, and how many tagged storage has.
+
 ## 0.1.19
 
 - When the power is out, she can now cook on Kitchen Expanded's Professional Stove if its fuel backup is on and has fuel.

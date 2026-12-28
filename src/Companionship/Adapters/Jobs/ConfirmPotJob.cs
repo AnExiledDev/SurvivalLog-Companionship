@@ -43,7 +43,7 @@ internal abstract class ConfirmPotJob : IChoreJob
     protected abstract Phrase Why { get; }
 
     /// <summary>Why she can't, when tagged storage has nothing she may use.</summary>
-    protected abstract Phrase NoPickWhy { get; }
+    protected abstract string NoPickWhy(FarmScene scene, Pot pot, ISettings settings, bool isChinese);
 
     /// <summary>What she would put in the planter now, null when tagged storage has nothing she may use.</summary>
     protected abstract PotPick? Pick(FarmScene scene, Pot pot, ISettings settings);
@@ -127,7 +127,7 @@ internal abstract class ConfirmPotJob : IChoreJob
             return new JobCheck(_button, key, JobState.Waiting, what, pot.Where, lockWhy);
         }
 
-        if (Pick(scene, pot, settings) == null) return new JobCheck(_button, key, JobState.Waiting, what, pot.Where, NoPickWhy.Pick(isChinese)) { NeedsYou = true };
+        if (Pick(scene, pot, settings) == null) return new JobCheck(_button, key, JobState.Waiting, what, pot.Where, NoPickWhy(scene, pot, settings, isChinese)) { NeedsYou = true };
 
         return new JobCheck(_button, key, JobState.Due, what, pot.Where, Why.Pick(isChinese));
     }

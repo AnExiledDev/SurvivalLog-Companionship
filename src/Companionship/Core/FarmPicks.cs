@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace Companionship.Core;
 
@@ -58,6 +59,19 @@ public static class FarmPicks
             : options.OrderBy(option => option.Value).ThenBy(option => option.ItemId);
 
         return inOrder.FirstOrDefault(option => needed > 0 && option.Have - keepAtLeast >= needed)?.ItemId ?? 0;
+    }
+
+    /// <summary>
+    /// Why no fertilizer has enough: how many the planter takes of one kind, how many she keeps, and the most tagged
+    /// storage has of any one kind. A planter can't mix kinds, so having more of two kinds together doesn't help.
+    /// </summary>
+    public static FilledPhrase WhyNoFertilizer(IReadOnlyList<FertilizerOption> options, int needed, int keepAtLeast)
+    {
+        var most = options.Count == 0 ? 0 : options.Max(option => option.Have);
+
+        if (most <= 0) return FarmTexts.NoFertilizer.With();
+
+        return keepAtLeast > 0 ? FarmTexts.FertilizerShortKeep.With(needed, keepAtLeast, most) : FarmTexts.FertilizerShort.With(needed, most);
     }
 
     /// <summary>

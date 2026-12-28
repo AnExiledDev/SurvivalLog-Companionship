@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Companionship.Core;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
@@ -9,8 +10,10 @@ namespace Companionship.Adapters.Jobs;
 
 /// <summary>
 /// Fertilize, button 1611, on a growing crop with no fertilizer. AE_AddFertilizer takes Capacity of the waiting
-/// fertilizer and feeds the planter, and skips with a popup when there isn't enough. Daily fertilizer
-/// (PlantComponent.IsDailyFertItem) goes through its own window and is left to you.
+/// fertilizer and feeds the planter, and skips with a popup when there isn't enough. Whether a crop is fed daily
+/// depends on the crop (PlantComponent.NeedsDailyFertilizer), and that crop goes through its own window and is left to
+/// you. Every fertilizer works on the other crops: the game's fertilizer window lists every Category 11 item.
+/// PlantComponent.IsDailyFertItem is true for every fertilizer with a growth effect, so it can't tell them apart.
 /// </summary>
 internal sealed class Fertilize : ConfirmPotJob
 {
@@ -23,20 +26,12 @@ internal sealed class Fertilize : ConfirmPotJob
 
     protected override Phrase Why => FarmTexts.NoFertilizerYet;
 
-    protected override Phrase NoPickWhy => FarmTexts.NoFertilizer;
+    protected override string NoPickWhy(FarmScene scene, Pot pot, ISettings settings, bool isChinese) =>
+        FarmPicks.WhyNoFertilizer(Options(scene), pot.Capacity, settings.Number(Settings.FertilizeKeepAtLeast)).Pick(isChinese);
 
     protected override PotPick? Pick(FarmScene scene, Pot pot, ISettings settings)
     {
-        var options = new List<FertilizerOption>();
-
-        foreach (var row in GameFarm.ItemsIn(scene.Config, FarmPicks.FertilizerCategory))
-        {
-            if (PlantComponent.IsDailyFertItem(row)) continue;
-
-            options.Add(new FertilizerOption(row.ID, row.TradeValue, GameFarm.Tagged(Storage, scene.Items, row.ID)));
-        }
-
-        var itemId = FarmPicks.Fertilizer(options, settings.Choice(Settings.FertilizeWhich), pot.Capacity, settings.Number(Settings.FertilizeKeepAtLeast));
+        var itemId = FarmPicks.Fertilizer(Options(scene), settings.Choice(Settings.FertilizeWhich), pot.Capacity, settings.Number(Settings.FertilizeKeepAtLeast));
 
         return itemId > 0 ? new PotPick(itemId, pot.Capacity, 0) : null;
     }
@@ -51,4 +46,10 @@ internal sealed class Fertilize : ConfirmPotJob
     protected override bool Took(Pot pot, PotPick pick) => pot.Plant.FertItemConfigId == pick.ItemId;
 
     protected override string Detail(PotPick pick) => "";
+
+    /// <summary>Every fertilizer, with how many tagged storage holds.</summary>
+    private List<FertilizerOption> Options(FarmScene scene) =>
+        GameFarm.ItemsIn(scene.Config, FarmPicks.FertilizerCategory)
+            .Select(row => new FertilizerOption(row.ID, row.TradeValue, GameFarm.Tagged(Storage, scene.Items, row.ID)))
+            .ToList();
 }

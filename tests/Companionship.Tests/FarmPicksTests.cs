@@ -84,6 +84,56 @@ public class FarmPicksTests
         Assert.Equal(0, FarmPicks.Fertilizer(Fertilizers, "CheapestFirst", 8, keepAtLeast: 2));
     }
 
+    /// <summary>A big planter takes 4 of one kind, so 6 of it covers the planter and the 2 she keeps.</summary>
+    [Fact]
+    public void SixOfOneKindFeedsABigPlanterAndKeepsTwo()
+    {
+        Assert.Equal(15501, FarmPicks.Fertilizer(new[] { new FertilizerOption(15501, 8, 6) }, "CheapestFirst", 4, keepAtLeast: 2));
+    }
+
+    [Fact]
+    public void FiveOfOneKindIsShortForABigPlanterThatKeepsTwo()
+    {
+        Assert.Equal(0, FarmPicks.Fertilizer(new[] { new FertilizerOption(15501, 8, 5) }, "CheapestFirst", 4, keepAtLeast: 2));
+    }
+
+    /// <summary>
+    /// A player who sees only "not enough" thinks she can't find the fertilizer. The line says what the planter takes,
+    /// what she keeps, and the most there is of one kind, so the player knows to add some or lower Keep at least.
+    /// </summary>
+    [Fact]
+    public void ShortSaysWhatThePlanterTakesWhatSheKeepsAndWhatThereIs()
+    {
+        var why = FarmPicks.WhyNoFertilizer(new[] { new FertilizerOption(15501, 8, 5), new FertilizerOption(15502, 12, 3) }, 4, keepAtLeast: 2);
+
+        Assert.Equal(string.Format(FarmTexts.FertilizerShortKeep.En, 4, 2, 5), why.En);
+    }
+
+    [Fact]
+    public void ShortWithNothingKeptLeavesTheKeepOut()
+    {
+        var why = FarmPicks.WhyNoFertilizer(new[] { new FertilizerOption(15501, 8, 3) }, 4, keepAtLeast: 0);
+
+        Assert.Equal(string.Format(FarmTexts.FertilizerShort.En, 4, 3), why.En);
+    }
+
+    /// <summary>Two kinds don't add up: the game puts only one kind in a planter.</summary>
+    [Fact]
+    public void ShortCountsOneKindAtATime()
+    {
+        var why = FarmPicks.WhyNoFertilizer(new[] { new FertilizerOption(15501, 8, 3), new FertilizerOption(15502, 12, 3) }, 4, keepAtLeast: 0);
+
+        Assert.Equal(string.Format(FarmTexts.FertilizerShort.En, 4, 3), why.En);
+    }
+
+    [Fact]
+    public void NoFertilizerAtAllAsksForSome()
+    {
+        var why = FarmPicks.WhyNoFertilizer(new[] { new FertilizerOption(15501, 8, 0) }, 4, keepAtLeast: 2);
+
+        Assert.Equal(FarmTexts.NoFertilizer.En, why.En);
+    }
+
     [Theory]
     [InlineData(true, true, true, false, true)]
     [InlineData(true, true, false, true, false)]

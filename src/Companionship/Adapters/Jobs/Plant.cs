@@ -30,7 +30,7 @@ internal sealed class Plant : ConfirmPotJob
 
     protected override Phrase Why => FarmTexts.Empty;
 
-    protected override Phrase NoPickWhy => FarmTexts.NoSeeds;
+    protected override string NoPickWhy(FarmScene scene, Pot pot, ISettings settings, bool isChinese) => FarmTexts.NoSeeds.Pick(isChinese);
 
     protected override PotPick? Pick(FarmScene scene, Pot pot, ISettings settings)
     {

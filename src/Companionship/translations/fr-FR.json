@@ -140,6 +140,16 @@
       "zh": "肥料不够。把肥料放进贴了对应标签的储物家具。",
       "text": "Pas assez d'engrais. Mettez-en dans un rangement qui a la bonne étiquette."
     },
+    "Companionship.FarmTexts.FertilizerShort": {
+      "en": "Not enough fertilizer. This planter takes {0} of one kind, and tagged storage has only {1} of any one kind.",
+      "zh": "肥料不够。这个种植盆要用 {0} 份同一种肥料，贴了标签的储物家具里每种最多只有 {1} 份。",
+      "text": "Pas assez d'engrais. Ce bac en prend {0} d'une même sorte, et les rangements étiquetés n'en ont que {1} au plus d'une même sorte."
+    },
+    "Companionship.FarmTexts.FertilizerShortKeep": {
+      "en": "Not enough fertilizer. This planter takes {0} of one kind, plus the {1} you set her to keep. Tagged storage has only {2} of any one kind.",
+      "zh": "肥料不够。这个种植盆要用 {0} 份同一种肥料，另外还要留下你设的 {1} 份。贴了标签的储物家具里每种最多只有 {2} 份。",
+      "text": "Pas assez d'engrais. Ce bac en prend {0} d'une même sorte, en plus des {1} que vous lui faites garder. Les rangements étiquetés n'en ont que {2} au plus d'une même sorte."
+    },
     "Companionship.FarmTexts.ShortOf": {
       "en": "Not enough {0} in tagged storage.",
       "zh": "贴了标签的储物家具里「{0}」不够。",

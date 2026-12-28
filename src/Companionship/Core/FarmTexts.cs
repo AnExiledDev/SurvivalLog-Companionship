@@ -26,6 +26,12 @@ public static class FarmTexts
     public static readonly Phrase NoFertilizer = new(
         "Not enough fertilizer. Put some in a storage tagged for it.",
         "肥料不够。把肥料放进贴了对应标签的储物家具。");
+    public static readonly Phrase FertilizerShort = new(
+        "Not enough fertilizer. This planter takes {0} of one kind, and tagged storage has only {1} of any one kind.",
+        "肥料不够。这个种植盆要用 {0} 份同一种肥料，贴了标签的储物家具里每种最多只有 {1} 份。");
+    public static readonly Phrase FertilizerShortKeep = new(
+        "Not enough fertilizer. This planter takes {0} of one kind, plus the {1} you set her to keep. Tagged storage has only {2} of any one kind.",
+        "肥料不够。这个种植盆要用 {0} 份同一种肥料，另外还要留下你设的 {1} 份。贴了标签的储物家具里每种最多只有 {2} 份。");
     public static readonly Phrase ShortOf = new(
         "Not enough {0} in tagged storage.",
         "贴了标签的储物家具里「{0}」不够。");
