@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+- Her panel has a new look, with the game's icons. The menu is down the left side, with her stats, what she's doing and an on/off switch for each chore tab always in view.
+- Today shows what she does next, what needs you and where things went side by side. Click a job in Up next to open its settings.
+- A job's page shows its settings, what it uses, where the results go, when she does it next and what it made today.
+- Today tells you when things are sitting in shopping bags, with a button to ask her to put them away.
+- Settings shows how full each storage she uses is.
+- Long lists draw a bit at a time as you scroll, and only the parts that changed are drawn again.
+- The menu you get when you click her, and the list you pick a dish from, have the new look too.
+- Needs Exiled's Toolkit 0.51.0 or newer.
+
 ## 0.1.20
 
 - Fixed her never putting fertilizer on a planter. She always said there wasn't enough, even with fertilizer in storage tagged for it.

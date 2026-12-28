@@ -17,20 +17,39 @@
   var MAX_KEEP = 99;
   var FULL_AT = 0.9;
   var DISHES_TAG = 1002;
+  // How many rows of a long list are drawn first, and how many more each time the player nears the end.
+  var FIRST_ROWS = 40;
+  var MORE_ROWS = 40;
+  // How many entries a job's page shows of what is due and what she did.
+  var JOB_LOG = 8;
   var SCREEN = { width: 1920, height: 1080 };
 
   var PATHS = {
+    day: 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z',
     heart: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
-    bag: 'M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z',
     sliders: 'M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z',
     person: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'
   };
 
   var PRIORITIES = ['Low', 'Normal', 'High'];
   var PAUSES = ['TwoHours', 'Tomorrow', 'UntilISay'];
-  var STAT_COLOR = { Satiety: 'var(--sat)', Stamina: 'var(--sta)', Morale: 'var(--mor)', Life: 'var(--life)' };
-  var PILLS = { now: ['p-now', 'pill.now'], skip: ['p-dim', 'pill.skip'], wait: ['p-warn', 'pill.wait'] };
-  var COVERAGE_PILL = { ok: 'p-good', full: 'p-warn', none: 'p-bad' };
+  var STAT_COLOR = { Satiety: '#e8a33d', Stamina: '#5fb8d8', Morale: '#c9a4ff', Life: '#ff8a78' };
+  var PILLS = { now: ['good', 'pill.now'], skip: ['', 'pill.skip'], wait: ['warn', 'pill.wait'], asked: ['good', 'pill.asked'] };
+  var COVERAGE_PILL = { ok: 'good', full: 'warn', none: 'bad' };
+
+  var EATING = ['Eating.Below', 'Eating.Order', 'Eating.Never', 'Eating.LeaveDishes', 'Eating.HotPot', 'Eating.CookForHerself'];
+  var SLEEP = ['Sleep.ShareBed', 'Sleep.NapBelow'];
+  var PASTIMES = ['Pastimes.Enabled', 'Pastimes.Chance', 'Pastimes.Walk', 'Pastimes.Rest', 'Pastimes.Window', 'Pastimes.Read', 'Pastimes.Sit'];
+  var TOASTS = ['Toasts.Bag', 'Toasts.NeedsYou', 'Toasts.JobDone'];
+  var PANEL = ['Panel.ShowButton', 'Panel.ShowBadge'];
+
+  // The tabs' two halves: build makes a tab's frame, fill writes the view into it. Every chore tab uses the same pair.
+  var PAGES = {
+    today: { build: buildToday, fill: fillToday },
+    chores: { build: buildChores, fill: fillChores },
+    her: { build: buildBoxes, fill: fillHer },
+    settings: { build: buildBoxes, fill: fillSettings }
+  };
 
   // The jobs whose icons stand for the click menu's rows.
   var COOK_JOB = 1700;
@@ -59,13 +78,11 @@
     key: '',
     badge: 0,
     isTyping: false,
-    isStale: false,
     isListening: false,
     picker: null,
     menu: null,
     menuRows: null,
     menuAt: { x: 0, y: 0 },
-    bodyKey: null,
     menuKey: null
   };
   var ui = null;
@@ -74,6 +91,7 @@
   // Clicks that only change what the window shows; everything else goes to the plugin.
   var LOCAL = {
     tab: function (id) { showTab(id); },
+    gojob: function (id) { showJob(Number(id)); },
     job: function (id) { state.sel[state.tab] = Number(id); render(); },
     close: function () { send('close'); close(); },
     flip: function (name) { setValue(name, value(name) === 'true' ? 'false' : 'true'); },
@@ -105,6 +123,10 @@
     resume: function () { hideMenu(); send('resume'); },
     open: function () { hideMenu(); send('open|today'); }
   };
+
+  function look() {
+    return window.ExiledLook;
+  }
 
   // ---------- words ----------
 
@@ -234,7 +256,7 @@
   function tagOf(id) {
     var tags = view() ? view().tags : {};
 
-    return tags[id] || { name: '#' + id, color: 'var(--t3)' };
+    return tags[id] || { name: '#' + id, color: '#a9a196' };
   }
 
   function tabOf(id) {
@@ -361,66 +383,6 @@
     return svg;
   }
 
-  function scrollBox(className, name, css) {
-    var node = el('div', className ? 'scroll ' + className : 'scroll');
-
-    node.setAttribute('data-scroll', name);
-
-    return css ? styled(node, css) : node;
-  }
-
-  function box(title, right, css) {
-    var node = el('div', 'box');
-
-    if (css) styled(node, css);
-    if (title) node.appendChild(section(title, right));
-
-    return node;
-  }
-
-  function section(title, right, css) {
-    var head = el('div', 'sect', title);
-
-    if (right != null) head.appendChild(el('span', 'r', String(right)));
-
-    return css ? styled(head, css) : head;
-  }
-
-  function note(words, css) {
-    var node = el('div', 'small muted', words);
-
-    return css ? styled(node, css) : node;
-  }
-
-  function toggle(isOnNow, action, args, isBig) {
-    return button('tog' + (isBig ? ' big' : '') + (isOnNow ? ' on' : ''), null, action, args);
-  }
-
-  function pill(className, words) {
-    return el('span', 'pill ' + className, words);
-  }
-
-  function tagDot(tag) {
-    return styled(el('i', 'tagdot'), { background: tagOf(tag).color });
-  }
-
-  function bar(fraction, color) {
-    var fill = styled(el('i'), { width: Math.max(0, Math.min(100, Math.round(fraction * 100))) + '%', background: color });
-
-    return put(el('span', 'bar'), fill);
-  }
-
-  function srow(label, control, css) {
-    var row = put(el('div', 'srow'), el('span', 'k', label), put(el('span', 'v'), control));
-
-    return css ? styled(row, css) : row;
-  }
-
-  // A row whose control is too wide to sit beside its label.
-  function stackRow(label, control) {
-    return put(el('div', 'srow stack'), el('span', 'k', label), put(el('span', 'v'), control));
-  }
-
   function nodes() {
     var fragment = document.createDocumentFragment();
 
@@ -431,291 +393,279 @@
     return fragment;
   }
 
-  // ---------- style ----------
+  // Fills parent with one node per item: { id, cls, key, make, act, args }. A node's inside is made again only when its
+  // key changed, so a click or a new view redraws just the rows it touched and the lists keep their place.
+  function blocks(parent, items) {
+    look().list(parent, items.filter(Boolean), function (item) { return item.id; }, function (item) {
+      return el(item.tag || 'div', item.cls);
+    }, function (node, item) {
+      var key = typeof item.key === 'string' ? item.key : JSON.stringify(item.key);
+
+      look().cls(node, item.cls || '');
+      look().attr(node, 'data-act', item.act || null);
+      look().attr(node, 'data-args', item.act && item.args != null ? item.args : null);
+
+      if (node.__cmpKey === key) return;
+
+      node.__cmpKey = key;
+      node.textContent = '';
+      put(node, item.make());
+    });
+  }
+
+  function scroller(className) {
+    return el('div', 'ex-scroll' + (className ? ' ' + className : ''));
+  }
+
+  // The first rows of a long list are drawn at once and the rest as the player scrolls down to them.
+  function growing(node, name, count) {
+    ui.limits[name] = typeof IntersectionObserver === 'undefined' ? Infinity : FIRST_ROWS;
+
+    var more = look().grow(node, function () {
+      if (ui.limits[name] >= count()) return;
+
+      ui.limits[name] += MORE_ROWS;
+      render();
+      more.again();
+    });
+
+    return more;
+  }
+
+  function heading(title, right) {
+    return put(el('div', 'ex-h', title), right != null ? el('em', '', String(right)) : null);
+  }
+
+  function soft(words) {
+    return el('div', 'ex-soft', words);
+  }
+
+  function toggle(isOnNow, action, args) {
+    return button('ex-sw' + (isOnNow ? ' on' : ''), null, action, args);
+  }
+
+  function pill(className, words) {
+    return el('span', 'ex-pill' + (className ? ' ' + className : ''), words);
+  }
+
+  function tagDot(tag) {
+    return styled(el('i', 'cmp-dot'), { background: tagOf(tag).color });
+  }
+
+  function bar(fraction) {
+    var node = put(el('span', 'ex-bar' + (fraction >= FULL_AT ? ' warn' : '')), el('i'));
+
+    look().bar(node, fraction);
+
+    return node;
+  }
+
+  function srow(label, control, isStacked) {
+    return put(el('div', isStacked ? 'cmp-set stack' : 'cmp-set'), el('span', 'k', label), put(el('span', 'v'), control));
+  }
+
+  // ---------- style: only what the Toolkit's shared look does not have ----------
 
   var CSS = [
-    '.cmp{--ac:#FFC83A;--tx:#f0e8d8;--t2:#cbbfa8;--t3:#a89a82;--t4:#7a6e5a;--ln:rgba(220,188,120,.20);--ls:rgba(220,188,120,.11);--cf:rgba(70,58,44,.55);--gr:#8cc56a;--rd:#e57373;--or:#ffa726;--sat:#E8A33D;--sta:#5FB8D8;--mor:#c9a4ff;--life:#e57373;font-family:"Microsoft YaHei",sans-serif;font-size:14px;color:var(--tx);user-select:none}',
-    '.cmp *{box-sizing:border-box}',
-    '.cmp button{font:inherit}',
-    '#cmp-root{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}',
+    '#cmp-root{z-index:2147483000}',
     '#cmp-menu{position:fixed;inset:0;z-index:2147483001;display:none}',
-    '.cmp .win{ position: relative; width: min(1580px,96vw); height: min(920px,92vh); display: flex; flex-direction: column; padding: 20px 24px 12px; border: 1px solid rgba(220,188,120,.28); border-radius: 4px; background: radial-gradient(ellipse at 15% 0%, rgba(150,100,40,.30), transparent 55%), linear-gradient(180deg, #3a3129 0%, #2b241d 55%, #241e18 100%); box-shadow: 0 18px 60px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,220,150,.08); }',
-    '.cmp .win::before{ content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--ac), transparent); opacity: .75; }',
-    '.cmp .whd{ display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--ln); }',
-    '.cmp .face{ width: 50px; height: 50px; flex: none; border-radius: 4px; background: #2b241d center 8%/170% no-repeat; border: 1px solid rgba(255,200,58,.45); box-shadow: 0 2px 8px rgba(0,0,0,.4); }',
-    '.cmp .ttl{ font-size: 26px; letter-spacing: 6px; text-transform: uppercase; color: #fff; font-weight: 700; line-height: 1.1; text-shadow: 0 2px 6px rgba(0,0,0,.5); }',
-    '.cmp .ttl small{ display: block; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--t3); font-weight: 400; margin-top: 4px; text-shadow: none; }',
-    '.cmp .ttl small b{ color: var(--ac); font-weight: 400; }',
-    '.cmp .tabs{ margin-left: auto; display: flex; gap: 6px; }',
-    '.cmp .tab{ position: relative; display: flex; align-items: center; gap: 7px; padding: 8px 15px; border: 1px solid var(--ln); border-radius: 3px; background: rgba(0,0,0,.18); color: var(--t2); font-size: 15px; cursor: pointer; white-space: nowrap; }',
-    '.cmp .tab:hover{ color: #fff; border-color: rgba(255,200,58,.45); }',
-    '.cmp .tab.on{ color: var(--ac); border-color: var(--ac); background: rgba(255,200,58,.13); box-shadow: var(--glow); font-weight: 700; }',
-    '.cmp .tab .dot{ width: 7px; height: 7px; border-radius: 50%; background: var(--gr); flex: none; }',
-    '.cmp .tab .dot.off{ background: var(--t4); }',
-    '.cmp .tab .cnt{ font-size: 12px; color: var(--t3); font-weight: 400; }',
-    '.cmp .tab .n{ position: absolute; top: -9px; right: -9px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #d84a3a; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }',
-    '.cmp .x{ width: 36px; height: 36px; flex: none; padding: 0; border: 1px solid var(--ln); border-radius: 3px; background: rgba(0,0,0,.18); color: var(--t3); font-size: 20px; line-height: 32px; cursor: pointer; }',
-    '.cmp .x:hover{ color: #fff; border-color: var(--ac); }',
-    '.cmp .wbody{ flex: 1; min-height: 0; display: flex; gap: 18px; padding-top: 14px; }',
-    '.cmp .wfoot{ display: flex; align-items: center; gap: 16px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--ln); color: var(--t3); font-size: 13px; }',
-    '.cmp .wfoot .sp{ flex: 1; }',
-    '.cmp .kbd{ display: inline-block; font-family: Consolas, monospace; font-size: 13px; color: var(--tx); border: 1px solid var(--ln); border-bottom-width: 2px; border-radius: 3px; padding: 0 6px; background: rgba(0,0,0,.25); }',
-    '.cmp .col{ min-height: 0; display: flex; flex-direction: column; gap: 10px; }',
-    '.cmp .box{ padding: 12px 14px; border: 1px solid var(--ls); border-radius: 3px; background: rgba(0,0,0,.18); }',
-    '.cmp .scroll{ min-height: 0; overflow-y: auto; padding-right: 6px; }',
-    '.cmp .scroll::-webkit-scrollbar{ width: 6px; }',
-    '.cmp .scroll::-webkit-scrollbar-thumb{ background: rgba(255,200,58,.35); border-radius: 3px; }',
-    '.cmp .sect{ display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ac); margin: 2px 0 8px; }',
-    '.cmp .sect::before{ content: ""; width: 4px; height: 15px; background: var(--ac); flex: none; border-radius: 1px; }',
-    '.cmp .sect::after{ content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ln), transparent); order: 1; }',
-    '.cmp .sect .r{ order: 2; letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 13px; color: var(--t3); }',
-    '.cmp .muted{ color: var(--t3); }',
-    '.cmp .small{ font-size: 12px; }',
-    '.cmp .btn{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--ln); border-radius: 3px; background: linear-gradient(180deg, rgba(92,78,60,.9), rgba(66,55,42,.92)); color: var(--tx); font-size: 14px; cursor: pointer; white-space: nowrap; }',
-    '.cmp .btn:hover:not(:disabled){ border-color: var(--ac); color: #fff; }',
-    '.cmp .btn:disabled{ opacity: .4; cursor: default; }',
-    '.cmp .btn.sm{ padding: 3px 9px; font-size: 12px; }',
-    '.cmp .btn.gold{ background: linear-gradient(180deg, #ffd25a, #e8a91c); border-color: #ffd25a; color: #2a1f10; font-weight: 700; }',
-    '.cmp .btn.gold:hover:not(:disabled){ color: #000; box-shadow: var(--glow); }',
-    '.cmp .btn.ghost{ background: none; border-color: transparent; color: var(--ac); padding-left: 0; padding-right: 0; }',
-    '.cmp .btn img{ width: 16px; height: 16px; object-fit: contain; }',
-    '.cmp .seg{ display: inline-flex; border: 1px solid var(--ln); border-radius: 3px; overflow: hidden; flex: none; }',
-    '.cmp .sg{ padding: 5px 12px; border: none; border-right: 1px solid var(--ls); background: rgba(0,0,0,.18); color: var(--t2); font-size: 13px; cursor: pointer; white-space: nowrap; }',
-    '.cmp .sg:last-child{ border-right: none; }',
-    '.cmp .sg:hover{ color: #fff; }',
-    '.cmp .sg.on{ background: var(--ac); color: #2a1f10; font-weight: 700; }',
-    '.cmp .tog{ width: 40px; height: 22px; padding: 0; border-radius: 11px; background: rgba(0,0,0,.35); border: 1px solid var(--ln); position: relative; flex: none; cursor: pointer; }',
-    '.cmp .tog::after{ content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--t4); transition: left .15s; }',
-    '.cmp .tog.on{ background: rgba(255,200,58,.3); border-color: var(--ac); }',
-    '.cmp .tog.on::after{ left: 21px; background: var(--ac); }',
-    '.cmp .tog.big{ width: 52px; height: 28px; border-radius: 14px; }',
-    '.cmp .tog.big::after{ width: 20px; height: 20px; }',
-    '.cmp .tog.big.on::after{ left: 27px; }',
-    '.cmp .stepper{ display: inline-flex; align-items: center; border: 1px solid var(--ln); border-radius: 3px; overflow: hidden; font-size: 13px; flex: none; }',
-    '.cmp .stp{ padding: 3px 9px; color: var(--t3); background: rgba(0,0,0,.2); border: none; cursor: pointer; }',
-    '.cmp .stp:hover{ color: var(--ac); }',
-    '.cmp .stepper b{ padding: 3px 8px; color: var(--ac); font-weight: 700; min-width: 34px; text-align: center; }',
-    '.cmp .chip{ display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 3px; background: rgba(0,0,0,.2); border: 1px solid var(--ln); color: var(--t2); font-size: 13px; white-space: nowrap; cursor: pointer; }',
-    '.cmp .chip:hover{ border-color: rgba(255,200,58,.6); color: #fff; }',
-    '.cmp .chip.on{ border-color: var(--ac); color: var(--ac); background: rgba(255,200,58,.12); }',
-    '.cmp .chip.add{ border-style: dashed; color: var(--t3); background: none; }',
-    '.cmp .chip img{ width: 18px; height: 18px; object-fit: contain; }',
-    '.cmp .chip .x2{ color: var(--t4); margin-left: 2px; }',
-    '.cmp .chip .x2:hover{ color: var(--rd); }',
-    '.cmp .chips{ display: flex; gap: 6px; flex-wrap: wrap; }',
-    '.cmp .tagdot{ width: 9px; height: 9px; border-radius: 2px; flex: none; display: inline-block; }',
-    '.cmp .pill{ display: inline-block; flex: none; padding: 2px 9px; border-radius: 10px; font-size: 12px; white-space: nowrap; background: rgba(255,255,255,.08); color: var(--t2); }',
-    '.cmp .p-now{ background: var(--ac); color: #2a1f10; font-weight: 700; }',
-    '.cmp .p-good{ background: rgba(140,197,106,.18); color: var(--gr); }',
-    '.cmp .p-warn{ background: rgba(255,167,38,.18); color: var(--or); }',
-    '.cmp .p-bad{ background: rgba(229,115,115,.22); color: var(--rd); }',
-    '.cmp .p-dim{ background: rgba(255,255,255,.05); color: var(--t4); }',
-    '.cmp .bar{ display: inline-block; width: 100%; height: 7px; border-radius: 4px; background: rgba(0,0,0,.4); overflow: hidden; }',
-    '.cmp .bar i{ display: block; height: 100%; }',
-    '.cmp .herc{ display: flex; gap: 14px; }',
-    '.cmp .herc .pic{ width: 92px; height: 120px; flex: none; border-radius: 3px; border: 1px solid var(--ln); background: #2b241d center 6%/160% no-repeat; }',
-    '.cmp .herc .lines{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }',
-    '.cmp .herc .lines > div:not(.stats){ display: flex; }',
-    '.cmp .herc .lines div span{ color: var(--t3); display: inline-block; width: 48px; flex: none; }',
-    '.cmp .stats{ display: grid; grid-template-columns: 74px 1fr 34px; gap: 7px 10px; align-items: center; font-size: 13px; margin-top: 4px; }',
-    '.cmp .stats b{ text-align: right; font-weight: 400; color: var(--t2); }',
-    '.cmp .pause{ display: flex; flex-direction: column; gap: 8px; }',
-    '.cmp .pause .seg{ align-self: flex-start; }',
-    '.cmp .seg.rows{ display: flex; flex-direction: column; }',
-    '.cmp .seg.rows .sg{ border-left: 0; border-right: 0; text-align: left; }',
-    '.cmp .seg.rows .sg + .sg{ border-top: 1px solid var(--ln); }',
-    '.cmp .paused{ padding: 9px 12px; border-radius: 3px; background: rgba(255,167,38,.14); border: 1px solid rgba(255,167,38,.45); color: var(--or); display: flex; align-items: center; gap: 10px; font-size: 13px; }',
-    '.cmp .paused .btn{ margin-left: auto; }',
-    '.cmp .plan{ display: flex; flex-direction: column; gap: 5px; }',
-    '.cmp .prow{ position: relative; display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: 3px; background: var(--cf); min-height: 46px; }',
-    '.cmp .prow:hover{ background: rgba(92,76,56,.7); }',
-    '.cmp .prow img.ic{ width: 28px; height: 28px; object-fit: contain; flex: none; }',
-    '.cmp .prow .w{ flex: 1; min-width: 0; }',
-    '.cmp .prow .w b{ display: block; font-weight: 400; color: #fff; font-size: 14px; }',
-    '.cmp .prow .w small{ display: block; font-size: 12px; color: var(--t3); }',
-    '.cmp .prow.now{ box-shadow: var(--glow); background: rgba(92,76,56,.75); }',
-    '.cmp .prow.now::before,.cmp .prow.wait::before{ content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--ac); }',
-    '.cmp .prow.wait::before{ background: var(--or); }',
-    '.cmp .prow.skip{ opacity: .4; }',
-    '.cmp .prow.skip .w b{ text-decoration: line-through; }',
-    '.cmp .prow .acts{ display: flex; gap: 6px; opacity: 0; }',
-    '.cmp .prow:hover .acts{ opacity: 1; }',
-    '.cmp .prow.added{ animation: cmp-flash 1.2s ease-out; }',
-    '.cmp .need{ display: flex; gap: 10px; padding: 9px 11px; border-radius: 3px; background: rgba(255,167,38,.10); border: 1px solid rgba(255,167,38,.35); margin-bottom: 7px; font-size: 13px; color: var(--t2); }',
-    '.cmp .need img{ width: 30px; height: 30px; object-fit: contain; flex: none; }',
-    '.cmp .need b{ color: #fff; font-weight: 400; display: block; font-size: 14px; }',
-    '.cmp .need .btn{ margin-top: 6px; }',
-    '.cmp .logr{ display: flex; align-items: center; gap: 9px; padding: 6px 2px; border-bottom: 1px solid var(--ls); font-size: 13px; }',
-    '.cmp .logr .tm{ font-family: Consolas, monospace; color: var(--t4); width: 40px; flex: none; }',
-    '.cmp .logr img{ width: 24px; height: 24px; object-fit: contain; flex: none; }',
-    '.cmp .logr .w{ flex: 1; min-width: 0; color: var(--t2); }',
-    '.cmp .logr .w b{ color: #fff; font-weight: 400; }',
-    '.cmp .logr .to{ color: var(--gr); }',
-    '.cmp .logr .to.bag{ color: var(--or); }',
-    '.cmp .ctop{ display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: 1px solid var(--ls); border-radius: 3px; background: rgba(0,0,0,.18); margin-bottom: 10px; }',
-    '.cmp .ctop .lbl{ font-size: 16px; color: #fff; white-space: nowrap; }',
-    '.cmp .ctop .say{ flex: 1; min-width: 0; color: var(--t2); font-size: 14px; line-height: 1.45; }',
-    '.cmp .ctop .say b{ color: var(--ac); font-weight: 400; }',
-    '.cmp .ctop.off .say{ color: var(--t4); }',
-    '.cmp .ctop .prio{ flex: none; width: 236px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }',
-    '.cmp .ctop .prio .k{ font-size: 12px; color: var(--t3); }',
-    '.cmp .ctop .prio small{ font-size: 12px; color: var(--t3); line-height: 1.35; }',
-    '.cmp .jlist{ width: 420px; flex: none; }',
-    '.cmp .jrow{ position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 3px; background: var(--cf); border: 1px solid transparent; cursor: pointer; min-height: 58px; margin-bottom: 5px; }',
-    '.cmp .jrow:hover{ background: rgba(92,76,56,.7); }',
-    '.cmp .jrow.sel{ border-color: var(--ac); box-shadow: var(--glow); }',
-    '.cmp .jrow img{ width: 34px; height: 34px; object-fit: contain; flex: none; }',
-    '.cmp .jrow .w{ flex: 1; min-width: 0; }',
-    '.cmp .jrow .w b{ display: block; font-weight: 400; color: #fff; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
-    '.cmp .jrow .w small{ display: block; font-size: 12px; color: var(--t3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
-    '.cmp .jrow.off .w b,.cmp .jrow.off img{ opacity: .5; }',
-    '.cmp .jdet{ flex: 1; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--ls); border-radius: 3px; background: rgba(0,0,0,.18); padding: 14px 18px; }',
-    '.cmp .jhd{ display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--ls); margin-bottom: 12px; }',
-    '.cmp .jhd img{ width: 46px; height: 46px; object-fit: contain; }',
-    '.cmp .jhd .w{ flex: 1; min-width: 0; }',
-    '.cmp .jhd .w b{ display: block; font-size: 21px; font-weight: 700; color: #fff; }',
-    '.cmp .jhd .w small{ display: block; font-size: 13px; color: var(--t3); margin-top: 2px; }',
-    '.cmp .gtip{ font-size: 13px; color: var(--t2); padding: 8px 12px; border-left: 3px solid var(--ln); background: rgba(0,0,0,.15); margin-bottom: 12px; }',
-    '.cmp .gtip i{ color: var(--t3); font-style: normal; }',
-    '.cmp .srow{ display: flex; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--ls); font-size: 14px; }',
-    '.cmp .srow .k{ width: 290px; flex: none; color: var(--t2); }',
-    '.cmp .srow .v{ flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }',
-    '.cmp .srow .u{ color: var(--t3); font-size: 13px; }',
-    '.cmp .box .srow .k{ width: auto; flex: 1; }',
-    '.cmp .box .srow .v{ flex: none; max-width: 62%; justify-content: flex-end; }',
-    '.cmp .srow.stack{ flex-direction: column; align-items: stretch; gap: 8px; }',
-    '.cmp .box .srow.stack .v{ max-width: none; justify-content: flex-start; }',
-    '.cmp .facts{ display: grid; grid-template-columns: 150px 1fr; gap: 8px 14px; font-size: 13px; margin-top: 4px; }',
-    '.cmp .facts span{ color: var(--t3); }',
-    '.cmp .dest{ display: flex; flex-direction: column; gap: 6px; }',
-    '.cmp .dest .d{ display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--t2); }',
-    '.cmp .dest .d img{ width: 26px; height: 26px; object-fit: contain; }',
-    '.cmp .dest .d .bar{ width: 90px; }',
-    '.cmp .dest .d.bag{ color: var(--or); }',
-    '.cmp .why{ margin-top: 10px; padding: 8px 12px; border-radius: 3px; background: rgba(255,255,255,.04); color: var(--t3); font-size: 13px; }',
-    '.cmp .stock{ width: 100%; border-collapse: collapse; font-size: 13px; }',
-    '.cmp .stock td{ padding: 5px 6px; border-bottom: 1px solid var(--ls); }',
-    '.cmp .stock td img{ width: 24px; height: 24px; object-fit: contain; vertical-align: middle; margin-right: 6px; }',
-    '.cmp .stock .have{ color: var(--t3); }',
-    '.cmp .cards{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }',
-    '.cmp .mcard{ display: flex; gap: 12px; padding: 10px; border-radius: 3px; background: var(--cf); border: 1px solid transparent; cursor: pointer; }',
-    '.cmp .mcard:hover{ background: rgba(92,76,56,.7); }',
-    '.cmp .mcard.on{ border-color: var(--ac); box-shadow: var(--glow); }',
-    '.cmp .mcard .pic{ width: 64px; height: 84px; flex: none; border-radius: 3px; background: #2b241d center 6%/170% no-repeat; }',
-    '.cmp .mcard b{ display: block; color: #fff; font-weight: 400; font-size: 15px; }',
-    '.cmp .mcard small{ display: block; color: var(--t3); font-size: 12px; margin-top: 3px; line-height: 1.4; }',
-    '.cmp .more{ margin-top: 8px; }',
-    '.cmp .more .mcard{ opacity: .8; }',
-    '.cmp .preview{ display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 3px; background: rgba(140,197,106,.08); border: 1px solid rgba(140,197,106,.3); font-size: 13px; }',
-    '.cmp .preview img{ width: 36px; height: 36px; object-fit: contain; }',
-    '.cmp .preview b{ color: #fff; font-weight: 400; font-size: 14px; }',
-    '.cmp .cov{ width: 100%; border-collapse: collapse; font-size: 13px; }',
-    '.cmp .cov th{ text-align: left; color: var(--t3); font-weight: 400; padding: 5px 8px; border-bottom: 1px solid var(--ln); }',
-    '.cmp .cov td{ padding: 7px 8px; border-bottom: 1px solid var(--ls); vertical-align: middle; }',
-    '.cmp .cov td:first-child,.cmp .cov td:nth-child(3){ white-space: nowrap; }',
-    '.cmp .cov td img{ width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin-right: 4px; }',
-    '.cmp .bagi{ display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--ls); font-size: 13px; }',
-    '.cmp .bagi img{ width: 30px; height: 30px; object-fit: contain; }',
-    '.cmp .bagi .w{ flex: 1; color: var(--t2); }',
-    '.cmp .bagi .w b{ color: #fff; font-weight: 400; }',
-    '.cmp .rule{ font-size: 14px; color: var(--t2); line-height: 1.55; }',
-    '.cmp .rule ol{ margin: 6px 0 0; padding-left: 20px; }',
-    '.cmp .rule li{ margin-bottom: 3px; }',
-    '.cmp .rule b{ color: #fff; font-weight: 400; }',
-    '.cmp .cmenu{ position: absolute; z-index: 12; width: 290px; border: 1px solid rgba(220,188,120,.35); border-radius: 4px; background: linear-gradient(180deg, #3a3129, #241e18); box-shadow: 0 12px 40px rgba(0,0,0,.7); padding: 8px; }',
-    '.cmp .cmenu::before{ content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--ac), transparent); opacity: .75; }',
-    '.cmp .cm-hd{ display: flex; align-items: center; gap: 10px; padding: 4px 4px 9px; border-bottom: 1px solid var(--ln); margin-bottom: 6px; }',
-    '.cmp .cm-hd .face{ width: 40px; height: 40px; }',
-    '.cmp .cm-hd b{ display: block; color: #fff; font-size: 15px; }',
-    '.cmp .cm-hd small{ display: block; color: var(--ac); font-size: 12px; }',
-    '.cmp .cm-it{ display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 8px; border: 1px solid transparent; border-radius: 3px; background: none; color: var(--tx); font-size: 14px; cursor: pointer; text-align: left; }',
-    '.cmp .cm-it:hover,.cmp .cm-it.on{ background: rgba(255,200,58,.12); border-color: rgba(255,200,58,.4); }',
-    '.cmp .cm-it img{ width: 26px; height: 26px; object-fit: contain; }',
-    '.cmp .cm-it .w{ flex: 1; }',
-    '.cmp .cm-it small{ display: block; font-size: 12px; color: var(--t3); }',
-    '.cmp .cm-it .arr{ color: var(--t3); }',
-    '.cmp .cm-sep{ height: 1px; background: var(--ls); margin: 5px 0; }',
-    '.cmp .cook{ position: absolute; z-index: 12; width: 680px; border: 1px solid rgba(220,188,120,.35); border-radius: 4px; background: linear-gradient(180deg, #3a3129, #241e18); box-shadow: 0 12px 40px rgba(0,0,0,.7); padding: 14px 16px; }',
-    '.cmp .cook-hd{ display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }',
-    '.cmp .cook-hd .ttl{ font-size: 20px; letter-spacing: 4px; }',
-    '.cmp .cook-hd .ttl small{ font-size: 13px; }',
-    '.cmp .opts{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }',
-    '.cmp .opt{ position: relative; display: flex; flex-direction: column; gap: 7px; padding: 11px 12px 12px; border-radius: 3px; background: var(--cf); border: 1px solid var(--ls); cursor: pointer; text-align: left; color: var(--tx); }',
-    '.cmp .opt:hover{ background: rgba(92,76,56,.75); border-color: var(--ac); box-shadow: var(--glow); }',
-    '.cmp .opt .kind{ display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }',
-    '.cmp .opt .kind i{ width: 4px; height: 13px; border-radius: 1px; }',
-    '.cmp .opt .main{ display: flex; align-items: center; gap: 12px; }',
-    '.cmp .opt .main img{ width: 54px; height: 54px; object-fit: contain; flex: none; }',
-    '.cmp .opt .main .w{ flex: 1; min-width: 0; }',
-    '.cmp .opt .main b{ display: block; font-size: 17px; color: #fff; font-weight: 700; }',
-    '.cmp .opt .main small{ display: block; font-size: 12px; color: var(--t3); }',
-    '.cmp .opt .big{ font-size: 26px; font-weight: 700; line-height: 1; text-align: right; }',
-    '.cmp .opt .big small{ display: block; font-size: 11px; font-weight: 400; color: var(--t3); }',
-    '.cmp .opt .oth{ display: flex; gap: 10px; font-size: 12px; color: var(--t3); }',
-    '.cmp .opt .oth span b{ font-weight: 400; }',
-    '.cmp .opt .ing{ display: flex; flex-wrap: wrap; gap: 5px; }',
-    '.cmp .opt .ing span{ display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--t2); padding: 2px 7px 2px 3px; border-radius: 3px; background: rgba(0,0,0,.25); }',
-    '.cmp .opt .ing img{ width: 18px; height: 18px; object-fit: contain; }',
-    '.cmp .opt .ing em{ color: var(--t4); font-style: normal; }',
-    '.cmp .opt .goes{ font-size: 12px; color: var(--t3); }',
-    '.cmp .opt .goes b{ color: var(--gr); font-weight: 400; }',
-    '.cmp .opt .short{ font-size: 12px; color: var(--t3); padding-top: 6px; border-top: 1px dashed var(--ls); }',
-    '.cmp .opt .short b{ color: var(--ac); font-weight: 400; }',
-    '.cmp .opt.none{ cursor: default; opacity: .6; }',
-    '.cmp .cook-ft{ display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--t3); }',
-    '.cmp .cook-ft .sp{ flex: 1; }',
-    '.cmp .cm-it svg{ width: 22px; height: 22px; margin: 0 2px; flex: none; fill: var(--ac); }',
-    '.cmp .btn svg{ width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; fill: currentColor; }',
-    '.cmp .mcard .pic svg{ width: 100%; height: auto; fill: currentColor; }',
-    '.cmp .pick{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}',
-    '.cmp .pick-box{width:460px;max-height:80%;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid rgba(220,188,120,.35);border-radius:4px;background:linear-gradient(180deg,#3a3129,#241e18);box-shadow:0 12px 40px rgba(0,0,0,.6)}',
-    '.cmp .pick-hd{display:flex;align-items:center;gap:10px}',
-    '.cmp .pick-hd .x{margin-left:auto}',
-    '.cmp .pick input{width:100%;padding:6px 8px;border:1px solid var(--ln);border-radius:3px;background:rgba(0,0,0,.3);color:var(--tx);font:inherit;user-select:text}',
-    '.cmp .pick-list{flex:1;min-height:120px;display:flex;flex-direction:column;gap:2px}',
-    '.cmp .pick-it{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid transparent;border-radius:3px;background:none;color:var(--tx);text-align:left;cursor:pointer}',
-    '.cmp .pick-it:hover{border-color:var(--ln);background:var(--cf)}',
-    '.cmp .pick-it img{width:28px;height:28px;object-fit:contain}',
-    '.cmp .pick-it[disabled]{opacity:.5;cursor:default}',
-    '.cmp .pick-it small{margin-left:auto;color:var(--t3)}',
-    '.cmp input.kbd{width:120px;text-align:center;font:inherit}'
+    '.cmp-win{position:relative;width:min(1500px,96vw);height:min(880px,92vh)}',
+    '.cmp .w{flex:1;min-width:0}',
+    '.cmp .w>b,.cmp .w>small{display:block}',
+    '.cmp small{color:#a9a196;font-size:12px}',
+    '.cmp .ex-row>img,.cmp-nav>img,.cmp-mi>img{flex:none;object-fit:contain}',
+    '.cmp-face,.cmp-photo,.cmp-model{flex:none;background:#0f0c0a center top/cover no-repeat}',
+    '.cmp-face{width:40px;height:40px;border-radius:10px}',
+    '.cmp-time{color:#d9cfc0;font-size:14px;font-weight:700}',
+    '.cmp .ex-sub b{margin-right:8px;color:#ffc933}',
+    '.cmp-kbd{display:inline-block;padding:1px 7px;border-radius:5px;background:#40372d;color:#f4efe6;font-size:12px}',
+    '.cmp-line{display:flex;align-items:center;gap:8px}',
+    '.cmp-dot{display:inline-block;width:9px;height:9px;flex:none;margin-right:6px;border-radius:5px}',
+    '.cmp .ex-grp{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-bottom:0}',
+    '.cmp .ex-grp>.ex-go,.cmp .ex-grp>.ex-chip,.cmp .ex-grp>.ex-btn{align-self:flex-start}',
+    // Her, the tabs, pausing
+    '.cmp-side{width:268px}',
+    '.cmp-sides{display:flex;flex-direction:column;gap:8px}',
+    '.cmp-her{display:flex;flex-direction:column;flex:none;gap:8px;padding:10px;border-radius:10px;background:#0f1316}',
+    '.cmp-herc{display:flex;gap:10px}',
+    '.cmp-photo{width:68px;height:84px;border-radius:8px}',
+    '.cmp-lines{display:grid;flex:1;min-width:0;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-content:center}',
+    '.cmp-stats{display:grid;grid-template-columns:auto minmax(0,1fr) 26px;gap:4px 8px;align-items:center;color:#d9cfc0;font-size:12px}',
+    '.cmp-stats .ex-bar{display:block;height:6px}',
+    '.cmp-stats b{text-align:right}',
+    '.cmp-navs{display:flex;flex-direction:column;flex:none;gap:2px}',
+    '.cmp-navh{padding:6px 10px 2px}',
+    '.cmp-navl{height:1px;margin:5px 0;background:#ffffff1c}',
+    '.cmp-nav{display:flex;align-items:center;gap:10px;min-height:42px;padding:3px 10px;border-radius:8px;cursor:pointer}',
+    '.cmp-nav:hover{background:#2a3138}',
+    '.cmp-nav.on{background:#51442f}',
+    '.cmp-nav>img{width:28px;height:28px}',
+    '.cmp-nav>svg,.cmp-mi>svg{width:22px;height:22px;flex:none;margin:0 3px;fill:#ffc933}',
+    '.cmp-nav.off>img,.cmp-nav.off>.w{opacity:.5}',
+    '.cmp-count{margin-left:auto;padding:0 7px;border-radius:9px;background:#ff6b57;color:#17110a;font-size:12px;font-style:normal;font-weight:700;line-height:18px}',
+    '.cmp-pause{flex:none}',
+    '.cmp-seg{display:flex;flex-wrap:wrap;gap:4px}',
+    // Rows
+    '.cmp-body{padding-bottom:10px}',
+    '.cmp-rows{display:flex;flex-direction:column;gap:4px}',
+    '.cmp-rows>*{flex:none}',
+    '.cmp .ex-row{padding:6px 8px}',
+    '.cmp-today,.cmp-work{display:flex;flex:1;gap:12px;min-height:0}',
+    '.cmp-col{display:flex;flex:1;flex-direction:column;gap:8px;min-width:0;min-height:0}',
+    '.cmp-right{flex:0 0 38%}',
+    '.cmp-top{display:flex;flex-direction:column;gap:4px;padding-right:8px}',
+    '.cmp-needs{flex:0 1 auto;max-height:46%}',
+    '.cmp-plan.skip>img,.cmp-plan.skip>.w{opacity:.5}',
+    '.cmp-plan.now{background:#2c251e}',
+    '.cmp-plan,.cmp-need{flex-wrap:wrap;justify-content:flex-end}',
+    '.cmp-plan>.w,.cmp-need>.w{flex:1 1 190px}',
+    '.cmp-rows>.ex-note{margin:0 auto}',
+    '.cmp-need{border-left:3px solid #ff6b57}',
+    '.cmp-need.soft{border-color:#ffb02e}',
+    '.cmp-what{flex-wrap:wrap;gap:2px 8px}',
+    '.cmp-when{flex:none;color:#a9a196;font-size:12px}',
+    // Chore tabs
+    '.cmp .cmp-ctop{flex-direction:row;align-items:center;gap:16px;margin-right:8px}',
+    '.cmp-ctop.off{border-color:#40372d}',
+    '.cmp-say{flex:1;min-width:0;color:#d9cfc0}',
+    '.cmp-say b{color:#f4efe6}',
+    '.cmp-prio{flex:none;max-width:44%}',
+    '.cmp-jobs{flex:0 0 32%}',
+    '.cmp-job{border:2px solid transparent}',
+    '.cmp-job.on{border-color:#ffc933;background:#2c251e}',
+    '.cmp-job.off>img,.cmp-job.off>.w{opacity:.55}',
+    '.cmp-parts,.cmp-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:12px;align-items:start}',
+    '.cmp-parts.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr))}',
+    '.cmp-part{display:flex;flex-direction:column;gap:8px;min-width:0}',
+    '.cmp-parts .ex-dtop{padding:10px;border-radius:10px;background:#2c251e}',
+    '.cmp-parts .ex-plate{width:64px;height:64px}',
+    '.cmp-parts .ex-plate img{width:48px;height:48px}',
+    '.cmp-desc,.cmp-why{margin-top:4px}',
+    '.cmp-gaph{margin-top:6px}',
+    '.cmp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px}',
+    '.cmp-facts .ex-btn{height:22px;margin-left:4px;font-size:12px}',
+    '.cmp-dest{display:flex;flex-direction:column;gap:4px}',
+    '.cmp-tag{display:flex;align-items:center;font-weight:700}',
+    '.cmp-store{display:flex;align-items:center;gap:8px}',
+    '.cmp-store img{width:24px;height:24px;flex:none;object-fit:contain}',
+    '.cmp-store .ex-bar{width:54px;flex:none}',
+    '.cmp-store .ex-soft{min-width:44px;text-align:right}',
+    // Settings
+    '.cmp-set{display:flex;align-items:center;gap:10px;min-height:30px}',
+    '.cmp-set .k{flex:1;min-width:0;color:#d9cfc0}',
+    '.cmp-set .v{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;max-width:70%}',
+    '.cmp-set.stack{flex-direction:column;align-items:stretch;gap:6px}',
+    '.cmp-set.stack .v{justify-content:flex-start;max-width:none}',
+    '.cmp-set .ex-chips{flex:0 1 auto;min-width:0}',
+    '.cmp-item{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 8px;border-radius:15px;background:#40372d}',
+    '.cmp-item img{width:22px;height:22px;object-fit:contain}',
+    '.cmp-drop{width:22px;height:22px;padding:0;border:0;border-radius:11px;background:transparent;color:#a9a196;font:inherit;cursor:pointer}',
+    '.cmp-drop:hover{background:#5a4d3e;color:#ff8a78}',
+    '.cmp-stock{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,.9fr) minmax(0,1fr);gap:8px 12px;align-items:center}',
+    '.cmp-stock .it{display:flex;align-items:center;gap:6px;min-width:0}',
+    '.cmp-stock .it img{width:28px;height:28px;flex:none;object-fit:contain}',
+    '.cmp-stock .it span{min-width:0}',
+    '.cmp-stock .ex-step{gap:2px}',
+    '.cmp-stock .ex-step b{min-width:26px}',
+    '.cmp-stock .have{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}',
+    '.cmp-preview{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#17130f}',
+    '.cmp-preview img{width:44px;height:44px;flex:none;object-fit:contain}',
+    '.cmp-models{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}',
+    '.cmp-models .ex-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px;background:#17130f}',
+    '.cmp-models .ex-card.on{background:#2c251e}',
+    '.cmp-models .ex-pill{margin-top:auto;white-space:normal}',
+    '.cmp-model{align-self:stretch;height:112px;border-radius:7px}',
+    '.cmp-model svg{display:block;width:60px;height:112px;margin:0 auto;fill:#5a4d3e}',
+    // Off-screen rows aren't laid out until they scroll into view
+    '.cmp-store,.cmp-bags>*{content-visibility:auto;contain-intrinsic-height:auto 28px}',
+    '.cmp-bags>*{contain-intrinsic-height:auto 64px}',
+    '.cmp-cov,.cmp-bags{display:flex;flex-direction:column;gap:6px}',
+    '.cmp-use{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:8px;background:#17130f}',
+    '.cmp ol{margin:0;padding-left:20px}',
+    // The item picker
+    '.cmp-pick{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#0000008c}',
+    '.cmp-pickb{display:flex;flex-direction:column;gap:10px;width:min(760px,92%);height:78%;padding:12px 8px 12px 14px;border:1px solid #ffffff1c;border-radius:12px;background:#211b16}',
+    '.cmp-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-content:start}',
+    '.cmp-picks .have{opacity:.45}',
+    '.cmp-picks .ex-more{grid-column:1/-1}',
+    // The click menu and Cook a Meal
+    '.cmp-cm,.cmp-cook{position:absolute;border:1px solid #ffffff1c;border-radius:12px;background:#17130f}',
+    '.cmp-cm{width:290px;padding:8px}',
+    '.cmp-cmh{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:4px 4px 8px;border-bottom:1px solid #ffffff1c}',
+    '.cmp-cmh b{font-size:15px}',
+    '.cmp-mi{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:5px 8px;border:0;border-radius:8px;background:transparent;color:#f4efe6;font:inherit;text-align:left;cursor:pointer}',
+    '.cmp-mi:hover{background:#352d25}',
+    '.cmp-mi.on{background:#51442f}',
+    '.cmp-mi>img{width:28px;height:28px}',
+    '.cmp-cook{width:680px;padding:12px}',
+    '.cmp-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}',
+    '.cmp-opt{display:flex;flex-direction:column;gap:8px;padding:10px;border:2px solid transparent;border-radius:10px;background:#211b16;color:#f4efe6;font:inherit;text-align:left;cursor:pointer}',
+    '.cmp-opt:hover{border-color:#ffc933;background:#2c251e}',
+    '.cmp-opt.none{border-color:transparent;background:#211b16;opacity:.6;cursor:default}',
+    '.cmp-opt .kind{font-weight:700}',
+    '.cmp-opt .main{display:flex;align-items:center;gap:10px}',
+    '.cmp-opt .main img{width:52px;height:52px;flex:none;object-fit:contain}',
+    '.cmp-opt .main b{font-size:15px}',
+    '.cmp-opt .big{flex:none;font-size:22px;font-weight:700;line-height:1.1;text-align:right}',
+    '.cmp-opt .big small{display:block;font-weight:400}',
+    '.cmp-opt .oth{display:flex;flex-wrap:wrap;gap:2px 12px;color:#a9a196;font-size:12px}',
+    '.cmp-opt .ing{display:flex;flex-direction:column;gap:3px;font-size:12px}',
+    '.cmp-opt .ing>div{display:flex;align-items:center;gap:6px}',
+    '.cmp-opt .ing img{width:20px;height:20px;flex:none;object-fit:contain}',
+    '.cmp-opt .short{margin-top:auto;padding-top:6px;border-top:1px solid #ffffff1c;color:#a9a196;font-size:12px}',
+    '.cmp-opt .short b{color:#ffc933;font-weight:400}',
+    // Small screens: a shorter side, so every tab fits
+    '@media (max-height:800px){.cmp-nav{min-height:32px;padding:2px 10px}.cmp-nav>img{width:24px;height:24px}.cmp-nav small{line-height:14px}.cmp-navh{display:none}.cmp-navl{margin:3px 0}.cmp-photo{width:52px;height:62px}.cmp-her{gap:6px;padding:8px}.cmp-stats{gap:1px 8px}}'
   ].join('\n');
 
   // ---------- the window ----------
 
   function build() {
-    if (ui && document.body.contains(ui.root)) return;
+    if (ui && document.body.contains(ui.root) && ui.words === shownWords()) return;
+
+    if (ui) dropWindow();
 
     addStyle();
 
-    var root = el('div', 'cmp');
-    var win = el('div', 'win');
-    var head = el('div', 'whd');
-    var pic = el('div', 'face');
-    var title = el('div', 'ttl', say('title'));
-    var sub = el('small');
-    var tabs = el('div', 'tabs');
-    var body = el('div', 'wbody');
-    var foot = el('div', 'wfoot');
+    var root = el('div', 'ex-mask ex-ui cmp');
+    var win = el('div', 'ex-win cmp-win');
+    var head = el('div', 'ex-head');
+    var foot = el('div', 'ex-foot');
 
+    ui = { root: root, win: win, limits: {}, words: shownWords(), page: null, pg: null, watches: [], pick: null, pickFor: null };
     root.id = 'cmp-root';
-    title.appendChild(sub);
-    put(head, pic, title, tabs, button('x', '\u00d7', 'close'));
-    put(foot, el('span', '', say('footer')), el('span', 'sp'), put(el('span'), el('span', 'kbd', 'Esc'), text(' ' + say('escClose'))));
-    put(win, head, body, foot);
+    root.style.display = 'none';
+    ui.pic = el('div', 'cmp-face');
+    ui.name = el('b');
+    ui.doing = el('span');
+    ui.time = el('span', 'cmp-time');
+    put(head, ui.pic, put(el('div'), el('div', 'ex-title', say('title')), put(el('div', 'ex-sub'), ui.name, ui.doing)),
+      el('div', 'ex-gap'), ui.time, button('ex-x', '\u00d7', 'close'));
+    ui.main = el('div', 'ex-main cmp-body');
+    put(foot, el('span', '', say('footer')), el('span', 'ex-gap'), put(el('span'), el('span', 'cmp-kbd', 'Esc'), text(' ' + say('escClose'))));
+    put(win, head, put(el('div', 'ex-cols'), buildSide(), ui.main), foot);
     root.appendChild(win);
     document.body.appendChild(root);
     listen(root, onClick);
-
-    ui = { root: root, win: win, pic: pic, sub: sub, tabs: tabs, body: body, foot: foot };
     sizeWindow();
+  }
+
+  // The game's language can change while the window is up; its fixed words are drawn once, so it is built again then.
+  function shownWords() {
+    return say('title') + '\n' + say('footer');
+  }
+
+  function dropWindow() {
+    dropPage();
+    ui.root.remove();
+    ui = null;
   }
 
   function buildMenu() {
     if (menuRoot && document.body.contains(menuRoot)) return;
 
     addStyle();
-    menuRoot = el('div', 'cmp');
+    menuRoot = el('div', 'ex-ui cmp');
     menuRoot.id = 'cmp-menu';
     document.body.appendChild(menuRoot);
     listen(menuRoot, onMenuClick);
@@ -744,6 +694,8 @@
   }
 
   function addStyle() {
+    look().dress(document);
+
     if (etk) etk.addStyle(document, 'cmp-style', CSS);
   }
 
@@ -781,7 +733,7 @@
     if (MENU[action]) MENU[action](target.getAttribute('data-args'));
   }
 
-  // Text boxes: typing pauses the game's keys, and the window is not redrawn under the cursor.
+  // Typing pauses the game's keys.
   function onFocus(e) {
     if (!isTextBox(e.target)) return;
 
@@ -796,8 +748,6 @@
 
     if (fieldOf(e.target) === 'key' && state.isListening) {
       state.isListening = false;
-      render();
-    } else if (state.isStale) {
       render();
     }
   }
@@ -816,6 +766,8 @@
     if (fieldOf(e.target) !== 'search' || !state.picker) return;
 
     state.picker.search = e.target.value;
+    ui.limits.pick = ui.limits.pick === Infinity ? Infinity : FIRST_ROWS;
+    ui.pickList.scrollTop = 0;
     fillPickList();
   }
 
@@ -841,288 +793,317 @@
     send('open|' + id);
   }
 
+  // A job on its own tab, from a row that names it.
+  function showJob(id) {
+    var tab = find(view().tabs, function (t) { return t.jobs.some(function (job) { return job.id === id; }); });
+
+    if (!tab) return;
+
+    state.sel[tab.id] = id;
+    showTab(tab.id);
+  }
+
+  // Every part draws itself again only when what it shows changed (see blocks), so this is cheap to call.
   function render() {
     if (!ui || !state.isOpen) return;
 
-    // Typing into a box must not lose the cursor to a redraw; the redraw shows when the box loses focus.
-    if (state.isTyping) {
-      state.isStale = true;
-
-      return;
-    }
-
-    state.isStale = false;
-    state.bodyKey = bodyKey();
-
-    var scrolls = keepScrolls();
-
-    ui.body.textContent = '';
-    ui.stats = null;
     renderHead();
-    renderTabs();
-
-    if (view()) put(ui.body, tabBody());
-
+    renderSide();
+    renderPage();
     renderPicker();
-    restoreScrolls(scrolls);
     focusKeyBox();
-  }
-
-  // What the open tab draws from, as text. A view that changes only the clock or her bars keeps the same key, so the tab
-  // is left as it is and only the header and the bars move.
-  function bodyKey() {
-    var v = view();
-
-    if (!v) return state.tab;
-
-    var drawn = {};
-
-    Object.keys(v).forEach(function (name) { if (name !== 'time') drawn[name] = v[name]; });
-
-    drawn.her = {};
-    Object.keys(v.her).forEach(function (name) { if (['sat', 'sta', 'mor'].indexOf(name) < 0) drawn.her[name] = v.her[name]; });
-
-    if (state.tab !== 'today' && state.tab !== 'her') {
-      drawn.her = { model: v.her.model, pausedFor: v.her.pausedFor };
-      delete drawn.day;
-      delete drawn.upNext;
-      delete drawn.went;
-      delete drawn.menu;
-    }
-
-    return state.tab + '\n' + JSON.stringify(drawn);
-  }
-
-  function tabBody() {
-    if (state.tab === 'her') return herTab();
-    if (state.tab === 'settings') return settingsTab();
-
-    var tab = tabOf(state.tab);
-
-    return tab ? choreTab(tab) : todayTab();
-  }
-
-  function keepScrolls() {
-    var kept = {};
-
-    ui.root.querySelectorAll('[data-scroll]').forEach(function (node) { kept[node.getAttribute('data-scroll')] = node.scrollTop; });
-
-    return kept;
-  }
-
-  function restoreScrolls(kept) {
-    ui.root.querySelectorAll('[data-scroll]').forEach(function (node) {
-      var top = kept[node.getAttribute('data-scroll')];
-
-      if (top) node.scrollTop = top;
-    });
   }
 
   function renderHead() {
     var v = view();
 
-    ui.sub.textContent = '';
-    ui.pic.style.backgroundImage = '';
-
     if (!v) return;
 
-    var pic = currentModel().pic;
-
-    if (pic) ui.pic.style.backgroundImage = "url('" + pic + "')";
-
-    put(ui.sub, el('b', '', v.her.name), text(' | ' + v.her.doing + ' | ' + say('headDay', v.day, v.time)));
+    paint(ui.pic, currentModel().pic);
+    look().text(ui.name, v.her.name);
+    look().text(ui.doing, v.her.doing);
+    look().text(ui.time, say('headDay', v.day, v.time));
   }
 
-  function renderTabs() {
+  function paint(node, src) {
+    if (node.__cmpPic === src) return;
+
+    node.__cmpPic = src;
+    node.style.backgroundImage = src ? "url('" + src + "')" : '';
+  }
+
+  // The open tab. Its frame is built once when it opens; after that only its rows change.
+  function renderPage() {
+    if (!view()) return;
+
+    var page = tabOf(state.tab) || state.tab === 'her' || state.tab === 'settings' ? state.tab : 'today';
+    var kind = PAGES[page] || PAGES.chores;
+
+    if (ui.page !== page) {
+      dropPage();
+      ui.page = page;
+      ui.pg = {};
+      kind.build(ui.pg);
+    }
+
+    kind.fill(ui.pg, tabOf(page));
+  }
+
+  function dropPage() {
+    ui.watches.forEach(function (watch) { watch.stop(); });
+    ui.watches = [];
+    ui.main.textContent = '';
+    ui.page = null;
+  }
+
+  // ---------- the side: her, the tabs, pausing ----------
+
+  function buildSide() {
+    var side = el('div', 'ex-side cmp-side');
+    var card = el('div', 'cmp-her');
+    var lines = el('div', 'cmp-lines');
+    var stats = el('div', 'cmp-stats');
+
+    ui.photo = el('div', 'cmp-photo');
+    ui.now = el('div');
+    ui.where = el('div');
+    ui.next = el('div');
+    ui.away = el('div', 'ex-soft', say('notHome'));
+    [['now', ui.now], ['where', ui.where], ['next', ui.next]].forEach(function (line) {
+      put(lines, el('span', 'ex-soft', say(line[0])), line[1]);
+    });
+    ui.stats = ['Satiety', 'Stamina', 'Morale'].map(function (stat) {
+      var fill = put(el('span', 'ex-bar'), styled(el('i'), { background: STAT_COLOR[stat] }));
+      var count = el('b');
+
+      put(stats, el('span', '', statWord(stat)), fill, count);
+
+      return { bar: fill, count: count };
+    });
+    ui.nav = el('div', 'cmp-navs');
+    ui.pause = el('div', 'cmp-pause');
+    put(card, put(el('div', 'cmp-herc'), ui.photo, lines), stats, ui.away);
+
+    return put(side, put(scroller('cmp-sides'), card, ui.nav, ui.pause));
+  }
+
+  function renderSide() {
     var v = view();
 
-    ui.tabs.textContent = '';
-
     if (!v) return;
 
-    var needs = v.needs.length;
+    var next = find(v.upNext, function (row) { return row.group === 'due'; });
 
-    ui.tabs.appendChild(tabButton('today', nodes(text(say('tab.today')), needs ? el('span', 'n', String(needs)) : null)));
-    v.tabs.forEach(function (tab) {
-      var on = jobsOn(tab);
-      var isTabOn = isOn(tab.enabled);
-      var count = el('span', 'cnt', isTabOn ? on + '/' + tab.jobs.length : say('tabOff'));
-
-      ui.tabs.appendChild(tabButton(tab.id, nodes(el('span', 'dot' + (isTabOn && on ? '' : ' off')), text(say('tab.' + tab.id) + ' '), count)));
+    paint(ui.photo, currentModel().pic);
+    look().text(ui.now, v.her.doing);
+    look().text(ui.where, v.her.where);
+    look().text(ui.next, next ? next.what : say('nothingDue'));
+    look().show(ui.away, !v.her.isHome);
+    [v.her.sat, v.her.sta, v.her.mor].forEach(function (stat, i) {
+      look().bar(ui.stats[i].bar, stat / 100);
+      look().text(ui.stats[i].count, stat);
     });
-    ui.tabs.appendChild(tabButton('her', text(say('tab.her'))));
-    ui.tabs.appendChild(tabButton('settings', text(say('tab.settings'))));
+    blocks(ui.nav, [navRow('today', { svg: 'day' }, v.needs.length)]
+      .concat([{ id: 'chores', cls: 'ex-soft cmp-navh', key: '', make: function () { return text(say('choresTitle')); } }])
+      .concat(v.tabs.map(choreNav))
+      .concat([{ id: 'line', cls: 'cmp-navl', key: '', make: function () { return null; } }, navRow('her', { svg: 'person' }), navRow('settings', { svg: 'sliders' })]));
+    blocks(ui.pause, [{ id: 'pause', cls: 'ex-grp', key: [v.her.pausedFor], make: pauseBox }]);
   }
 
-  function tabButton(id, content) {
-    return put(button('tab' + (state.tab === id ? ' on' : ''), null, 'tab', id), content);
+  function navRow(id, pic, count) {
+    return {
+      id: id, cls: 'cmp-nav' + (state.tab === id ? ' on' : ''), act: 'tab', args: id, key: [count || 0],
+      make: function () { return nodes(icon(pic.svg), el('b', '', say('tab.' + id)), count ? el('em', 'cmp-count', String(count)) : null); }
+    };
+  }
+
+  function choreNav(tab) {
+    var isTabOn = isOn(tab.enabled);
+    var on = jobsOn(tab);
+    var pic = tab.jobs.length ? tab.jobs[0].icon : '';
+
+    return {
+      id: tab.id, cls: 'cmp-nav' + (state.tab === tab.id ? ' on' : '') + (isTabOn ? '' : ' off'), act: 'tab', args: tab.id,
+      key: [isTabOn, on, tab.jobs.length, pic],
+      make: function () {
+        return nodes(picture(pic), put(el('span', 'w'), el('b', '', say('tab.' + tab.id)), el('small', '', say('jobsOn', on, tab.jobs.length))),
+          toggle(isTabOn, 'flip', tab.enabled));
+      }
+    };
+  }
+
+  function pauseBox() {
+    if (isPaused()) {
+      return nodes(heading(say('pauseTitle')), el('div', 'ex-warn', say('paused', view().her.pausedFor)), button('ex-go', say('resume'), 'resume'));
+    }
+
+    var choices = el('div', 'cmp-seg');
+
+    PAUSES.forEach(function (forHow) { choices.appendChild(button('ex-btn', say('pause.' + forHow), 'pause', forHow)); });
+
+    return nodes(heading(say('pauseTitle')), soft(say('pauseNote')), choices);
   }
 
   // ---------- Today ----------
 
-  function todayTab() {
-    var left = put(styled(el('div', 'col'), { width: '380px' }), herCard(), pauseBox(), quickSwitches());
-    var middle = put(styled(el('div', 'col'), { flex: '1', minWidth: '0' }), upNextList(), whereThingsWent());
-    var right = put(styled(el('div', 'col'), { width: '430px' }), needsBox());
+  function buildToday(pg) {
+    var left = el('div', 'cmp-col');
+    var right = el('div', 'cmp-col cmp-right');
 
-    return nodes(left, middle, right);
+    pg.plan = scroller('cmp-rows');
+    pg.planTop = el('div');
+    pg.needsTop = el('div');
+    pg.needs = scroller('cmp-rows cmp-needs');
+    pg.log = scroller('cmp-rows');
+    put(left, pg.planTop, pg.plan);
+    put(right, pg.needsTop, pg.needs, heading(say('wentTitle'), say('wentToday')), pg.log);
+    put(ui.main, put(el('div', 'cmp-today'), left, right));
+    ui.watches.push(growing(pg.plan, 'plan', function () { return view().upNext.length; }),
+      growing(pg.log, 'log', function () { return view().went.length; }));
   }
 
-  function herCard() {
-    var her = view().her;
-    var next = find(view().upNext, function (row) { return row.group === 'due'; });
-    var stats = el('div', 'stats');
+  function fillToday(pg) {
+    var v = view();
+    var pausedFor = v.her.pausedFor;
 
-    ui.stats = stats;
-    fillStats();
-
-    var lines = put(el('div', 'lines'),
-      line(say('now'), her.doing), line(say('where'), her.where), line(say('next'), next ? next.what : say('nothingDue')), stats);
-
-    return put(box(her.name), her.isHome ? null : note(say('notHome'), { marginBottom: '8px' }),
-      put(el('div', 'herc'), face('pic', currentModel().pic), lines),
-      note(say('herNote', value('Eating.Below'), value('Sleep.NapBelow')), { marginTop: '8px' }));
+    blocks(pg.planTop, [{
+      id: 'top', cls: 'cmp-top', key: [v.upNext.length, pausedFor, value('Eating.Below'), value('Sleep.NapBelow')],
+      make: function () {
+        return nodes(heading(say('upNext'), v.upNext.length || null), soft(say('upNextNote')),
+          soft(say('herNote', value('Eating.Below'), value('Sleep.NapBelow'))),
+          pausedFor ? el('div', 'ex-warn', say('upNextPaused', pausedFor)) : null);
+      }
+    }]);
+    blocks(pg.plan, v.upNext.slice(0, ui.limits.plan).map(function (row) { return upNextRow(row, true); })
+      .concat(v.upNext.length ? [] : [emptyLine('upNextEmpty')]));
+    blocks(pg.needsTop, [{ id: 'top', key: [v.needs.length], make: function () { return heading(say('needsTitle'), v.needs.length || null); } }]);
+    blocks(pg.needs, v.needs.map(needRow).concat(v.bags.length ? [bagsNote(v.bags.length)] : [])
+      .concat(v.needs.length ? [] : [emptyLine('needsNone')]));
+    blocks(pg.log, v.went.slice(0, ui.limits.log).map(function (entry, i) { return wentRow(entry, i); })
+      .concat(v.went.length ? [] : [emptyLine('wentNone')]));
   }
 
-  // Her three bars. They move every few seconds, so a new view fills them again without drawing the tab again.
-  function fillStats() {
-    var her = view().her;
-
-    if (!ui.stats) return;
-
-    ui.stats.textContent = '';
-
-    [['Satiety', her.sat], ['Stamina', her.sta], ['Morale', her.mor]].forEach(function (stat) {
-      put(ui.stats, el('span', '', statWord(stat[0])), bar(stat[1] / 100, STAT_COLOR[stat[0]]), el('b', '', String(stat[1])));
-    });
+  function emptyLine(word) {
+    return { id: 'empty', cls: 'ex-note', key: word, make: function () { return text(say(word)); } };
   }
 
-  function line(label, words) {
-    return put(el('div'), el('span', '', label), text(words));
+  // One thing she has to do. On Today a click on it opens its job.
+  function upNextRow(row, canOpen) {
+    var job = jobOf(row.action);
+    var tag = PILLS[row.group] || (row.asked ? PILLS.asked : null);
+
+    return {
+      id: row.key, cls: 'ex-row cmp-plan ' + row.group + (canOpen && job ? ' act' : ''), act: canOpen && job ? 'gojob' : null, args: row.action,
+      key: [row.what, row.where, row.why, row.group, row.asked, job ? job.icon : ''],
+      make: function () {
+        return nodes(picture(job ? job.icon : ''),
+          put(el('div', 'w'), put(el('div', 'cmp-line cmp-what'), el('b', '', row.what), tag ? pill(tag[0], say(tag[1])) : null),
+            el('small', '', say('whereWhy', row.where, row.why))),
+          row.group === 'skip' ? button('ex-btn', say('undo'), 'unskip', row.key) : null,
+          row.group === 'due' ? button('ex-btn', say('doNext'), 'donow', row.key) : null,
+          row.group === 'due' ? button('ex-btn', say('skipToday'), 'skip', row.key) : null);
+      }
+    };
   }
 
-  function pauseBox() {
-    var node = el('div', 'box pause');
-
-    node.appendChild(section(say('pauseTitle')));
-
-    if (isPaused()) {
-      node.appendChild(put(el('div', 'paused', say('paused', view().her.pausedFor)), button('btn sm gold', say('resume'), 'resume')));
-
-      return node;
-    }
-
-    var choices = el('div', 'seg');
-
-    PAUSES.forEach(function (forHow) { choices.appendChild(button('sg', say('pause.' + forHow), 'pause', forHow)); });
-
-    return put(node, note(say('pauseNote')), choices);
+  function needRow(need) {
+    return {
+      id: need.title + '\n' + need.text, cls: 'ex-row cmp-need', key: need,
+      make: function () {
+        return nodes(picture(need.icon), put(el('div', 'w'), el('b', '', need.title), el('small', '', need.text)),
+          button('ex-btn on', need.button, 'tab', need.tab));
+      }
+    };
   }
 
-  function quickSwitches() {
-    var node = box(say('choresTitle'));
+  function bagsNote(count) {
+    var job = jobOf(BAGS_JOB);
 
-    view().tabs.forEach(function (tab) {
-      var label = put(styled(el('span', 'k'), { width: 'auto', flex: '1' }),
-        button('btn ghost', say('tab.' + tab.id), 'tab', tab.id), el('span', 'small muted', ' ' + say('jobsOn', jobsOn(tab), tab.jobs.length)));
-
-      node.appendChild(put(styled(el('div', 'srow'), { padding: '6px 0' }), label, toggle(isOn(tab.enabled), 'flip', tab.enabled)));
-    });
-
-    return node;
-  }
-
-  function upNextList() {
-    var list = scrollBox('plan', 'plan');
-    var rows = view().upNext;
-
-    rows.forEach(function (row) { list.appendChild(upNextRow(row)); });
-
-    if (!rows.length) list.appendChild(el('div', 'muted', say('upNextEmpty')));
-
-    return nodes(section(say('upNext'), say('upNextHover')), note(say('upNextNote'), { margin: '-2px 0 8px' }),
-      isPaused() ? styled(el('div', 'paused', say('upNextPaused', view().her.pausedFor)), { marginBottom: '6px' }) : null, list);
-  }
-
-  function upNextRow(row) {
-    var acts = el('div', 'acts');
-    var tag = PILLS[row.group];
-
-    if (row.group === 'skip') acts.appendChild(button('btn sm', say('undo'), 'unskip', row.key));
-
-    if (row.group === 'due') put(acts, button('btn sm', say('doNext'), 'donow', row.key), button('btn sm', say('skipToday'), 'skip', row.key));
-
-    return put(el('div', 'prow ' + row.group), picture(jobIcon(row.action), 'ic'),
-      put(el('div', 'w'), el('b', '', row.what), el('small', '', say('whereWhy', row.where, row.why))), acts,
-      tag ? pill(tag[0], say(tag[1])) : row.asked ? pill('p-good', say('pill.asked')) : null);
-  }
-
-  function needsBox() {
-    var needs = view().needs;
-    var node = put(el('div'), section(say('needsTitle'), needs.length));
-
-    needs.forEach(function (need) {
-      node.appendChild(put(el('div', 'need'), picture(need.icon),
-        put(el('div'), el('b', '', need.title), text(need.text), el('br'), button('btn sm', need.button, 'tab', need.tab))));
-    });
-
-    if (!needs.length) node.appendChild(el('div', 'muted', say('needsNone')));
-
-    return node;
-  }
-
-  function whereThingsWent() {
-    var list = scrollBox('', 'log', { flex: '1' });
-    var went = view().went;
-
-    went.forEach(function (entry) { list.appendChild(wentRow(entry)); });
-
-    if (!went.length) list.appendChild(el('div', 'muted', say('wentNone')));
-
-    return nodes(section(say('wentTitle'), say('wentToday'), { marginTop: '8px' }), list);
+    return {
+      id: 'bags', cls: 'ex-row cmp-need soft', key: [count, job ? job.icon : ''],
+      make: function () {
+        return nodes(picture(job ? job.icon : ''), put(el('div', 'w'), el('b', '', say('bagsTitle')), el('small', '', say('bagsCount', count))),
+          button('ex-btn', say('bagsAsk'), 'ask', 'bags'));
+      }
+    };
   }
 
   // What she did, the thing and where it went. A dish has no item id; its name is the entry's own words.
-  function wentRow(entry) {
+  function wentRow(entry, i, isForJob) {
     var job = jobOf(entry.action);
-    var thing = entry.item ? say('itemCount', itemOf(entry.item).name, entry.count) : entry.what;
-    var src = entry.icon || (entry.item ? itemOf(entry.item).icon : '');
-    var to = entry.storage
-      ? el('span', 'to', say('toStorage', entry.storage))
-      : nodes(el('span', 'to bag', say('toBag')), entry.bagWhy ? el('span', 'muted', ' (' + entry.bagWhy + ')') : null);
-    var time = entry.day === view().day ? entry.time : say('wentDay', entry.day, entry.time);
+    var item = entry.item ? itemOf(entry.item) : null;
+    var isToday = entry.day === view().day;
 
-    return put(el('div', 'logr'), el('span', 'tm', time), picture(src),
-      put(el('div', 'w'), text((job ? job.name + ': ' : say('did'))), el('b', '', thing), text(' '), to));
+    return {
+      id: [entry.day, entry.time, entry.action, entry.item, entry.what].join('|'), cls: 'ex-row cmp-log',
+      key: [entry, item, isToday, job ? job.name : ''],
+      make: function () {
+        var to = entry.storage ? el('span', 'ex-good', say('toStorage', entry.storage))
+          : nodes(el('span', 'ex-warn', say('toBag')), entry.bagWhy ? text(' (' + entry.bagWhy + ')') : null);
+
+        return nodes(picture(entry.icon || (item ? item.icon : '')),
+          put(el('div', 'w'), el('b', '', item ? say('itemCount', item.name, entry.count) : entry.what),
+            put(el('small'), isForJob ? null : text((job ? job.name + ': ' : say('did'))), to)),
+          el('span', 'cmp-when', isToday ? entry.time : say('wentDay', entry.day, entry.time)));
+      }
+    };
   }
 
   // ---------- chore tabs ----------
 
-  function choreTab(tab) {
-    var selected = jobOf(state.sel[tab.id]) || tab.jobs[0];
-    var isTabOn = isOn(tab.enabled);
-    var list = scrollBox('jlist', 'jl-' + tab.id);
-    var detail = scrollBox('jdet', 'jd-' + tab.id + '-' + selected.id);
-    var priority = value(tab.priority);
-    var top = put(el('div', 'ctop' + (isTabOn ? '' : ' off')), toggle(isTabOn, 'flip', tab.enabled, true),
-      put(el('div', 'lbl', say('tab.' + tab.id)), note(say('jobsOn', jobsOn(tab), tab.jobs.length))),
-      put(el('div', 'say'), tabSummary(tab)),
-      put(el('div', 'prio'), el('span', 'k', say('prio')), choiceButtons(tab.priority, PRIORITIES, 'ch.prio.'), el('small', '', say('prioNote.' + priority))));
-
-    tab.jobs.forEach(function (job) { list.appendChild(jobRow(job, job === selected)); });
-    put(detail, jobDetail(tab, selected));
-
-    return put(styled(el('div', 'col'), { flex: '1', minWidth: '0' }), top,
-      put(styled(el('div'), { flex: '1', minHeight: '0', display: 'flex', gap: '16px' }), list, detail));
+  function buildChores(pg) {
+    pg.top = el('div');
+    pg.jobs = scroller('cmp-rows cmp-jobs');
+    pg.det = scroller('cmp-det');
+    pg.sets = el('div', 'cmp-part');
+    pg.facts = el('div', 'cmp-part');
+    pg.parts = put(el('div', 'cmp-parts'), pg.sets, pg.facts);
+    put(pg.det, pg.parts);
+    put(ui.main, pg.top, put(el('div', 'cmp-work'), pg.jobs, pg.det));
   }
 
+  function fillChores(pg, tab) {
+    var selected = jobOf(state.sel[tab.id]) || tab.jobs[0];
+    var isTabOn = isOn(tab.enabled);
+
+    blocks(pg.top, [{
+      id: 'top', cls: 'ex-grp cmp-ctop' + (isTabOn ? '' : ' off'),
+      key: [isTabOn, value(tab.priority), tab.jobs.map(function (job) { return [isOn(job.enabled), job.rows.map(value)]; })],
+      make: function () { return choreTop(tab, isTabOn); }
+    }]);
+    blocks(pg.jobs, tab.jobs.map(function (job) { return jobRow(job, job === selected); }));
+
+    if (!selected) return;
+
+    if (pg.job !== selected.id) pg.det.scrollTop = 0;
+
+    pg.job = selected.id;
+    fillJob(pg, tab, selected);
+  }
+
+  function choreTop(tab, isTabOn) {
+    return nodes(put(el('div', 'cmp-say'), tabSummary(tab)),
+      put(el('div', 'cmp-prio'), put(el('div', 'cmp-line'), el('span', 'ex-soft', say('prio')), choiceButtons(tab.priority, PRIORITIES, 'ch.prio.')),
+        soft(say('prioNote.' + value(tab.priority)))),
+      toggle(isTabOn, 'flip', tab.enabled));
+  }
+
+  // A job in the list. Its line says when she last did it, or why it is off.
   function jobRow(job, isSelected) {
     var on = isOn(job.enabled);
     var last = view().last[job.id];
     var small = on ? (last ? say('last', last) : '') : has('why.' + job.id) ? say('why.' + job.id) : say('off');
+    var now = find(view().upNext, function (row) { return row.action === job.id && (row.group === 'now' || row.group === 'wait'); });
+    var tag = now ? PILLS[now.group] : null;
 
-    return put(act(el('div', 'jrow' + (on ? '' : ' off') + (isSelected ? ' sel' : '')), 'job', job.id), picture(job.icon),
-      put(el('div', 'w'), el('b', '', job.name), el('small', '', small)), toggle(on, 'flip', job.enabled));
+    return {
+      id: job.id, cls: 'ex-row act cmp-job' + (on ? '' : ' off') + (isSelected ? ' on' : ''), act: 'job', args: job.id,
+      key: [on, small, tag, job.icon, job.name],
+      make: function () {
+        return nodes(picture(job.icon), put(el('div', 'w'), el('b', '', job.name), small ? el('small', '', small) : null),
+          tag ? pill(tag[0], say(tag[1])) : null, toggle(on, 'flip', job.enabled));
+      }
+    };
   }
 
   // The tab's top line: each job that is on, in a few words, with its settings filled in.
@@ -1172,24 +1153,44 @@
     return rowNumber(name);
   }
 
-  function jobDetail(tab, job) {
+  function fillJob(pg, tab, job) {
+    var v = view();
+    var id = job.id;
     var on = isOn(job.enabled);
-    var desc = say('desc.' + job.id);
-    var tip = job.tip
-      ? put(el('div', 'gtip'), el('i', '', say('gameTip')), text(' "' + job.tip + '"'), el('br'), text(desc))
-      : el('div', 'gtip', desc);
-    var head = put(el('div', 'jhd'), picture(job.icon),
-      put(el('div', 'w'), el('b', '', job.name), el('small', '', say('tab.' + tab.id) + ' | ' + (on ? say('on') : say('off')))),
-      toggle(on, 'flip', job.enabled, true));
-    var rows = job.rows.filter(isShown).map(function (name) { return settingRow(name); });
+    var due = v.upNext.filter(function (row) { return row.action === id; });
+    var went = v.went.filter(function (entry) { return entry.action === id; }).slice(0, JOB_LOG);
+    var isCook = id === COOK_JOB;
+    var hasFixes = id === FIXES_JOB && v.fixes.length > 0;
 
-    return nodes.apply(null, [head, tip].concat(rows, [
-      job.id === COOK_JOB ? cookPreview(value('Kitchen.Cooking.BestFor')) : null,
-      job.id === FIXES_JOB && view().fixes.length ? fixList() : null,
-      section(say('details'), null, { marginTop: '14px' }),
-      facts(job),
-      has('why.' + job.id) ? el('div', 'why', say('why.' + job.id)) : null
-    ]));
+    // The keep in stock table needs more room than the other settings
+    look().cls(pg.parts, 'cmp-parts' + (job.rows.some(function (name) { return rowOf(name).kind === 'Counts' && isShown(name); }) ? ' wide' : ''));
+    blocks(pg.sets, [{ id: id + '.head', cls: 'ex-dtop', key: [on, job.icon], make: function () { return jobHead(tab, job, on); } }]
+      .concat(job.rows.filter(isShown).map(function (name) { return settingBlock(name); }))
+      .concat([
+        isCook ? { id: 'cook', key: [value('Kitchen.Cooking.BestFor'), v.cook], make: function () { return cookPreview(value('Kitchen.Cooking.BestFor')); } } : null,
+        hasFixes ? { id: 'fixes', cls: 'ex-grp', key: v.fixes, make: fixList } : null
+      ]));
+    blocks(pg.facts, [
+      due.length ? headBlock('dueHead', say('upNext')) : null
+    ].concat(due.slice(0, JOB_LOG).map(function (row) { return upNextRow(row, false); })).concat([
+      { id: id + '.facts', cls: 'ex-grp', key: [value('Storage.NoRoom'), v.last[id], job.to.map(function (tag) { return [tagOf(tag), storagesWithTag(tag)]; })], make: function () { return facts(job); } },
+      went.length ? headBlock('wentHead', say('wentTitle')) : null
+    ]).concat(went.map(function (entry, i) { return wentRow(entry, i, true); })));
+  }
+
+  function headBlock(id, words) {
+    return { id: id, cls: 'cmp-gaph', key: words, make: function () { return heading(words); } };
+  }
+
+  function jobHead(tab, job, on) {
+    var desc = say('desc.' + job.id);
+
+    return nodes(put(el('div', 'ex-plate'), picture(job.icon)),
+      put(el('div', 'w'), put(el('div', 'cmp-line'), el('div', 'ex-name', job.name), pill(on ? 'good' : '', on ? say('on') : say('off'))),
+        el('div', 'cmp-desc', desc),
+        job.tip ? put(el('div', 'ex-soft'), text(say('gameTip') + ' "' + job.tip + '"')) : null,
+        has('why.' + job.id) ? el('div', 'ex-warn cmp-why', say('why.' + job.id)) : null),
+      toggle(on, 'flip', job.enabled));
   }
 
   // A row with a showIf is drawn only while that other setting has that value.
@@ -1200,43 +1201,37 @@
   }
 
   function facts(job) {
-    var grid = el('div', 'facts');
-    var add = function (label, content) { put(grid, el('span', '', label), put(el('div'), content)); };
+    var grid = el('div', 'cmp-facts');
+    var add = function (label, content) { put(grid, el('span', 'ex-soft', label), put(el('div'), content)); };
 
     add(say('fUses'), text(say('uses.' + job.id)));
 
     if (job.to.length) {
       add(say('fTo'), destList(job.to));
-      add(say('fNoRoom'), nodes(text(say('noRoom.' + value('Storage.NoRoom')) + ' '), button('btn ghost sm', say('change'), 'tab', 'settings')));
+      add(say('fNoRoom'), nodes(text(say('noRoom.' + value('Storage.NoRoom')) + ' '), button('ex-btn', say('change'), 'tab', 'settings')));
     }
 
     if (has('limit.' + job.id)) add(say('fLimit'), text(say('limit.' + job.id)));
 
     add(say('fLast'), text(view().last[job.id] || say('never')));
 
-    return grid;
+    return nodes(heading(say('details')), grid);
   }
 
   function destList(tags) {
-    var list = el('div', 'dest');
+    var list = el('div', 'cmp-dest');
     var noStorage = value('Storage.NoRoom') === 'WaitForRoom' ? 'destNoStorageWait' : 'destNoStorage';
 
     tags.forEach(function (tag) {
       var storages = storagesWithTag(tag);
-      var chip = put(styled(el('span', 'chip'), { cursor: 'default' }), tagDot(tag), text(tagOf(tag).name));
 
-      if (!storages.length) {
-        list.appendChild(put(el('div', 'd bag'), chip, text(' ' + say(noStorage))));
+      list.appendChild(put(el('span', 'cmp-tag'), tagDot(tag), text(tagOf(tag).name)));
 
-        return;
-      }
+      if (!storages.length) list.appendChild(el('div', 'ex-warn', say(noStorage)));
 
-      list.appendChild(put(el('div', 'd'), chip));
       storages.forEach(function (storage) {
-        var fraction = storage.cap ? storage.used / storage.cap : 1;
-
-        list.appendChild(put(styled(el('div', 'd'), { paddingLeft: '14px' }), picture(storage.icon), text(storage.name),
-          bar(fraction, fraction >= FULL_AT ? 'var(--or)' : 'var(--gr)'), text(storage.used + '/' + storage.cap)));
+        list.appendChild(put(el('div', 'cmp-store'), picture(storage.icon), el('span', 'w', storage.name),
+          bar(storage.cap ? storage.used / storage.cap : 1), el('span', 'ex-soft', storage.used + '/' + storage.cap)));
       });
     });
 
@@ -1244,15 +1239,15 @@
   }
 
   function fixList() {
-    return nodes.apply(null, [section(say('eachFix'), null, { marginTop: '12px' })].concat(view().fixes.map(function (fix) {
-      return srow(fix.name, pill(fix.done ? 'p-good' : 'p-warn', fix.state));
+    return nodes.apply(null, [heading(say('eachFix'))].concat(view().fixes.map(function (fix) {
+      return srow(fix.name, pill(fix.done ? 'good' : 'warn', fix.state));
     })));
   }
 
   function cookPreview(stat) {
     var option = find(view().cook, function (o) { return o.stat === stat; });
 
-    if (!option || !option.dish) return el('div', 'why', say('cookNone', statWord(stat)));
+    if (!option || !option.dish) return el('div', 'ex-warn', say('cookNone', statWord(stat)));
 
     var dish = el('b', '', option.dish);
     var gain = text(String(option.gain));
@@ -1262,7 +1257,7 @@
       ? sayWith('cookNow', dish, gain, text(statWord(stat)), text(joinAnd(sources)), text(duration(option.minutes)), text(option.station))
       : sayWith('cookNowHere', dish, gain, text(statWord(stat)), text(duration(option.minutes)), text(option.station));
 
-    return put(styled(el('div', 'preview'), { marginTop: '10px' }), picture(option.icon), put(el('div'), line));
+    return put(el('div', 'cmp-preview'), picture(option.icon), put(el('div'), line));
   }
 
   function sourcesOf(option) {
@@ -1279,32 +1274,58 @@
     return say('row.' + name);
   }
 
+  function settingBlock(name) {
+    return { id: name, cls: 'ex-grp', key: settingKey(name), make: function () { return settingRow(name); } };
+  }
+
+  // What a setting's row draws from: its value, and for lists the names and places of what is on them.
+  function settingKey(name) {
+    var kind = rowOf(name).kind;
+    var key = [value(name)];
+
+    if (kind === 'Ids') key.push(ids(name).map(itemOf));
+    if (kind === 'Counts') {
+      key.push(counts(name).map(function (pair) {
+        var place = (view().places || {})[pair[0]];
+
+        return [itemOf(pair[0]), place, place && place.missingTag ? tagOf(place.missingTag) : null];
+      }));
+    }
+
+    return key;
+  }
+
+  // The same for several settings and whatever else a box shows.
+  function boxKey(names, others) {
+    return [names.map(settingKey), others || null];
+  }
+
   function settingRow(name, isStacked) {
     var row = rowOf(name);
+
+    if (row.kind === 'Counts') return stockTable(name);
+
     var control = row.kind === 'OnOff' ? toggle(isOn(name), 'flip', name)
       : row.kind === 'Number' ? numberControl(name)
       : row.kind === 'Choice' ? choiceButtons(name, row.choices, 'ch.' + name + '.')
       : row.kind === 'Ids' ? idChips(name)
       : null;
 
-    if (row.kind === 'Counts') return stockTable(name);
-    if (!control) return null;
-
-    return isStacked ? stackRow(label(name), control) : srow(label(name), control);
+    return control ? srow(label(name), control, isStacked || row.kind === 'Ids') : null;
   }
 
   function numberControl(name) {
-    var unit = has('unit.' + name) ? el('span', 'u', say('unit.' + name)) : null;
+    var unit = has('unit.' + name) ? el('span', 'ex-soft', say('unit.' + name)) : null;
 
-    return nodes(stepper(name, Number(value(name)), rowOf(name), 'step', name), unit);
+    return nodes(stepper(Number(value(name)), rowOf(name), 'step', name), unit);
   }
 
-  function stepper(name, shown, row, action, args) {
+  function stepper(shown, row, action, args) {
     var min = row.min != null ? row.min : 0;
     var max = row.max != null ? row.max : MAX_KEEP;
 
-    return put(el('span', 'stepper'), button('stp', '-', action, args + '|-1', shown > min), el('b', '', String(shown)),
-      button('stp', '+', action, args + '|1', shown < max));
+    return put(el('span', 'ex-step'), button('ex-btn', '-', action, args + '|-1', shown > min), el('b', '', String(shown)),
+      button('ex-btn', '+', action, args + '|1', shown < max));
   }
 
   function stepNumber(name, direction) {
@@ -1318,28 +1339,26 @@
 
   function choiceButtons(name, choices, wordPrefix) {
     var current = value(name);
-    var seg = el('span', 'seg');
+    var seg = el('span', 'cmp-seg');
 
     choices.forEach(function (choice) {
-      seg.appendChild(button('sg' + (choice === current ? ' on' : ''), say(wordPrefix + choice), 'choose', name + '|' + choice));
+      seg.appendChild(button('ex-btn' + (choice === current ? ' on' : ''), say(wordPrefix + choice), 'choose', name + '|' + choice));
     });
 
     return seg;
   }
 
   function idChips(name) {
-    var chips = el('span', 'chips');
+    var chips = el('span', 'ex-chips');
     var picker = rowOf(name).picker;
     var list = ids(name);
 
     list.forEach(function (id) {
-      chips.appendChild(put(el('span', 'chip on'), picture(itemOf(id).icon), text(itemOf(id).name),
-        act(el('span', 'x2', '\u00d7'), 'drop', name + '|' + id)));
+      chips.appendChild(put(el('span', 'cmp-item'), picture(itemOf(id).icon), text(itemOf(id).name), button('cmp-drop', '\u00d7', 'drop', name + '|' + id)));
     });
 
-    if (!list.length) chips.appendChild(el('span', 'muted', say('listEmpty')));
-
-    if (picker) chips.appendChild(button('chip add', say('add.' + picker), 'pick', name));
+    if (!list.length) chips.appendChild(el('span', 'ex-soft', say('listEmpty')));
+    if (picker) chips.appendChild(button('ex-chip', say('add.' + picker), 'pick', name));
 
     return chips;
   }
@@ -1355,28 +1374,27 @@
   }
 
   function stockTable(name) {
-    var table = el('table', 'stock');
+    var table = el('div', 'cmp-stock');
     var list = counts(name);
-    var head = el('tr', 'muted');
 
-    ['colItem', 'colKeep', 'colNow', 'colGoes'].forEach(function (key) { head.appendChild(el('td', '', say(key))); });
-    table.appendChild(head);
-    list.forEach(function (pair) { table.appendChild(stockRow(name, pair[0], pair[1])); });
+    if (list.length) ['colItem', 'colKeep', 'colNow', 'colGoes'].forEach(function (key) { table.appendChild(el('span', 'ex-soft', say(key))); });
 
-    return nodes(section(label(name), say('keepInStockNote'), { marginTop: '6px' }), table,
-      list.length ? null : el('div', 'muted', say('stockEmpty')),
-      put(styled(el('div'), { marginTop: '8px' }), button('chip add', say('add.' + (rowOf(name).picker || 'craftable')), 'pick', name)));
+    list.forEach(function (pair) { put(table, stockRow(name, pair[0], pair[1])); });
+
+    return nodes(heading(label(name), say('keepInStockNote')), list.length ? table : el('div', 'ex-soft', say('stockEmpty')),
+      button('ex-chip', say('add.' + (rowOf(name).picker || 'craftable')), 'pick', name));
   }
 
   function stockRow(name, id, keep) {
     var place = (view().places || {})[id] || { have: 0, storage: '', missingTag: 0 };
-    var goes = place.storage
-      ? styled(el('span', 'to', place.storage), { color: 'var(--gr)' })
-      : nodes(styled(el('span', '', say('shoppingBag')), { color: 'var(--or)' }), place.missingTag ? el('span', 'muted', ' ' + say('noTagStorage', tagOf(place.missingTag).name)) : null);
-    var have = put(el('td', 'have', say('have', place.have)), place.have < keep ? text(' ') : null, place.have < keep ? pill('p-warn', say('makes', keep - place.have)) : null);
+    var goes = place.storage ? el('span', 'ex-good', place.storage)
+      : nodes(el('span', 'ex-warn', say('shoppingBag')), place.missingTag ? el('span', 'ex-soft', ' ' + say('noTagStorage', tagOf(place.missingTag).name)) : null);
+    var isShort = place.have < keep;
 
-    return put(el('tr'), put(el('td'), picture(itemOf(id).icon), text(itemOf(id).name)),
-      put(el('td'), stepper(name, keep, { min: 0, max: MAX_KEEP }, 'stock', name + '|' + id)), have, put(el('td'), goes));
+    return nodes(put(el('div', 'it'), picture(itemOf(id).icon), el('span', '', itemOf(id).name)),
+      stepper(keep, { min: 0, max: MAX_KEEP }, 'stock', name + '|' + id),
+      put(el('div', 'have'), el('span', '', say('have', place.have)), isShort ? pill('warn', say('makes', keep - place.have)) : null),
+      put(el('div'), goes));
   }
 
   // A keep amount stepped down to 0 takes the row out of the table.
@@ -1388,50 +1406,65 @@
     setValue(name, writeCounts(list));
   }
 
-  // ---------- Her ----------
+  // ---------- Her and Settings: boxes in three columns ----------
 
-  function herTab() {
-    return nodes(put(scrollBox('col', 'her1', { flex: '1' }), modelBox()), put(scrollBox('col', 'her2', { flex: '1.15' }), eatingBox()),
-      put(scrollBox('col', 'her3', { flex: '1' }), sleepBox(), pastimeBox(), moveInBox()));
+  function buildBoxes(pg) {
+    pg.cols = [el('div', 'cmp-part'), el('div', 'cmp-part'), el('div', 'cmp-part')];
+    put(ui.main, put(scroller(), put(el('div', 'cmp-boxes'), pg.cols[0], pg.cols[1], pg.cols[2])));
+  }
+
+  function boxBlock(id, key, make) {
+    return { id: id, cls: 'ex-grp', key: key, make: make };
+  }
+
+  function fillHer(pg) {
+    var v = view();
+
+    blocks(pg.cols[0], [boxBlock('look', [value('Model.Model'), v.models], modelBox)]);
+    blocks(pg.cols[1], [boxBlock('eat', boxKey(EATING, [value('Eating.Tags'), v.foodTags, v.meal, v.tags]), eatingBox)]);
+    blocks(pg.cols[2], [boxBlock('sleep', boxKey(SLEEP), sleepBox), boxBlock('pastimes', boxKey(PASTIMES), pastimeBox),
+      boxBlock('movein', boxKey(['MoveIn.When'], [v.saveNote, v.canAskMoveIn]), moveInBox)]);
+  }
+
+  function rowsOf(names) {
+    return nodes.apply(null, names.map(function (name) { return settingRow(name, name === 'Eating.Order'); }));
   }
 
   function modelBox() {
     var models = view().models;
-    var tried = put.apply(null, [el('div', 'cards')].concat(models.filter(function (m) { return m.tried; }).map(modelCard)));
     var untried = models.filter(function (m) { return !m.tried; });
     var isDefault = value('Model.Model') === 'Auto';
 
-    return put(box(say('herLook')), tried,
-      put(styled(el('div'), { margin: '10px 0 6px' }), button('btn sm' + (isDefault ? ' gold' : ''), say('lookDefault'), 'choose', 'Model.Model|Auto')),
-      note(say('lookNote'), { margin: '0 0 6px' }),
-      untried.length ? styled(el('div', 'sect more', say('moreLooks')), { fontSize: '12px' }) : null,
-      untried.length ? put.apply(null, [el('div', 'cards more')].concat(untried.map(modelCard))) : null,
-      untried.length ? note(say('moreNote'), { marginTop: '8px' }) : null);
+    return nodes(heading(say('herLook')), modelCards(models.filter(function (m) { return m.tried; })),
+      button('ex-btn' + (isDefault ? ' on' : ''), say('lookDefault'), 'choose', 'Model.Model|Auto'), soft(say('lookNote')),
+      untried.length ? nodes(put(el('div', 'cmp-gaph'), heading(say('moreLooks'))), modelCards(untried), soft(say('moreNote'))) : null);
+  }
+
+  function modelCards(models) {
+    return put.apply(null, [el('div', 'cmp-models')].concat(models.map(modelCard)));
   }
 
   function modelCard(model) {
-    var pic = face('pic', model.pic);
+    var pic = face('cmp-model', model.pic);
 
-    if (!model.pic) pic.appendChild(put(styled(el('div'), { padding: '22px 14px', color: 'var(--t4)' }), icon('person')));
+    if (!model.pic) pic.appendChild(icon('person'));
 
-    return put(act(el('div', 'mcard' + (value('Model.Model') === model.choice ? ' on' : '')), 'choose', 'Model.Model|' + model.choice), pic,
-      put(el('div'), el('b', '', model.name), el('small', '', model.note),
-        styled(model.tried ? pill('p-good', say('safe')) : pill('p-dim', say('notTried')), { marginTop: '6px' })));
+    return put(act(el('div', 'ex-card act' + (value('Model.Model') === model.choice ? ' on' : '')), 'choose', 'Model.Model|' + model.choice), pic,
+      el('b', '', model.name), el('small', 'ex-soft', model.note), pill(model.tried ? 'good' : '', say(model.tried ? 'safe' : 'notTried')));
   }
 
   function eatingBox() {
-    return put(box(say('eating')), settingRow('Eating.Below'), settingRow('Eating.Order', true),
-      stackRow(label('Eating.Tags'), foodTagChips()), settingRow('Eating.Never', true), settingRow('Eating.LeaveDishes'),
-      settingRow('Eating.HotPot'), settingRow('Eating.CookForHerself'),
-      section(say('rightNow'), null, { marginTop: '12px' }), mealPreview(), note(say('eatNote'), { marginTop: '8px' }));
+    return nodes(heading(say('eating')), rowsOf(['Eating.Below', 'Eating.Order']), srow(label('Eating.Tags'), foodTagChips(), true),
+      rowsOf(['Eating.Never', 'Eating.LeaveDishes', 'Eating.HotPot', 'Eating.CookForHerself']),
+      put(el('div', 'cmp-gaph'), heading(say('rightNow'))), mealPreview(), soft(say('eatNote')));
   }
 
   function foodTagChips() {
     var chosen = ids('Eating.Tags');
-    var chips = el('span', 'chips');
+    var chips = el('span', 'ex-chips');
 
     (view().foodTags || []).forEach(function (tag) {
-      chips.appendChild(put(button('chip' + (chosen.indexOf(tag) >= 0 ? ' on' : ''), null, 'tagflip', tag), tagDot(tag), text(tagOf(tag).name)));
+      chips.appendChild(put(button('ex-chip' + (chosen.indexOf(tag) >= 0 ? ' on' : ''), null, 'tagflip', tag), tagDot(tag), text(tagOf(tag).name)));
     });
 
     return chips;
@@ -1446,46 +1479,50 @@
 
   function mealPreview() {
     var meal = view().meal;
-    var preview = el('div', 'preview');
+    var preview = el('div', 'cmp-preview');
 
     if (!meal) return put(preview, el('div', '', say('twoSentences', say('mealNone'), isOn('Eating.CookForHerself') ? say('mealCookOwn') : say('mealWait'))));
 
     return put(preview, picture(meal.icon),
-      put(el('div'), sayWith('mealNext', el('b', '', meal.name), text(meal.from)), el('br'), el('span', 'muted', say('mealGain', meal.sat, meal.worth))));
+      put(el('div'), put(el('div'), sayWith('mealNext', el('b', '', meal.name), text(meal.from))), soft(say('mealGain', meal.sat, meal.worth))));
   }
 
   function sleepBox() {
-    return put(box(say('sleep')), settingRow('Sleep.ShareBed'), settingRow('Sleep.NapBelow'), note(say('sleepNote'), { marginTop: '8px' }));
+    return nodes(heading(say('sleep')), rowsOf(SLEEP), soft(say('sleepNote')));
   }
 
   function pastimeBox() {
-    return put(box(say('pastimes'), null, { marginTop: '10px' }), settingRow('Pastimes.Enabled'), settingRow('Pastimes.Chance'),
-      settingRow('Pastimes.Walk'), settingRow('Pastimes.Rest'), settingRow('Pastimes.Window'), settingRow('Pastimes.Read'),
-      settingRow('Pastimes.Sit'), note(say('pastimesNote'), { marginTop: '8px' }));
+    return nodes(heading(say('pastimes')), rowsOf(PASTIMES), soft(say('pastimesNote')));
   }
 
   function moveInBox() {
     var when = value('MoveIn.When');
-    var rule = styled(el('div', 'rule'), { marginTop: '10px' });
     var saveNote = view().saveNote;
+    var rule = when === 'FromStart' ? text(say('moveInStart'))
+      : sayWith(when === 'AfterNeighborQuest' ? 'moveInQuest' : 'moveInAfter', el('b', '', say('endingGirl')), el('b', '', say('endingCompanion')));
 
-    rule.appendChild(when === 'FromStart' ? text(say('moveInStart'))
-      : sayWith(when === 'AfterNeighborQuest' ? 'moveInQuest' : 'moveInAfter', el('b', '', say('endingGirl')), el('b', '', say('endingCompanion'))));
-
-    // Three long names don't fit side by side in this column.
-    var choices = choiceButtons('MoveIn.When', rowOf('MoveIn.When').choices || [], 'ch.MoveIn.When.');
-    choices.classList.add('rows');
-
-    return put(box(say('moveIn'), null, { marginTop: '10px' }), choices, rule,
-      saveNote ? put(styled(el('div', 'preview'), { marginTop: '10px' }), put(el('div'), el('b', '', say('thisSave')), text(' ' + saveNote))) : null,
-      view().canAskMoveIn ? styled(button('btn gold', say('askMoveIn'), 'movein'), { marginTop: '10px' }) : null);
+    return nodes(heading(say('moveIn')), choiceButtons('MoveIn.When', rowOf('MoveIn.When').choices || [], 'ch.MoveIn.When.'),
+      put(el('div'), rule),
+      saveNote ? put(el('div', 'cmp-preview'), put(el('div'), el('b', '', say('thisSave')), text(' ' + saveNote))) : null,
+      view().canAskMoveIn ? button('ex-go', say('askMoveIn'), 'movein') : null);
   }
 
   // ---------- Settings ----------
 
-  function settingsTab() {
-    return nodes(put(scrollBox('col', 'set1', { flex: '1.5' }), whereBox(), coverageBox()),
-      put(scrollBox('col', 'set2', { flex: '1' }), bagsBox(), toastBox()), put(scrollBox('col', 'set3', { flex: '1' }), panelBox(), uninstallBox()));
+  function fillSettings(pg) {
+    var v = view();
+    var bagJob = jobOf(BAGS_JOB);
+    var bagItems = v.bags.map(function (bag) {
+      var place = (v.places || {})[bag.item];
+
+      return [bag, itemOf(bag.item), place, place && place.missingTag ? tagOf(place.missingTag) : null];
+    });
+    var uses = (v.coverage || []).map(function (use) { return [use, tagOf(use.tag), storagesWithTag(use.tag)]; });
+
+    blocks(pg.cols[0], [boxBlock('where', boxKey(['Storage.NoRoom'], bagJob ? bagJob.name : ''), whereBox), boxBlock('cover', uses, coverageBox)]);
+    blocks(pg.cols[1], [boxBlock('bags', bagItems, bagsBox)]);
+    blocks(pg.cols[2], [boxBlock('panel', boxKey(PANEL.concat(['Panel.Hotkey']), state.isListening), panelBox), boxBlock('toasts', boxKey(TOASTS), toastBox),
+      boxBlock('uninstall', boxKey(['Uninstall.UninstallPrep']), uninstallBox)]);
   }
 
   function whereBox() {
@@ -1495,77 +1532,76 @@
       ? sayWith('noRoomNote.ShoppingBag', el('b', '', bagJob ? bagJob.name : ''))
       : text(say('noRoomNote.' + noRoom));
 
-    return put(box(say('whereTitle')), put(el('div', 'rule'), sayWith('whereRule', el('b', '', say('tagged')))), settingRow('Storage.NoRoom'),
-      put(el('div', 'small muted'), after));
+    return nodes(heading(say('whereTitle')), put(el('div'), sayWith('whereRule', el('b', '', say('tagged')))), settingRow('Storage.NoRoom'),
+      put(el('div', 'ex-soft'), after));
   }
 
   function coverageBox() {
-    var table = el('table', 'cov');
-    var head = el('tr');
+    var table = el('div', 'cmp-cov');
 
-    ['covTag', 'covWho', 'covStorage', 'covRoom', ''].forEach(function (key) { head.appendChild(el('th', '', key ? say(key) : '')); });
-    table.appendChild(head);
     (view().coverage || []).forEach(function (use) { table.appendChild(coverageRow(use)); });
 
-    return put(box(say('covTitle'), null, { marginTop: '10px' }), table, note(say('covNote'), { marginTop: '8px' }));
+    return nodes(heading(say('covTitle')), table, soft(say('covNote')));
   }
 
+  // A tag, who fills it, and each storage that has it with how full it is.
   function coverageRow(use) {
     var storages = storagesWithTag(use.tag);
     var used = storages.reduce(function (sum, s) { return sum + s.used; }, 0);
     var cap = storages.reduce(function (sum, s) { return sum + s.cap; }, 0);
     var fill = !storages.length ? 'none' : cap && used / cap >= FULL_AT ? 'full' : 'ok';
-    var where = el('td');
+    var row = put(el('div', 'cmp-use'), put(el('div', 'cmp-line'), put(el('span', 'cmp-tag'), tagDot(use.tag), text(tagOf(use.tag).name)),
+      el('span', 'ex-gap'), storages.length ? el('span', 'ex-soft', used + '/' + cap) : null, pill(COVERAGE_PILL[fill], say('cov.' + fill))),
+      put(el('div', 'ex-soft'), text(say('covWho') + ': ' + joinAnd(use.who))));
 
-    storages.forEach(function (storage, i) { put(where, i ? el('br') : null, picture(storage.icon), text(storage.name)); });
+    storages.forEach(function (storage) {
+      row.appendChild(put(el('div', 'cmp-store'), picture(storage.icon), el('span', 'w', storage.name), bar(storage.cap ? storage.used / storage.cap : 1),
+        el('span', 'ex-soft', storage.used + '/' + storage.cap)));
+    });
 
-    if (!storages.length) where.appendChild(el('span', 'muted', say('none')));
-
-    return put(el('tr'), put(el('td'), tagDot(use.tag), text(' ' + tagOf(use.tag).name)), el('td', 'muted', joinAnd(use.who)), where,
-      el('td', '', storages.length ? used + '/' + cap : ''), put(el('td'), pill(COVERAGE_PILL[fill], say('cov.' + fill))));
+    return row;
   }
 
   function bagsBox() {
     var bags = view().bags;
-    var node = box(say('bagsTitle'), say('bagsWhere'));
+    var list = el('div', 'cmp-bags');
 
-    bags.forEach(function (bag) { node.appendChild(bagRow(bag)); });
+    bags.forEach(function (bag) { list.appendChild(bagRow(bag)); });
 
-    if (!bags.length) node.appendChild(el('div', 'muted', say('bagsNone')));
-
-    return put(node, put(styled(el('div'), { marginTop: '10px' }), put(button('btn gold', null, 'ask', 'bags', bags.length > 0), icon('bag'), text(say('bagsAsk')))));
+    // The button comes first, so a long list doesn't push it out of sight
+    return nodes(heading(say('bagsTitle'), say('bagsWhere')), button('ex-go', say('bagsAsk'), 'ask', 'bags', bags.length > 0),
+      bags.length ? list : el('div', 'ex-soft', say('bagsNone')));
   }
 
   function bagRow(bag) {
     var item = itemOf(bag.item);
     var place = (view().places || {})[bag.item];
     // With no tag to name (its storage is full, or where it goes is unknown), the line just says it stays.
-    var goes = place && place.storage
-      ? styled(el('span', '', say('bagGoes', place.storage)), { color: 'var(--gr)' })
-      : styled(el('span', '', place && place.missingTag ? say('bagStays', tagOf(place.missingTag).name) : say('bagStaysHere')), { color: 'var(--or)' });
+    var goes = place && place.storage ? el('small', 'ex-good', say('bagGoes', place.storage))
+      : el('small', 'ex-warn', place && place.missingTag ? say('bagStays', tagOf(place.missingTag).name) : say('bagStaysHere'));
 
-    return put(el('div', 'bagi'), picture(item.icon), put(el('div', 'w'), el('b', '', say('itemCount', item.name, bag.count)), text(' '),
-      el('span', 'muted', say('box', bag.box)), el('br'), text(bag.why), bag.why ? el('br') : null, goes));
+    return put(el('div', 'ex-row'), picture(item.icon), put(el('div', 'w'), put(el('div', 'cmp-line'), el('b', '', say('itemCount', item.name, bag.count)),
+      el('span', 'ex-soft', say('box', bag.box))), bag.why ? el('small', '', bag.why) : null, goes));
   }
 
   function toastBox() {
-    return put(box(say('toastsTitle'), null, { marginTop: '10px' }), settingRow('Toasts.Bag'), settingRow('Toasts.NeedsYou'), settingRow('Toasts.JobDone'));
+    return nodes(heading(say('toastsTitle')), rowsOf(TOASTS));
   }
 
   function panelBox() {
     var key = value('Panel.Hotkey');
     var isSet = key !== '' && key !== 'None';
-    var shown = state.isListening ? keyBox() : el('span', 'kbd', isSet ? key : say('notSet'));
+    var shown = state.isListening ? keyBox() : el('span', 'cmp-kbd', isSet ? key : say('notSet'));
 
-    return put(box(say('panelTitle')),
-      srow(label('Panel.Hotkey'), nodes(shown, button('btn sm', say('setKey'), 'keyset'), isSet ? button('btn sm', say('clearKey'), 'choose', 'Panel.Hotkey|None') : null)),
-      settingRow('Panel.ShowButton'), settingRow('Panel.ShowBadge'), note(say('panelNote')));
+    return nodes(heading(say('panelTitle')),
+      srow(label('Panel.Hotkey'), nodes(shown, button('ex-btn', say('setKey'), 'keyset'), isSet ? button('ex-btn', say('clearKey'), 'choose', 'Panel.Hotkey|None') : null)),
+      rowsOf(PANEL), soft(say('panelNote')));
   }
 
   // While Set listens, the key box is a read-only text box: it takes the keyboard, so the game's keys wait, and the
   // next key pressed in it becomes the hotkey.
   function keyBox() {
-    var input = el('input', 'kbd');
+    var input = el('input', 'ex-in');
 
     input.setAttribute('data-field', 'key');
     input.setAttribute('readonly', 'readonly');
@@ -1584,7 +1620,7 @@
 
     var input = find(ui.root.querySelectorAll('input'), function (node) { return fieldOf(node) === 'key'; });
 
-    if (input && input.focus) input.focus();
+    if (input && input.focus && document.activeElement !== input) input.focus();
   }
 
   // KeyJ is J, Digit1 is Alpha1, Numpad1 is Keypad1, as Unity names them. Escape stops listening; a key Unity has no
@@ -1614,12 +1650,11 @@
 
   function uninstallBox() {
     var isPrepped = isOn('Uninstall.UninstallPrep');
-    var gap = say('twoSentences', '', '');
     var steps = put(el('ol'), el('li', '', say('uninstall1')), el('li', '', say('uninstall2')), el('li', '', say('uninstall3')));
-    var rule = put(el('div', 'rule'), isPrepped ? el('b', '', say('uninstallOn')) : null, isPrepped ? text(gap + say('uninstallLeft') + gap) : null,
-      text(say('uninstallHow')), steps, text(say('uninstallKeep')));
 
-    return put(box(say('uninstallTitle'), null, { marginTop: '10px' }), settingRow('Uninstall.UninstallPrep'), rule);
+    return nodes(heading(say('uninstallTitle')), settingRow('Uninstall.UninstallPrep'),
+      isPrepped ? el('b', 'ex-good', say('uninstallOn')) : null, isPrepped ? el('div', '', say('uninstallLeft')) : null,
+      el('div', '', say('uninstallHow')), steps, soft(say('uninstallKeep')));
   }
 
   // ---------- item picker ----------
@@ -1641,57 +1676,66 @@
     stopTyping();
   }
 
-  // The picker sits over the window, outside the body a redraw empties, so the last one is taken out first.
+  // The picker sits over the window. It is built when it opens; after that only its list changes, so the search box
+  // keeps the cursor and what was typed.
   function renderPicker() {
     var picker = state.picker;
 
-    if (ui.pick) ui.pick.remove();
-
-    ui.pick = null;
-    ui.pickList = null;
-
-    if (!picker) return;
-
-    var search = el('input');
-    var list = scrollBox('pick-list', 'pick');
-
-    search.setAttribute('data-field', 'search');
-    search.setAttribute('placeholder', say('search'));
-    search.value = picker.search;
-    ui.pickList = list;
-    ui.pick = put(el('div', 'pick'), put(el('div', 'pick-box'),
-      put(el('div', 'pick-hd'), el('div', 'ttl', say('pick.' + picker.word)), button('x', '\u00d7', 'pickclose')), search, list));
-    ui.win.appendChild(ui.pick);
-    fillPickList();
-  }
-
-  // Only the list is redrawn as the player types, so the search box keeps the cursor.
-  function fillPickList() {
-    var picker = state.picker;
-    var list = ui && ui.pickList;
-
-    if (!picker || !list) return;
-
-    list.textContent = '';
-
-    if (!picker.list) {
-      list.appendChild(el('div', 'muted', say('pickLoading')));
+    if (ui.pickFor === picker) {
+      if (picker) fillPickList();
 
       return;
     }
 
-    var wanted = picker.search.toLowerCase();
-    var chosen = pickedIds(picker.setting);
-    var shown = picker.list.filter(function (item) { return item.name.toLowerCase().indexOf(wanted) >= 0; });
+    if (ui.pick) ui.pick.remove();
+    if (ui.pickWatch) ui.pickWatch.stop();
 
-    shown.forEach(function (item) {
+    ui.pickFor = picker;
+    ui.pick = null;
+    ui.pickList = null;
+    ui.pickWatch = null;
+
+    if (!picker) return;
+
+    var search = el('input');
+
+    search.setAttribute('data-field', 'search');
+    search.setAttribute('placeholder', say('search'));
+    ui.pickList = scroller('cmp-picks');
+    ui.pickSay = el('div', 'ex-note');
+    ui.pick = put(el('div', 'cmp-pick'), put(el('div', 'cmp-pickb'),
+      put(el('div', 'cmp-line'), el('div', 'ex-title', say('pick.' + picker.word)), el('span', 'ex-gap'), button('ex-x', '\u00d7', 'pickclose')),
+      put(el('div', 'ex-find'), search), ui.pickSay, ui.pickList));
+    ui.win.appendChild(ui.pick);
+    ui.pickWatch = growing(ui.pickList, 'pick', function () { return found().length; });
+    fillPickList();
+  }
+
+  function found() {
+    var picker = state.picker;
+    var wanted = picker ? picker.search.toLowerCase() : '';
+
+    return ((picker && picker.list) || []).filter(function (item) { return item.name.toLowerCase().indexOf(wanted) >= 0; });
+  }
+
+  function fillPickList() {
+    var picker = state.picker;
+
+    if (!picker || !ui || !ui.pickList) return;
+
+    var chosen = pickedIds(picker.setting);
+    var shown = found();
+
+    look().text(ui.pickSay, picker.list ? say('pickNone') : say('pickLoading'));
+    look().show(ui.pickSay, !shown.length);
+    blocks(ui.pickList, shown.slice(0, ui.limits.pick).map(function (item) {
       var isChosen = chosen.indexOf(item.id) >= 0;
 
-      list.appendChild(put(button('pick-it', null, 'pickitem', item.id, !isChosen), picture(item.icon), el('span', '', item.name),
-        isChosen ? el('small', '', say('pickHave')) : null));
-    });
-
-    if (!shown.length) list.appendChild(el('div', 'muted', say('pickNone')));
+      return {
+        id: item.id, cls: 'ex-row' + (isChosen ? ' have' : ' act'), act: isChosen ? null : 'pickitem', args: item.id, key: [item, isChosen],
+        make: function () { return nodes(picture(item.icon), put(el('div', 'w'), el('b', '', item.name), isChosen ? el('small', '', say('pickHave')) : null)); }
+      };
+    }));
   }
 
   function pickedIds(name) {
@@ -1760,45 +1804,43 @@
     var her = view().her;
     var rows = state.menuRows || view().menu;
     var bags = rows.bags || 0;
-    var menu = put(el('div', 'cmenu'), put(el('div', 'cm-hd'), face('face', currentModel().pic),
-      put(el('div'), el('b', '', her.name), el('small', '', say('herDoingWhere', her.doing, her.where)))));
     var low = (rows.low || []).map(function (entry) { return itemOf(entry.id).name; });
 
-    put(menu, menuRow('cookmenu', null, picture(jobIcon(COOK_JOB)), say('cookMeal'), say('cookMealSub'), true),
+    return put(el('div', 'cmp-cm'),
+      put(el('div', 'cmp-cmh'), face('cmp-face', currentModel().pic),
+        put(el('div', 'w'), el('b', '', her.name), el('small', '', say('herDoingWhere', her.doing, her.where)))),
+      menuRow('cookmenu', null, picture(jobIcon(COOK_JOB)), say('cookMeal'), say('cookMealSub'), true),
       rows.repair ? menuRow('ask', 'repair', picture(jobIcon(REPAIR_JOB)), say('repairNow'), rows.repair) : null,
       rows.harvest ? menuRow('ask', 'harvest', picture(jobIcon(HARVEST_JOB)), say('harvestNow'), rows.harvest) : null,
       low.length ? menuRow('ask', 'craft', picture(jobIcon(CRAFT_JOB)), say('craftLow'), say('craftLowSub', joinAnd(low))) : null,
       bags > 0 ? menuRow('ask', 'bags', picture(jobIcon(BAGS_JOB)), say('bagsAway'), say('bagsCount', bags)) : null,
-      el('div', 'cm-sep'),
+      el('div', 'cmp-navl'),
       isPaused() ? menuRow('resume', null, icon('heart'), say('backToWork'), say('backSub'))
         : menuRow('pause', 'UntilISay', icon('heart'), say('takeBreak'), say('breakSub')),
       menuRow('open', null, icon('sliders'), say('openPanel'), say('openSub')));
-
-    return menu;
   }
 
   function menuRow(action, args, picture, title, sub, hasArrow) {
-    var row = button('cm-it' + (hasArrow && state.menu === 'cook' ? ' on' : ''), null, action, args);
+    var row = button('cmp-mi' + (hasArrow && state.menu === 'cook' ? ' on' : ''), null, action, args);
 
-    return put(row, picture, put(el('span', 'w', title), sub ? el('small', '', sub) : null), hasArrow ? el('span', 'arr', '\u203a') : null);
+    return put(row, picture, put(el('span', 'w'), el('b', '', title), sub ? el('small', '', sub) : null), hasArrow ? el('span', 'ex-soft', '\u203a') : null);
   }
 
   function cookMenu() {
     var v = view();
     var sub = v.dishesTo ? say('cookSub', v.dishesTo, tagOf(DISHES_TAG).name) : say('cookSubBag');
-    var opts = put.apply(null, [el('div', 'opts')].concat(v.cook.map(cookCard)));
 
-    return put(el('div', 'cook'),
-      put(el('div', 'cook-hd'), put(el('div', 'ttl', say('cookMeal')), el('small', '', sub)), styled(button('x', '\u00d7', 'menuclose'), { marginLeft: 'auto' })),
-      opts,
-      put(el('div', 'cook-ft'), el('span', '', say('cookFoot', v.cookLevel)), el('span', 'sp'), el('span', '', say('tiesCheaper'))));
+    return put(el('div', 'cmp-cook'),
+      put(el('div', 'cmp-line'), put(el('div', 'w'), el('div', 'ex-title', say('cookMeal')), soft(sub)), button('ex-x', '\u00d7', 'menuclose')),
+      put.apply(null, [el('div', 'cmp-opts')].concat(v.cook.map(cookCard))),
+      put(el('div', 'cmp-line ex-soft'), el('span', '', say('cookFoot', v.cookLevel)), el('span', 'ex-gap'), el('span', '', say('tiesCheaper'))));
   }
 
   function cookCard(option) {
-    var color = STAT_COLOR[option.stat] || 'var(--ac)';
-    var kind = put(styled(el('div', 'kind'), { color: color }), styled(el('i'), { background: color }), text(say('kind.' + option.stat)));
+    var color = STAT_COLOR[option.stat] || '#ffc933';
+    var kind = styled(el('div', 'kind', say('kind.' + option.stat)), { color: color });
 
-    if (!option.dish) return put(el('div', 'opt none'), kind, el('div', 'muted', say('cookNothing')));
+    if (!option.dish) return put(el('div', 'cmp-opt none'), kind, soft(say('cookNothing')));
 
     var others = el('div', 'oth');
     var parts = el('div', 'ing');
@@ -1812,10 +1854,11 @@
     if (!others.children.length) others.appendChild(el('span', '', say('nothingElse')));
 
     option.parts.forEach(function (part) {
-      put(parts, put(el('span'), picture(part.icon), text(part.count > 1 ? say('itemCount', part.name, part.count) : part.name), text(' '), el('em', '', part.from)));
+      put(parts, put(el('div'), picture(part.icon), el('span', 'w', part.count > 1 ? say('itemCount', part.name, part.count) : part.name),
+        el('span', 'ex-soft', part.from)));
     });
 
-    return put(button('opt', null, 'cook', option.stat), kind,
+    return put(button('cmp-opt', null, 'cook', option.stat), kind,
       put(el('div', 'main'), picture(option.icon), put(el('div', 'w'), el('b', '', option.dish), el('small', '', say('onThe', duration(option.minutes), option.station))),
         put(styled(el('div', 'big', '+' + option.gain), { color: color }), el('small', '', statWord(option.stat)))),
       others, parts,
@@ -1844,12 +1887,12 @@
 
     if (state.menu && data && data.menu) state.menuRows = data.menu;
 
-    if (state.isStale || bodyKey() !== state.bodyKey) render();
-    else if (ui && state.isOpen) {
-      renderHead();
-      fillStats();
+    if (ui && state.isOpen && ui.words !== shownWords()) {
+      build();
+      ui.root.style.display = 'flex';
     }
 
+    render();
     drawMenu();
     showHudState();
   }

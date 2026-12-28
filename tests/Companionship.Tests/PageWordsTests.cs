@@ -37,7 +37,7 @@ public class PageWordsTests
         built.AddRange(Settings.FarmPriority.Choices.SelectMany(priority => new[] { "prioNote." + priority, "ch.prio." + priority }));
         built.AddRange(new[] { "seeds", "craftable", "foods" }.SelectMany(picker => new[] { "add." + picker, "pick." + picker }));
         built.AddRange(new[] { "ok", "full", "none" }.Select(fill => "cov." + fill));
-        built.AddRange(new[] { "colItem", "colKeep", "colNow", "colGoes", "covTag", "covWho", "covStorage", "covRoom" });
+        built.AddRange(new[] { "colItem", "colKeep", "colNow", "colGoes", "covWho" });
 
         Assert.Empty(built.Where(key => !Keys.Contains(key)));
     }
@@ -96,7 +96,7 @@ public class PageWordsTests
         page.Show(SampleView.Home());
         page.Open("today");
 
-        Assert.Contains(PanelTexts.Page.First(word => word.Key == "tab.today").Phrase.Zh, page.Text("panel().querySelector('.tab.on').textContent"));
+        Assert.Contains(PanelTexts.Page.First(word => word.Key == "tab.today").Phrase.Zh, page.Text("panel().querySelector('.cmp-nav.on').textContent"));
     }
 
     // The job and tab switches, the priority and the move-in and look choices have their own controls and no label.

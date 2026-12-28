@@ -27,7 +27,7 @@ If you say no, the storyline goes on, and they move in when you pick casual play
 [*][b]Her model[/b]: she looks like your partner from the ending, or your character's neighbor when she moves in before that. You can pick another model in her panel.[/*]
 [/list]
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 None known.
@@ -39,7 +39,7 @@ None known.
 [list]
 [*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 or newer. Companionship does not load without it.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 or newer. Companionship does not load without it.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
 [/list]
 
@@ -96,7 +96,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [*][b]她的模型[/b]：她的样子是结局里你的伴侣；如果在那之前就搬进来，就是你角色的邻居。你可以在面板里换成别的模型。[/*]
 [/list]
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 暂无。
@@ -107,7 +107,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [list]
 [*]Survival Log 1.2.25264。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]。请先安装它。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 或更新版本。没有它，Companionship 不会加载。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 或更新版本。没有它，Companionship 不会加载。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。有了它，可以在游戏里的「模组」界面修改每项设置并查看说明，不用打开配置文件。[/*]
 [/list]
 

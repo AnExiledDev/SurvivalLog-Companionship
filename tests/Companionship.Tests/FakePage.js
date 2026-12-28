@@ -51,13 +51,22 @@ var FakeElement = class {
     this.scrollTop = 0;
     this.classList = {
       contains: function (name) { return element.classes.indexOf(name) >= 0; },
-      add: function (name) { if (element.classes.indexOf(name) < 0) element.classes.push(name); }
+      add: function (name) { if (element.classes.indexOf(name) < 0) element.classes.push(name); },
+      remove: function (name) { element.classes = element.classes.filter(function (c) { return c !== name; }); }
     };
   }
 
   get parentNode() { return this.parentElement; }
 
   get firstChild() { return this.children.length ? this.children[0] : null; }
+
+  get nextSibling() {
+    var siblings = this.parentElement ? this.parentElement.children : [];
+
+    return siblings[siblings.indexOf(this) + 1] || null;
+  }
+
+  get ownerDocument() { return document; }
 
   // In the page while some ancestor is a document's head or body.
   get isConnected() {
@@ -87,6 +96,8 @@ var FakeElement = class {
   getAttribute(name) { return this.hasAttribute(name) ? this.attrs[name] : null; }
 
   setAttribute(name, value) { this.attrs[name] = String(value); }
+
+  removeAttribute(name) { delete this.attrs[name]; }
 
   addEventListener(type, listener) {
     (this.listeners[type] = this.listeners[type] || []).push(listener);

@@ -784,11 +784,6 @@
       "zh": "设置",
       "text": "Настройки"
     },
-    "Companionship.PanelTexts.Page.tabOff": {
-      "en": "off",
-      "zh": "关",
-      "text": "выкл."
-    },
     "Companionship.PanelTexts.Page.headDay": {
       "en": "Day {0}, {1}",
       "zh": "第{0}天 {1}",
@@ -954,11 +949,6 @@
       "zh": "接下来",
       "text": "Дальше"
     },
-    "Companionship.PanelTexts.Page.upNextHover": {
-      "en": "Hover a job to move it up or skip it",
-      "zh": "把鼠标移到一项上，可以提前或跳过",
-      "text": "Наведите курсор на дело, чтобы поднять его выше или пропустить"
-    },
     "Companionship.PanelTexts.Page.upNextNote": {
       "en": "What's due now, in the order she'll do it: what you asked for first, then tab priority, then the order of jobs on a tab.",
       "zh": "现在要做的事，按她做的顺序排列：先做你吩咐的，再看分页的优先级，最后按分页里的顺序。",
@@ -1057,12 +1047,12 @@
     "Companionship.PanelTexts.Page.ch.prio.Normal": {
       "en": "Normal",
       "zh": "中",
-      "text": "Обычная"
+      "text": "Обычный"
     },
     "Companionship.PanelTexts.Page.ch.prio.Low": {
       "en": "Low",
       "zh": "低",
-      "text": "Мало"
+      "text": "Низкий"
     },
     "Companionship.PanelTexts.Page.prioNote.High": {
       "en": "Its jobs go before Normal and Low tabs.",
@@ -1188,11 +1178,6 @@
       "en": "No storage has this tag, so she waits until one does.",
       "zh": "没有储物柜贴了这个标签，她会等到有了再做。",
       "text": "Хранилища с этой меткой нет, поэтому она ждёт, пока оно появится."
-    },
-    "Companionship.PanelTexts.Page.keepInStock": {
-      "en": "Keep in stock",
-      "zh": "保持库存",
-      "text": "Держать в запасе"
     },
     "Companionship.PanelTexts.Page.keepInStockNote": {
       "en": "She crafts more when you have fewer than this",
@@ -2179,25 +2164,10 @@
       "zh": "她的活用到的储物标签",
       "text": "Метки хранилищ для её дел"
     },
-    "Companionship.PanelTexts.Page.covTag": {
-      "en": "Tag",
-      "zh": "标签",
-      "text": "Метка"
-    },
     "Companionship.PanelTexts.Page.covWho": {
       "en": "Filled by",
       "zh": "谁放进去",
       "text": "Кто заполняет"
-    },
-    "Companionship.PanelTexts.Page.covStorage": {
-      "en": "Storage",
-      "zh": "储物柜",
-      "text": "Хранилище"
-    },
-    "Companionship.PanelTexts.Page.covRoom": {
-      "en": "Room",
-      "zh": "空间",
-      "text": "Место"
     },
     "Companionship.PanelTexts.Page.cov.ok": {
       "en": "OK",
@@ -3272,6 +3242,11 @@
       "en": "Room for one more?",
       "zh": "多一个人一起住？",
       "text": "Найдётся место ещё для одного?"
+    },
+    "Companionship.PanelTexts.Page.row.Workshop.Craft.KeepInStock": {
+      "en": "Keep in stock",
+      "zh": "保持库存",
+      "text": "Держать в запасе"
     }
   }
 }

@@ -757,11 +757,6 @@
       "zh": "设置",
       "text": "설정"
     },
-    "Companionship.PanelTexts.Page.tabOff": {
-      "en": "off",
-      "zh": "关",
-      "text": "꺼짐"
-    },
     "Companionship.PanelTexts.Page.headDay": {
       "en": "Day {0}, {1}",
       "zh": "第{0}天 {1}",
@@ -927,11 +922,6 @@
       "zh": "接下来",
       "text": "다음 할 일"
     },
-    "Companionship.PanelTexts.Page.upNextHover": {
-      "en": "Hover a job to move it up or skip it",
-      "zh": "把鼠标移到一项上，可以提前或跳过",
-      "text": "작업에 마우스를 올리면 앞으로 옮기거나 건너뛸 수 있습니다"
-    },
     "Companionship.PanelTexts.Page.upNextNote": {
       "en": "What's due now, in the order she'll do it: what you asked for first, then tab priority, then the order of jobs on a tab.",
       "zh": "现在要做的事，按她做的顺序排列：先做你吩咐的，再看分页的优先级，最后按分页里的顺序。",
@@ -1035,7 +1025,7 @@
     "Companionship.PanelTexts.Page.ch.prio.Low": {
       "en": "Low",
       "zh": "低",
-      "text": "부족"
+      "text": "낮음"
     },
     "Companionship.PanelTexts.Page.prioNote.High": {
       "en": "Its jobs go before Normal and Low tabs.",
@@ -1161,11 +1151,6 @@
       "en": "No storage has this tag, so she waits until one does.",
       "zh": "没有储物柜贴了这个标签，她会等到有了再做。",
       "text": "이 태그가 붙은 보관함이 없어서 생길 때까지 기다립니다."
-    },
-    "Companionship.PanelTexts.Page.keepInStock": {
-      "en": "Keep in stock",
-      "zh": "保持库存",
-      "text": "재고 유지"
     },
     "Companionship.PanelTexts.Page.keepInStockNote": {
       "en": "She crafts more when you have fewer than this",
@@ -2152,25 +2137,10 @@
       "zh": "她的活用到的储物标签",
       "text": "작업에 쓰는 보관함 태그"
     },
-    "Companionship.PanelTexts.Page.covTag": {
-      "en": "Tag",
-      "zh": "标签",
-      "text": "태그"
-    },
     "Companionship.PanelTexts.Page.covWho": {
       "en": "Filled by",
       "zh": "谁放进去",
       "text": "채우는 작업"
-    },
-    "Companionship.PanelTexts.Page.covStorage": {
-      "en": "Storage",
-      "zh": "储物柜",
-      "text": "보관함"
-    },
-    "Companionship.PanelTexts.Page.covRoom": {
-      "en": "Room",
-      "zh": "空间",
-      "text": "공간"
     },
     "Companionship.PanelTexts.Page.cov.ok": {
       "en": "OK",
@@ -3233,6 +3203,11 @@
       "en": "Room for one more?",
       "zh": "多一个人一起住？",
       "text": "한 명 더 살 자리가 있을까요?"
+    },
+    "Companionship.PanelTexts.Page.row.Workshop.Craft.KeepInStock": {
+      "en": "Keep in stock",
+      "zh": "保持库存",
+      "text": "재고 유지"
     }
   }
 }

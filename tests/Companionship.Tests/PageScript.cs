@@ -24,8 +24,9 @@ internal sealed class PageScript
 
         if (isToolkitFirst) _engine.Execute(Resource("ExiledToolkit.api.js"));
 
-        // The plugin sends the Toolkit's text.js just ahead of the words and page.js, so it is there whichever loads first.
+        // The plugin sends the Toolkit's text.js and look.js just ahead of the words and page.js, so they are there whichever loads first.
         _engine.Execute(Resource("ExiledToolkit.text.js"));
+        _engine.Execute(Resource("ExiledToolkit.look.js"));
         _engine.Execute(PanelTexts.Words.Script(isChinese));
         _engine.Execute(Resource("Companionship.page.js"));
         Hear();

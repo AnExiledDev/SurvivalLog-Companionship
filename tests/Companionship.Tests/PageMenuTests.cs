@@ -33,7 +33,7 @@ public class PageMenuTests
 
     // Each row's action and arguments, top to bottom.
     private static string Rows(PageScript page) =>
-        page.Text("menu().querySelectorAll('.cm-it').map(function (n) { return n.getAttribute('data-act') + ':' + (n.getAttribute('data-args') || ''); }).join(',')");
+        page.Text("menu().querySelectorAll('.cmp-mi').map(function (n) { return n.getAttribute('data-act') + ':' + (n.getAttribute('data-args') || ''); }).join(',')");
 
     private static string MenuText(PageScript page) => page.Text("menu().textContent");
 
@@ -146,7 +146,7 @@ public class PageMenuTests
 
         page.Press("cookmenu");
 
-        Assert.Equal(4, page.Count("menu().querySelectorAll('.opt').length"));
+        Assert.Equal(4, page.Count("menu().querySelectorAll('.cmp-opt').length"));
         Assert.Contains("Farm Breakfast", MenuText(page));
         Assert.False(page.HasButton("cook", "Life"), "a stat with no dish to cook can be picked");
         Assert.Empty(page.Sent);

@@ -23,14 +23,14 @@ public class PagePanelTests
     // Something only that tab draws, so a tab that fell back to Today fails.
     private static readonly Dictionary<string, string> MarkOf = new()
     {
-        ["today"] = ".pause",
-        ["farm"] = ".ctop",
-        ["repairs"] = ".ctop",
-        ["house"] = ".ctop",
-        ["kitchen"] = ".ctop",
-        ["workshop"] = ".ctop",
-        ["her"] = ".cards",
-        ["settings"] = ".cov",
+        ["today"] = ".cmp-today",
+        ["farm"] = ".cmp-ctop",
+        ["repairs"] = ".cmp-ctop",
+        ["house"] = ".cmp-ctop",
+        ["kitchen"] = ".cmp-ctop",
+        ["workshop"] = ".cmp-ctop",
+        ["her"] = ".cmp-models",
+        ["settings"] = ".cmp-cov",
     };
 
     public static IEnumerable<object[]> Tabs => PageCommand.Tabs.Select(tab => new object[] { tab });
@@ -42,7 +42,7 @@ public class PagePanelTests
         var page = PanelOn(tab);
 
         Assert.Equal("flex", page.Text("panel().style.display"));
-        Assert.Equal(tab, page.Text("panel().querySelector('.tab.on').getAttribute('data-args')"));
+        Assert.Equal(tab, page.Text("panel().querySelector('.cmp-nav.on').getAttribute('data-args')"));
         Assert.True(page.Is($"panel().querySelector({JsText.Literal(MarkOf[tab])})"), $"{tab} drew no {MarkOf[tab]}");
         Assert.Empty(page.Sent);
     }
@@ -55,10 +55,8 @@ public class PagePanelTests
     {
         var words = PanelTexts.Page.ToDictionary(word => word.Key, word => word.Phrase.Pick(isChinese));
         var gap = isChinese ? "" : " ";
-        var view = SampleView.Home(SampleView.With(Settings.UninstallPrep, "true"));
 
-        Assert.Contains(words["mealNone"] + gap + words["mealCookOwn"], PanelOn("her", view, isChinese).Text("panel().textContent"));
-        Assert.Contains(words["uninstallOn"] + gap + words["uninstallLeft"] + gap + words["uninstallHow"], PanelOn("settings", view, isChinese).Text("panel().textContent"));
+        Assert.Contains(words["mealNone"] + gap + words["mealCookOwn"], PanelOn("her", isChinese: isChinese).Text("panel().textContent"));
     }
 
     [Fact]
@@ -69,7 +67,7 @@ public class PagePanelTests
         page.Press("tab", "farm");
 
         Assert.Equal(new PageCommand[] { new PageCommand.Open("farm") }, page.Sent);
-        Assert.Equal("farm", page.Text("panel().querySelector('.tab.on').getAttribute('data-args')"));
+        Assert.Equal("farm", page.Text("panel().querySelector('.cmp-nav.on').getAttribute('data-args')"));
     }
 
     [Fact]
@@ -112,7 +110,7 @@ public class PagePanelTests
             new PageCommand.Set(Settings.PlantWhat, "FromMyList"),
             new PageCommand.Set(Settings.FarmPriority, "High"),
         }, page.Sent);
-        Assert.Equal("Farm.Plant.What|FromMyList", page.Text("panel().querySelectorAll('.sg.on').filter(function (n) { return n.getAttribute('data-args').indexOf('Farm.Plant.What|') === 0; })[0].getAttribute('data-args')"));
+        Assert.Equal("Farm.Plant.What|FromMyList", page.Text("panel().querySelectorAll('.ex-btn.on').filter(function (n) { return n.getAttribute('data-args').indexOf('Farm.Plant.What|') === 0; })[0].getAttribute('data-args')"));
     }
 
     [Fact]
@@ -148,7 +146,7 @@ public class PagePanelTests
             ? new Dictionary<Setting, string> { [Settings.RatCagesEnabled] = "true", [Settings.RatCagesDays] = number }
             : new Dictionary<Setting, string> { [Settings.CookingEnabled] = "true", [Settings.CookingKeepReady] = number };
 
-        Assert.Contains(says, PanelOn(tab, SampleView.Home(changed)).Text("textOf(panel(), '.say')"));
+        Assert.Contains(says, PanelOn(tab, SampleView.Home(changed)).Text("textOf(panel(), '.cmp-say')"));
     }
 
     [Fact]
@@ -158,16 +156,16 @@ public class PagePanelTests
 
         Assert.Equal(
             "She waters dry planters, pulls weeds, gets rid of pests, picks ripe crops, replants the same crop, fertilizes new plants and turns spoiled food into fertilizer.",
-            page.Text("textOf(panel(), '.say')"));
+            page.Text("textOf(panel(), '.cmp-say')"));
 
         page.Press("job", "1610");
         page.Press("choose", "Farm.Plant.What|FromMyList");
 
-        Assert.Contains(", plants seeds from your list, ", page.Text("textOf(panel(), '.say')"));
+        Assert.Contains(", plants seeds from your list, ", page.Text("textOf(panel(), '.cmp-say')"));
 
         page.Press("flip", "Farm.Enabled");
 
-        Assert.StartsWith("Off. ", page.Text("textOf(panel(), '.say')"));
+        Assert.StartsWith("Off. ", page.Text("textOf(panel(), '.cmp-say')"));
     }
 
     [Fact]
@@ -207,12 +205,13 @@ public class PagePanelTests
 
         page.Items("seeds", seeds);
 
-        Assert.True(page.Is($"panelButton('pickitem','{SampleView.CarrotSeeds}').disabled"), "a seed already on the list can be picked again");
+        Assert.False(page.HasButton("pickitem", SampleView.CarrotSeeds.ToString()), "a seed already on the list can be picked again");
+        Assert.Contains("Carrot Seeds", page.Text("textOf(panel(), '.have')"));
 
         // The plugin sends a fresh view every few seconds; the list stays one list.
         page.Show(SampleView.Home(SampleView.With(Settings.PlantWhat, "FromMyList")));
 
-        Assert.Equal(1, page.Count("panel().querySelectorAll('.pick').length"));
+        Assert.Equal(1, page.Count("panel().querySelectorAll('.cmp-pick').length"));
 
         page.Items("seeds", seeds);
         page.Sent.Clear();
@@ -220,7 +219,7 @@ public class PagePanelTests
 
         Assert.Equal(new PageCommand[] { new PageCommand.Set(Settings.PlantList, "15026,15030,15040") }, page.Sent);
         Assert.False(page.HasButton("pickitem"));
-        Assert.Contains("Corn Seeds", page.Text("textOf(panel(), '.chips')"));
+        Assert.Contains("Corn Seeds", page.Text("textOf(panel(), '.ex-chips')"));
     }
 
     [Fact]
@@ -337,7 +336,7 @@ public class PagePanelTests
             new PageCommand.Focus(false),
             new PageCommand.Set(Settings.PanelHotkey, "J"),
         }, page.Sent);
-        Assert.Equal("J", page.Text("textOf(panel(), '.kbd')"));
+        Assert.Equal("J", page.Text("textOf(panel(), '.cmp-kbd')"));
 
         page.Sent.Clear();
         page.Press("choose", "Panel.Hotkey|None");
@@ -378,9 +377,9 @@ public class PagePanelTests
     }
 
     // The panel lagged because every view, every two seconds, threw away the whole tab and drew it again.
-    private static void MarkBody(PageScript page) => page.Run("panel().querySelector('.wbody').firstChild.kept = true");
+    private static void MarkBody(PageScript page) => page.Run("descendantsOf([panel().querySelector('.cmp-body')]).forEach(function (n) { n.kept = true; })");
 
-    private static bool IsBodyKept(PageScript page) => page.Is("panel().querySelector('.wbody').firstChild.kept");
+    private static bool IsBodyKept(PageScript page) => page.Is("descendantsOf([panel().querySelector('.cmp-body')]).every(function (n) { return n.kept; })");
 
     [Fact]
     public void A_view_that_only_moves_the_clock_keeps_the_tab_and_moves_the_header()
@@ -404,7 +403,7 @@ public class PagePanelTests
         page.Show(view with { Her = view.Her with { Satiety = 20 } });
 
         Assert.True(IsBodyKept(page), "the tab was drawn again for her bars");
-        Assert.Equal("20", page.Text("panel().querySelector('.stats').querySelector('b').textContent"));
+        Assert.Equal("20", page.Text("panel().querySelector('.cmp-stats').querySelector('b').textContent"));
     }
 
     [Fact]
@@ -426,16 +425,25 @@ public class PagePanelTests
     {
         var page = PanelOn("farm");
         page.Press("job", "1610");
-        var opened = page.Text("panel().querySelector('.wbody').textContent");
+        var opened = page.Text("panel().querySelector('.cmp-body').textContent");
         page.Press("choose", "Farm.Plant.What|FromMyList");
-        Assert.NotEqual(opened, page.Text("panel().querySelector('.wbody').textContent"));
+        Assert.NotEqual(opened, page.Text("panel().querySelector('.cmp-body').textContent"));
         page.Show(SampleView.Home());
 
-        Assert.Equal(opened, page.Text("panel().querySelector('.wbody').textContent"));
+        Assert.Equal(opened, page.Text("panel().querySelector('.cmp-body').textContent"));
     }
 
     [Fact]
-    public void A_changed_setting_draws_the_settings_tab_again()
+    public void The_uninstall_box_says_she_left_only_once_the_setting_is_on()
+    {
+        var left = PanelTexts.Page.First(word => word.Key == "uninstallLeft").Phrase.En;
+
+        Assert.DoesNotContain(left, PanelOn("settings").Text("panel().textContent"));
+        Assert.Contains(left, PanelOn("settings", SampleView.Home(SampleView.With(Settings.UninstallPrep, "true"))).Text("panel().textContent"));
+    }
+
+    [Fact]
+    public void A_changed_setting_draws_its_own_box_and_leaves_the_others()
     {
         var page = PanelOn("settings");
 
@@ -443,5 +451,51 @@ public class PagePanelTests
         page.Show(SampleView.Home(new Dictionary<Setting, string> { [Settings.PanelHotkey] = "F5" }));
 
         Assert.False(IsBodyKept(page));
+        Assert.Equal("F5", page.Text("textOf(panel(), '.cmp-kbd')"));
+        Assert.True(page.Is("panel().querySelector('.cmp-cov').kept"), "the storage box was drawn again for a hotkey");
+    }
+
+    [Theory]
+    [MemberData(nameof(Tabs))]
+    public void The_same_view_again_draws_nothing(string tab)
+    {
+        var page = PanelOn(tab);
+
+        MarkBody(page);
+        page.Show(SampleView.Home());
+
+        Assert.True(IsBodyKept(page));
+    }
+
+    [Fact]
+    public void A_click_on_an_up_next_row_opens_that_job()
+    {
+        var page = PanelOn("today");
+
+        page.Press("gojob", "1615");
+
+        Assert.Equal("farm", page.Text("panel().querySelector('.cmp-nav.on').getAttribute('data-args')"));
+        Assert.Equal("1615", page.Text("panel().querySelector('.ex-row.on').getAttribute('data-args')"));
+    }
+
+    [Fact]
+    public void Today_counts_what_is_left_in_shopping_bags_and_offers_to_put_it_away()
+    {
+        var page = PanelOn("today");
+
+        page.Press("ask", "bags");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Ask(AskKind.Bags) }, page.Sent);
+        Assert.False(PanelOn("today", SampleView.Home() with { Bags = Array.Empty<BagItem>() }).HasButton("ask", "bags"));
+    }
+
+    [Fact]
+    public void A_long_up_next_list_is_all_drawn_where_the_browser_cannot_tell_a_scroll()
+    {
+        var view = SampleView.Home();
+        var row = view.UpNext[0];
+        var many = Enumerable.Range(0, 90).Select(i => row with { Check = row.Check with { Key = "1615:planter:" + i } }).ToArray();
+
+        Assert.Equal(90, PanelOn("today", view with { UpNext = many }).Count("panel().querySelectorAll('.cmp-plan').length"));
     }
 }
