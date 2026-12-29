@@ -52,24 +52,31 @@ internal sealed class HerPastime
             var seats = Sleep.FreeSeats();
             var shelves = IsOn(PastimeKind.Read) ? PastimeFurniture.FreeShelves() : new List<long>();
             var chairs = IsOn(PastimeKind.Sit) ? PastimeFurniture.FreeSeats() : new List<long>();
-            var kind = _turns.Next(_settings, Possible(home, seats, shelves, chairs), _random.Next);
-            var plan = kind switch
+            var possible = Possible(home, seats, shelves, chairs);
+
+            bool Start(PastimeKind kind)
             {
-                PastimeKind.Walk => WalkPlan(home),
-                PastimeKind.Rest => RestPlan(seats),
-                PastimeKind.Window => WindowPlan(home),
-                PastimeKind.Read => ActionPlan(PastimeKind.Read, home, shelves, ref _lastShelf),
-                PastimeKind.Sit => ActionPlan(PastimeKind.Sit, home, chairs, ref _lastChair),
-                _ => null,
-            };
+                var plan = kind switch
+                {
+                    PastimeKind.Walk => WalkPlan(home),
+                    PastimeKind.Rest => RestPlan(seats),
+                    PastimeKind.Window => WindowPlan(home),
+                    PastimeKind.Read => ActionPlan(PastimeKind.Read, home, shelves, ref _lastShelf),
+                    PastimeKind.Sit => ActionPlan(PastimeKind.Sit, home, chairs, ref _lastChair),
+                    _ => null,
+                };
 
-            if (kind is not { } started || plan == null) return false;
+                return plan != null && JobRunner.StartNeed(plan with { IsPastime = true, OnEnd = _ => Ended() });
+            }
 
-            if (!JobRunner.StartNeed(plan with { IsPastime = true, OnEnd = _ => Ended() })) return false;
+            _running = _turns.Next(_settings, possible, _random.Next, Start);
 
-            _running = started;
+            if (_running != null) return true;
 
-            return true;
+            // She stands still this turn. With nowhere at all to go, the game's hour between thinks is soon enough.
+            if (possible.Count > 0) HerBrain.ThinkAfter(Pastimes.PauseAfter(_random.Next));
+
+            return false;
         }
         catch (Exception ex)
         {

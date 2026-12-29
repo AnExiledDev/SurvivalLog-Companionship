@@ -20,12 +20,16 @@ public sealed class PastimesTests
     /// <summary>A roll that always comes up highest.</summary>
     private static int Highest(int max) => max - 1;
 
+    /// <summary>The kind she tries first, or null when she stands still.</summary>
+    private static PastimeKind? Pick(ISettings settings, IReadOnlyCollection<PastimeKind> possible, PastimeKind? last, Func<int, int> roll) =>
+        Pastimes.Order(settings, possible, last, roll) is { Count: > 0 } order ? order[0] : null;
+
     [Fact]
     public void NothingWhenPastimesAreOff()
     {
         var settings = new TestSettings().With(Settings.PastimesOn, false);
 
-        Assert.Null(Pastimes.Pick(settings, Everything, null, Lowest));
+        Assert.Null(Pick(settings, Everything, null, Lowest));
     }
 
     [Fact]
@@ -43,9 +47,9 @@ public sealed class PastimesTests
     {
         var settings = new TestSettings().With(Settings.PastimeChance, 70);
 
-        Assert.Null(Pastimes.Pick(settings, Everything, null, Highest));
-        Assert.Equal(PastimeKind.Walk, Pastimes.Pick(settings, Everything, null, max => max == 100 ? 69 : 0));
-        Assert.Null(Pastimes.Pick(settings, Everything, null, max => max == 100 ? 70 : 0));
+        Assert.Null(Pick(settings, Everything, null, Highest));
+        Assert.Equal(PastimeKind.Walk, Pick(settings, Everything, null, max => max == 100 ? 69 : 0));
+        Assert.Null(Pick(settings, Everything, null, max => max == 100 ? 70 : 0));
     }
 
     [Fact]
@@ -57,7 +61,7 @@ public sealed class PastimesTests
         {
             var roll = i;
 
-            Assert.NotEqual(PastimeKind.Rest, Pastimes.Pick(settings, Everything, PastimeKind.Rest, max => max == 100 ? 0 : roll % max));
+            Assert.NotEqual(PastimeKind.Rest, Pick(settings, Everything, PastimeKind.Rest, max => max == 100 ? 0 : roll % max));
         }
     }
 
@@ -66,8 +70,8 @@ public sealed class PastimesTests
     {
         var settings = new TestSettings();
 
-        Assert.Equal(PastimeKind.Window, Pastimes.Pick(settings, new[] { PastimeKind.Window }, null, Lowest));
-        Assert.Null(Pastimes.Pick(settings, new PastimeKind[0], null, Lowest));
+        Assert.Equal(PastimeKind.Window, Pick(settings, new[] { PastimeKind.Window }, null, Lowest));
+        Assert.Null(Pick(settings, new PastimeKind[0], null, Lowest));
     }
 
     [Fact]
@@ -75,7 +79,7 @@ public sealed class PastimesTests
     {
         var settings = new TestSettings().With(Settings.PastimeWalk, false).With(Settings.PastimeRest, false);
 
-        Assert.Equal(PastimeKind.Window, Pastimes.Pick(settings, Everything, null, Lowest));
+        Assert.Equal(PastimeKind.Window, Pick(settings, Everything, null, Lowest));
         Assert.False(Pastimes.IsAllowed(PastimeKind.Walk, settings));
         Assert.True(Pastimes.IsAllowed(PastimeKind.Window, settings));
     }
@@ -90,8 +94,8 @@ public sealed class PastimesTests
         Assert.True(Pastimes.IsAllowed(PastimeKind.Sit, noReading));
         Assert.False(Pastimes.IsAllowed(PastimeKind.Sit, noSitting));
         Assert.True(Pastimes.IsAllowed(PastimeKind.Read, noSitting));
-        Assert.Null(Pastimes.Pick(noReading, new[] { PastimeKind.Read }, null, Lowest));
-        Assert.Equal(PastimeKind.Read, Pastimes.Pick(noSitting, new[] { PastimeKind.Sit, PastimeKind.Read }, null, Lowest));
+        Assert.Null(Pick(noReading, new[] { PastimeKind.Read }, null, Lowest));
+        Assert.Equal(PastimeKind.Read, Pick(noSitting, new[] { PastimeKind.Sit, PastimeKind.Read }, null, Lowest));
     }
 
     [Fact]
@@ -126,9 +130,9 @@ public sealed class PastimesTests
         var turns = new PastimeTurns();
         var walk = new[] { PastimeKind.Walk };
 
-        Assert.Equal(PastimeKind.Walk, turns.Next(settings, walk, Lowest));
-        Assert.Null(turns.Next(settings, walk, Lowest));
-        Assert.Equal(PastimeKind.Walk, turns.Next(settings, walk, Lowest));
+        Assert.Equal(PastimeKind.Walk, turns.Next(settings, walk, Lowest, _ => true));
+        Assert.Null(turns.Next(settings, walk, Lowest, _ => true));
+        Assert.Equal(PastimeKind.Walk, turns.Next(settings, walk, Lowest, _ => true));
     }
 
     [Fact]
@@ -140,7 +144,7 @@ public sealed class PastimesTests
 
         for (var i = 0; i < 6; i++)
         {
-            var next = turns.Next(settings, Everything, Lowest);
+            var next = turns.Next(settings, Everything, Lowest, _ => true);
 
             Assert.NotNull(next);
             Assert.NotEqual(last, next);
@@ -213,5 +217,53 @@ public sealed class PastimesTests
     {
         Assert.Equal(600, Pastimes.PauseAfter(Lowest));
         Assert.Equal(2400, Pastimes.PauseAfter(Highest));
+    }
+
+    [Theory]
+    [InlineData(120, 30f)]
+    [InlineData(240, 15f)]
+    [InlineData(160, 22.5f)]
+    public void PauseIsShorterThanTheHourBetweenThinks(int timeScale, float thinkTime)
+    {
+        // Her timer runs in real seconds. Taking game seconds off it did nothing, so she stood still for the whole hour.
+        var shortest = thinkTime - Pastimes.TimerFor(0f, thinkTime, Pastimes.PauseAfter(Lowest), timeScale);
+        var longest = thinkTime - Pastimes.TimerFor(0f, thinkTime, Pastimes.PauseAfter(Highest), timeScale);
+
+        Assert.Equal(thinkTime / 6f, shortest, 3);
+        Assert.Equal(thinkTime * 2f / 3f, longest, 3);
+    }
+
+    [Fact]
+    public void ThinkingSoonerThanThePauseStays()
+    {
+        Assert.Equal(29f, Pastimes.TimerFor(29f, 30f, 600, 120));
+        Assert.Equal(30f, Pastimes.TimerFor(4f, 30f, 0, 120));
+    }
+
+    [Fact]
+    public void AnotherKindIsTriedWhenTheFirstHasNowhereToGo()
+    {
+        var turns = new PastimeTurns();
+        var tried = new List<PastimeKind>();
+
+        bool OnlyReading(PastimeKind kind)
+        {
+            tried.Add(kind);
+
+            return kind == PastimeKind.Read;
+        }
+
+        Assert.Equal(PastimeKind.Read, turns.Next(new TestSettings(), Everything, Lowest, OnlyReading));
+        Assert.Equal(PastimeKind.Read, turns.Last);
+        Assert.Equal(tried.Distinct(), tried);
+    }
+
+    [Fact]
+    public void NothingThatStartsLeavesHerStanding()
+    {
+        var turns = new PastimeTurns();
+
+        Assert.Null(turns.Next(new TestSettings(), Everything, Lowest, _ => false));
+        Assert.Null(turns.Last);
     }
 }

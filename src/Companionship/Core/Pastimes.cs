@@ -82,18 +82,28 @@ public static class Pastimes
     public static bool IsAllowed(PastimeKind kind, ISettings settings) => settings.IsOn(Settings.PastimesOn) && settings.IsOn(SettingOf(kind));
 
     /// <summary>
-    /// The kind of pastime she does now, or null to stay where she is this time. Kinds that have somewhere to do them
-    /// are in Possible. The one she did last is left out.
+    /// The kinds of pastime to try now, in a random order, or none to stay where she is this time. Kinds that have
+    /// somewhere to do them are in Possible. The one she did last is left out.
     /// </summary>
-    public static PastimeKind? Pick(ISettings settings, IReadOnlyCollection<PastimeKind> possible, PastimeKind? last, Func<int, int> roll)
+    public static IReadOnlyList<PastimeKind> Order(ISettings settings, IReadOnlyCollection<PastimeKind> possible, PastimeKind? last, Func<int, int> roll)
     {
-        if (!settings.IsOn(Settings.PastimesOn)) return null;
+        var order = new List<PastimeKind>();
+
+        if (!settings.IsOn(Settings.PastimesOn)) return order;
 
         var kinds = Kinds.Where(kind => kind != last && possible.Contains(kind) && settings.IsOn(SettingOf(kind))).ToList();
 
-        if (kinds.Count == 0 || roll(100) >= settings.Number(Settings.PastimeChance)) return null;
+        if (kinds.Count == 0 || roll(100) >= settings.Number(Settings.PastimeChance)) return order;
 
-        return kinds[roll(kinds.Count)];
+        while (kinds.Count > 0)
+        {
+            var next = roll(kinds.Count);
+
+            order.Add(kinds[next]);
+            kinds.RemoveAt(next);
+        }
+
+        return order;
     }
 
     /// <summary>
@@ -145,8 +155,16 @@ public static class Pastimes
         return choices.Count == 0 ? null : choices[roll(choices.Count)];
     }
 
-    /// <summary>How long she stays put after a pastime ends, in game seconds, picked fresh each time.</summary>
+    /// <summary>How long she stays put after a pastime, or after a turn standing still, in game seconds, picked fresh each time.</summary>
     public static int PauseAfter(Func<int, int> roll) => ShortestPause + roll(LongestPause - ShortestPause + 1);
+
+    /// <summary>
+    /// Where her think timer has to be so she thinks in this many game seconds, unless she was going to sooner. The
+    /// timer counts real seconds at normal speed: the game divides its hour between thinks by TimeScale (30 seconds at
+    /// 120, 15 at 240), so the wait is divided by it too.
+    /// </summary>
+    public static float TimerFor(float current, float thinkTime, int gameSeconds, int timeScale) =>
+        Math.Max(current, thinkTime - gameSeconds / (float)Math.Max(1, timeScale));
 
     private static bool IsNear(FloorSpot spot, FloorSpot? other, float distance) => other is { } place && spot.DistanceTo(place) < distance;
 
@@ -171,10 +189,24 @@ public sealed class PastimeTurns
 {
     public PastimeKind? Last { get; private set; }
 
-    /// <summary>The kind she does this turn, or null to stand still.</summary>
-    public PastimeKind? Next(ISettings settings, IReadOnlyCollection<PastimeKind> possible, Func<int, int> roll)
+    /// <summary>
+    /// Starts a pastime for this turn, or gives null when she stands still. Start is asked for one kind after another
+    /// until one starts, so a walk with nowhere to go doesn't cost her the turn.
+    /// </summary>
+    public PastimeKind? Next(ISettings settings, IReadOnlyCollection<PastimeKind> possible, Func<int, int> roll, Func<PastimeKind, bool> start)
     {
-        Last = Pastimes.Pick(settings, possible, Last, roll);
+        var order = Pastimes.Order(settings, possible, Last, roll);
+
+        Last = null;
+
+        foreach (var kind in order)
+        {
+            if (!start(kind)) continue;
+
+            Last = kind;
+
+            break;
+        }
 
         return Last;
     }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Fixed her standing still for too long when she had nothing to do. After a pastime she waited a whole game hour before the next one, every time. She now waits 10 to 40 game minutes, as she was meant to.
+- When she decides to stand still for a bit, that wait is 10 to 40 game minutes too.
+- If the pastime she picks has nowhere to go, like a walk with every spot blocked, she tries another one instead of standing there.
+- To see her stand around less, raise `Chance` under Pastimes in the config.
+
 ## 0.2.0
 
 - Her panel has a new look, with the game's icons. The menu is down the left side, with her stats, what she's doing and an on/off switch for each chore tab always in view.

@@ -74,8 +74,8 @@ internal static class HerBrain
     public static void ThinkSoon() => ThinkAfter(0);
 
     /// <summary>
-    /// Makes her think in this many game seconds, unless she was going to sooner. DecideComponent.Update adds the
-    /// game time to CurTime each frame and thinks once it reaches ThinkTime.
+    /// Makes her think in this many game seconds, unless she was going to sooner. DecideComponent.Update adds each
+    /// frame's time to CurTime and thinks once it reaches ThinkTime (Pastimes.TimerFor has the units).
     /// </summary>
     public static void ThinkAfter(int gameSeconds)
     {
@@ -84,7 +84,7 @@ internal static class HerBrain
             var her = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(GameCompanion.HerId);
             var brain = her == null ? null : AgentTools.GetAgentComponent<DecideComponent>(her);
 
-            if (brain != null) brain.CurTime = Math.Max(brain.CurTime, brain.ThinkTime - gameSeconds);
+            if (brain != null) brain.CurTime = Pastimes.TimerFor(brain.CurTime, brain.ThinkTime, gameSeconds, Toolset._TimeScale);
         }
         catch (Exception ex)
         {
