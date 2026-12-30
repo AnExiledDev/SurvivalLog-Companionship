@@ -66,7 +66,7 @@ public class PanelJsonTests
     {
         var tabs = View().GetProperty("tabs").EnumerateArray().ToList();
 
-        Assert.Equal(new[] { "farm", "repairs", "house", "kitchen", "workshop" }, tabs.Select(tab => tab.GetProperty("id").GetString()));
+        Assert.Equal(new[] { "farm", "animals", "repairs", "house", "kitchen", "workshop" }, tabs.Select(tab => tab.GetProperty("id").GetString()));
         Assert.Equal("Farm.Enabled", tabs[0].GetProperty("enabled").GetString());
         Assert.Equal("Farm.Priority", tabs[0].GetProperty("priority").GetString());
     }

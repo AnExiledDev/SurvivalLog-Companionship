@@ -162,6 +162,79 @@ public static class SettingText
             "When true, she puts fresh produce in the Compost Bin too.",
             "设为 true 时，她也会把新鲜的农作物放进堆肥箱。");
 
+        AddTab(Add, Chores.Animals, "动物");
+
+        // Animals
+        Add(Settings.CleanPensEnabled,
+            "When true, she cleans the manure out of the animal pens and empties the Manure Trough. Each pile of manure becomes one Basic Fertilizer in storage tagged for it. Off by default.",
+            "设为 true 时，她会清理养殖舍里的粪肥，并清空集粪槽。每份粪肥变成一份基础肥料，放进贴着对应标签的储物家具。默认关闭。");
+        Add(Settings.CleanPensWhen,
+            "When she cleans a pen. AnyDung: as soon as there is any manure. SlightlyDirty: when the pen's panel says Slightly Dirty. VeryDirty: when it says Very Dirty.",
+            "她什么时候清理养殖舍。AnyDung：有粪肥就清。SlightlyDirty：养殖面板显示「偏脏」时。VeryDirty：显示「很脏」时。");
+        Add(Settings.CleanPensTroughAt,
+            "She also empties a pen's Manure Trough when it is this percent full.",
+            "集粪槽满到这个百分比时，她也会去清空。");
+        Add(Settings.FeedPensEnabled,
+            "When true, she puts food in the Feeding Trough of the animal pens. She takes it from tagged storage and never uses spoiled food, polluted food or dishes. Off by default because it uses up food.",
+            "设为 true 时，她会给养殖舍的食槽添食物。食物从贴着标签的储物家具里拿，不会用腐败的、被污染的食物和菜品。默认关闭，因为会用掉食物。");
+        Add(Settings.FeedPensDays,
+            "She adds food when a pen has food for fewer days than this.",
+            "养殖舍里的食物不够这么多天时，她去添食物。");
+        Add(Settings.FeedPensFood,
+            "Which food she gives the animals. SpoilsSoonestFirst: the food that will spoil first. CheapestFirst: the food with the lowest trade value.",
+            "她给动物喂哪种食物。SpoilsSoonestFirst：最快腐败的。CheapestFirst：交易价值最低的。");
+        Add(Settings.FeedPensFeedOnly,
+            "When true, she only gives the animals feed made in the Feed Grinder, never other food.",
+            "设为 true 时，她只喂饲料研磨机磨出来的饲料，不喂别的食物。");
+        Add(Settings.EggsEnabled,
+            "When true, she collects the eggs from the animal pens and puts them in tagged storage. Off by default because eggs you want to hatch would be taken too.",
+            "设为 true 时，她会把养殖舍里的蛋收进贴着标签的储物家具。默认关闭，因为想孵化的蛋也会被收走。");
+        Add(Settings.EggsDown,
+            "When true, she collects down from the pens too.",
+            "设为 true 时，她也会收养殖舍里的羽绒。");
+        Add(Settings.EggsLeave,
+            "How many eggs she leaves in each pen, so they can hatch.",
+            "她在每个养殖舍里留几个蛋，好让它们孵化。");
+        Add(Settings.TreatEnabled,
+            "When true, she gives sick animals medicine from tagged storage. Off by default because it uses up medicine.",
+            "设为 true 时，她会用贴着标签的储物家具里的药给生病的动物治病。默认关闭，因为会用掉药品。");
+        Add(Settings.TreatWhich,
+            "Which sickness she treats. AllSickness: Cold, Diarrhea and Plague. PlagueOnly: only Plague.",
+            "她治哪些病。AllSickness：感冒、腹泻和瘟病。PlagueOnly：只治瘟病。");
+        Add(Settings.DisinfectPensEnabled,
+            "When true, she disinfects the animal pens with Disinfectant Spray. One use lasts 3 days. Off by default because it uses up disinfectant.",
+            "设为 true 时，她会用消毒喷雾给养殖舍消毒。用一次保持 3 天。默认关闭，因为会用掉消毒剂。");
+        Add(Settings.DisinfectPensWhen,
+            "When she disinfects a pen. DirtyOrSick: when the pen is dirty or an animal in it is sick. Always: every time the last spray wears off.",
+            "她什么时候给养殖舍消毒。DirtyOrSick：养殖舍脏了，或里面有动物生病时。Always：上次的消毒效果一过就再消毒。");
+        Add(Settings.DisinfectPensKeep,
+            "She doesn't spray a pen when storage has this many cans of Disinfectant Spray or fewer.",
+            "储物里的消毒喷雾只剩这么多瓶或更少时，她不会给养殖舍消毒。");
+        Add(Settings.RemoveDeadEnabled,
+            "When true, she takes dead animals out of the pens and puts them in storage tagged for them. Off by default.",
+            "设为 true 时，她会把死掉的动物从养殖舍里取出来，放进贴着对应标签的储物家具。默认关闭。");
+        Add(Settings.GrownEnabled,
+            "When true, she takes grown animals out of the pens alive and puts them in storage tagged for them. She never takes a sick animal or one you marked Keep. Off by default because it takes animals out of your pens.",
+            "设为 true 时，她会把成年动物活着从养殖舍里取出来，放进贴着对应标签的储物家具。她不会取生病的和你标了「留种」的动物。默认关闭，因为会把动物从养殖舍里取走。");
+        Add(Settings.GrownLeave,
+            "How many grown animals of each kind she leaves in a pen. Animals you marked Keep count too.",
+            "她在每个养殖舍里每种成年动物留几只。标了「留种」的也算在内。");
+        Add(Settings.GrownNewborns,
+            "When true, she also takes out newborns the pen has no room for. They don't live long in storage, so put them in another pen soon.",
+            "设为 true 时，养殖舍放不下的幼崽她也会取出来。幼崽在储物里活不久，要尽快放进别的养殖舍。");
+        Add(Settings.GrindEnabled,
+            "When true, she grinds animal feed in the Feed Grinder and puts it in tagged storage. The ingredients come from storage tagged for food. Off by default because it uses up food.",
+            "设为 true 时，她会用饲料研磨机磨饲料，放进贴着标签的储物家具。原料从贴着食物标签的储物家具里拿。默认关闭，因为会用掉食物。");
+        Add(Settings.GrindFeed,
+            "Which feed she makes in the Feed Grinder: MyAnimals (what the animals in your pens eat), PoultryFeed (Poultry Feed), CrackedSeedMix (Cracked Seed Mix), QuailFeed (Quail Feed), RabbitGrassCake (Rabbit Grass Cake), RodentChowCake (Rodent Chow Cake), OmnivoreBaitBall (Omnivore Bait Ball), FruityBait (Fruity Bait), FishFeed (Fish Feed).",
+            "她用饲料研磨机做哪种饲料：MyAnimals（养殖舍里的动物吃的饲料）、PoultryFeed（禽粮）、CrackedSeedMix（碎籽鸟食）、QuailFeed（鹑粮）、RabbitGrassCake（兔草饼）、RodentChowCake（鼠粮饼）、OmnivoreBaitBall（杂食饵团）、FruityBait（果香饵）、FishFeed（鱼饲料）。");
+        Add(Settings.GrindKeepReady,
+            "She grinds more when tagged storage has less feed than this. With MyAnimals, she counts the feed for each pen.",
+            "贴着标签的储物家具里，饲料少于这个数时，她就再磨。选 MyAnimals 时，每个养殖舍的饲料分开算。");
+        Add(Settings.GrindIngredients,
+            "The most ingredients she puts in the Feed Grinder at a time. With more ingredients the feed is more filling, but it takes longer to grind.",
+            "她一次最多往饲料研磨机里放几份原料。原料越多，饲料越顶饱，研磨也越久。");
+
         AddTab(Add, Chores.Repairs, "维修");
 
         // Repairs

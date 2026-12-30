@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+- She can now look after your animals. There's a new Animals tab in her panel with eight jobs, and each one has its own switch and settings.
+- All eight jobs start off. Turn on the ones you want in the Animals tab, or under `[Animals]` in the config.
+- Clean the Pens (`CleanPens`): she cleans out the manure and empties the Manure Trough. You get the Basic Fertilizer in tagged storage.
+- Feed the Animals (`FeedPens`): she fills the Feeding Trough when the food in it won't last as many days as you set. You can have her use only feed from the Feed Grinder.
+- Collect Eggs and Down (`CollectEggs`): you can set how many eggs she leaves in each pen to hatch.
+- Treat Sick Animals (`TreatSick`): she gives sick animals the right medicine, for every sickness or only Plague.
+- Disinfect the Pens (`DisinfectPens`): she uses Disinfectant Spray when a pen is dirty or an animal is sick, or every time the last spray wears off.
+- Remove Dead Animals (`RemoveDead`): she takes dead animals out of the pens and puts them in tagged storage.
+- Take Out Grown Animals (`TakeOutGrown`): you set how many of each kind stay in the pen. She never takes a sick animal or one you marked Keep.
+- Grind Animal Feed (`GrindFeed`): she keeps feed ready for the animals you have, or makes the one feed you pick. The Feed Grinder needs power.
+- She takes food, medicine and spray only from tagged storage, and puts everything back in storage tagged for it. Today shows what she's missing under "Needs you".
+
 ## 0.2.1
 
 - Fixed her standing still for too long when she had nothing to do. After a pastime she waited a whole game hour before the next one, every time. She now waits 10 to 40 game minutes, as she was meant to.

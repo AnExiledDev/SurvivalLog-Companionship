@@ -25,6 +25,7 @@ public class PagePanelTests
     {
         ["today"] = ".cmp-today",
         ["farm"] = ".cmp-ctop",
+        ["animals"] = ".cmp-ctop",
         ["repairs"] = ".cmp-ctop",
         ["house"] = ".cmp-ctop",
         ["kitchen"] = ".cmp-ctop",

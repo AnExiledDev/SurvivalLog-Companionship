@@ -71,7 +71,7 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 
 ## Chore tabs
 
-Each tab in her panel has its own section: `Farm`, `Repairs`, `Housework`, `Kitchen` and `Workshop`. Every one starts with the same two settings:
+Each tab in her panel has its own section: `Farm`, `Animals`, `Repairs`, `Housework`, `Kitchen` and `Workshop`. Every one starts with the same two settings:
 
 - `Enabled`: when `true`, she does the tab's jobs that are turned on. When `false`, she does none of them unless you ask for one.
 - `Priority`: how soon the tab's jobs go, against the other tabs. `High` tabs go first, then `Normal` ones. `Low` tabs wait while `High` and `Normal` tabs have work.
@@ -100,6 +100,36 @@ Then each job has its own `Enabled` and settings. Jobs that use things up or can
 | `Compost.Enabled` | `true` | When `true`, she fills the Compost Bin and takes out the fertilizer. The fertilizer goes to storage tagged for it. |
 | `Compost.UseSpoiled` | `true` | When `true`, she puts spoiled food in the Compost Bin. |
 | `Compost.UseFresh` | `false` | When `true`, she puts fresh produce in the Compost Bin too. |
+
+## Animals
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Enabled` | `true` | Turns the Animals tab on or off. Every job on it starts off. |
+| `Priority` | `Normal` | How soon Animals jobs go against the other tabs. |
+| `CleanPens.Enabled` | `false` | When `true`, she cleans the manure out of the animal pens and empties the Manure Trough. Each pile of manure becomes one Basic Fertilizer in storage tagged for it. Off by default. |
+| `CleanPens.When` | `SlightlyDirty` | When she cleans a pen. `AnyDung`: as soon as there is any manure. `SlightlyDirty`: when the pen's panel says Slightly Dirty. `VeryDirty`: when it says Very Dirty. |
+| `CleanPens.TroughAt` | `80` | She also empties a pen's Manure Trough when it is this percent full. |
+| `FeedPens.Enabled` | `false` | When `true`, she puts food in the Feeding Trough of the animal pens. She takes it from tagged storage and never uses spoiled food, polluted food or dishes. Off by default because it uses up food. |
+| `FeedPens.Days` | `2` | She adds food when a pen has food for fewer days than this. |
+| `FeedPens.Food` | `SpoilsSoonestFirst` | Which food she gives the animals. `SpoilsSoonestFirst`: the food that will spoil first. `CheapestFirst`: the food with the lowest trade value. |
+| `FeedPens.FeedOnly` | `false` | When `true`, she only gives the animals feed made in the Feed Grinder, never other food. |
+| `CollectEggs.Enabled` | `false` | When `true`, she collects the eggs from the animal pens and puts them in tagged storage. Off by default because eggs you want to hatch would be taken too. |
+| `CollectEggs.Leave` | `0` | How many eggs she leaves in each pen, so they can hatch. |
+| `CollectEggs.Down` | `true` | When `true`, she collects down from the pens too. |
+| `TreatSick.Enabled` | `false` | When `true`, she gives sick animals medicine from tagged storage. Off by default because it uses up medicine. |
+| `TreatSick.Which` | `AllSickness` | Which sickness she treats. `AllSickness`: Cold, Diarrhea and Plague. `PlagueOnly`: only Plague. |
+| `DisinfectPens.Enabled` | `false` | When `true`, she disinfects the animal pens with Disinfectant Spray. One use lasts 3 days. Off by default because it uses up disinfectant. |
+| `DisinfectPens.When` | `DirtyOrSick` | When she disinfects a pen. `DirtyOrSick`: when the pen is dirty or an animal in it is sick. `Always`: every time the last spray wears off. |
+| `DisinfectPens.KeepAtLeast` | `0` | She doesn't spray a pen when storage has this many cans of Disinfectant Spray or fewer. |
+| `RemoveDead.Enabled` | `false` | When `true`, she takes dead animals out of the pens and puts them in storage tagged for them. Off by default. |
+| `TakeOutGrown.Enabled` | `false` | When `true`, she takes grown animals out of the pens alive and puts them in storage tagged for them. She never takes a sick animal or one you marked Keep. Off by default because it takes animals out of your pens. |
+| `TakeOutGrown.Leave` | `2` | How many grown animals of each kind she leaves in a pen. Animals you marked Keep count too. |
+| `TakeOutGrown.Newborns` | `false` | When `true`, she also takes out newborns the pen has no room for. They don't live long in storage, so put them in another pen soon. |
+| `GrindFeed.Enabled` | `false` | When `true`, she grinds animal feed in the Feed Grinder and puts it in tagged storage. The ingredients come from storage tagged for food. Off by default because it uses up food. |
+| `GrindFeed.Feed` | `MyAnimals` | Which feed she makes in the Feed Grinder: `MyAnimals` (what the animals in your pens eat), `PoultryFeed` (Poultry Feed), `CrackedSeedMix` (Cracked Seed Mix), `QuailFeed` (Quail Feed), `RabbitGrassCake` (Rabbit Grass Cake), `RodentChowCake` (Rodent Chow Cake), `OmnivoreBaitBall` (Omnivore Bait Ball), `FruityBait` (Fruity Bait), `FishFeed` (Fish Feed). |
+| `GrindFeed.KeepReady` | `2` | She grinds more when tagged storage has less feed than this. With `MyAnimals`, she counts the feed for each pen. |
+| `GrindFeed.Ingredients` | `8` | The most ingredients she puts in the Feed Grinder at a time. With more ingredients the feed is more filling, but it takes longer to grind. |
 
 ## Repairs
 

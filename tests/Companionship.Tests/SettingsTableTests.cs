@@ -33,9 +33,9 @@ public sealed class SettingsTableTests
     }
 
     [Fact]
-    public void JobsThatUseThingsUpStartOff()
+    public void JobsThatUseThingsUpAndAnimalJobsStartOff()
     {
-        int[] offAtFirst = { 1618, 218, 2126, 1755, 1703, 1790, 2123, 1706, 2006 };
+        int[] offAtFirst = { 1618, 218, 2126, 1755, 1703, 1790, 2123, 1706, 2006, 7762001, 7762002, 7762003, 7762004, 7762005, 7762006, 7762007, 80061 };
 
         foreach (var tab in Chores.Tabs)
         {

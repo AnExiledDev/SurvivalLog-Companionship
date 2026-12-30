@@ -33,12 +33,16 @@ internal static class GameLooks
     /// <summary>A job's name as its furniture button shows it, or our English name when the game has none.</summary>
     public static string JobName(int actionId)
     {
+        if (OwnJobs.Looks.TryGetValue(actionId, out var own)) return own.Name.Pick(GameLanguage.IsChinese());
+
         var englishName = Chores.TryFind(actionId, out var tab, out _, out var jobIndex) ? tab.Jobs[jobIndex].Name : "";
 
         return Button(actionId) is { } button && Config() is { } config ? GameNames.Translate(config, button.BtnName) ?? englishName : englishName;
     }
 
-    public static string JobIcon(int actionId) => Icon(GameNames.NonEmpty(Button(actionId)?.BtnIcon));
+    public static string JobIcon(int actionId) => OwnJobs.Looks.TryGetValue(actionId, out var own) && own.Icon > 0
+        ? Item(own.Icon)?.Icon ?? ""
+        : Icon(GameNames.NonEmpty(Button(actionId)?.BtnIcon));
 
     /// <summary>A job's button: its name, icon and the game's tooltip, "" for a tooltip it doesn't have.</summary>
     public static JobLook Job(int actionId)

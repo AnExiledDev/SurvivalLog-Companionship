@@ -121,6 +121,34 @@ public static class Settings
     public static readonly Setting CompostUseSpoiled = JobOnOff(Chores.Farm, 1704, "UseSpoiled", true);
     public static readonly Setting CompostUseFresh = JobOnOff(Chores.Farm, 1704, "UseFresh", false);
 
+    // Animals
+    public static readonly Setting AnimalsEnabled = TabEnabled(Chores.Animals);
+    public static readonly Setting AnimalsPriority = TabPriority(Chores.Animals);
+    public static readonly Setting CleanPensEnabled = JobEnabled(Chores.Animals, OwnJobs.CleanPens);
+    public static readonly Setting CleanPensWhen = JobChoice(Chores.Animals, OwnJobs.CleanPens, "When", "SlightlyDirty", "AnyDung", "SlightlyDirty", "VeryDirty");
+    public static readonly Setting CleanPensTroughAt = JobNumber(Chores.Animals, OwnJobs.CleanPens, "TroughAt", 80, 10, 100, 10);
+    public static readonly Setting FeedPensEnabled = JobEnabled(Chores.Animals, OwnJobs.FeedPens);
+    public static readonly Setting FeedPensDays = JobNumber(Chores.Animals, OwnJobs.FeedPens, "Days", 2, 1, 7, 1);
+    public static readonly Setting FeedPensFood = JobChoice(Chores.Animals, OwnJobs.FeedPens, "Food", "SpoilsSoonestFirst", "SpoilsSoonestFirst", "CheapestFirst");
+    public static readonly Setting FeedPensFeedOnly = JobOnOff(Chores.Animals, OwnJobs.FeedPens, "FeedOnly", false);
+    public static readonly Setting EggsEnabled = JobEnabled(Chores.Animals, OwnJobs.CollectEggs);
+    public static readonly Setting EggsLeave = JobNumber(Chores.Animals, OwnJobs.CollectEggs, "Leave", 0, 0, 12, 1);
+    public static readonly Setting EggsDown = JobOnOff(Chores.Animals, OwnJobs.CollectEggs, "Down", true);
+    public static readonly Setting TreatEnabled = JobEnabled(Chores.Animals, OwnJobs.TreatSick);
+    public static readonly Setting TreatWhich = JobChoice(Chores.Animals, OwnJobs.TreatSick, "Which", "AllSickness", "AllSickness", "PlagueOnly");
+    public static readonly Setting DisinfectPensEnabled = JobEnabled(Chores.Animals, OwnJobs.DisinfectPens);
+    public static readonly Setting DisinfectPensWhen = JobChoice(Chores.Animals, OwnJobs.DisinfectPens, "When", "DirtyOrSick", "DirtyOrSick", "Always");
+    public static readonly Setting DisinfectPensKeep = JobNumber(Chores.Animals, OwnJobs.DisinfectPens, "KeepAtLeast", 0, 0, 10, 1);
+    public static readonly Setting RemoveDeadEnabled = JobEnabled(Chores.Animals, OwnJobs.RemoveDead);
+    public static readonly Setting GrownEnabled = JobEnabled(Chores.Animals, OwnJobs.TakeOutGrown);
+    public static readonly Setting GrownLeave = JobNumber(Chores.Animals, OwnJobs.TakeOutGrown, "Leave", 2, 0, 12, 1);
+    public static readonly Setting GrownNewborns = JobOnOff(Chores.Animals, OwnJobs.TakeOutGrown, "Newborns", false);
+    public static readonly Setting GrindEnabled = JobEnabled(Chores.Animals, OwnJobs.GrindFeed);
+    public static readonly Setting GrindFeed = JobChoice(Chores.Animals, OwnJobs.GrindFeed, "Feed", "MyAnimals",
+        "MyAnimals", "PoultryFeed", "CrackedSeedMix", "QuailFeed", "RabbitGrassCake", "RodentChowCake", "OmnivoreBaitBall", "FruityBait", "FishFeed");
+    public static readonly Setting GrindKeepReady = JobNumber(Chores.Animals, OwnJobs.GrindFeed, "KeepReady", 2, 1, 20, 1);
+    public static readonly Setting GrindIngredients = JobNumber(Chores.Animals, OwnJobs.GrindFeed, "Ingredients", 8, 2, 36, 1);
+
     // Repairs
     public static readonly Setting RepairsEnabled = TabEnabled(Chores.Repairs);
     public static readonly Setting RepairsPriority = TabPriority(Chores.Repairs);

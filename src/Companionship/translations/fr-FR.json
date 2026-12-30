@@ -766,6 +766,11 @@
       "zh": "设置",
       "text": "Paramètres"
     },
+    "Companionship.PanelTexts.Page.tab.animals": {
+      "en": "Animals",
+      "zh": "动物",
+      "text": "Animaux"
+    },
     "Companionship.PanelTexts.Page.headDay": {
       "en": "Day {0}, {1}",
       "zh": "第{0}天 {1}",
@@ -1075,6 +1080,11 @@
       "en": "workshop jobs",
       "zh": "工坊的活",
       "text": "tâche de l'atelier"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.animals": {
+      "en": "animal jobs",
+      "zh": "照顾动物的活",
+      "text": "tâche avec les animaux"
     },
     "Companionship.PanelTexts.Page.tabSumOff": {
       "en": "Off. She does no {0}. Your settings are kept for when you turn it back on.",
@@ -1511,6 +1521,46 @@
       "zh": "默认关闭，因为它会消耗消毒剂。",
       "text": "Désactivé au départ car cela consomme du désinfectant."
     },
+    "Companionship.PanelTexts.Page.why.7762001": {
+      "en": "Off at first so nothing changes until you turn it on.",
+      "zh": "默认关闭，你打开之前什么都不会变。",
+      "text": "Désactivé au départ pour que rien ne change tant que vous ne l'activez pas."
+    },
+    "Companionship.PanelTexts.Page.why.7762002": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "Désactivé au départ car cela consomme de la nourriture."
+    },
+    "Companionship.PanelTexts.Page.why.7762003": {
+      "en": "Off at first because eggs you want to hatch would be taken too.",
+      "zh": "默认关闭，因为想孵化的蛋也会被收走。",
+      "text": "Désactivé au départ car elle prendrait aussi les œufs que vous voulez faire éclore."
+    },
+    "Companionship.PanelTexts.Page.why.7762004": {
+      "en": "Off at first because it uses up medicine.",
+      "zh": "默认关闭，因为它会消耗药品。",
+      "text": "Désactivé au départ car cela consomme des médicaments."
+    },
+    "Companionship.PanelTexts.Page.why.7762005": {
+      "en": "Off at first because it uses up disinfectant.",
+      "zh": "默认关闭，因为它会消耗消毒剂。",
+      "text": "Désactivé au départ car cela consomme du désinfectant."
+    },
+    "Companionship.PanelTexts.Page.why.7762006": {
+      "en": "Off at first so nothing changes until you turn it on.",
+      "zh": "默认关闭，你打开之前什么都不会变。",
+      "text": "Désactivé au départ pour que rien ne change tant que vous ne l'activez pas."
+    },
+    "Companionship.PanelTexts.Page.why.7762007": {
+      "en": "Off at first because it takes animals out of your pens.",
+      "zh": "默认关闭，因为它会把动物从养殖舍里取走。",
+      "text": "Désactivé au départ car cela sort des animaux de vos enclos."
+    },
+    "Companionship.PanelTexts.Page.why.80061": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "Désactivé au départ car cela consomme de la nourriture."
+    },
     "Companionship.PanelTexts.Page.desc.2006": {
       "en": "Only during the mold crisis. She moves clean food off moldy spots and sprays the spots, then cleans the moldy food and moves it to storage with no mold.",
       "zh": "只在霉菌危机期间做。她会把干净的食物从发霉的格子挪走并喷消毒剂，再清理发霉的食物，放到没有霉菌的储物柜。",
@@ -1526,10 +1576,90 @@
       "zh": "在工作台制作东西，保持库存。做好的东西放进对应标签的储物柜。",
       "text": "Fabrique à l'établi pour garder des objets en stock. Chaque objet va dans un rangement qui a la bonne étiquette."
     },
+    "Companionship.PanelTexts.Page.desc.7762001": {
+      "en": "Cleans the manure out of every animal pen and empties its Manure Trough. Each pile of manure becomes one Basic Fertilizer in tagged storage. What doesn't fit stays in the pen.",
+      "zh": "清掉每个养殖舍里的粪肥，再清空集粪槽。每份粪肥变成一份基础肥料，放进有标签的储物柜。放不下的留在养殖舍里。",
+      "text": "Enlève le fumier de tous les enclos et vide leur bac à fumier. Chaque fumier devient un engrais de base dans un rangement étiqueté. Ce qui ne rentre pas reste dans l'enclos."
+    },
+    "Companionship.PanelTexts.Page.desc.7762002": {
+      "en": "Puts food in the Feeding Trough of every pen that's running low. She only gives animals food they can eat, and never spoiled food, polluted food or dishes.",
+      "zh": "给快没食物的养殖舍的食槽添食物。她只给动物能吃的，不会放腐败的、被污染的食物和料理。",
+      "text": "Met de la nourriture dans la mangeoire des enclos qui en manquent. Elle ne donne que ce que les animaux peuvent manger, jamais de nourriture avariée ou polluée, ni de plats."
+    },
+    "Companionship.PanelTexts.Page.desc.7762003": {
+      "en": "Takes eggs and down out of the pens and puts them in tagged storage. Set how many eggs to leave if you want some to hatch.",
+      "zh": "把养殖舍里的蛋和羽绒收进有标签的储物柜。想孵化的话，设一下要留几个蛋。",
+      "text": "Prend les œufs et le duvet des enclos et les met dans un rangement étiqueté. Réglez combien d'œufs laisser si vous voulez en faire éclore."
+    },
+    "Companionship.PanelTexts.Page.desc.7762004": {
+      "en": "Gives sick animals the medicine for what they have. She uses the medicine made for that sickness first, and Veterinary Medicine if there's none.",
+      "zh": "给生病的动物用对症的药。先用专治这种病的药，没有的话用兽药。",
+      "text": "Donne aux animaux malades le médicament qu'il leur faut. Elle prend d'abord celui prévu pour la maladie, et sinon le médicament vétérinaire."
+    },
+    "Companionship.PanelTexts.Page.desc.7762005": {
+      "en": "Sprays a pen with Disinfectant Spray. One use keeps the pen disinfected for 3 days.",
+      "zh": "用消毒喷雾给养殖舍消毒。用一次，效果保持 3 天。",
+      "text": "Traite un enclos au spray désinfectant. Une utilisation garde l'enclos désinfecté pendant 3 jours."
+    },
+    "Companionship.PanelTexts.Page.desc.7762006": {
+      "en": "Takes dead animals out of the pens and puts them in storage tagged for them. They keep going bad there, so use them soon.",
+      "zh": "把死掉的动物从养殖舍里取出来，放进对应标签的储物柜。放在那里还是会慢慢腐败，要尽快用掉。",
+      "text": "Sort les animaux morts des enclos et les met dans un rangement qui a la bonne étiquette. Ils continuent de s'y avarier, utilisez-les vite."
+    },
+    "Companionship.PanelTexts.Page.desc.7762007": {
+      "en": "Takes grown animals out alive and puts them in storage tagged for them. She takes the oldest first, and never one you marked Keep or a sick one.",
+      "zh": "把成年动物活着取出来，放进对应标签的储物柜。先取最老的，不会动你标了「留种」的和生病的。",
+      "text": "Sort les animaux adultes vivants et les met dans un rangement qui a la bonne étiquette. Elle prend les plus vieux d'abord, jamais un animal malade ou que vous avez marqué « Garder »."
+    },
+    "Companionship.PanelTexts.Page.desc.80061": {
+      "en": "Grinds animal feed in the Feed Grinder until storage has as many as you set. She puts the finished feed in tagged storage. The grinder needs power.",
+      "zh": "用饲料研磨机磨饲料，直到储物柜里有你设的数量。磨好的饲料放进有标签的储物柜。研磨机要用电。",
+      "text": "Moud de l'aliment dans le broyeur jusqu'à avoir la quantité que vous avez réglée. Elle met l'aliment prêt dans un rangement étiqueté. Le broyeur a besoin de courant."
+    },
     "Companionship.PanelTexts.Page.uses.37": {
       "en": "Materials from tagged storage",
       "zh": "有标签的储物柜里的材料",
       "text": "Matériaux des rangements étiquetés"
+    },
+    "Companionship.PanelTexts.Page.uses.7762001": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Rien"
+    },
+    "Companionship.PanelTexts.Page.uses.7762002": {
+      "en": "Animal feed from tagged storage, and food from tagged food storage",
+      "zh": "有标签的储物柜里的饲料，和有标签的食物储物柜里的食物",
+      "text": "Aliment pour animaux des rangements étiquetés, et nourriture des rangements de nourriture étiquetés"
+    },
+    "Companionship.PanelTexts.Page.uses.7762003": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Rien"
+    },
+    "Companionship.PanelTexts.Page.uses.7762004": {
+      "en": "Medicine from tagged storage",
+      "zh": "有标签的储物柜里的药品",
+      "text": "Médicaments des rangements étiquetés"
+    },
+    "Companionship.PanelTexts.Page.uses.7762005": {
+      "en": "Disinfectant from tagged storage",
+      "zh": "有标签的储物柜里的消毒剂",
+      "text": "Désinfectant des rangements étiquetés"
+    },
+    "Companionship.PanelTexts.Page.uses.7762006": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Rien"
+    },
+    "Companionship.PanelTexts.Page.uses.7762007": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Rien"
+    },
+    "Companionship.PanelTexts.Page.uses.80061": {
+      "en": "Ingredients from tagged food storage",
+      "zh": "有标签的食物储物柜里的食材",
+      "text": "Ingrédients des rangements de nourriture étiquetés"
     },
     "Companionship.PanelTexts.Page.sum.1615": {
       "en": "waters dry planters",
@@ -1660,6 +1790,31 @@
       "en": "cleans up mold during the mold crisis",
       "zh": "在霉菌危机期间清理霉菌",
       "text": "nettoie la moisissure pendant la crise de moisissure"
+    },
+    "Companionship.PanelTexts.Page.sum.7762001": {
+      "en": "cleans dirty pens",
+      "zh": "清理脏了的养殖舍",
+      "text": "nettoie les enclos sales"
+    },
+    "Companionship.PanelTexts.Page.sum.7762003": {
+      "en": "collects eggs from the pens",
+      "zh": "收养殖舍里的蛋",
+      "text": "ramasse les œufs des enclos"
+    },
+    "Companionship.PanelTexts.Page.sum.7762005": {
+      "en": "disinfects the pens",
+      "zh": "给养殖舍消毒",
+      "text": "désinfecte les enclos"
+    },
+    "Companionship.PanelTexts.Page.sum.7762006": {
+      "en": "takes dead animals out of the pens",
+      "zh": "把死掉的动物清出养殖舍",
+      "text": "sort les animaux morts des enclos"
+    },
+    "Companionship.PanelTexts.Page.sum.80061": {
+      "en": "keeps {1} {0} in storage",
+      "zh": "在储物柜里备好{1}份{0}",
+      "text": "garde en réserve {0} : {1}"
     },
     "Companionship.PanelTexts.Page.row.Farm.Plant.What": {
       "en": "What to plant",
@@ -2523,6 +2678,34 @@
         "other": "fabrique pour garder {0} objets en stock"
       }
     },
+    "Companionship.PanelTexts.PageCounts.sum.7762002.One": {
+      "en": "keeps {0} day of food in the pens",
+      "zh": "让养殖舍里的食物够{0}天",
+      "text": "garde {0} jour de nourriture dans les enclos"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762002.Many": {
+      "en": "keeps {0} days of food in the pens",
+      "zh": "让养殖舍里的食物够{0}天",
+      "text": "garde {0} jours de nourriture dans les enclos",
+      "counts": {
+        "one": "garde {0} jour de nourriture dans les enclos",
+        "other": "garde {0} jours de nourriture dans les enclos"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762007.One": {
+      "en": "takes out grown animals but leaves {0} of each kind",
+      "zh": "取出成年动物，每种留{0}只",
+      "text": "sort les animaux adultes et en laisse {0} de chaque espèce"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762007.Many": {
+      "en": "takes out grown animals but leaves {0} of each kind",
+      "zh": "取出成年动物，每种留{0}只",
+      "text": "sort les animaux adultes et en laisse {0} de chaque espèce",
+      "counts": {
+        "one": "sort les animaux adultes et en laisse {0} de chaque espèce",
+        "other": "sort les animaux adultes et en laisse {0} de chaque espèce"
+      }
+    },
     "Companionship.PanelTexts.PageCounts.bagsCount.One": {
       "en": "{0} thing in the bags",
       "zh": "购物袋里有{0}样东西",
@@ -3221,6 +3404,652 @@
       "en": "Keep in stock",
       "zh": "保持库存",
       "text": "Garder en stock"
+    },
+    "Companionship.PenTexts.CleanPens": {
+      "en": "Clean the Pens",
+      "zh": "清理养殖舍",
+      "text": "Nettoyer les enclos"
+    },
+    "Companionship.PenTexts.FeedPens": {
+      "en": "Feed the Animals",
+      "zh": "喂养动物",
+      "text": "Nourrir les animaux"
+    },
+    "Companionship.PenTexts.CollectEggs": {
+      "en": "Collect Eggs and Down",
+      "zh": "收蛋和羽绒",
+      "text": "Ramasser les œufs et le duvet"
+    },
+    "Companionship.PenTexts.TreatSick": {
+      "en": "Treat Sick Animals",
+      "zh": "给动物治病",
+      "text": "Soigner les animaux malades"
+    },
+    "Companionship.PenTexts.DisinfectPens": {
+      "en": "Disinfect the Pens",
+      "zh": "给养殖舍消毒",
+      "text": "Désinfecter les enclos"
+    },
+    "Companionship.PenTexts.RemoveDead": {
+      "en": "Remove Dead Animals",
+      "zh": "清走死掉的动物",
+      "text": "Retirer les animaux morts"
+    },
+    "Companionship.PenTexts.TakeOutGrown": {
+      "en": "Take Out Grown Animals",
+      "zh": "取出成年动物",
+      "text": "Sortir les animaux adultes"
+    },
+    "Companionship.PenTexts.GrindFeed": {
+      "en": "Grind Animal Feed",
+      "zh": "研磨饲料",
+      "text": "Moudre de l'aliment pour animaux"
+    },
+    "Companionship.PenTexts.Manure": {
+      "en": "Manure in the pen: {0}.",
+      "zh": "养殖舍里的粪肥：{0}。",
+      "text": "Fumier dans l'enclos : {0}."
+    },
+    "Companionship.PenTexts.Trough": {
+      "en": "The Manure Trough is at {0} of {1}.",
+      "zh": "集粪槽 {0}/{1}。",
+      "text": "Le bac à fumier est à {0} sur {1}."
+    },
+    "Companionship.PenTexts.Clean": {
+      "en": "The pen is clean.",
+      "zh": "养殖舍很干净。",
+      "text": "L'enclos est propre."
+    },
+    "Companionship.PenTexts.NoAnimals": {
+      "en": "There are no animals in it.",
+      "zh": "里面没有动物。",
+      "text": "Il n'y a pas d'animaux dedans."
+    },
+    "Companionship.PenTexts.NoFood": {
+      "en": "No food in tagged storage that these animals can eat.",
+      "zh": "贴了标签的储物柜里没有这些动物能吃的食物。",
+      "text": "Aucune nourriture que ces animaux peuvent manger dans les rangements étiquetés."
+    },
+    "Companionship.PenTexts.NoFeed": {
+      "en": "No animal feed in tagged storage that these animals can eat.",
+      "zh": "贴了标签的储物柜里没有这些动物能吃的饲料。",
+      "text": "Aucun aliment pour animaux qu'ils peuvent manger dans les rangements étiquetés."
+    },
+    "Companionship.PenTexts.Fed": {
+      "en": "{0} {1} to {2} days of food",
+      "zh": "{0} 食物 {1} 天到 {2} 天",
+      "text": "{0} : nourriture de {1} à {2} jours"
+    },
+    "Companionship.PenTexts.DownReady": {
+      "en": "{0} to collect: {1}.",
+      "zh": "可以收取{0}：{1}。",
+      "text": "{0} à ramasser : {1}."
+    },
+    "Companionship.PenTexts.NothingToCollect": {
+      "en": "Nothing to collect.",
+      "zh": "没有东西可以收。",
+      "text": "Rien à ramasser."
+    },
+    "Companionship.PenTexts.NoneSick": {
+      "en": "No sick animals.",
+      "zh": "没有生病的动物。",
+      "text": "Aucun animal malade."
+    },
+    "Companionship.PenTexts.NoMedicine": {
+      "en": "No medicine for it in storage tagged for medicine.",
+      "zh": "贴了药品标签的储物柜里没有对症的药。",
+      "text": "Aucun médicament adapté dans les rangements étiquetés pour les médicaments."
+    },
+    "Companionship.PenTexts.NotDisinfected": {
+      "en": "The pen isn't disinfected.",
+      "zh": "养殖舍没有消毒。",
+      "text": "L'enclos n'est pas désinfecté."
+    },
+    "Companionship.PenTexts.NoRisk": {
+      "en": "The pen is clean and nothing is sick.",
+      "zh": "养殖舍很干净，也没有动物生病。",
+      "text": "L'enclos est propre et aucun animal n'est malade."
+    },
+    "Companionship.PenTexts.NoSpray": {
+      "en": "No {0} to spare in tagged storage.",
+      "zh": "贴了标签的储物柜里没有多余的{0}。",
+      "text": "Rien en trop dans les rangements étiquetés : {0}."
+    },
+    "Companionship.PenTexts.Disinfected": {
+      "en": "{0} disinfected",
+      "zh": "{0}已消毒",
+      "text": "{0} : désinfecté"
+    },
+    "Companionship.PenTexts.NoDead": {
+      "en": "No dead animals.",
+      "zh": "没有死掉的动物。",
+      "text": "Aucun animal mort."
+    },
+    "Companionship.PenTexts.NoGrown": {
+      "en": "No grown animals to take out.",
+      "zh": "没有可以取出的成年动物。",
+      "text": "Aucun animal adulte à sortir."
+    },
+    "Companionship.PenTexts.FeedReady": {
+      "en": "The feed is ready.",
+      "zh": "饲料磨好了。",
+      "text": "L'aliment est prêt."
+    },
+    "Companionship.PenTexts.Grinding": {
+      "en": "It's grinding now.",
+      "zh": "正在研磨。",
+      "text": "Ça moud en ce moment."
+    },
+    "Companionship.PenTexts.FeedLow": {
+      "en": "{0} in storage: {1}. You want {2}.",
+      "zh": "储物柜里的{0}：{1}，你想要 {2}。",
+      "text": "{0} dans les rangements : {1}. Vous en voulez {2}."
+    },
+    "Companionship.PenTexts.FeedFine": {
+      "en": "{0} in storage: {1}.",
+      "zh": "储物柜里的{0}：{1}。",
+      "text": "{0} dans les rangements : {1}."
+    },
+    "Companionship.PenTexts.NoIngredients": {
+      "en": "Not all the ingredients for {0} are in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里，{0}的原料不齐。",
+      "text": "Il manque des ingrédients dans les rangements étiquetés pour la nourriture : {0}."
+    },
+    "Companionship.PenTexts.PenFeedLow": {
+      "en": "Feed for {0} in storage: {1}. You want {2}.",
+      "zh": "储物柜里给{0}的饲料：{1}，你想要 {2}。",
+      "text": "Aliment pour {0} dans les rangements : {1}. Vous en voulez {2}."
+    },
+    "Companionship.PenTexts.PenFeedFine": {
+      "en": "There's enough feed in storage for every pen.",
+      "zh": "储物柜里的饲料够每个养殖舍用。",
+      "text": "Il y a assez d'aliment dans les rangements pour tous les enclos."
+    },
+    "Companionship.PenTexts.NoPenIngredients": {
+      "en": "Not all the ingredients for {0}'s feed are in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里，{0}的饲料原料不齐。",
+      "text": "Il manque des ingrédients pour l'aliment de {0} dans les rangements étiquetés pour la nourriture."
+    },
+    "Companionship.PenTexts.NoPower": {
+      "en": "The power is off.",
+      "zh": "停电了。",
+      "text": "Le courant est coupé."
+    },
+    "Companionship.PenTexts.NotStarted": {
+      "en": "The grinder didn't start.",
+      "zh": "研磨机没有启动。",
+      "text": "Le broyeur n'a pas démarré."
+    },
+    "Companionship.PenTexts.Started": {
+      "en": "Grinding {0}",
+      "zh": "正在研磨{0}",
+      "text": "Mouture en cours : {0}"
+    },
+    "Companionship.PenTexts.FoodLow.One": {
+      "en": "Food for only {0} day.",
+      "zh": "食物只够 {0} 天。",
+      "text": "De la nourriture pour seulement {0} jour."
+    },
+    "Companionship.PenTexts.FoodLow.Many": {
+      "en": "Food for only {0} days.",
+      "zh": "食物只够 {0} 天。",
+      "text": "De la nourriture pour seulement {0} jours.",
+      "counts": {
+        "one": "De la nourriture pour seulement {0} jour.",
+        "other": "De la nourriture pour seulement {0} jours."
+      }
+    },
+    "Companionship.PenTexts.FoodFine.One": {
+      "en": "Food for {0} day.",
+      "zh": "食物还够 {0} 天。",
+      "text": "De la nourriture pour {0} jour."
+    },
+    "Companionship.PenTexts.FoodFine.Many": {
+      "en": "Food for {0} days.",
+      "zh": "食物还够 {0} 天。",
+      "text": "De la nourriture pour {0} jours.",
+      "counts": {
+        "one": "De la nourriture pour {0} jour.",
+        "other": "De la nourriture pour {0} jours."
+      }
+    },
+    "Companionship.PenTexts.EggsReady.One": {
+      "en": "{0} egg to collect.",
+      "zh": "有 {0} 个蛋可以收。",
+      "text": "{0} œuf à ramasser."
+    },
+    "Companionship.PenTexts.EggsReady.Many": {
+      "en": "{0} eggs to collect.",
+      "zh": "有 {0} 个蛋可以收。",
+      "text": "{0} œufs à ramasser.",
+      "counts": {
+        "one": "{0} œuf à ramasser.",
+        "other": "{0} œufs à ramasser."
+      }
+    },
+    "Companionship.PenTexts.SickNow.One": {
+      "en": "{0} sick animal.",
+      "zh": "{0} 只动物生病了。",
+      "text": "{0} animal malade."
+    },
+    "Companionship.PenTexts.SickNow.Many": {
+      "en": "{0} sick animals.",
+      "zh": "{0} 只动物生病了。",
+      "text": "{0} animaux malades.",
+      "counts": {
+        "one": "{0} animal malade.",
+        "other": "{0} animaux malades."
+      }
+    },
+    "Companionship.PenTexts.Treated.One": {
+      "en": "{1}: {0} animal treated",
+      "zh": "{1}：治好了 {0} 只动物",
+      "text": "{1} : {0} animal soigné"
+    },
+    "Companionship.PenTexts.Treated.Many": {
+      "en": "{1}: {0} animals treated",
+      "zh": "{1}：治好了 {0} 只动物",
+      "text": "{1} : {0} animaux soignés",
+      "counts": {
+        "one": "{1} : {0} animal soigné",
+        "other": "{1} : {0} animaux soignés"
+      }
+    },
+    "Companionship.PenTexts.DisinfectedFor.One": {
+      "en": "Disinfected for {0} more day.",
+      "zh": "消毒效果还有 {0} 天。",
+      "text": "Désinfecté pour encore {0} jour."
+    },
+    "Companionship.PenTexts.DisinfectedFor.Many": {
+      "en": "Disinfected for {0} more days.",
+      "zh": "消毒效果还有 {0} 天。",
+      "text": "Désinfecté pour encore {0} jours.",
+      "counts": {
+        "one": "Désinfecté pour encore {0} jour.",
+        "other": "Désinfecté pour encore {0} jours."
+      }
+    },
+    "Companionship.PenTexts.DeadIn.One": {
+      "en": "{0} dead animal.",
+      "zh": "有 {0} 只死掉的动物。",
+      "text": "{0} animal mort."
+    },
+    "Companionship.PenTexts.DeadIn.Many": {
+      "en": "{0} dead animals.",
+      "zh": "有 {0} 只死掉的动物。",
+      "text": "{0} animaux morts.",
+      "counts": {
+        "one": "{0} animal mort.",
+        "other": "{0} animaux morts."
+      }
+    },
+    "Companionship.PenTexts.GrownReady.One": {
+      "en": "{0} grown animal to take out.",
+      "zh": "有 {0} 只成年动物可以取出。",
+      "text": "{0} animal adulte à sortir."
+    },
+    "Companionship.PenTexts.GrownReady.Many": {
+      "en": "{0} grown animals to take out.",
+      "zh": "有 {0} 只成年动物可以取出。",
+      "text": "{0} animaux adultes à sortir.",
+      "counts": {
+        "one": "{0} animal adulte à sortir.",
+        "other": "{0} animaux adultes à sortir."
+      }
+    },
+    "Companionship.PenTexts.YoungWaiting.One": {
+      "en": "{0} newborn has no room in the pen.",
+      "zh": "有 {0} 只幼崽在养殖舍里放不下。",
+      "text": "{0} nouveau-né n'a pas de place dans l'enclos."
+    },
+    "Companionship.PenTexts.YoungWaiting.Many": {
+      "en": "{0} newborns have no room in the pen.",
+      "zh": "有 {0} 只幼崽在养殖舍里放不下。",
+      "text": "{0} nouveau-nés n'ont pas de place dans l'enclos.",
+      "counts": {
+        "one": "{0} nouveau-né n'a pas de place dans l'enclos.",
+        "other": "{0} nouveau-nés n'ont pas de place dans l'enclos."
+      }
+    },
+    "Companionship.PanelTexts.Page.sum.7762004.AllSickness": {
+      "en": "treats sick animals",
+      "zh": "给生病的动物治病",
+      "text": "soigne les animaux malades"
+    },
+    "Companionship.PanelTexts.Page.sum.7762004.PlagueOnly": {
+      "en": "treats animals with the plague",
+      "zh": "给得了瘟病的动物治病",
+      "text": "soigne les animaux qui ont la peste"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CleanPens.When": {
+      "en": "When to clean",
+      "zh": "什么时候清理",
+      "text": "Quand nettoyer"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CleanPens.TroughAt": {
+      "en": "Empty the Manure Trough at",
+      "zh": "集粪槽满到多少时清空",
+      "text": "Vider le bac à fumier à"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.AnyDung": {
+      "en": "Any manure",
+      "zh": "有粪肥就清",
+      "text": "Dès qu'il y a du fumier"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.SlightlyDirty": {
+      "en": "Slightly Dirty",
+      "zh": "偏脏",
+      "text": "Un peu sale"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.VeryDirty": {
+      "en": "Very Dirty",
+      "zh": "很脏",
+      "text": "Très sale"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.Days": {
+      "en": "Keep food for at least",
+      "zh": "食物至少够",
+      "text": "Garder de la nourriture pour au moins"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.Food": {
+      "en": "Which food",
+      "zh": "用哪种食物",
+      "text": "Quelle nourriture"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.FeedOnly": {
+      "en": "Use only animal feed",
+      "zh": "只用饲料",
+      "text": "Utiliser seulement l'aliment pour animaux"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.FeedPens.Food.SpoilsSoonestFirst": {
+      "en": "Spoils soonest first",
+      "zh": "最快腐败的先用",
+      "text": "Ce qui s'avarie le plus tôt d'abord"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.FeedPens.Food.CheapestFirst": {
+      "en": "Cheapest first",
+      "zh": "最便宜的先用",
+      "text": "Le moins cher d'abord"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CollectEggs.Down": {
+      "en": "Collect down too",
+      "zh": "也收羽绒",
+      "text": "Ramasser aussi le duvet"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CollectEggs.Leave": {
+      "en": "Leave in each pen",
+      "zh": "每个养殖舍留下",
+      "text": "Laisser dans chaque enclos"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.TreatSick.Which.AllSickness": {
+      "en": "All sickness",
+      "zh": "所有病",
+      "text": "Toutes les maladies"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.TreatSick.Which.PlagueOnly": {
+      "en": "Plague only",
+      "zh": "只治瘟病",
+      "text": "La peste seulement"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.DisinfectPens.When": {
+      "en": "When to disinfect",
+      "zh": "什么时候消毒",
+      "text": "Quand désinfecter"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "Keep at least",
+      "zh": "至少留下",
+      "text": "Garder au moins"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.DisinfectPens.When.DirtyOrSick": {
+      "en": "Dirty pen or sick animal",
+      "zh": "养殖舍脏了或有动物生病",
+      "text": "Enclos sale ou animal malade"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.DisinfectPens.When.Always": {
+      "en": "Always",
+      "zh": "一直保持",
+      "text": "Toujours"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TakeOutGrown.Leave": {
+      "en": "Leave in each pen",
+      "zh": "每个养殖舍留下",
+      "text": "Laisser dans chaque enclos"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TakeOutGrown.Newborns": {
+      "en": "Take out newborns that have no room",
+      "zh": "也取出放不下的幼崽",
+      "text": "Sortir les nouveau-nés qui n'ont pas de place"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.Feed": {
+      "en": "Which feed",
+      "zh": "磨哪种饲料",
+      "text": "Quel aliment"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.KeepReady": {
+      "en": "Keep ready",
+      "zh": "准备好",
+      "text": "Garder prêts"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.Ingredients": {
+      "en": "Put in at most",
+      "zh": "一次最多放",
+      "text": "Mettre au maximum"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.PoultryFeed": {
+      "en": "Poultry Feed",
+      "zh": "禽粮",
+      "text": "Aliment pour volaille"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.CrackedSeedMix": {
+      "en": "Cracked Seed Mix",
+      "zh": "碎籽鸟食",
+      "text": "Mélange de graines concassées"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.QuailFeed": {
+      "en": "Quail Feed",
+      "zh": "鹑粮",
+      "text": "Aliment pour cailles"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.RabbitGrassCake": {
+      "en": "Rabbit Grass Cake",
+      "zh": "兔草饼",
+      "text": "Galette d'herbe pour lapins"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.RodentChowCake": {
+      "en": "Rodent Chow Cake",
+      "zh": "鼠粮饼",
+      "text": "Galette pour rongeurs"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.OmnivoreBaitBall": {
+      "en": "Omnivore Bait Ball",
+      "zh": "杂食饵团",
+      "text": "Boulette pour omnivores"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.FruityBait": {
+      "en": "Fruity Bait",
+      "zh": "果香饵",
+      "text": "Appât fruité"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.FishFeed": {
+      "en": "Fish Feed",
+      "zh": "鱼饲料",
+      "text": "Aliment pour poissons"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.MyAnimals": {
+      "en": "What my animals eat",
+      "zh": "我的动物吃的",
+      "text": "Ce que mangent mes animaux"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.GrindFeed.KeepReady": {
+      "en": "feed in storage",
+      "zh": "份在储物柜里",
+      "text": "aliments dans les rangements"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.GrindFeed.Ingredients": {
+      "en": "ingredients at a time",
+      "zh": "份原料",
+      "text": "ingrédients à la fois"
+    },
+    "Companionship.config.Animals.CleanPens.Enabled": {
+      "en": "When true, she cleans the manure out of the animal pens and empties the Manure Trough. Each pile of manure becomes one Basic Fertilizer in storage tagged for it. Off by default.",
+      "zh": "设为 true 时，她会清理养殖舍里的粪肥，并清空集粪槽。每份粪肥变成一份基础肥料，放进贴着对应标签的储物家具。默认关闭。",
+      "text": "Si true, elle enlève le fumier des enclos et vide le bac à fumier. Chaque fumier devient un engrais de base dans un rangement qui a la bonne étiquette. Désactivé par défaut."
+    },
+    "Companionship.config.Animals.CleanPens.When": {
+      "en": "When she cleans a pen. AnyDung: as soon as there is any manure. SlightlyDirty: when the pen's panel says Slightly Dirty. VeryDirty: when it says Very Dirty.",
+      "zh": "她什么时候清理养殖舍。AnyDung：有粪肥就清。SlightlyDirty：养殖面板显示「偏脏」时。VeryDirty：显示「很脏」时。",
+      "text": "Quand elle nettoie un enclos. AnyDung : dès qu'il y a du fumier. SlightlyDirty : quand le panneau de l'enclos indique « Un peu sale ». VeryDirty : quand il indique « Très sale »."
+    },
+    "Companionship.config.Animals.CleanPens.TroughAt": {
+      "en": "She also empties a pen's Manure Trough when it is this percent full.",
+      "zh": "集粪槽满到这个百分比时，她也会去清空。",
+      "text": "Elle vide aussi le bac à fumier quand il est rempli à ce pourcentage."
+    },
+    "Companionship.config.Animals.FeedPens.Enabled": {
+      "en": "When true, she puts food in the Feeding Trough of the animal pens. She takes it from tagged storage and never uses spoiled food, polluted food or dishes. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会给养殖舍的食槽添食物。食物从贴着标签的储物家具里拿，不会用腐败的、被污染的食物和菜品。默认关闭，因为会用掉食物。",
+      "text": "Si true, elle met de la nourriture dans la mangeoire des enclos. Elle la prend dans les rangements étiquetés et n'utilise jamais de nourriture avariée ou polluée, ni de plats. Désactivé par défaut car cela consomme de la nourriture."
+    },
+    "Companionship.config.Animals.FeedPens.Days": {
+      "en": "She adds food when a pen has food for fewer days than this.",
+      "zh": "养殖舍里的食物不够这么多天时，她去添食物。",
+      "text": "Elle ajoute de la nourriture quand un enclos en a pour moins de jours que ça."
+    },
+    "Companionship.config.Animals.FeedPens.Food": {
+      "en": "Which food she gives the animals. SpoilsSoonestFirst: the food that will spoil first. CheapestFirst: the food with the lowest trade value.",
+      "zh": "她给动物喂哪种食物。SpoilsSoonestFirst：最快腐败的。CheapestFirst：交易价值最低的。",
+      "text": "Quelle nourriture elle donne aux animaux. SpoilsSoonestFirst : celle qui s'avariera en premier. CheapestFirst : celle avec la valeur d'échange la plus basse."
+    },
+    "Companionship.config.Animals.FeedPens.FeedOnly": {
+      "en": "When true, she only gives the animals feed made in the Feed Grinder, never other food.",
+      "zh": "设为 true 时，她只喂饲料研磨机磨出来的饲料，不喂别的食物。",
+      "text": "Si true, elle ne donne aux animaux que l'aliment fait au broyeur, jamais d'autre nourriture."
+    },
+    "Companionship.config.Animals.CollectEggs.Enabled": {
+      "en": "When true, she collects the eggs from the animal pens and puts them in tagged storage. Off by default because eggs you want to hatch would be taken too.",
+      "zh": "设为 true 时，她会把养殖舍里的蛋收进贴着标签的储物家具。默认关闭，因为想孵化的蛋也会被收走。",
+      "text": "Si true, elle ramasse les œufs des enclos et les met dans un rangement étiqueté. Désactivé par défaut car elle prendrait aussi les œufs que vous voulez faire éclore."
+    },
+    "Companionship.config.Animals.CollectEggs.Down": {
+      "en": "When true, she collects down from the pens too.",
+      "zh": "设为 true 时，她也会收养殖舍里的羽绒。",
+      "text": "Si true, elle ramasse aussi le duvet des enclos."
+    },
+    "Companionship.config.Animals.CollectEggs.Leave": {
+      "en": "How many eggs she leaves in each pen, so they can hatch.",
+      "zh": "她在每个养殖舍里留几个蛋，好让它们孵化。",
+      "text": "Combien d'œufs elle laisse dans chaque enclos pour qu'ils puissent éclore."
+    },
+    "Companionship.config.Animals.TreatSick.Enabled": {
+      "en": "When true, she gives sick animals medicine from tagged storage. Off by default because it uses up medicine.",
+      "zh": "设为 true 时，她会用贴着标签的储物家具里的药给生病的动物治病。默认关闭，因为会用掉药品。",
+      "text": "Si true, elle donne aux animaux malades des médicaments des rangements étiquetés. Désactivé par défaut car cela consomme des médicaments."
+    },
+    "Companionship.config.Animals.TreatSick.Which": {
+      "en": "Which sickness she treats. AllSickness: Cold, Diarrhea and Plague. PlagueOnly: only Plague.",
+      "zh": "她治哪些病。AllSickness：感冒、腹泻和瘟病。PlagueOnly：只治瘟病。",
+      "text": "Quelles maladies elle soigne. AllSickness : rhume, diarrhée et peste. PlagueOnly : la peste seulement."
+    },
+    "Companionship.config.Animals.DisinfectPens.Enabled": {
+      "en": "When true, she disinfects the animal pens with Disinfectant Spray. One use lasts 3 days. Off by default because it uses up disinfectant.",
+      "zh": "设为 true 时，她会用消毒喷雾给养殖舍消毒。用一次保持 3 天。默认关闭，因为会用掉消毒剂。",
+      "text": "Si true, elle désinfecte les enclos au spray désinfectant. Une utilisation dure 3 jours. Désactivé par défaut car cela consomme du désinfectant."
+    },
+    "Companionship.config.Animals.DisinfectPens.When": {
+      "en": "When she disinfects a pen. DirtyOrSick: when the pen is dirty or an animal in it is sick. Always: every time the last spray wears off.",
+      "zh": "她什么时候给养殖舍消毒。DirtyOrSick：养殖舍脏了，或里面有动物生病时。Always：上次的消毒效果一过就再消毒。",
+      "text": "Quand elle désinfecte un enclos. DirtyOrSick : quand l'enclos est sale ou qu'un animal y est malade. Always : chaque fois que l'effet du dernier spray se termine."
+    },
+    "Companionship.config.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "She doesn't spray a pen when storage has this many cans of Disinfectant Spray or fewer.",
+      "zh": "储物里的消毒喷雾只剩这么多瓶或更少时，她不会给养殖舍消毒。",
+      "text": "Elle ne désinfecte pas un enclos quand il reste ce nombre de sprays désinfectants ou moins dans les rangements."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Enabled": {
+      "en": "When true, she takes grown animals out of the pens alive and puts them in storage tagged for them. She never takes a sick animal or one you marked Keep. Off by default because it takes animals out of your pens.",
+      "zh": "设为 true 时，她会把成年动物活着从养殖舍里取出来，放进贴着对应标签的储物家具。她不会取生病的和你标了「留种」的动物。默认关闭，因为会把动物从养殖舍里取走。",
+      "text": "Si true, elle sort les animaux adultes vivants des enclos et les met dans un rangement qui a la bonne étiquette. Elle ne prend jamais un animal malade ou que vous avez marqué « Garder ». Désactivé par défaut car cela sort des animaux de vos enclos."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Leave": {
+      "en": "How many grown animals of each kind she leaves in a pen. Animals you marked Keep count too.",
+      "zh": "她在每个养殖舍里每种成年动物留几只。标了「留种」的也算在内。",
+      "text": "Combien d'animaux adultes de chaque espèce elle laisse dans un enclos. Ceux marqués « Garder » comptent aussi."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Newborns": {
+      "en": "When true, she also takes out newborns the pen has no room for. They don't live long in storage, so put them in another pen soon.",
+      "zh": "设为 true 时，养殖舍放不下的幼崽她也会取出来。幼崽在储物里活不久，要尽快放进别的养殖舍。",
+      "text": "Si true, elle sort aussi les nouveau-nés pour qui l'enclos n'a pas de place. Ils ne vivent pas longtemps dans un rangement, mettez-les vite dans un autre enclos."
+    },
+    "Companionship.config.Animals.GrindFeed.Enabled": {
+      "en": "When true, she grinds animal feed in the Feed Grinder and puts it in tagged storage. The ingredients come from storage tagged for food. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会用饲料研磨机磨饲料，放进贴着标签的储物家具。原料从贴着食物标签的储物家具里拿。默认关闭，因为会用掉食物。",
+      "text": "Si true, elle moud de l'aliment dans le broyeur et le met dans un rangement étiqueté. Les ingrédients viennent des rangements étiquetés pour la nourriture. Désactivé par défaut car cela consomme de la nourriture."
+    },
+    "Companionship.config.Animals.GrindFeed.Feed": {
+      "en": "Which feed she makes in the Feed Grinder: MyAnimals (what the animals in your pens eat), PoultryFeed (Poultry Feed), CrackedSeedMix (Cracked Seed Mix), QuailFeed (Quail Feed), RabbitGrassCake (Rabbit Grass Cake), RodentChowCake (Rodent Chow Cake), OmnivoreBaitBall (Omnivore Bait Ball), FruityBait (Fruity Bait), FishFeed (Fish Feed).",
+      "zh": "她用饲料研磨机做哪种饲料：MyAnimals（养殖舍里的动物吃的饲料）、PoultryFeed（禽粮）、CrackedSeedMix（碎籽鸟食）、QuailFeed（鹑粮）、RabbitGrassCake（兔草饼）、RodentChowCake（鼠粮饼）、OmnivoreBaitBall（杂食饵团）、FruityBait（果香饵）、FishFeed（鱼饲料）。",
+      "text": "Quel aliment elle fait dans le broyeur : MyAnimals (ce que mangent les animaux de vos enclos), PoultryFeed (Aliment pour volaille), CrackedSeedMix (Mélange de graines concassées), QuailFeed (Aliment pour cailles), RabbitGrassCake (Galette d'herbe pour lapins), RodentChowCake (Galette pour rongeurs), OmnivoreBaitBall (Boulette pour omnivores), FruityBait (Appât fruité), FishFeed (Aliment pour poissons)."
+    },
+    "Companionship.config.Animals.GrindFeed.KeepReady": {
+      "en": "She grinds more when tagged storage has less feed than this. With MyAnimals, she counts the feed for each pen.",
+      "zh": "贴着标签的储物家具里，饲料少于这个数时，她就再磨。选 MyAnimals 时，每个养殖舍的饲料分开算。",
+      "text": "Elle en moud encore quand les rangements étiquetés ont moins d'aliment que ce nombre. Avec MyAnimals, elle compte l'aliment de chaque enclos."
+    },
+    "Companionship.config.Animals.GrindFeed.Ingredients": {
+      "en": "The most ingredients she puts in the Feed Grinder at a time. With more ingredients the feed is more filling, but it takes longer to grind.",
+      "zh": "她一次最多往饲料研磨机里放几份原料。原料越多，饲料越顶饱，研磨也越久。",
+      "text": "Le plus d'ingrédients qu'elle met dans le broyeur à la fois. Plus il y en a, plus l'aliment nourrit et plus la mouture est longue."
+    },
+    "Companionship.config.Animals.Enabled": {
+      "en": "When true, she does the jobs on the Animals tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「动物」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "Si true, elle fait les tâches activées de l'onglet « Animaux ». Si false, elle n'en fait aucune, sauf si vous en demandez une."
+    },
+    "Companionship.config.Animals.Priority": {
+      "en": "How soon the Animals tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「动物」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Quand passent les tâches de l'onglet « Animaux » par rapport aux autres onglets. High : avant les onglets Normal et Low. Normal : après les onglets High et avant les Low. Low : elles attendent tant que les onglets High et Normal ont du travail."
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.CleanPens.TroughAt": {
+      "en": "% full",
+      "zh": "% 满",
+      "text": "% de remplissage"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.FeedPens.Days": {
+      "en": "days for the animals",
+      "zh": "天",
+      "text": "jours"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.CollectEggs.Leave": {
+      "en": "eggs",
+      "zh": "个蛋",
+      "text": "œufs"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TreatSick.Which": {
+      "en": "Which sickness",
+      "zh": "治哪些病",
+      "text": "Quelles maladies"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "spray cans in storage",
+      "zh": "瓶在储物柜里",
+      "text": "sprays dans les rangements"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.TakeOutGrown.Leave": {
+      "en": "grown animals of each kind",
+      "zh": "只每种成年动物",
+      "text": "adultes de chaque espèce"
+    },
+    "Companionship.PanelTexts.Page.sum.80061.MyAnimals": {
+      "en": "keeps {1} feed in storage for each pen",
+      "zh": "在储物柜里给每个养殖舍备好{1}份饲料",
+      "text": "garde {1} aliments en réserve pour chaque enclos"
+    },
+    "Companionship.config.Animals.RemoveDead.Enabled": {
+      "en": "When true, she takes dead animals out of the pens and puts them in storage tagged for them. Off by default.",
+      "zh": "设为 true 时，她会把死掉的动物从养殖舍里取出来，放进贴着对应标签的储物家具。默认关闭。",
+      "text": "Si true, elle sort les animaux morts des enclos et les met dans un rangement qui a la bonne étiquette. Désactivé par défaut."
     }
   }
 }

@@ -16,7 +16,7 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.2.1";
+    private const string Version = "0.3.0";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -117,5 +117,7 @@ public sealed class Plugin : BasePlugin
             new ReinforceDoor(), new ReinforceWindow(),
             new OrganizeBags(storage), new TidyMagazines(), new LightStove(storage), new FuelGenerators(storage),
             new ManualPower(), new FeedRatCages(storage), new UnloadDrones(storage, log.Write),
+            new CleanPens(storage), new FeedPens(storage), new CollectEggs(storage), new TreatSick(storage),
+            new DisinfectPens(storage), new RemoveDead(storage), new TakeOutGrown(storage), new GrindFeed(storage),
         };
 }

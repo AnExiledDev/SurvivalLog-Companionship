@@ -36,6 +36,7 @@ public static class PickerTexts
     public static readonly IReadOnlyDictionary<string, Phrase> TabNames = new Dictionary<string, Phrase>
     {
         ["farm"] = new("Farm", "种田"),
+        ["animals"] = new("Animals", "动物"),
         ["repairs"] = new("Repairs", "维修"),
         ["house"] = new("Housework", "家务"),
         ["kitchen"] = new("Kitchen", "厨房"),

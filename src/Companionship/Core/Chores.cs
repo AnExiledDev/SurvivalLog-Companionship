@@ -37,6 +37,22 @@ public static class Chores
         new(1704, "Compost", "Compost", true),
     });
 
+    /// <summary>
+    /// The pens (<see cref="OwnJobs"/>). All of it starts off: food, medicine and feed get used up, and an animal or an
+    /// egg taken out of a pen stops breeding there.
+    /// </summary>
+    public static readonly ChoreTab Animals = new("animals", "Animals", "Animals", Priority.Normal, new Job[]
+    {
+        new(OwnJobs.CleanPens, "CleanPens", "Clean the Pens", false),
+        new(OwnJobs.FeedPens, "FeedPens", "Feed the Animals", false),
+        new(OwnJobs.CollectEggs, "CollectEggs", "Collect Eggs and Down", false),
+        new(OwnJobs.TreatSick, "TreatSick", "Treat Sick Animals", false),
+        new(OwnJobs.DisinfectPens, "DisinfectPens", "Disinfect the Pens", false),
+        new(OwnJobs.RemoveDead, "RemoveDead", "Remove Dead Animals", false),
+        new(OwnJobs.TakeOutGrown, "TakeOutGrown", "Take Out Grown Animals", false),
+        new(OwnJobs.GrindFeed, "GrindFeed", "Grind Animal Feed", false),
+    });
+
     public static readonly ChoreTab Repairs = new("repairs", "Repairs", "Repairs", Priority.High, new Job[]
     {
         new(30, "FixDoor", "Fix Door", true),
@@ -73,7 +89,7 @@ public static class Chores
     });
 
     /// <summary>The tabs in the panel's order, which is also the order the picker breaks ties in.</summary>
-    public static readonly IReadOnlyList<ChoreTab> Tabs = new[] { Farm, Repairs, Housework, Kitchen, Workshop };
+    public static readonly IReadOnlyList<ChoreTab> Tabs = new[] { Farm, Animals, Repairs, Housework, Kitchen, Workshop };
 
     /// <summary>The tab a job is on and where it sits, or false for an action id that is not one of ours.</summary>
     public static bool TryFind(int actionId, out ChoreTab tab, out int tabIndex, out int jobIndex)

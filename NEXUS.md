@@ -1,10 +1,10 @@
 Name: Companionship
-Summary: Your neighbor moves into your home once you've helped them recover, or on day 1 if you like. She eats, sleeps and does the chores on her own: farming, repairs, housework, cooking and crafting. Turn each chore on or off in her panel, and click her for quick jobs like Cook a Meal. Everything she makes goes into the storage tagged for it.
+Summary: Your neighbor moves into your home once you've helped them recover, or on day 1 if you like. She eats, sleeps and does the chores on her own: farming, animals, repairs, housework, cooking and crafting. Turn each chore on or off in her panel, and click her for quick jobs like Cook a Meal. Everything she makes goes into the storage tagged for it.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
 
-Once you've helped the neighbor across the street get back on their feet, they can move into your home. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
+Once you've helped the neighbor across the street get back on their feet, they can move into your home. She eats, sleeps and looks after herself, and she does the chores on her own: the farm, the animals, repairs, housework, cooking and crafting. Everything she makes, picks or moves goes into the storage tagged for it.
 
 Press the heart button in the tool column on the left of the screen to open her panel. You can also set a key for it in the config, which is unbound by default and does nothing while you type in a text box. Click her to ask for something right away, like Cook a Meal.
 
@@ -17,7 +17,8 @@ If you say no, the storyline goes on, and they move in when you pick casual play
 [*][b]She lives with you[/b]: she walks around the home, eats when she's hungry, naps in a bed or on a sofa when she's tired and uses the toilet. At night she shares the double bed you use, or takes any free bed. She can't be hurt, and zombies and disasters leave her alone.[/*]
 [*][b]When she's free[/b]: with nothing to do, she walks around the house, naps on a free sofa, sits on a free sofa, chair or stool, reads at a bookshelf or looks out a window, and stands still for a bit in between. She gets up from a seat or away from a shelf when you want it, and out of a bed you go to sleep in. You can turn each one off in her panel.[/*]
 [*][b]She eats what you let her[/b]: she only takes food from storage with the tags you pick, Ready-to-Eat and Snacks at first. She never eats a food you tell her not to, and she leaves as many dishes for you as you set. When there's nothing she may eat, she cooks for herself.[/*]
-[*][b]Chores on her own[/b]: five tabs of chores, each with its own on/off and priority. Every job on a tab has its own on/off and settings. Jobs that use things up or can't be undone start off.[/*]
+[*][b]Chores on her own[/b]: six tabs of chores, each with its own on/off and priority. Every job on a tab has its own on/off and settings. Jobs that use things up or can't be undone start off.[/*]
+[*][b]Looks after your animals[/b]: she can clean and disinfect the pens, feed the animals, collect eggs and down, treat sick animals, take out dead or grown ones and grind feed. These jobs all start off. Turn on the ones you want in the Animals tab.[/*]
 [*][b]Click her for quick jobs[/b]: Cook a Meal shows the best dish she can make right now for Satiety, Stamina, Morale and Life. Repair now, Harvest now, Craft what's low and Put the shopping bags away show up when there's something to do.[/*]
 [*][b]Pause chores[/b]: Take a break on her click menu, or Pause chores in her panel for 2 hours, until tomorrow or until you say. She still eats and sleeps.[/*]
 [*][b]Up next[/b]: what she'll do next, in order. Move a job to the front with Do it next, or skip it for the rest of the day.[/*]
@@ -73,7 +74,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [line]
 [size=5]简体中文[/size]
 
-帮对面的邻居重新站稳脚跟后，对方就可以搬进你的家。她自己吃饭、睡觉、照顾自己，还会主动做家务：种田、维修、打理家里、做饭和制作。她做出、收获或搬动的东西，都会放进对应标签的储物柜。
+帮对面的邻居重新站稳脚跟后，对方就可以搬进你的家。她自己吃饭、睡觉、照顾自己，还会主动做家务：种田、照顾动物、维修、打理家里、做饭和制作。她做出、收获或搬动的东西，都会放进对应标签的储物柜。
 
 点击屏幕左侧工具栏中的爱心按钮即可打开她的面板。也可以在配置中为它设置按键，默认不绑定，在输入框里打字时不起作用。点击她可以让她马上做事，比如「做一顿饭」。
 
@@ -86,7 +87,8 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Companion
 [*][b]和你一起生活[/b]：她会在家里走动，饿了吃饭，累了就在床上或沙发上小睡，也会上厕所。晚上她和你睡同一张双人床，没有的话就睡空着的床。她不会受伤，丧尸和灾害也不会找她麻烦。[/*]
 [*][b]闲下来时[/b]：没事做的时候，她会在屋里走走、在空沙发上小睡、在空着的沙发、椅子或凳子上坐坐、到书架前看会儿书，或者到窗边看看，中间也会站着歇一会儿。你要用她坐着的地方或书架时她会让开，你要睡她躺着的床时她也会起来让开。每一项都可以在她的面板里关掉。[/*]
 [*][b]只吃你允许的[/b]：她只从贴着你选的标签的储物柜里拿吃的，一开始是「即食」和「零食」。你不让她吃的食物她绝不吃，还会按你设的数量给你留菜。没有能吃的东西时，她会自己做饭。[/*]
-[*][b]自己做家务[/b]：家务分五个页面，每个页面都有自己的开关和优先级。页面里的每项工作也有自己的开关和设置。会消耗物品或无法撤销的工作默认关闭。[/*]
+[*][b]自己做家务[/b]：家务分六个页面，每个页面都有自己的开关和优先级。页面里的每项工作也有自己的开关和设置。会消耗物品或无法撤销的工作默认关闭。[/*]
+[*][b]照顾动物[/b]：她可以清理养殖舍并消毒、喂动物、收蛋和羽绒、给生病的动物治病、取出死掉或成年的动物，还能磨饲料。这些工作默认都关闭，在「动物」页打开你想要的。[/*]
 [*][b]点击她马上做事[/b]：「做一顿饭」会列出她现在能做的、对饱腹、精力、心态和生命各自最好的菜。有事可做时，还会出现「马上维修」「马上收获」「补做缺的东西」和「把购物袋收好」。[/*]
 [*][b]暂停家务[/b]：点击她选「休息一下」，或在面板里用「暂停家务」暂停 2 小时、到明天，或直到你让她继续。她照常吃饭睡觉。[/*]
 [*][b]接下来[/b]：按顺序列出她接下来要做的事。用「下一个做」把一项工作提到最前，或用「今天跳过」跳过它到明天。[/*]

@@ -83,7 +83,7 @@ public class PageCommandTests
     [Fact]
     public void Every_tab_the_panel_has_opens_by_its_name()
     {
-        Assert.Equal(new[] { "today", "farm", "repairs", "house", "kitchen", "workshop", "her", "settings" }, PageCommand.Tabs);
+        Assert.Equal(new[] { "today", "farm", "animals", "repairs", "house", "kitchen", "workshop", "her", "settings" }, PageCommand.Tabs);
         Assert.All(PageCommand.Tabs, tab => Assert.Equal(new PageCommand.Open(tab), Parse("open|" + tab)));
     }
 

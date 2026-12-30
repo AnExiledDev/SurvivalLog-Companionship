@@ -29,6 +29,11 @@ public static class PanelJson
     {
         [1617] = new[] { 1004 },
         [1704] = new[] { 1019 },
+        [OwnJobs.CleanPens] = new[] { 1019 },
+        [OwnJobs.CollectEggs] = new[] { 1023 },
+        [OwnJobs.RemoveDead] = new[] { 1021, 1022 },
+        [OwnJobs.TakeOutGrown] = new[] { 1021, 1022 },
+        [OwnJobs.GrindFeed] = new[] { 1018 },
         [1700] = new[] { 1002 },
         [1706] = new[] { 1008 },
     };

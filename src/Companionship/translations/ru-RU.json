@@ -784,6 +784,11 @@
       "zh": "设置",
       "text": "Настройки"
     },
+    "Companionship.PanelTexts.Page.tab.animals": {
+      "en": "Animals",
+      "zh": "动物",
+      "text": "Животные"
+    },
     "Companionship.PanelTexts.Page.headDay": {
       "en": "Day {0}, {1}",
       "zh": "第{0}天 {1}",
@@ -1093,6 +1098,11 @@
       "en": "workshop jobs",
       "zh": "工坊的活",
       "text": "дела в мастерской"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.animals": {
+      "en": "animal jobs",
+      "zh": "照顾动物的活",
+      "text": "дела с животными"
     },
     "Companionship.PanelTexts.Page.tabSumOff": {
       "en": "Off. She does no {0}. Your settings are kept for when you turn it back on.",
@@ -1529,6 +1539,46 @@
       "zh": "默认关闭，因为它会消耗消毒剂。",
       "text": "Сначала выключено, потому что на это уходит дезинфицирующее средство."
     },
+    "Companionship.PanelTexts.Page.why.7762001": {
+      "en": "Off at first so nothing changes until you turn it on.",
+      "zh": "默认关闭，你打开之前什么都不会变。",
+      "text": "Сначала выключено, чтобы ничего не менялось, пока вы не включите."
+    },
+    "Companionship.PanelTexts.Page.why.7762002": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "Сначала выключено, потому что на это уходит еда."
+    },
+    "Companionship.PanelTexts.Page.why.7762003": {
+      "en": "Off at first because eggs you want to hatch would be taken too.",
+      "zh": "默认关闭，因为想孵化的蛋也会被收走。",
+      "text": "Сначала выключено, потому что иначе она заберёт и яйца, которые вы хотите высидеть."
+    },
+    "Companionship.PanelTexts.Page.why.7762004": {
+      "en": "Off at first because it uses up medicine.",
+      "zh": "默认关闭，因为它会消耗药品。",
+      "text": "Сначала выключено, потому что на это уходят лекарства."
+    },
+    "Companionship.PanelTexts.Page.why.7762005": {
+      "en": "Off at first because it uses up disinfectant.",
+      "zh": "默认关闭，因为它会消耗消毒剂。",
+      "text": "Сначала выключено, потому что на это уходит дезинфицирующее средство."
+    },
+    "Companionship.PanelTexts.Page.why.7762006": {
+      "en": "Off at first so nothing changes until you turn it on.",
+      "zh": "默认关闭，你打开之前什么都不会变。",
+      "text": "Сначала выключено, чтобы ничего не менялось, пока вы не включите."
+    },
+    "Companionship.PanelTexts.Page.why.7762007": {
+      "en": "Off at first because it takes animals out of your pens.",
+      "zh": "默认关闭，因为它会把动物从养殖舍里取走。",
+      "text": "Сначала выключено, потому что она забирает животных из загонов."
+    },
+    "Companionship.PanelTexts.Page.why.80061": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "Сначала выключено, потому что на это уходит еда."
+    },
     "Companionship.PanelTexts.Page.desc.2006": {
       "en": "Only during the mold crisis. She moves clean food off moldy spots and sprays the spots, then cleans the moldy food and moves it to storage with no mold.",
       "zh": "只在霉菌危机期间做。她会把干净的食物从发霉的格子挪走并喷消毒剂，再清理发霉的食物，放到没有霉菌的储物柜。",
@@ -1544,10 +1594,90 @@
       "zh": "在工作台制作东西，保持库存。做好的东西放进对应标签的储物柜。",
       "text": "Изготавливает вещи на верстаке, чтобы держать запас. Каждая вещь идёт в хранилище с подходящей меткой."
     },
+    "Companionship.PanelTexts.Page.desc.7762001": {
+      "en": "Cleans the manure out of every animal pen and empties its Manure Trough. Each pile of manure becomes one Basic Fertilizer in tagged storage. What doesn't fit stays in the pen.",
+      "zh": "清掉每个养殖舍里的粪肥，再清空集粪槽。每份粪肥变成一份基础肥料，放进有标签的储物柜。放不下的留在养殖舍里。",
+      "text": "Убирает навоз из всех загонов и опустошает навозный лоток. Каждая единица навоза становится одним базовым удобрением в хранилище с меткой. Что не поместилось, остаётся в загоне."
+    },
+    "Companionship.PanelTexts.Page.desc.7762002": {
+      "en": "Puts food in the Feeding Trough of every pen that's running low. She only gives animals food they can eat, and never spoiled food, polluted food or dishes.",
+      "zh": "给快没食物的养殖舍的食槽添食物。她只给动物能吃的，不会放腐败的、被污染的食物和料理。",
+      "text": "Кладёт корм в кормушку каждого загона, где он заканчивается. Она даёт только то, что животные могут есть, и никогда не даёт испорченную или загрязнённую еду и блюда."
+    },
+    "Companionship.PanelTexts.Page.desc.7762003": {
+      "en": "Takes eggs and down out of the pens and puts them in tagged storage. Set how many eggs to leave if you want some to hatch.",
+      "zh": "把养殖舍里的蛋和羽绒收进有标签的储物柜。想孵化的话，设一下要留几个蛋。",
+      "text": "Забирает из загонов яйца и пух и кладёт в хранилище с меткой. Если хотите, чтобы кто-то вылупился, задайте, сколько яиц оставлять."
+    },
+    "Companionship.PanelTexts.Page.desc.7762004": {
+      "en": "Gives sick animals the medicine for what they have. She uses the medicine made for that sickness first, and Veterinary Medicine if there's none.",
+      "zh": "给生病的动物用对症的药。先用专治这种病的药，没有的话用兽药。",
+      "text": "Даёт больным животным нужное лекарство. Сначала берёт лекарство именно от этой болезни, а если его нет, ветеринарный препарат."
+    },
+    "Companionship.PanelTexts.Page.desc.7762005": {
+      "en": "Sprays a pen with Disinfectant Spray. One use keeps the pen disinfected for 3 days.",
+      "zh": "用消毒喷雾给养殖舍消毒。用一次，效果保持 3 天。",
+      "text": "Обрабатывает загон дезинфицирующим спреем. Одного применения хватает на 3 дня."
+    },
+    "Companionship.PanelTexts.Page.desc.7762006": {
+      "en": "Takes dead animals out of the pens and puts them in storage tagged for them. They keep going bad there, so use them soon.",
+      "zh": "把死掉的动物从养殖舍里取出来，放进对应标签的储物柜。放在那里还是会慢慢腐败，要尽快用掉。",
+      "text": "Забирает мёртвых животных из загонов и кладёт в хранилище с подходящей меткой. Там они продолжают портиться, так что используйте их поскорее."
+    },
+    "Companionship.PanelTexts.Page.desc.7762007": {
+      "en": "Takes grown animals out alive and puts them in storage tagged for them. She takes the oldest first, and never one you marked Keep or a sick one.",
+      "zh": "把成年动物活着取出来，放进对应标签的储物柜。先取最老的，不会动你标了「留种」的和生病的。",
+      "text": "Забирает взрослых животных живыми и кладёт в хранилище с подходящей меткой. Сначала самых старых. Больных и тех, кого вы отметили «Оставить», не трогает."
+    },
+    "Companionship.PanelTexts.Page.desc.80061": {
+      "en": "Grinds animal feed in the Feed Grinder until storage has as many as you set. She puts the finished feed in tagged storage. The grinder needs power.",
+      "zh": "用饲料研磨机磨饲料，直到储物柜里有你设的数量。磨好的饲料放进有标签的储物柜。研磨机要用电。",
+      "text": "Мелет корм в измельчителе, пока в хранилище не наберётся столько, сколько вы задали. Готовый корм кладёт в хранилище с меткой. Измельчителю нужно электричество."
+    },
     "Companionship.PanelTexts.Page.uses.37": {
       "en": "Materials from tagged storage",
       "zh": "有标签的储物柜里的材料",
       "text": "Материалы из хранилища с меткой"
+    },
+    "Companionship.PanelTexts.Page.uses.7762001": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Ничего"
+    },
+    "Companionship.PanelTexts.Page.uses.7762002": {
+      "en": "Animal feed from tagged storage, and food from tagged food storage",
+      "zh": "有标签的储物柜里的饲料，和有标签的食物储物柜里的食物",
+      "text": "Корм из хранилищ с метками и еда из хранилищ еды с меткой"
+    },
+    "Companionship.PanelTexts.Page.uses.7762003": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Ничего"
+    },
+    "Companionship.PanelTexts.Page.uses.7762004": {
+      "en": "Medicine from tagged storage",
+      "zh": "有标签的储物柜里的药品",
+      "text": "Лекарства из хранилища с меткой"
+    },
+    "Companionship.PanelTexts.Page.uses.7762005": {
+      "en": "Disinfectant from tagged storage",
+      "zh": "有标签的储物柜里的消毒剂",
+      "text": "Дезинфицирующее средство из хранилища с меткой"
+    },
+    "Companionship.PanelTexts.Page.uses.7762006": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Ничего"
+    },
+    "Companionship.PanelTexts.Page.uses.7762007": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Ничего"
+    },
+    "Companionship.PanelTexts.Page.uses.80061": {
+      "en": "Ingredients from tagged food storage",
+      "zh": "有标签的食物储物柜里的食材",
+      "text": "Продукты из хранилища еды с меткой"
     },
     "Companionship.PanelTexts.Page.sum.1615": {
       "en": "waters dry planters",
@@ -1678,6 +1808,31 @@
       "en": "cleans up mold during the mold crisis",
       "zh": "在霉菌危机期间清理霉菌",
       "text": "убирает плесень во время кризиса с плесенью"
+    },
+    "Companionship.PanelTexts.Page.sum.7762001": {
+      "en": "cleans dirty pens",
+      "zh": "清理脏了的养殖舍",
+      "text": "чистит грязные загоны"
+    },
+    "Companionship.PanelTexts.Page.sum.7762003": {
+      "en": "collects eggs from the pens",
+      "zh": "收养殖舍里的蛋",
+      "text": "собирает яйца в загонах"
+    },
+    "Companionship.PanelTexts.Page.sum.7762005": {
+      "en": "disinfects the pens",
+      "zh": "给养殖舍消毒",
+      "text": "дезинфицирует загоны"
+    },
+    "Companionship.PanelTexts.Page.sum.7762006": {
+      "en": "takes dead animals out of the pens",
+      "zh": "把死掉的动物清出养殖舍",
+      "text": "убирает мёртвых животных из загонов"
+    },
+    "Companionship.PanelTexts.Page.sum.80061": {
+      "en": "keeps {1} {0} in storage",
+      "zh": "在储物柜里备好{1}份{0}",
+      "text": "держит в хранилище {0}: {1} шт."
     },
     "Companionship.PanelTexts.Page.row.Farm.Plant.What": {
       "en": "What to plant",
@@ -2547,6 +2702,38 @@
         "other": "изготавливает {0} вещи для запаса"
       }
     },
+    "Companionship.PanelTexts.PageCounts.sum.7762002.One": {
+      "en": "keeps {0} day of food in the pens",
+      "zh": "让养殖舍里的食物够{0}天",
+      "text": "держит в загонах корм на {0} день"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762002.Many": {
+      "en": "keeps {0} days of food in the pens",
+      "zh": "让养殖舍里的食物够{0}天",
+      "text": "держит в загонах корм на {0} дней",
+      "counts": {
+        "one": "держит в загонах корм на {0} день",
+        "few": "держит в загонах корм на {0} дня",
+        "many": "держит в загонах корм на {0} дней",
+        "other": "держит в загонах корм на {0} дня"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762007.One": {
+      "en": "takes out grown animals but leaves {0} of each kind",
+      "zh": "取出成年动物，每种留{0}只",
+      "text": "забирает взрослых животных, оставляя по {0} каждого вида"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762007.Many": {
+      "en": "takes out grown animals but leaves {0} of each kind",
+      "zh": "取出成年动物，每种留{0}只",
+      "text": "забирает взрослых животных, оставляя по {0} каждого вида",
+      "counts": {
+        "one": "забирает взрослых животных, оставляя по {0} каждого вида",
+        "few": "забирает взрослых животных, оставляя по {0} каждого вида",
+        "many": "забирает взрослых животных, оставляя по {0} каждого вида",
+        "other": "забирает взрослых животных, оставляя по {0} каждого вида"
+      }
+    },
     "Companionship.PanelTexts.PageCounts.bagsCount.One": {
       "en": "{0} thing in the bags",
       "zh": "购物袋里有{0}样东西",
@@ -3247,6 +3434,670 @@
       "en": "Keep in stock",
       "zh": "保持库存",
       "text": "Держать в запасе"
+    },
+    "Companionship.PenTexts.CleanPens": {
+      "en": "Clean the Pens",
+      "zh": "清理养殖舍",
+      "text": "Чистка загонов"
+    },
+    "Companionship.PenTexts.FeedPens": {
+      "en": "Feed the Animals",
+      "zh": "喂养动物",
+      "text": "Кормить животных"
+    },
+    "Companionship.PenTexts.CollectEggs": {
+      "en": "Collect Eggs and Down",
+      "zh": "收蛋和羽绒",
+      "text": "Собирать яйца и пух"
+    },
+    "Companionship.PenTexts.TreatSick": {
+      "en": "Treat Sick Animals",
+      "zh": "给动物治病",
+      "text": "Лечить больных животных"
+    },
+    "Companionship.PenTexts.DisinfectPens": {
+      "en": "Disinfect the Pens",
+      "zh": "给养殖舍消毒",
+      "text": "Дезинфекция загонов"
+    },
+    "Companionship.PenTexts.RemoveDead": {
+      "en": "Remove Dead Animals",
+      "zh": "清走死掉的动物",
+      "text": "Убирать мёртвых животных"
+    },
+    "Companionship.PenTexts.TakeOutGrown": {
+      "en": "Take Out Grown Animals",
+      "zh": "取出成年动物",
+      "text": "Забирать взрослых животных"
+    },
+    "Companionship.PenTexts.GrindFeed": {
+      "en": "Grind Animal Feed",
+      "zh": "研磨饲料",
+      "text": "Молоть корм"
+    },
+    "Companionship.PenTexts.Manure": {
+      "en": "Manure in the pen: {0}.",
+      "zh": "养殖舍里的粪肥：{0}。",
+      "text": "Навоз в загоне: {0}."
+    },
+    "Companionship.PenTexts.Trough": {
+      "en": "The Manure Trough is at {0} of {1}.",
+      "zh": "集粪槽 {0}/{1}。",
+      "text": "Навозный лоток: {0} из {1}."
+    },
+    "Companionship.PenTexts.Clean": {
+      "en": "The pen is clean.",
+      "zh": "养殖舍很干净。",
+      "text": "В загоне чисто."
+    },
+    "Companionship.PenTexts.NoAnimals": {
+      "en": "There are no animals in it.",
+      "zh": "里面没有动物。",
+      "text": "Внутри нет животных."
+    },
+    "Companionship.PenTexts.NoFood": {
+      "en": "No food in tagged storage that these animals can eat.",
+      "zh": "贴了标签的储物柜里没有这些动物能吃的食物。",
+      "text": "В хранилищах с метками нет еды, которую могут есть эти животные."
+    },
+    "Companionship.PenTexts.NoFeed": {
+      "en": "No animal feed in tagged storage that these animals can eat.",
+      "zh": "贴了标签的储物柜里没有这些动物能吃的饲料。",
+      "text": "В хранилищах с метками нет корма, который могут есть эти животные."
+    },
+    "Companionship.PenTexts.Fed": {
+      "en": "{0} {1} to {2} days of food",
+      "zh": "{0} 食物 {1} 天到 {2} 天",
+      "text": "{0}: корма было на {1} дн., стало на {2} дн."
+    },
+    "Companionship.PenTexts.DownReady": {
+      "en": "{0} to collect: {1}.",
+      "zh": "可以收取{0}：{1}。",
+      "text": "Можно собрать {0}: {1}."
+    },
+    "Companionship.PenTexts.NothingToCollect": {
+      "en": "Nothing to collect.",
+      "zh": "没有东西可以收。",
+      "text": "Собирать нечего."
+    },
+    "Companionship.PenTexts.NoneSick": {
+      "en": "No sick animals.",
+      "zh": "没有生病的动物。",
+      "text": "Больных животных нет."
+    },
+    "Companionship.PenTexts.NoMedicine": {
+      "en": "No medicine for it in storage tagged for medicine.",
+      "zh": "贴了药品标签的储物柜里没有对症的药。",
+      "text": "В хранилище с меткой для лекарств нет подходящего лекарства."
+    },
+    "Companionship.PenTexts.NotDisinfected": {
+      "en": "The pen isn't disinfected.",
+      "zh": "养殖舍没有消毒。",
+      "text": "Загон не продезинфицирован."
+    },
+    "Companionship.PenTexts.NoRisk": {
+      "en": "The pen is clean and nothing is sick.",
+      "zh": "养殖舍很干净，也没有动物生病。",
+      "text": "В загоне чисто, и никто не болеет."
+    },
+    "Companionship.PenTexts.NoSpray": {
+      "en": "No {0} to spare in tagged storage.",
+      "zh": "贴了标签的储物柜里没有多余的{0}。",
+      "text": "В хранилищах с метками нет лишнего: {0}."
+    },
+    "Companionship.PenTexts.Disinfected": {
+      "en": "{0} disinfected",
+      "zh": "{0}已消毒",
+      "text": "{0}: продезинфицировано"
+    },
+    "Companionship.PenTexts.NoDead": {
+      "en": "No dead animals.",
+      "zh": "没有死掉的动物。",
+      "text": "Мёртвых животных нет."
+    },
+    "Companionship.PenTexts.NoGrown": {
+      "en": "No grown animals to take out.",
+      "zh": "没有可以取出的成年动物。",
+      "text": "Взрослых животных, которых можно забрать, нет."
+    },
+    "Companionship.PenTexts.FeedReady": {
+      "en": "The feed is ready.",
+      "zh": "饲料磨好了。",
+      "text": "Корм готов."
+    },
+    "Companionship.PenTexts.Grinding": {
+      "en": "It's grinding now.",
+      "zh": "正在研磨。",
+      "text": "Сейчас мелет."
+    },
+    "Companionship.PenTexts.FeedLow": {
+      "en": "{0} in storage: {1}. You want {2}.",
+      "zh": "储物柜里的{0}：{1}，你想要 {2}。",
+      "text": "{0} в хранилище: {1}. Вы хотите {2}."
+    },
+    "Companionship.PenTexts.FeedFine": {
+      "en": "{0} in storage: {1}.",
+      "zh": "储物柜里的{0}：{1}。",
+      "text": "{0} в хранилище: {1}."
+    },
+    "Companionship.PenTexts.NoIngredients": {
+      "en": "Not all the ingredients for {0} are in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里，{0}的原料不齐。",
+      "text": "В хранилищах с метками для еды не хватает ингредиентов: {0}."
+    },
+    "Companionship.PenTexts.PenFeedLow": {
+      "en": "Feed for {0} in storage: {1}. You want {2}.",
+      "zh": "储物柜里给{0}的饲料：{1}，你想要 {2}。",
+      "text": "Корм для «{0}» в хранилище: {1}. Вы хотите {2}."
+    },
+    "Companionship.PenTexts.PenFeedFine": {
+      "en": "There's enough feed in storage for every pen.",
+      "zh": "储物柜里的饲料够每个养殖舍用。",
+      "text": "Корма в хранилище хватает для всех загонов."
+    },
+    "Companionship.PenTexts.NoPenIngredients": {
+      "en": "Not all the ingredients for {0}'s feed are in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里，{0}的饲料原料不齐。",
+      "text": "В хранилищах с метками еды нет всех ингредиентов корма для «{0}»."
+    },
+    "Companionship.PenTexts.NoPower": {
+      "en": "The power is off.",
+      "zh": "停电了。",
+      "text": "Электричества нет."
+    },
+    "Companionship.PenTexts.NotStarted": {
+      "en": "The grinder didn't start.",
+      "zh": "研磨机没有启动。",
+      "text": "Измельчитель не запустился."
+    },
+    "Companionship.PenTexts.Started": {
+      "en": "Grinding {0}",
+      "zh": "正在研磨{0}",
+      "text": "Мелет: {0}"
+    },
+    "Companionship.PenTexts.FoodLow.One": {
+      "en": "Food for only {0} day.",
+      "zh": "食物只够 {0} 天。",
+      "text": "Корма только на {0} день."
+    },
+    "Companionship.PenTexts.FoodLow.Many": {
+      "en": "Food for only {0} days.",
+      "zh": "食物只够 {0} 天。",
+      "text": "Корма только на {0} дней.",
+      "counts": {
+        "one": "Корма только на {0} день.",
+        "few": "Корма только на {0} дня.",
+        "many": "Корма только на {0} дней.",
+        "other": "Корма только на {0} дня."
+      }
+    },
+    "Companionship.PenTexts.FoodFine.One": {
+      "en": "Food for {0} day.",
+      "zh": "食物还够 {0} 天。",
+      "text": "Корма на {0} день."
+    },
+    "Companionship.PenTexts.FoodFine.Many": {
+      "en": "Food for {0} days.",
+      "zh": "食物还够 {0} 天。",
+      "text": "Корма на {0} дней.",
+      "counts": {
+        "one": "Корма на {0} день.",
+        "few": "Корма на {0} дня.",
+        "many": "Корма на {0} дней.",
+        "other": "Корма на {0} дня."
+      }
+    },
+    "Companionship.PenTexts.EggsReady.One": {
+      "en": "{0} egg to collect.",
+      "zh": "有 {0} 个蛋可以收。",
+      "text": "Можно собрать {0} яйцо."
+    },
+    "Companionship.PenTexts.EggsReady.Many": {
+      "en": "{0} eggs to collect.",
+      "zh": "有 {0} 个蛋可以收。",
+      "text": "Можно собрать {0} яиц.",
+      "counts": {
+        "one": "Можно собрать {0} яйцо.",
+        "few": "Можно собрать {0} яйца.",
+        "many": "Можно собрать {0} яиц.",
+        "other": "Можно собрать {0} яйца."
+      }
+    },
+    "Companionship.PenTexts.SickNow.One": {
+      "en": "{0} sick animal.",
+      "zh": "{0} 只动物生病了。",
+      "text": "{0} больное животное."
+    },
+    "Companionship.PenTexts.SickNow.Many": {
+      "en": "{0} sick animals.",
+      "zh": "{0} 只动物生病了。",
+      "text": "{0} больных животных.",
+      "counts": {
+        "one": "{0} больное животное.",
+        "few": "{0} больных животных.",
+        "many": "{0} больных животных.",
+        "other": "{0} больных животных."
+      }
+    },
+    "Companionship.PenTexts.Treated.One": {
+      "en": "{1}: {0} animal treated",
+      "zh": "{1}：治好了 {0} 只动物",
+      "text": "{1}: вылечено {0} животное"
+    },
+    "Companionship.PenTexts.Treated.Many": {
+      "en": "{1}: {0} animals treated",
+      "zh": "{1}：治好了 {0} 只动物",
+      "text": "{1}: вылечено {0} животных",
+      "counts": {
+        "one": "{1}: вылечено {0} животное",
+        "few": "{1}: вылечено {0} животных",
+        "many": "{1}: вылечено {0} животных",
+        "other": "{1}: вылечено {0} животных"
+      }
+    },
+    "Companionship.PenTexts.DisinfectedFor.One": {
+      "en": "Disinfected for {0} more day.",
+      "zh": "消毒效果还有 {0} 天。",
+      "text": "Дезинфекция действует ещё {0} день."
+    },
+    "Companionship.PenTexts.DisinfectedFor.Many": {
+      "en": "Disinfected for {0} more days.",
+      "zh": "消毒效果还有 {0} 天。",
+      "text": "Дезинфекция действует ещё {0} дней.",
+      "counts": {
+        "one": "Дезинфекция действует ещё {0} день.",
+        "few": "Дезинфекция действует ещё {0} дня.",
+        "many": "Дезинфекция действует ещё {0} дней.",
+        "other": "Дезинфекция действует ещё {0} дня."
+      }
+    },
+    "Companionship.PenTexts.DeadIn.One": {
+      "en": "{0} dead animal.",
+      "zh": "有 {0} 只死掉的动物。",
+      "text": "{0} мёртвое животное."
+    },
+    "Companionship.PenTexts.DeadIn.Many": {
+      "en": "{0} dead animals.",
+      "zh": "有 {0} 只死掉的动物。",
+      "text": "{0} мёртвых животных.",
+      "counts": {
+        "one": "{0} мёртвое животное.",
+        "few": "{0} мёртвых животных.",
+        "many": "{0} мёртвых животных.",
+        "other": "{0} мёртвых животных."
+      }
+    },
+    "Companionship.PenTexts.GrownReady.One": {
+      "en": "{0} grown animal to take out.",
+      "zh": "有 {0} 只成年动物可以取出。",
+      "text": "Можно забрать {0} взрослое животное."
+    },
+    "Companionship.PenTexts.GrownReady.Many": {
+      "en": "{0} grown animals to take out.",
+      "zh": "有 {0} 只成年动物可以取出。",
+      "text": "Можно забрать {0} взрослых животных.",
+      "counts": {
+        "one": "Можно забрать {0} взрослое животное.",
+        "few": "Можно забрать {0} взрослых животных.",
+        "many": "Можно забрать {0} взрослых животных.",
+        "other": "Можно забрать {0} взрослых животных."
+      }
+    },
+    "Companionship.PenTexts.YoungWaiting.One": {
+      "en": "{0} newborn has no room in the pen.",
+      "zh": "有 {0} 只幼崽在养殖舍里放不下。",
+      "text": "В загоне не хватает места для {0} детёныша."
+    },
+    "Companionship.PenTexts.YoungWaiting.Many": {
+      "en": "{0} newborns have no room in the pen.",
+      "zh": "有 {0} 只幼崽在养殖舍里放不下。",
+      "text": "В загоне не хватает места для {0} детёнышей.",
+      "counts": {
+        "one": "В загоне не хватает места для {0} детёныша.",
+        "few": "В загоне не хватает места для {0} детёнышей.",
+        "many": "В загоне не хватает места для {0} детёнышей.",
+        "other": "В загоне не хватает места для {0} детёныша."
+      }
+    },
+    "Companionship.PanelTexts.Page.sum.7762004.AllSickness": {
+      "en": "treats sick animals",
+      "zh": "给生病的动物治病",
+      "text": "лечит больных животных"
+    },
+    "Companionship.PanelTexts.Page.sum.7762004.PlagueOnly": {
+      "en": "treats animals with the plague",
+      "zh": "给得了瘟病的动物治病",
+      "text": "лечит животных от чумы"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CleanPens.When": {
+      "en": "When to clean",
+      "zh": "什么时候清理",
+      "text": "Когда чистить"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CleanPens.TroughAt": {
+      "en": "Empty the Manure Trough at",
+      "zh": "集粪槽满到多少时清空",
+      "text": "Опустошать навозный лоток при"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.AnyDung": {
+      "en": "Any manure",
+      "zh": "有粪肥就清",
+      "text": "Есть навоз"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.SlightlyDirty": {
+      "en": "Slightly Dirty",
+      "zh": "偏脏",
+      "text": "Грязновато"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.VeryDirty": {
+      "en": "Very Dirty",
+      "zh": "很脏",
+      "text": "Очень грязно"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.Days": {
+      "en": "Keep food for at least",
+      "zh": "食物至少够",
+      "text": "Держать корма не меньше чем на"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.Food": {
+      "en": "Which food",
+      "zh": "用哪种食物",
+      "text": "Какая еда"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.FeedOnly": {
+      "en": "Use only animal feed",
+      "zh": "只用饲料",
+      "text": "Давать только корм для животных"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.FeedPens.Food.SpoilsSoonestFirst": {
+      "en": "Spoils soonest first",
+      "zh": "最快腐败的先用",
+      "text": "Сначала то, что скорее испортится"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.FeedPens.Food.CheapestFirst": {
+      "en": "Cheapest first",
+      "zh": "最便宜的先用",
+      "text": "Сначала дешёвое"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CollectEggs.Down": {
+      "en": "Collect down too",
+      "zh": "也收羽绒",
+      "text": "Собирать и пух"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CollectEggs.Leave": {
+      "en": "Leave in each pen",
+      "zh": "每个养殖舍留下",
+      "text": "Оставлять в каждом загоне"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.TreatSick.Which.AllSickness": {
+      "en": "All sickness",
+      "zh": "所有病",
+      "text": "Все болезни"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.TreatSick.Which.PlagueOnly": {
+      "en": "Plague only",
+      "zh": "只治瘟病",
+      "text": "Только чума"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.DisinfectPens.When": {
+      "en": "When to disinfect",
+      "zh": "什么时候消毒",
+      "text": "Дезинфекция"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "Keep at least",
+      "zh": "至少留下",
+      "text": "Оставлять не меньше"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.DisinfectPens.When.DirtyOrSick": {
+      "en": "Dirty pen or sick animal",
+      "zh": "养殖舍脏了或有动物生病",
+      "text": "Грязный загон или больное животное"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.DisinfectPens.When.Always": {
+      "en": "Always",
+      "zh": "一直保持",
+      "text": "Всегда"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TakeOutGrown.Leave": {
+      "en": "Leave in each pen",
+      "zh": "每个养殖舍留下",
+      "text": "Оставлять в каждом загоне"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TakeOutGrown.Newborns": {
+      "en": "Take out newborns that have no room",
+      "zh": "也取出放不下的幼崽",
+      "text": "Забирать и детёнышей, которым не хватило места"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.Feed": {
+      "en": "Which feed",
+      "zh": "磨哪种饲料",
+      "text": "Какой корм"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.KeepReady": {
+      "en": "Keep ready",
+      "zh": "准备好",
+      "text": "Держать наготове"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.Ingredients": {
+      "en": "Put in at most",
+      "zh": "一次最多放",
+      "text": "Класть не больше"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.PoultryFeed": {
+      "en": "Poultry Feed",
+      "zh": "禽粮",
+      "text": "Корм для птицы"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.CrackedSeedMix": {
+      "en": "Cracked Seed Mix",
+      "zh": "碎籽鸟食",
+      "text": "Смесь дроблёных семян"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.QuailFeed": {
+      "en": "Quail Feed",
+      "zh": "鹑粮",
+      "text": "Корм для перепелов"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.RabbitGrassCake": {
+      "en": "Rabbit Grass Cake",
+      "zh": "兔草饼",
+      "text": "Травяной брикет для кроликов"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.RodentChowCake": {
+      "en": "Rodent Chow Cake",
+      "zh": "鼠粮饼",
+      "text": "Брикет для грызунов"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.OmnivoreBaitBall": {
+      "en": "Omnivore Bait Ball",
+      "zh": "杂食饵团",
+      "text": "Шарик корма для всеядных"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.FruityBait": {
+      "en": "Fruity Bait",
+      "zh": "果香饵",
+      "text": "Фруктовая приманка"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.FishFeed": {
+      "en": "Fish Feed",
+      "zh": "鱼饲料",
+      "text": "Корм для рыб"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.MyAnimals": {
+      "en": "What my animals eat",
+      "zh": "我的动物吃的",
+      "text": "То, что едят мои животные"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.GrindFeed.KeepReady": {
+      "en": "feed in storage",
+      "zh": "份在储物柜里",
+      "text": "шт. корма в хранилище"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.GrindFeed.Ingredients": {
+      "en": "ingredients at a time",
+      "zh": "份原料",
+      "text": "ингредиентов за раз"
+    },
+    "Companionship.config.Animals.CleanPens.Enabled": {
+      "en": "When true, she cleans the manure out of the animal pens and empties the Manure Trough. Each pile of manure becomes one Basic Fertilizer in storage tagged for it. Off by default.",
+      "zh": "设为 true 时，她会清理养殖舍里的粪肥，并清空集粪槽。每份粪肥变成一份基础肥料，放进贴着对应标签的储物家具。默认关闭。",
+      "text": "При true она убирает навоз из загонов и опустошает навозный лоток. Каждая единица навоза становится одним базовым удобрением в хранилище с подходящей меткой. По умолчанию выключено."
+    },
+    "Companionship.config.Animals.CleanPens.When": {
+      "en": "When she cleans a pen. AnyDung: as soon as there is any manure. SlightlyDirty: when the pen's panel says Slightly Dirty. VeryDirty: when it says Very Dirty.",
+      "zh": "她什么时候清理养殖舍。AnyDung：有粪肥就清。SlightlyDirty：养殖面板显示「偏脏」时。VeryDirty：显示「很脏」时。",
+      "text": "Когда она чистит загон. AnyDung: как только появится навоз. SlightlyDirty: когда на панели загона написано «Грязновато». VeryDirty: когда написано «Очень грязно»."
+    },
+    "Companionship.config.Animals.CleanPens.TroughAt": {
+      "en": "She also empties a pen's Manure Trough when it is this percent full.",
+      "zh": "集粪槽满到这个百分比时，她也会去清空。",
+      "text": "Она также опустошает навозный лоток, когда он заполнен на столько процентов."
+    },
+    "Companionship.config.Animals.FeedPens.Enabled": {
+      "en": "When true, she puts food in the Feeding Trough of the animal pens. She takes it from tagged storage and never uses spoiled food, polluted food or dishes. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会给养殖舍的食槽添食物。食物从贴着标签的储物家具里拿，不会用腐败的、被污染的食物和菜品。默认关闭，因为会用掉食物。",
+      "text": "При true она кладёт корм в кормушки загонов. Берёт его из хранилищ с метками и никогда не берёт испорченную или загрязнённую еду и блюда. По умолчанию выключено, потому что на это уходит еда."
+    },
+    "Companionship.config.Animals.FeedPens.Days": {
+      "en": "She adds food when a pen has food for fewer days than this.",
+      "zh": "养殖舍里的食物不够这么多天时，她去添食物。",
+      "text": "Она добавляет корм, когда в загоне его хватает на меньше дней, чем задано здесь."
+    },
+    "Companionship.config.Animals.FeedPens.Food": {
+      "en": "Which food she gives the animals. SpoilsSoonestFirst: the food that will spoil first. CheapestFirst: the food with the lowest trade value.",
+      "zh": "她给动物喂哪种食物。SpoilsSoonestFirst：最快腐败的。CheapestFirst：交易价值最低的。",
+      "text": "Какую еду она даёт животным. SpoilsSoonestFirst: еду, которая испортится раньше всего. CheapestFirst: еду с самой низкой ценностью в обмене."
+    },
+    "Companionship.config.Animals.FeedPens.FeedOnly": {
+      "en": "When true, she only gives the animals feed made in the Feed Grinder, never other food.",
+      "zh": "设为 true 时，她只喂饲料研磨机磨出来的饲料，不喂别的食物。",
+      "text": "При true она даёт животным только корм из измельчителя и никакую другую еду."
+    },
+    "Companionship.config.Animals.CollectEggs.Enabled": {
+      "en": "When true, she collects the eggs from the animal pens and puts them in tagged storage. Off by default because eggs you want to hatch would be taken too.",
+      "zh": "设为 true 时，她会把养殖舍里的蛋收进贴着标签的储物家具。默认关闭，因为想孵化的蛋也会被收走。",
+      "text": "При true она собирает яйца в загонах и кладёт в хранилище с меткой. По умолчанию выключено, потому что иначе она заберёт и яйца, которые вы хотите высидеть."
+    },
+    "Companionship.config.Animals.CollectEggs.Down": {
+      "en": "When true, she collects down from the pens too.",
+      "zh": "设为 true 时，她也会收养殖舍里的羽绒。",
+      "text": "При true она собирает в загонах и пух."
+    },
+    "Companionship.config.Animals.CollectEggs.Leave": {
+      "en": "How many eggs she leaves in each pen, so they can hatch.",
+      "zh": "她在每个养殖舍里留几个蛋，好让它们孵化。",
+      "text": "Сколько яиц она оставляет в каждом загоне, чтобы из них кто-то вылупился."
+    },
+    "Companionship.config.Animals.TreatSick.Enabled": {
+      "en": "When true, she gives sick animals medicine from tagged storage. Off by default because it uses up medicine.",
+      "zh": "设为 true 时，她会用贴着标签的储物家具里的药给生病的动物治病。默认关闭，因为会用掉药品。",
+      "text": "При true она даёт больным животным лекарства из хранилища с меткой. По умолчанию выключено, потому что на это уходят лекарства."
+    },
+    "Companionship.config.Animals.TreatSick.Which": {
+      "en": "Which sickness she treats. AllSickness: Cold, Diarrhea and Plague. PlagueOnly: only Plague.",
+      "zh": "她治哪些病。AllSickness：感冒、腹泻和瘟病。PlagueOnly：只治瘟病。",
+      "text": "Какие болезни она лечит. AllSickness: простуду, диарею и чуму. PlagueOnly: только чуму."
+    },
+    "Companionship.config.Animals.DisinfectPens.Enabled": {
+      "en": "When true, she disinfects the animal pens with Disinfectant Spray. One use lasts 3 days. Off by default because it uses up disinfectant.",
+      "zh": "设为 true 时，她会用消毒喷雾给养殖舍消毒。用一次保持 3 天。默认关闭，因为会用掉消毒剂。",
+      "text": "При true она обрабатывает загоны дезинфицирующим спреем. Одного применения хватает на 3 дня. По умолчанию выключено, потому что на это уходит дезинфицирующее средство."
+    },
+    "Companionship.config.Animals.DisinfectPens.When": {
+      "en": "When she disinfects a pen. DirtyOrSick: when the pen is dirty or an animal in it is sick. Always: every time the last spray wears off.",
+      "zh": "她什么时候给养殖舍消毒。DirtyOrSick：养殖舍脏了，或里面有动物生病时。Always：上次的消毒效果一过就再消毒。",
+      "text": "Когда она дезинфицирует загон. DirtyOrSick: когда в загоне грязно или в нём есть больное животное. Always: каждый раз, когда прошлая обработка перестаёт действовать."
+    },
+    "Companionship.config.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "She doesn't spray a pen when storage has this many cans of Disinfectant Spray or fewer.",
+      "zh": "储物里的消毒喷雾只剩这么多瓶或更少时，她不会给养殖舍消毒。",
+      "text": "Она не обрабатывает загон, если в хранилище осталось столько баллончиков спрея или меньше."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Enabled": {
+      "en": "When true, she takes grown animals out of the pens alive and puts them in storage tagged for them. She never takes a sick animal or one you marked Keep. Off by default because it takes animals out of your pens.",
+      "zh": "设为 true 时，她会把成年动物活着从养殖舍里取出来，放进贴着对应标签的储物家具。她不会取生病的和你标了「留种」的动物。默认关闭，因为会把动物从养殖舍里取走。",
+      "text": "При true она забирает взрослых животных из загонов живыми и кладёт в хранилище с подходящей меткой. Больных и тех, кого вы отметили «Оставить», не трогает. По умолчанию выключено, потому что она забирает животных из загонов."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Leave": {
+      "en": "How many grown animals of each kind she leaves in a pen. Animals you marked Keep count too.",
+      "zh": "她在每个养殖舍里每种成年动物留几只。标了「留种」的也算在内。",
+      "text": "Сколько взрослых животных каждого вида она оставляет в загоне. Отмеченные «Оставить» тоже считаются."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Newborns": {
+      "en": "When true, she also takes out newborns the pen has no room for. They don't live long in storage, so put them in another pen soon.",
+      "zh": "设为 true 时，养殖舍放不下的幼崽她也会取出来。幼崽在储物里活不久，要尽快放进别的养殖舍。",
+      "text": "При true она забирает и детёнышей, которым не хватило места в загоне. В хранилище они долго не живут, поэтому поскорее посадите их в другой загон."
+    },
+    "Companionship.config.Animals.GrindFeed.Enabled": {
+      "en": "When true, she grinds animal feed in the Feed Grinder and puts it in tagged storage. The ingredients come from storage tagged for food. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会用饲料研磨机磨饲料，放进贴着标签的储物家具。原料从贴着食物标签的储物家具里拿。默认关闭，因为会用掉食物。",
+      "text": "При true она мелет корм в измельчителе и кладёт в хранилище с меткой. Ингредиенты берёт из хранилищ с метками для еды. По умолчанию выключено, потому что на это уходит еда."
+    },
+    "Companionship.config.Animals.GrindFeed.Feed": {
+      "en": "Which feed she makes in the Feed Grinder: MyAnimals (what the animals in your pens eat), PoultryFeed (Poultry Feed), CrackedSeedMix (Cracked Seed Mix), QuailFeed (Quail Feed), RabbitGrassCake (Rabbit Grass Cake), RodentChowCake (Rodent Chow Cake), OmnivoreBaitBall (Omnivore Bait Ball), FruityBait (Fruity Bait), FishFeed (Fish Feed).",
+      "zh": "她用饲料研磨机做哪种饲料：MyAnimals（养殖舍里的动物吃的饲料）、PoultryFeed（禽粮）、CrackedSeedMix（碎籽鸟食）、QuailFeed（鹑粮）、RabbitGrassCake（兔草饼）、RodentChowCake（鼠粮饼）、OmnivoreBaitBall（杂食饵团）、FruityBait（果香饵）、FishFeed（鱼饲料）。",
+      "text": "Какой корм она делает в измельчителе: MyAnimals (корм, который едят животные в загонах), PoultryFeed (Корм для птицы), CrackedSeedMix (Смесь дроблёных семян), QuailFeed (Корм для перепелов), RabbitGrassCake (Травяной брикет для кроликов), RodentChowCake (Брикет для грызунов), OmnivoreBaitBall (Шарик корма для всеядных), FruityBait (Фруктовая приманка), FishFeed (Корм для рыб)."
+    },
+    "Companionship.config.Animals.GrindFeed.KeepReady": {
+      "en": "She grinds more when tagged storage has less feed than this. With MyAnimals, she counts the feed for each pen.",
+      "zh": "贴着标签的储物家具里，饲料少于这个数时，她就再磨。选 MyAnimals 时，每个养殖舍的饲料分开算。",
+      "text": "Она мелет ещё, когда в хранилищах с метками корма меньше этого числа. При MyAnimals она считает корм для каждого загона отдельно."
+    },
+    "Companionship.config.Animals.GrindFeed.Ingredients": {
+      "en": "The most ingredients she puts in the Feed Grinder at a time. With more ingredients the feed is more filling, but it takes longer to grind.",
+      "zh": "她一次最多往饲料研磨机里放几份原料。原料越多，饲料越顶饱，研磨也越久。",
+      "text": "Сколько ингредиентов она кладёт в измельчитель за раз, не больше. Чем их больше, тем сытнее корм и тем дольше помол."
+    },
+    "Companionship.config.Animals.Enabled": {
+      "en": "When true, she does the jobs on the Animals tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「动物」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "При true она делает включённые дела на вкладке «Животные». При false она не делает ни одного, если вы не попросите."
+    },
+    "Companionship.config.Animals.Priority": {
+      "en": "How soon the Animals tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「动物」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Насколько рано идут дела вкладки «Животные» по сравнению с другими вкладками. High: раньше вкладок Normal и Low. Normal: после вкладок High и до вкладок Low. Low: ждут, пока на вкладках High и Normal есть работа."
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.CleanPens.TroughAt": {
+      "en": "% full",
+      "zh": "% 满",
+      "text": "% заполнения"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.FeedPens.Days": {
+      "en": "days for the animals",
+      "zh": "天",
+      "text": "дн."
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.CollectEggs.Leave": {
+      "en": "eggs",
+      "zh": "个蛋",
+      "text": "яиц"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TreatSick.Which": {
+      "en": "Which sickness",
+      "zh": "治哪些病",
+      "text": "Какие болезни"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "spray cans in storage",
+      "zh": "瓶在储物柜里",
+      "text": "баллончиков в хранилище"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.TakeOutGrown.Leave": {
+      "en": "grown animals of each kind",
+      "zh": "只每种成年动物",
+      "text": "взрослых каждого вида"
+    },
+    "Companionship.PanelTexts.Page.sum.80061.MyAnimals": {
+      "en": "keeps {1} feed in storage for each pen",
+      "zh": "在储物柜里给每个养殖舍备好{1}份饲料",
+      "text": "держит в хранилище по {1} шт. корма на каждый загон"
+    },
+    "Companionship.config.Animals.RemoveDead.Enabled": {
+      "en": "When true, she takes dead animals out of the pens and puts them in storage tagged for them. Off by default.",
+      "zh": "设为 true 时，她会把死掉的动物从养殖舍里取出来，放进贴着对应标签的储物家具。默认关闭。",
+      "text": "При true она забирает мёртвых животных из загонов и кладёт в хранилище с подходящей меткой. По умолчанию выключено."
     }
   }
 }
