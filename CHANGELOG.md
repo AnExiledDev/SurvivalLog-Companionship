@@ -2,11 +2,6 @@
 
 ## 0.3.1
 
-- Changed: the mod now sends her harvest to tagged storage in a way that's much less likely to break when the game updates. Nothing changes in how she harvests.
-- Works with Survival Log 1.3.26018.
-
-## 0.3.0
-
 - She can now look after your animals. There's a new Animals tab in her panel with eight jobs, and each one has its own switch and settings.
 - All eight jobs start off. Turn on the ones you want in the Animals tab, or under `[Animals]` in the config.
 - Clean the Pens (`CleanPens`): she cleans out the manure and empties the Manure Trough. You get the Basic Fertilizer in tagged storage.
@@ -18,6 +13,8 @@
 - Take Out Grown Animals (`TakeOutGrown`): you set how many of each kind stay in the pen. She never takes a sick animal or one you marked Keep.
 - Grind Animal Feed (`GrindFeed`): she keeps feed ready for the animals you have, or makes the one feed you pick. The Feed Grinder needs power.
 - She takes food, medicine and spray only from tagged storage, and puts everything back in storage tagged for it. Today shows what she's missing under "Needs you".
+- Changed: the mod now sends her harvest to tagged storage in a way that's much less likely to break when the game updates. Nothing changes in how she harvests.
+- Works with Survival Log 1.3.26018.
 
 ## 0.2.1
 
