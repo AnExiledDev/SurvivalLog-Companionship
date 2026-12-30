@@ -7,7 +7,6 @@ using ExiledToolkit.Kit;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using GameCore.HotUpdate.ReduxUI;
-using HarmonyLib;
 using Il2CppCounts = Il2CppSystem.Collections.Generic.Dictionary<int, int>;
 
 namespace Companionship.Adapters;
@@ -53,7 +52,7 @@ internal static class FarmHooks
         hooks.Patch(typeof(FarmHooks), typeof(ItemManager), nameof(ItemManager.GetCostableItemCount), prefix: nameof(Costable), consequence: "she can't use tagged storage on the farm");
         hooks.Patch(typeof(FarmHooks), typeof(ItemManager), nameof(ItemManager.BatchCostItems), prefix: nameof(CostFromStorage), consequence: "her farm and craft jobs use your items");
         hooks.Patch(typeof(FarmHooks), typeof(AttributeComponent), nameof(AttributeComponent.CostAttrValue), LongCost, prefix: nameof(MoveStamina), consequence: "her farm and craft jobs use your stamina");
-        hooks.Patch(AccessTools.Method(typeof(AE_HarvestPlant.__c__DisplayClass0_0), "_Run_b__0"), "AE_HarvestPlant harvest delivery", typeof(FarmHooks), prefix: nameof(StoreHarvest), consequence: "her harvest goes to you");
+        hooks.Patch(typeof(FarmHooks), typeof(AE_HarvestPlant), nameof(AE_HarvestPlant.DeliverAll), prefix: nameof(StoreHarvest), consequence: "her harvest goes to you");
         hooks.Patch(typeof(FarmHooks), typeof(AE_CurePlantAnomaly), nameof(AE_CurePlantAnomaly.TryDropBugForLeadingRole), prefix: nameof(StoreBugs), consequence: "the bugs she takes off a plant go to you");
         hooks.Patch(typeof(FarmHooks), typeof(ToolTableManager), "TryCreateItem", prefix: nameof(BeforeCraftEnds), postfix: nameof(AfterCraftEnds), consequence: "her crafts pause the game");
         hooks.Patch(typeof(FarmHooks), typeof(LogicAdapter), "OnHandMadeResult", prefix: nameof(SkipHerResult), consequence: "her crafts open the craft result window");
@@ -230,27 +229,50 @@ internal static class FarmHooks
 
     /// <summary>
     /// Her harvest goes into tagged storage, then a shopping bag. The game would put it in the player's bag. Only what
-    /// no storage or shopping bag takes goes where the game sends it, so nothing she picks is lost.
+    /// no storage or shopping bag takes goes where the game sends it, so nothing she picks is lost. The game shows and
+    /// counts the harvest from its own list, so what's left goes in a new one.
     /// </summary>
-    private static bool StoreHarvest(int __0, ref int __1)
+    private static void StoreHarvest(ref Il2CppCounts __0)
     {
         try
         {
-            if (!Mark.IsMarked || _storage == null || __1 <= 0) return true;
+            if (!Mark.IsMarked || _storage is not { } storage || __0 == null) return;
 
-            var left = PutAway(_storage, __0, __1);
+            var picked = new List<(int ItemId, int Count)>();
 
-            if (left <= 0) return false;
+            foreach (var pair in __0) picked.Add((pair.Key, pair.Value));
 
-            __1 = left;
+            var left = new Il2CppCounts();
 
-            return true;
+            foreach (var (itemId, count) in picked)
+            {
+                var noRoom = StoreOne(storage, itemId, count);
+
+                if (noRoom > 0) left[itemId] = noRoom;
+            }
+
+            __0 = left;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("storing her harvest", ex);
+        }
+    }
+
+    /// <summary>How many of the item had no room. All of them when storing it fails, so the game delivers them.</summary>
+    private static int StoreOne(TaggedStorage storage, int itemId, int count)
+    {
+        if (count <= 0) return 0;
+
+        try
+        {
+            return PutAway(storage, itemId, count);
         }
         catch (Exception ex)
         {
             _hooks?.Fail("storing her harvest", ex);
 
-            return true;
+            return count;
         }
     }
 

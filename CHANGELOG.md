@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Changed: the mod now sends her harvest to tagged storage in a way that's much less likely to break when the game updates. Nothing changes in how she harvests.
+
 ## 0.3.0
 
 - She can now look after your animals. There's a new Animals tab in her panel with eight jobs, and each one has its own switch and settings.
