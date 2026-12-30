@@ -123,10 +123,10 @@ internal sealed class FeedPens : PenJob
 
                 if (!HusbandryRules.IsTroughAccepted(pen.Config, row, kind) || !GamePens.IsSpare(scene, item, row)) continue;
 
-                // The game gives the food value of the whole stack.
-                var all = Furniture.GetHusbandryEdibleSatiety(item, kind);
+                // The game gives the food value of one item, with all the uses it has left.
+                var each = Furniture.GetHusbandryEdibleSatiety(item, kind);
 
-                if (all > 0) food.Add(new RatFood(item.InstanceId, owner, row.ID, item.ItemCount, all / item.ItemCount, GamePens.DaysLeft(scene, item, row), row.TradeValue));
+                if (each > 0) food.Add(new RatFood(item.InstanceId, owner, row.ID, item.ItemCount, each, GamePens.DaysLeft(scene, item, row), row.TradeValue));
             }
         }
 

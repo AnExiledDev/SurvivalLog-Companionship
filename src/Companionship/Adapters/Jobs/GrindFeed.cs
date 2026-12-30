@@ -102,11 +102,11 @@ internal sealed class GrindFeed : IChoreJob
 
         if (next.Feed == 0) return (JobState.Waiting, (isPen ? PenTexts.NoPenIngredients : PenTexts.NoIngredients).Say(isChinese, name), true, 0);
 
-        if (scene.World._PowerManager?.IsPowerOff() != false) return (JobState.Waiting, PenTexts.NoPower.Pick(isChinese), false, 0);
+        if (scene.World._PowerManager?.IsPowerOff() == true) return (JobState.Waiting, PenTexts.NoPower.Pick(isChinese), false, 0);
 
         return (JobState.Due, (isPen ? PenTexts.PenFeedLow : PenTexts.FeedLow).Say(isChinese, name, next.Have, keepReady), false, next.Feed);
 
-        int Ready(int feed) => GameFarm.Tagged(_storage, scene.Items, feed) + making.Count(made => made == feed);
+        int Ready(int feed) => GamePens.FeedCount(scene, _storage, feed) + making.Count(made => made == feed);
     }
 
     /// <summary>The feed picked, or for each pen with animals the feeds they eat.</summary>
@@ -163,15 +163,12 @@ internal sealed class GrindFeed : IChoreJob
 
         for (var i = (idle?.Count ?? 0) - 1; i >= 0; i--) PutAway(scene, grinder, idle![i], settings);
 
-        foreach (var stack in picked) GamePens.MoveInto(scene, stack.ItemId, stack.OwnerId, grinder.InstanceId);
-
+        var moved = picked.Sum(stack => GamePens.MoveInto(scene, stack.ItemId, stack.OwnerId, grinder.InstanceId));
         var ready = grinder.EvaluateFeedMill(feed);
 
-        _why = HouseTexts.TookNothing.Pick(isChinese);
+        _why = (picked.Count > 0 && moved == 0 ? HouseTexts.TookNothing : PenTexts.NotStarted).Pick(isChinese);
 
         if (!ready.AllNeedsMet || ready.Participants.Count == 0) return;
-
-        _why = PenTexts.NotStarted.Pick(isChinese);
 
         if (grinder.OnFeedMillStart()) _detail = PenTexts.Started.Say(isChinese, GameHouse.ItemName(feed));
     }

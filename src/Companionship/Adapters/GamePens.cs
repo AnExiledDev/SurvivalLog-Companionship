@@ -30,6 +30,7 @@ internal static class GamePens
     public const int PenButton = 1795;
 
     private const int GrinderButton = OwnJobs.GrindFeed;
+    private const int RatCageButton = 1790;
     private const int DishesTag = 1002;
     private const int FeedCategory = 23;
     private const int ShoppingBagFurniture = 1024;
@@ -105,6 +106,17 @@ internal static class GamePens
 
     /// <summary>Animal feed, ground in the Feed Grinder.</summary>
     public static bool IsFeed(Config_Item row) => row.Category == FeedCategory;
+
+    /// <summary>How much of a feed Feed the Animals could use now. Spoiled and polluted feed doesn't count.</summary>
+    public static int FeedCount(HomeScene scene, TaggedStorage storage, int feed)
+    {
+        if (GameFarm.ItemRow(scene.Config, feed) is not { } row) return 0;
+
+        return FoodStorages(scene, storage)
+            .SelectMany(place => GameHouse.Held(scene.Items, place.OwnerId))
+            .Where(item => item.ItemConfigId == feed && IsSpare(scene, item, row))
+            .Sum(item => item.ItemCount);
+    }
 
     /// <summary>
     /// Food she may give to animals or grind: not spoiled, not polluted, no dish, no animal alive or dead, and nothing a
@@ -193,7 +205,7 @@ internal static class GamePens
 
     /// <summary>A pen, a rat cage or a Feed Grinder. What is in one is being eaten or ground.</summary>
     private static bool IsAnimalFurniture(HomeScene scene, int furnitureConfigId) =>
-        scene.Config.Get_Config_Furniture(furnitureConfigId)?.FurnitureFunc is { } buttons && (buttons.Contains(PenButton) || buttons.Contains(GrinderButton) || buttons.Contains(1790));
+        scene.Config.Get_Config_Furniture(furnitureConfigId)?.FurnitureFunc is { } buttons && (buttons.Contains(PenButton) || buttons.Contains(GrinderButton) || buttons.Contains(RatCageButton));
 
     /// <summary>Every animal the game has a pen for, young, grown or dead, as items. Read once per config table.</summary>
     private static HashSet<int> AnimalItems(ConfigManager config)
