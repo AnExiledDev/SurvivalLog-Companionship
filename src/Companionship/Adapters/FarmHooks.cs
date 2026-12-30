@@ -232,11 +232,12 @@ internal static class FarmHooks
     /// no storage or shopping bag takes goes where the game sends it, so nothing she picks is lost. The game shows and
     /// counts the harvest from its own list, so what's left goes in a new one.
     /// </summary>
-    private static void StoreHarvest(ref Il2CppCounts __0)
+    private static void StoreHarvest(ref Il2CppCounts __0, PlantHarvestDeliver __1)
     {
         try
         {
-            if (!Mark.IsMarked || _storage is not { } storage || __0 == null) return;
+            // Without a deliver call the game hands nothing out here. It drops the harvest somewhere else.
+            if (!Mark.IsMarked || _storage is not { } storage || __0 == null || __1 == null) return;
 
             var picked = new List<(int ItemId, int Count)>();
 
@@ -307,12 +308,21 @@ internal static class FarmHooks
     private static int PutAway(TaggedStorage storage, int itemId, int count)
     {
         var result = storage.Add(itemId, count, TaggedPut.NoRoom.ShoppingBag);
-        var look = GameLooks.Item(itemId);
-        var tags = storage.TagsOf(itemId);
-        var tag = tags.Count > 0 ? storage.TagName(tags[0]) : "";
-        var bagWhy = StockWent.BagWhy(result.Reason, tag, GameLanguage.IsChinese());
 
-        _harvested.AddRange(StockWent.From(result, itemId, look?.Name ?? "", look?.Icon ?? "", bagWhy));
+        // It's in storage by now. If the note fails, the count still has to be right, or the game hands it out again.
+        try
+        {
+            var look = GameLooks.Item(itemId);
+            var tags = storage.TagsOf(itemId);
+            var tag = tags.Count > 0 ? storage.TagName(tags[0]) : "";
+            var bagWhy = StockWent.BagWhy(result.Reason, tag, GameLanguage.IsChinese());
+
+            _harvested.AddRange(StockWent.From(result, itemId, look?.Name ?? "", look?.Icon ?? "", bagWhy));
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("noting where her harvest went", ex);
+        }
 
         return result.Count(TaggedPut.Where.Waiting);
     }
