@@ -213,14 +213,12 @@ internal sealed class HerPastime
 
     /// <summary>
     /// She waits a moment before she thinks again. One that was broken off may break again as soon as it starts, so
-    /// those make her wait longer and longer.
+    /// those make her wait longer and longer. One stopped on purpose doesn't count.
     /// </summary>
-    private void Ended(bool ranToEnd)
+    private void Ended(bool ranToEnd, bool hasFailed)
     {
         _running = null;
 
-        if (ranToEnd) _pace.Worked();
-
-        HerBrain.ThinkAfter(Math.Max(Pastimes.PauseAfter(_random.Next), ranToEnd ? 0 : _pace.Failed()));
+        HerBrain.ThinkAfter(Math.Max(Pastimes.PauseAfter(_random.Next), _pace.Ended(ranToEnd, hasFailed)));
     }
 }

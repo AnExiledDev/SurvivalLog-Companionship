@@ -127,7 +127,7 @@ public static class Pastimes
 
     /// <summary>
     /// What she tries now: the kinds in a random order, and whether she stays where she is for it. The one
-    /// she did last comes at the end, for when nothing else works. No kinds means she stands where she is.
+    /// she did last comes at the end, for when nothing else works. No kinds means they are all off.
     /// </summary>
     public static PastimeOrder Order(ISettings settings, PastimeKind? last, Func<int, int> roll)
     {
@@ -136,6 +136,9 @@ public static class Pastimes
         if (kinds.Count == 0) return new PastimeOrder(kinds, false);
 
         var staysPut = roll(100) >= settings.Number(Settings.PastimeChance);
+
+        // With nothing on that she can do on the spot, she goes somewhere after all.
+        if (staysPut && !kinds.Any(IsInPlace)) staysPut = false;
 
         if (staysPut) kinds.RemoveAll(kind => !IsInPlace(kind));
 

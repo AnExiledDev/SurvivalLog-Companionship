@@ -151,7 +151,7 @@ internal sealed class Eating
         return new NeedPlan($"her own {food.Name} {where}", food.OwnerId, 0)
         {
             Work = new[] { (_kitchen.UseAction(food.ItemId), food.InstanceId) },
-            OnEnd = ranToEnd => { if (ranToEnd) Forget(); },
+            OnEnd = (ranToEnd, _) => { if (ranToEnd) Forget(); },
         };
     }
 
@@ -166,7 +166,7 @@ internal sealed class Eating
     private NeedPlan StoragePlan(EatFood food) => new("a meal of item " + food.ItemId + " from storage " + food.OwnerId, food.OwnerId, 0)
     {
         Work = new[] { (_kitchen.UseAction(food.ItemId), food.InstanceId) },
-        OnEnd = ranToEnd => { if (ranToEnd) Forget(); },
+        OnEnd = (ranToEnd, _) => { if (ranToEnd) Forget(); },
     };
 
     /// <summary>She ate, or waited long enough: if she is still hungry, she may cook for herself again.</summary>

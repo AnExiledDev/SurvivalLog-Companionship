@@ -61,9 +61,12 @@ public sealed class PastimesTests
     }
 
     [Fact]
-    public void StandsStillOnlyWhenNothingFitsWhereSheIs()
+    public void WalksSomewhereWhenNothingFitsWhereSheIs()
     {
-        Assert.Null(Pick(Only(PastimeKind.Walk, PastimeKind.Read), null, Highest));
+        var order = Pastimes.Order(Only(PastimeKind.Walk, PastimeKind.Read), null, Highest);
+
+        Assert.False(order.StaysPut);
+        Assert.Equal(new[] { PastimeKind.Walk, PastimeKind.Read }, order.Kinds.OrderBy(kind => kind));
         Assert.Equal(PastimeKind.Dance, Pick(Only(PastimeKind.Walk, PastimeKind.Dance), null, Highest));
     }
 

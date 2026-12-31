@@ -75,7 +75,7 @@ internal sealed class Sleep
             var spot = SleepRule.Bed(beds.Select(bed => bed.Spot).ToList(), _settings);
             var plan = spot == null ? WhereSheStands(kind) : InBed(world, config, agents, beds.First(bed => bed.Spot == spot), kind);
 
-            if (!JobRunner.StartNeed(plan with { OnEnd = _ => GotUp(plan.FurnitureId), OnNeverArrived = NeverGotToBed })) return false;
+            if (!JobRunner.StartNeed(plan with { OnEnd = (_, _) => GotUp(plan.FurnitureId), OnNeverArrived = NeverGotToBed })) return false;
 
             _bedId = spot?.Id ?? 0;
             _isForTheNight = kind == SleepKind.Sleep;

@@ -13,7 +13,7 @@ namespace Companionship.Adapters;
 /// <summary>
 /// What she does for one of her needs (a meal, sleep). FurnitureId is where she walks first, 0 or less to do it where
 /// she stands. Button is the furniture's Config_FurnitureFunc id whose actions she runs; Work replaces them with exact
-/// actions and targets (the item she eats). Offset moves the spot she stands on. OnEnd gets true when it ran to the end.
+/// actions and targets (the item she eats). Offset moves the spot she stands on. OnEnd gets whether it ran to the end and whether it failed by itself.
 /// </summary>
 internal sealed record NeedPlan(string Label, long FurnitureId, int Button)
 {
@@ -42,7 +42,7 @@ internal sealed record NeedPlan(string Label, long FurnitureId, int Button)
     /// <summary>Called when she arrives; false cancels.</summary>
     public Func<bool>? OnArrive { get; init; }
 
-    public Action<bool>? OnEnd { get; init; }
+    public Action<bool, bool>? OnEnd { get; init; }
 
     /// <summary>Called before OnEnd when it ended with her never getting to the furniture.</summary>
     public Action? OnNeverArrived { get; init; }
@@ -565,7 +565,7 @@ internal static class JobRunner
         {
             if (neverArrived) plan.OnNeverArrived?.Invoke();
 
-            plan.OnEnd?.Invoke(ranToEnd);
+            plan.OnEnd?.Invoke(ranToEnd, hasFailed);
         }
         catch (Exception ex)
         {

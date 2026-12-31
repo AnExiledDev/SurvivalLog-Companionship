@@ -23,6 +23,21 @@ public class RetryPaceTests
     }
 
     [Fact]
+    public void Something_stopped_on_purpose_is_not_a_failure()
+    {
+        var pace = new RetryPace();
+
+        for (var i = 0; i < 5; i++) Assert.Equal(0, pace.Ended(ranToEnd: false, hasFailed: false));
+
+        Assert.Equal(0, pace.Ended(ranToEnd: false, hasFailed: true));
+        Assert.Equal(60, pace.Ended(ranToEnd: false, hasFailed: true));
+
+        pace.Ended(ranToEnd: true, hasFailed: false);
+
+        Assert.Equal(0, pace.Ended(ranToEnd: false, hasFailed: true));
+    }
+
+    [Fact]
     public void Something_that_works_starts_the_count_over()
     {
         var pace = new RetryPace();

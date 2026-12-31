@@ -22,6 +22,17 @@ public sealed class RetryPace
     /// <summary>Something she did ran to the end.</summary>
     public void Worked() => _failures = 0;
 
+    /// <summary>
+    /// Something ended. Gives the game seconds to wait before she thinks again. One that was stopped on purpose leaves
+    /// the count as it is.
+    /// </summary>
+    public int Ended(bool ranToEnd, bool hasFailed)
+    {
+        if (ranToEnd) Worked();
+
+        return hasFailed && !ranToEnd ? Failed() : 0;
+    }
+
     /// <summary>Something failed. Gives the game seconds to wait before she thinks again.</summary>
     public int Failed(int longest = LongestWait)
     {
