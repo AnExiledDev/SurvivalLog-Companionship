@@ -1,0 +1,4055 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Companionship.CraftTexts.Low": {
+      "en": "Storage and the shopping bags have {0}. You want {1}.",
+      "zh": "储物家具和购物袋里共有 {0} 个，你想要 {1} 个。",
+      "text": "El almacenamiento y las bolsas de compras tienen {0}. Quieres {1}."
+    },
+    "Companionship.CraftTexts.NotLearned": {
+      "en": "You haven't learned the recipe yet.",
+      "zh": "你还没学会这个配方。",
+      "text": "Aún no has aprendido la receta."
+    },
+    "Companionship.CraftTexts.NoMaterials": {
+      "en": "Tagged storage doesn't have the materials.",
+      "zh": "贴了标签的储物家具里材料不够。",
+      "text": "El almacenamiento con etiqueta no tiene los materiales."
+    },
+    "Companionship.CraftTexts.NoBench": {
+      "en": "No workbench is free.",
+      "zh": "没有空闲的工作台。",
+      "text": "No hay ningún banco de trabajo libre."
+    },
+    "Companionship.CraftTexts.Failed": {
+      "en": "The craft failed.",
+      "zh": "制作失败了。",
+      "text": "Falló la fabricación."
+    },
+    "Companionship.CraftTexts.Made": {
+      "en": "Made {0}",
+      "zh": "做了{0}",
+      "text": "Fabricado: {0}"
+    },
+    "Companionship.CraftTexts.Started": {
+      "en": "Started {0}",
+      "zh": "开始做{0}",
+      "text": "Empezado: {0}"
+    },
+    "Companionship.CraftTexts.Ready": {
+      "en": "It's done. She takes it off the bench.",
+      "zh": "做好了，她去工作台取出来。",
+      "text": "Ya está hecho. Ella lo recoge del banco."
+    },
+    "Companionship.CraftTexts.LevelTooLow": {
+      "en": "Your crafting level is too low for this recipe.",
+      "zh": "你的制作等级不够做这个。",
+      "text": "Tu nivel de fabricación es demasiado bajo para esta receta."
+    },
+    "Companionship.CraftTexts.TooTired": {
+      "en": "She's too tired to craft.",
+      "zh": "她太累了，做不了。",
+      "text": "Está demasiado cansada para fabricar."
+    },
+    "Companionship.CraftTexts.YouAreTired": {
+      "en": "You're too tired. The game checks your stamina before a craft starts.",
+      "zh": "你太累了。开始制作前，游戏会看你的精力。",
+      "text": "Tienes muy poca energía. El juego comprueba la tuya antes de empezar a fabricar."
+    },
+    "Companionship.CraftTexts.What": {
+      "en": "Craft: {0} x{1}",
+      "zh": "制作：{0} x{1}",
+      "text": "Fabricar: {0} x{1}"
+    },
+    "Companionship.CraftTexts.TakeOff": {
+      "en": "Take off the bench: {0}",
+      "zh": "从工作台取出：{0}",
+      "text": "Recoger del banco: {0}"
+    },
+    "Companionship.CraftTexts.Then": {
+      "en": "{0}, then {1}",
+      "zh": "{0}，然后{1}",
+      "text": "{0}, luego {1}"
+    },
+    "Companionship.CraftTexts.BenchFull": {
+      "en": "The workbench has no room for the materials.",
+      "zh": "工作台放不下这些材料。",
+      "text": "En el banco de trabajo no caben los materiales."
+    },
+    "Companionship.FarmTexts.Dry": {
+      "en": "The soil is dry.",
+      "zh": "土壤缺水了。",
+      "text": "La tierra está seca."
+    },
+    "Companionship.FarmTexts.Weeds": {
+      "en": "Weeds are growing.",
+      "zh": "长杂草了。",
+      "text": "Está creciendo maleza."
+    },
+    "Companionship.FarmTexts.Pests": {
+      "en": "There are pests.",
+      "zh": "有虫害。",
+      "text": "Hay plagas."
+    },
+    "Companionship.FarmTexts.Ripe": {
+      "en": "It's ripe.",
+      "zh": "成熟了。",
+      "text": "Está madura."
+    },
+    "Companionship.FarmTexts.Empty": {
+      "en": "The planter is empty.",
+      "zh": "种植盆空着。",
+      "text": "La maceta está vacía."
+    },
+    "Companionship.FarmTexts.NoFertilizerYet": {
+      "en": "It has no fertilizer yet.",
+      "zh": "还没有施肥。",
+      "text": "Aún no tiene abono."
+    },
+    "Companionship.FarmTexts.WornOut": {
+      "en": "The soil is worn out.",
+      "zh": "土壤贫瘠了。",
+      "text": "La tierra está agotada."
+    },
+    "Companionship.FarmTexts.SpoiledToCompost": {
+      "en": "There's spoiled food to compost.",
+      "zh": "有变质的食物可以堆肥。",
+      "text": "Hay comida podrida para compostar."
+    },
+    "Companionship.FarmTexts.FoodToCompost": {
+      "en": "There's food to compost.",
+      "zh": "有食物可以堆肥。",
+      "text": "Hay comida para compostar."
+    },
+    "Companionship.FarmTexts.FertilizerToTakeOut": {
+      "en": "There's fertilizer to take out.",
+      "zh": "堆肥箱里有肥料可以取出。",
+      "text": "Hay abono para sacar."
+    },
+    "Companionship.FarmTexts.NoSeeds": {
+      "en": "No seeds to plant. Put seeds in a storage tagged for them.",
+      "zh": "没有可种的种子。把种子放进贴了对应标签的储物家具。",
+      "text": "No hay semillas que plantar. Pon semillas en un almacenamiento con su etiqueta."
+    },
+    "Companionship.FarmTexts.NoFertilizer": {
+      "en": "Not enough fertilizer. Put some in a storage tagged for it.",
+      "zh": "肥料不够。把肥料放进贴了对应标签的储物家具。",
+      "text": "No hay suficiente abono. Pon más en un almacenamiento con su etiqueta."
+    },
+    "Companionship.FarmTexts.FertilizerShort": {
+      "en": "Not enough fertilizer. This planter takes {0} of one kind, and tagged storage has only {1} of any one kind.",
+      "zh": "肥料不够。这个种植盆要用 {0} 份同一种肥料，贴了标签的储物家具里每种最多只有 {1} 份。",
+      "text": "No hay suficiente abono. Esta maceta necesita {0} del mismo tipo, y el almacenamiento con etiqueta solo tiene {1} de un mismo tipo."
+    },
+    "Companionship.FarmTexts.FertilizerShortKeep": {
+      "en": "Not enough fertilizer. This planter takes {0} of one kind, plus the {1} you set her to keep. Tagged storage has only {2} of any one kind.",
+      "zh": "肥料不够。这个种植盆要用 {0} 份同一种肥料，另外还要留下你设的 {1} 份。贴了标签的储物家具里每种最多只有 {2} 份。",
+      "text": "No hay suficiente abono. Esta maceta necesita {0} del mismo tipo, más los {1} que le pediste conservar. El almacenamiento con etiqueta solo tiene {2} de un mismo tipo."
+    },
+    "Companionship.FarmTexts.ShortOf": {
+      "en": "Not enough {0} in tagged storage.",
+      "zh": "贴了标签的储物家具里「{0}」不够。",
+      "text": "Falta {0} en el almacenamiento con etiqueta."
+    },
+    "Companionship.FarmTexts.NoRoomFor": {
+      "en": "No tagged storage has room for {0}.",
+      "zh": "贴了标签的储物家具都放不下「{0}」了。",
+      "text": "Ningún almacenamiento con etiqueta tiene sitio para {0}."
+    },
+    "Companionship.FarmTexts.NoStorageTagged": {
+      "en": "no storage is tagged {0}",
+      "zh": "没有储物家具贴着「{0}」标签",
+      "text": "ningún almacenamiento tiene la etiqueta {0}"
+    },
+    "Companionship.FarmTexts.StorageFull": {
+      "en": "the {0} storage is full",
+      "zh": "「{0}」储物家具满了",
+      "text": "el almacenamiento de {0} está lleno"
+    },
+    "Companionship.FarmTexts.Locked": {
+      "en": "The game doesn't let her do this yet.",
+      "zh": "游戏现在还不让她做这个。",
+      "text": "El juego aún no le deja hacer esto."
+    },
+    "Companionship.FarmTexts.BinFull": {
+      "en": "The compost bin is full.",
+      "zh": "堆肥箱满了。",
+      "text": "El compostador está lleno."
+    },
+    "Companionship.FarmTexts.DidNotTake": {
+      "en": "It didn't work. The planter is the same as before.",
+      "zh": "没有成功，种植盆和之前一样。",
+      "text": "No funcionó. La maceta sigue igual que antes."
+    },
+    "Companionship.FarmTexts.Planters.One": {
+      "en": "{0} planter",
+      "zh": "{0} 个种植盆",
+      "text": "{0} maceta"
+    },
+    "Companionship.FarmTexts.Planters.Many": {
+      "en": "{0} planters",
+      "zh": "{0} 个种植盆",
+      "text": "{0} macetas",
+      "counts": {
+        "one": "{0} maceta",
+        "other": "{0} macetas"
+      }
+    },
+    "Companionship.HerTexts.Idle": {
+      "en": "Free",
+      "zh": "空闲",
+      "text": "Libre"
+    },
+    "Companionship.HerTexts.Busy": {
+      "en": "Busy",
+      "zh": "忙碌中",
+      "text": "Ocupada"
+    },
+    "Companionship.HerTexts.NotHere": {
+      "en": "She isn't home.",
+      "zh": "她不在家。",
+      "text": "No está en casa."
+    },
+    "Companionship.HerTexts.Gone": {
+      "en": "That's no longer there.",
+      "zh": "那个东西已经不在了。",
+      "text": "Eso ya no está ahí."
+    },
+    "Companionship.HerTexts.CouldNotStart": {
+      "en": "She couldn't start it.",
+      "zh": "她没能开始。",
+      "text": "No pudo empezar."
+    },
+    "Companionship.HerTexts.Stopped": {
+      "en": "Stopped.",
+      "zh": "已停止。",
+      "text": "Detenido."
+    },
+    "Companionship.HerTexts.Interrupted": {
+      "en": "She was interrupted before she finished.",
+      "zh": "她还没做完就被打断了。",
+      "text": "La interrumpieron antes de terminar."
+    },
+    "Companionship.HerTexts.NotNeeded": {
+      "en": "It was already done when she got there.",
+      "zh": "她到的时候已经做好了。",
+      "text": "Ya estaba hecho cuando llegó."
+    },
+    "Companionship.HerTexts.Error": {
+      "en": "Something went wrong. The log has the details.",
+      "zh": "出了点问题，详情见日志。",
+      "text": "Algo salió mal. Los detalles están en el registro."
+    },
+    "Companionship.HerTexts.MagazinesMessy": {
+      "en": "The magazines need tidying.",
+      "zh": "杂志需要整理。",
+      "text": "Hay que ordenar las revistas."
+    },
+    "Companionship.HerTexts.MagazinesNotYet": {
+      "en": "Not now.",
+      "zh": "现在不行。",
+      "text": "Ahora no."
+    },
+    "Companionship.HerTexts.Today": {
+      "en": "Today {0}",
+      "zh": "今天 {0}",
+      "text": "Hoy {0}"
+    },
+    "Companionship.HerTexts.Yesterday": {
+      "en": "Yesterday {0}",
+      "zh": "昨天 {0}",
+      "text": "Ayer {0}"
+    },
+    "Companionship.HerTexts.OnDay": {
+      "en": "Day {0} {1}",
+      "zh": "第{0}天 {1}",
+      "text": "Día {0} {1}"
+    },
+    "Companionship.HerTexts.WithDetail": {
+      "en": "{0}, {1}",
+      "zh": "{0}，{1}",
+      "text": "{0}, {1}"
+    },
+    "Companionship.HerTexts.Until": {
+      "en": "until {0}",
+      "zh": "到 {0}",
+      "text": "hasta las {0}"
+    },
+    "Companionship.HerTexts.UntilTomorrow": {
+      "en": "until {0} tomorrow",
+      "zh": "到明天 {0}",
+      "text": "hasta mañana a las {0}"
+    },
+    "Companionship.HerTexts.UntilYouSay": {
+      "en": "until you say",
+      "zh": "直到你说继续",
+      "text": "hasta que tú digas"
+    },
+    "Companionship.HerTexts.AfterGirl": {
+      "en": "casual play after the Girl Next Door ending.",
+      "zh": "「女孩」结局后的休闲模式。",
+      "text": "modo hogar después del final de la Vecina joven."
+    },
+    "Companionship.HerTexts.AfterGuy": {
+      "en": "casual play after the Companionship ending.",
+      "zh": "「陪伴」结局后的休闲模式。",
+      "text": "modo hogar después del final Compañía."
+    },
+    "Companionship.HerTexts.AfterOther": {
+      "en": "casual play after another ending.",
+      "zh": "其他结局后的休闲模式。",
+      "text": "modo hogar después de otro final."
+    },
+    "Companionship.HerTexts.NormalRun": {
+      "en": "a normal run.",
+      "zh": "普通的一局。",
+      "text": "una partida normal."
+    },
+    "Companionship.HerTexts.LivesHere": {
+      "en": "She lives here.",
+      "zh": "她住在这里。",
+      "text": "Ella vive aquí."
+    },
+    "Companionship.HerTexts.NotThisRun": {
+      "en": "She won't move in on this run.",
+      "zh": "这一局她不会搬进来。",
+      "text": "No se mudará aquí en esta partida."
+    },
+    "Companionship.HerTexts.HasLeft": {
+      "en": "She has left the house.",
+      "zh": "她已经离开家了。",
+      "text": "Se ha ido de la casa."
+    },
+    "Companionship.HerTexts.MovesInNext": {
+      "en": "She moves in next time you come home or load the save.",
+      "zh": "下次你回家或读取存档时她会搬进来。",
+      "text": "Se muda la próxima vez que vuelvas a casa o cargues la partida."
+    },
+    "Companionship.HerTexts.GirlNote": {
+      "en": "Built for an NPC at home. She starts as this after the Girl Next Door ending.",
+      "zh": "为在家的 NPC 做的。达成「女孩」结局后她就是这个样子。",
+      "text": "Hecho para un PNJ en casa. Ella empieza con este después del final de la Vecina joven."
+    },
+    "Companionship.HerTexts.GuyNote": {
+      "en": "Built for an NPC at home. He starts as this after the Companionship ending.",
+      "zh": "为在家的 NPC 做的。达成「陪伴」结局后他就是这个样子。",
+      "text": "Hecho para un PNJ en casa. Él empieza con este después del final Compañía."
+    },
+    "Companionship.HerTexts.PlayerNote": {
+      "en": "A player model.",
+      "zh": "玩家角色的模型。",
+      "text": "Un modelo de jugador."
+    },
+    "Companionship.HerTexts.TownNote": {
+      "en": "Used for traders and people outside.",
+      "zh": "商人和外面的人用的模型。",
+      "text": "Se usa para comerciantes y gente de fuera."
+    },
+    "Companionship.HouseTexts.BagsToPutAway.One": {
+      "en": "{0} thing in the bags has a storage.",
+      "zh": "袋子里有 {0} 样东西有地方放。",
+      "text": "{0} cosa de las bolsas tiene almacenamiento."
+    },
+    "Companionship.HouseTexts.BagsToPutAway.Many": {
+      "en": "{0} things in the bags have a storage.",
+      "zh": "袋子里有 {0} 样东西有地方放。",
+      "text": "{0} cosas de las bolsas tienen almacenamiento.",
+      "counts": {
+        "one": "{0} cosa de las bolsas tiene almacenamiento.",
+        "other": "{0} cosas de las bolsas tienen almacenamiento."
+      }
+    },
+    "Companionship.HouseTexts.BagsNoStorage": {
+      "en": "Nothing in the bags has a storage tagged for it.",
+      "zh": "袋子里的东西都没有贴了标签的储物柜。",
+      "text": "Nada de lo que hay en las bolsas tiene un almacenamiento con su etiqueta."
+    },
+    "Companionship.HouseTexts.RoomCold": {
+      "en": "{1} is {0}.",
+      "zh": "{1}现在是「{0}」。",
+      "text": "{1}: {0}."
+    },
+    "Companionship.HouseTexts.RoomFine": {
+      "en": "{1} is {0}. Warm enough.",
+      "zh": "{1}现在是「{0}」，够暖和。",
+      "text": "{1}: {0}. Hace suficiente calor."
+    },
+    "Companionship.HouseTexts.StoveBurning": {
+      "en": "The stove is already burning.",
+      "zh": "暖炉已经在烧了。",
+      "text": "La estufa ya está encendida."
+    },
+    "Companionship.HouseTexts.NoFuel": {
+      "en": "No fuel in storage tagged {0}.",
+      "zh": "贴了「{0}」标签的储物柜里没有燃料。",
+      "text": "No hay combustible en el almacenamiento con la etiqueta {0}."
+    },
+    "Companionship.HouseTexts.FuelLow.One": {
+      "en": "Only {0} hour of fuel left.",
+      "zh": "燃料只够 {0} 小时。",
+      "text": "Solo queda {0} hora de combustible."
+    },
+    "Companionship.HouseTexts.FuelLow.Many": {
+      "en": "Only {0} hours of fuel left.",
+      "zh": "燃料只够 {0} 小时。",
+      "text": "Solo quedan {0} horas de combustible.",
+      "counts": {
+        "one": "Solo queda {0} hora de combustible.",
+        "other": "Solo quedan {0} horas de combustible."
+      }
+    },
+    "Companionship.HouseTexts.FuelFine.One": {
+      "en": "{0} hour of fuel left.",
+      "zh": "燃料还够 {0} 小时。",
+      "text": "Queda {0} hora de combustible."
+    },
+    "Companionship.HouseTexts.FuelFine.Many": {
+      "en": "{0} hours of fuel left.",
+      "zh": "燃料还够 {0} 小时。",
+      "text": "Quedan {0} horas de combustible.",
+      "counts": {
+        "one": "Queda {0} hora de combustible.",
+        "other": "Quedan {0} horas de combustible."
+      }
+    },
+    "Companionship.HouseTexts.TrayFull": {
+      "en": "The fuel tray is full.",
+      "zh": "燃料槽满了。",
+      "text": "La bandeja de combustible está llena."
+    },
+    "Companionship.HouseTexts.PowerLow": {
+      "en": "The batteries are at {0}%.",
+      "zh": "电池电量 {0}%。",
+      "text": "Las baterías están al {0}%."
+    },
+    "Companionship.HouseTexts.PowerFine": {
+      "en": "The batteries are at {0}%. She charges them below {1}%.",
+      "zh": "电池电量 {0}%，低于 {1}% 时她才发电。",
+      "text": "Las baterías están al {0}%. Las carga cuando bajan del {1}%."
+    },
+    "Companionship.HouseTexts.NoBattery": {
+      "en": "There's no battery to charge.",
+      "zh": "没有可以充电的电池。",
+      "text": "No hay ninguna batería que cargar."
+    },
+    "Companionship.HouseTexts.CageLow.One": {
+      "en": "Food for only {0} day.",
+      "zh": "食物只够 {0} 天。",
+      "text": "Solo hay comida para {0} día."
+    },
+    "Companionship.HouseTexts.CageLow.Many": {
+      "en": "Food for only {0} days.",
+      "zh": "食物只够 {0} 天。",
+      "text": "Solo hay comida para {0} días.",
+      "counts": {
+        "one": "Solo hay comida para {0} día.",
+        "other": "Solo hay comida para {0} días."
+      }
+    },
+    "Companionship.HouseTexts.CageFine.One": {
+      "en": "Food for {0} day.",
+      "zh": "食物还够 {0} 天。",
+      "text": "Hay comida para {0} día."
+    },
+    "Companionship.HouseTexts.CageFine.Many": {
+      "en": "Food for {0} days.",
+      "zh": "食物还够 {0} 天。",
+      "text": "Hay comida para {0} días.",
+      "counts": {
+        "one": "Hay comida para {0} día.",
+        "other": "Hay comida para {0} días."
+      }
+    },
+    "Companionship.HouseTexts.CageEmpty": {
+      "en": "There are no live rats in it.",
+      "zh": "笼子里没有活老鼠。",
+      "text": "No hay ratas vivas dentro."
+    },
+    "Companionship.HouseTexts.NoRatFood": {
+      "en": "No rat food in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里没有老鼠能吃的。",
+      "text": "No hay comida para ratas en el almacenamiento con etiqueta de comida."
+    },
+    "Companionship.HouseTexts.CageHasRoom.One": {
+      "en": "{1} of {0} rat. She adds more from storage.",
+      "zh": "老鼠 {1}/{0} 只，她会从储物柜里补。",
+      "text": "{1} de {0} rata. Añade más desde el almacenamiento."
+    },
+    "Companionship.HouseTexts.CageHasRoom.Many": {
+      "en": "{1} of {0} rats. She adds more from storage.",
+      "zh": "老鼠 {1}/{0} 只，她会从储物柜里补。",
+      "text": "{1} de {0} ratas. Añade más desde el almacenamiento.",
+      "counts": {
+        "one": "{1} de {0} rata. Añade más desde el almacenamiento.",
+        "other": "{1} de {0} ratas. Añade más desde el almacenamiento."
+      }
+    },
+    "Companionship.HouseTexts.DroneBack": {
+      "en": "A drone is back.",
+      "zh": "无人机回来了。",
+      "text": "Ha vuelto un dron."
+    },
+    "Companionship.HouseTexts.BayFull": {
+      "en": "There are things in the drone bay.",
+      "zh": "无人机货舱里有东西。",
+      "text": "Hay cosas en la bodega del dron."
+    },
+    "Companionship.HouseTexts.NothingToUnload": {
+      "en": "Nothing to unload.",
+      "zh": "没有东西要取。",
+      "text": "No hay nada que descargar."
+    },
+    "Companionship.HouseTexts.TookNothing": {
+      "en": "It wouldn't take anything she had.",
+      "zh": "她带的东西都放不进去。",
+      "text": "No admitió nada de lo que ella llevaba."
+    },
+    "Companionship.HouseTexts.StoveNotLit": {
+      "en": "The stove has fuel, but it didn't light.",
+      "zh": "炉子里有燃料，但是没点着。",
+      "text": "La estufa tiene combustible, pero no se encendió."
+    },
+    "Companionship.HouseTexts.NoTaggedStorage": {
+      "en": "No storage is tagged for it.",
+      "zh": "没有贴了对应标签的储物柜。",
+      "text": "Ningún almacenamiento tiene su etiqueta."
+    },
+    "Companionship.HouseTexts.TaggedStorageFull": {
+      "en": "Its tagged storage is full.",
+      "zh": "对应标签的储物柜满了。",
+      "text": "El almacenamiento con su etiqueta está lleno."
+    },
+    "Companionship.HouseTexts.StoveLit": {
+      "en": "{0} lit",
+      "zh": "{0}已点着",
+      "text": "Se encendió: {0}"
+    },
+    "Companionship.HouseTexts.Fuelled": {
+      "en": "{0} {1}h to {2}h",
+      "zh": "{0} {1} 小时到 {2} 小时",
+      "text": "{0}: de {1} h a {2} h"
+    },
+    "Companionship.HouseTexts.Charged": {
+      "en": "Power {0}% to {1}%",
+      "zh": "电量 {0}% 到 {1}%",
+      "text": "Batería: de {0}% a {1}%"
+    },
+    "Companionship.HouseTexts.Fed": {
+      "en": "{0} {1} to {2} days of food",
+      "zh": "{0} 食物 {1} 天到 {2} 天",
+      "text": "{0}: comida para {2} días (antes {1})"
+    },
+    "Companionship.KitchenTexts.DishesLow.One": {
+      "en": "{1} of {0} dish is ready or cooking.",
+      "zh": "已做好或正在做的菜：{1}/{0} 份。",
+      "text": "Platos listos o al fuego: {1} de {0}."
+    },
+    "Companionship.KitchenTexts.DishesLow.Many": {
+      "en": "{1} of {0} dishes are ready or cooking.",
+      "zh": "已做好或正在做的菜：{1}/{0} 份。",
+      "text": "Platos listos o al fuego: {1} de {0}.",
+      "counts": {
+        "one": "Platos listos o al fuego: {1} de {0}.",
+        "other": "Platos listos o al fuego: {1} de {0}."
+      }
+    },
+    "Companionship.KitchenTexts.NoDishStorage": {
+      "en": "No storage is tagged {0}.",
+      "zh": "没有贴着「{0}」标签的储物家具。",
+      "text": "Ningún almacenamiento tiene la etiqueta {0}."
+    },
+    "Companionship.KitchenTexts.NothingToCook": {
+      "en": "She can't make any dish she knows from the food in tagged storage.",
+      "zh": "用有标签的储物家具里的食物，她会做的菜一道也做不了。",
+      "text": "No puede hacer ningún plato que conozca con la comida del almacenamiento con etiqueta."
+    },
+    "Companionship.KitchenTexts.NoStove": {
+      "en": "Every stove is busy.",
+      "zh": "灶台都在用。",
+      "text": "Todas las cocinas están ocupadas."
+    },
+    "Companionship.KitchenTexts.NoHeat": {
+      "en": "The stove has no fuel or power.",
+      "zh": "灶台没有燃料，也没有电。",
+      "text": "La cocina no tiene combustible ni electricidad."
+    },
+    "Companionship.KitchenTexts.Cooks": {
+      "en": "She cooks {0} on {1}.",
+      "zh": "她在{1}上做{0}。",
+      "text": "Prepara {0} en {1}."
+    },
+    "Companionship.KitchenTexts.DishReady": {
+      "en": "{0} is ready on {1}.",
+      "zh": "{1}上的{0}做好了。",
+      "text": "Ya está listo en {1}: {0}."
+    },
+    "Companionship.KitchenTexts.NotCooked": {
+      "en": "The stove didn't start.",
+      "zh": "灶台没有开始烹饪。",
+      "text": "La cocina no se puso en marcha."
+    },
+    "Companionship.KitchenTexts.PotEmpty": {
+      "en": "The hot pot is empty.",
+      "zh": "火锅空了。",
+      "text": "La olla eléctrica está vacía."
+    },
+    "Companionship.KitchenTexts.PotNoFood": {
+      "en": "Tagged food storage has no food for a hot pot.",
+      "zh": "有标签的食物储物家具里没有能煮火锅的食材。",
+      "text": "El almacenamiento con etiqueta de comida no tiene nada para la olla eléctrica."
+    },
+    "Companionship.KitchenTexts.PotNoPower": {
+      "en": "The hot pot has no power.",
+      "zh": "火锅没有电。",
+      "text": "La olla eléctrica no tiene electricidad."
+    },
+    "Companionship.KitchenTexts.PotInUse": {
+      "en": "The hot pot has food in it.",
+      "zh": "火锅里有食材。",
+      "text": "La olla eléctrica tiene comida dentro."
+    },
+    "Companionship.KitchenTexts.PotCooks": {
+      "en": "She fills {0} and starts cooking.",
+      "zh": "她往{0}里放好食材，开始煮。",
+      "text": "Llena {0} y empieza a cocinar."
+    },
+    "Companionship.KitchenTexts.PotNotStarted": {
+      "en": "The hot pot didn't start.",
+      "zh": "火锅没有开始煮。",
+      "text": "La olla eléctrica no se puso en marcha."
+    },
+    "Companionship.KitchenTexts.BarrelEmpty": {
+      "en": "{0} is empty.",
+      "zh": "{0}是空的。",
+      "text": "{0}: no hay nada dentro."
+    },
+    "Companionship.KitchenTexts.BarrelNoFood": {
+      "en": "Tagged food storage has nothing she can brew.",
+      "zh": "有标签的食物储物家具里没有能酿造的东西。",
+      "text": "El almacenamiento con etiqueta de comida no tiene nada que pueda fermentar."
+    },
+    "Companionship.KitchenTexts.BarrelBrewing.One": {
+      "en": "{0} hour left.",
+      "zh": "还剩 {0} 小时。",
+      "text": "Queda {0} hora."
+    },
+    "Companionship.KitchenTexts.BarrelBrewing.Many": {
+      "en": "{0} hours left.",
+      "zh": "还剩 {0} 小时。",
+      "text": "Quedan {0} horas.",
+      "counts": {
+        "one": "Queda {0} hora.",
+        "other": "Quedan {0} horas."
+      }
+    },
+    "Companionship.KitchenTexts.BarrelDone": {
+      "en": "The brew is done.",
+      "zh": "酿好了。",
+      "text": "La fermentación ha terminado."
+    },
+    "Companionship.KitchenTexts.NoBottleStorage": {
+      "en": "No storage is tagged for {0}.",
+      "zh": "没有标签对应{0}的储物家具。",
+      "text": "Ningún almacenamiento tiene etiqueta para {0}."
+    },
+    "Companionship.KitchenTexts.BarrelStarts": {
+      "en": "She fills {0} and starts brewing.",
+      "zh": "她往{0}里放好食材，开始酿造。",
+      "text": "Llena {0} y empieza la fermentación."
+    },
+    "Companionship.KitchenTexts.BarrelBottles": {
+      "en": "She bottles what's in {0}.",
+      "zh": "她把{0}里酿好的装瓶。",
+      "text": "Embotella lo que hay en {0}."
+    },
+    "Companionship.KitchenTexts.BarrelInUse": {
+      "en": "There is already food in it.",
+      "zh": "里面已经有食物了。",
+      "text": "Ya hay comida dentro."
+    },
+    "Companionship.KitchenTexts.BarrelNotStarted": {
+      "en": "The barrel didn't start.",
+      "zh": "酿酒桶没有开始酿造。",
+      "text": "El barril no se puso en marcha."
+    },
+    "Companionship.KitchenTexts.BarrelNotDone": {
+      "en": "The brew isn't done.",
+      "zh": "还没酿好。",
+      "text": "La fermentación no ha terminado."
+    },
+    "Companionship.KitchenTexts.Moldy": {
+      "en": "{0} has mold.",
+      "zh": "{0}长霉了。",
+      "text": "{0} tiene moho."
+    },
+    "Companionship.KitchenTexts.NoSpray": {
+      "en": "She needs {0}.",
+      "zh": "她需要{0}。",
+      "text": "Necesita {0}."
+    },
+    "Companionship.KitchenTexts.MoldyFoodOnly": {
+      "en": "{0} has moldy food. Turn on Clean moldy food too if you want her to clean it.",
+      "zh": "{0}里有发霉的食物。想让她清理的话，打开「也清理发霉的食物」。",
+      "text": "{0} tiene comida con moho. Activa «Limpiar también la comida con moho» si quieres que la limpie."
+    },
+    "Companionship.KitchenTexts.Sprays": {
+      "en": "She sprays {0}.",
+      "zh": "她给{0}消毒。",
+      "text": "Desinfecta {0}."
+    },
+    "Companionship.KitchenTexts.NotSprayed": {
+      "en": "She couldn't spray it.",
+      "zh": "她没能消毒。",
+      "text": "No pudo desinfectarlo."
+    },
+    "Companionship.KitchenTexts.NoTaggedStorage": {
+      "en": "no storage is tagged for it",
+      "zh": "没有对应标签的储物家具",
+      "text": "ningún almacenamiento tiene su etiqueta"
+    },
+    "Companionship.KitchenTexts.TaggedStorageFull": {
+      "en": "the storage tagged for it is full",
+      "zh": "对应标签的储物家具满了",
+      "text": "el almacenamiento con su etiqueta está lleno"
+    },
+    "Companionship.PanelTexts.Page.title": {
+      "en": "Companionship",
+      "zh": "陪伴",
+      "text": "Companionship"
+    },
+    "Companionship.PanelTexts.Page.tip": {
+      "en": "Her panel: chores, food, sleep and her look.",
+      "zh": "她的面板：家务、吃饭、睡觉和外貌。",
+      "text": "Su panel: tareas, comida, sueño y aspecto."
+    },
+    "Companionship.PanelTexts.Page.tab.today": {
+      "en": "Today",
+      "zh": "今天",
+      "text": "Hoy"
+    },
+    "Companionship.PanelTexts.Page.tab.farm": {
+      "en": "Farm",
+      "zh": "种田",
+      "text": "Cultivo"
+    },
+    "Companionship.PanelTexts.Page.tab.repairs": {
+      "en": "Repairs",
+      "zh": "维修",
+      "text": "Reparaciones"
+    },
+    "Companionship.PanelTexts.Page.tab.house": {
+      "en": "Housework",
+      "zh": "家务",
+      "text": "Tareas de casa"
+    },
+    "Companionship.PanelTexts.Page.tab.kitchen": {
+      "en": "Kitchen",
+      "zh": "厨房",
+      "text": "Cocina"
+    },
+    "Companionship.PanelTexts.Page.tab.workshop": {
+      "en": "Workshop",
+      "zh": "工坊",
+      "text": "Taller"
+    },
+    "Companionship.PanelTexts.Page.tab.her": {
+      "en": "Her",
+      "zh": "她",
+      "text": "Ella"
+    },
+    "Companionship.PanelTexts.Page.tab.settings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "Ajustes"
+    },
+    "Companionship.PanelTexts.Page.tab.animals": {
+      "en": "Animals",
+      "zh": "动物",
+      "text": "Animales"
+    },
+    "Companionship.PanelTexts.Page.headDay": {
+      "en": "Day {0}, {1}",
+      "zh": "第{0}天 {1}",
+      "text": "Día {0}, {1}"
+    },
+    "Companionship.PanelTexts.Page.footer": {
+      "en": "Every change saves and applies right away. Mod Manager shows the same settings.",
+      "zh": "每项改动都会马上保存并生效。Mod Manager 里也有同样的设置。",
+      "text": "Cada cambio se guarda y se aplica al momento. Mod Manager muestra los mismos ajustes."
+    },
+    "Companionship.PanelTexts.Page.escClose": {
+      "en": "close",
+      "zh": "关闭",
+      "text": "cerrar"
+    },
+    "Companionship.PanelTexts.Page.on": {
+      "en": "On",
+      "zh": "开",
+      "text": "Activado"
+    },
+    "Companionship.PanelTexts.Page.off": {
+      "en": "Off",
+      "zh": "关",
+      "text": "Desactivado"
+    },
+    "Companionship.PanelTexts.Page.none": {
+      "en": "None",
+      "zh": "无",
+      "text": "Ninguna"
+    },
+    "Companionship.PanelTexts.Page.and": {
+      "en": "{0} and {1}",
+      "zh": "{0}和{1}",
+      "text": "{0} y {1}"
+    },
+    "Companionship.PanelTexts.Page.listSep": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "Companionship.PanelTexts.Page.whereWhy": {
+      "en": "{0}. {1}",
+      "zh": "{0}。{1}",
+      "text": "{0}. {1}"
+    },
+    "Companionship.PanelTexts.Page.itemCount": {
+      "en": "{0} x{1}",
+      "zh": "{0} x{1}",
+      "text": "{0} x{1}"
+    },
+    "Companionship.PanelTexts.Page.durHM": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分钟",
+      "text": "{0} h {1} min"
+    },
+    "Companionship.PanelTexts.Page.durH": {
+      "en": "{0}h",
+      "zh": "{0}小时",
+      "text": "{0} h"
+    },
+    "Companionship.PanelTexts.Page.durM": {
+      "en": "{0}m",
+      "zh": "{0}分钟",
+      "text": "{0} min"
+    },
+    "Companionship.PanelTexts.Page.now": {
+      "en": "Now",
+      "zh": "现在",
+      "text": "Ahora"
+    },
+    "Companionship.PanelTexts.Page.where": {
+      "en": "Where",
+      "zh": "位置",
+      "text": "Dónde"
+    },
+    "Companionship.PanelTexts.Page.next": {
+      "en": "Next",
+      "zh": "接下来",
+      "text": "Siguiente"
+    },
+    "Companionship.PanelTexts.Page.nothingDue": {
+      "en": "Nothing is due",
+      "zh": "没有要做的事",
+      "text": "No hay nada pendiente"
+    },
+    "Companionship.PanelTexts.Page.notHome": {
+      "en": "She hasn't moved in yet. When she moves in is on the Her tab.",
+      "zh": "她还没有搬进来。什么时候搬进来，在「她」分页里设置。",
+      "text": "Aún no se ha mudado. En la pestaña Ella se ve cuándo lo hará."
+    },
+    "Companionship.PanelTexts.Page.stat.Satiety": {
+      "en": "Satiety",
+      "zh": "饱腹",
+      "text": "Saciedad"
+    },
+    "Companionship.PanelTexts.Page.stat.Stamina": {
+      "en": "Stamina",
+      "zh": "精力",
+      "text": "Energía"
+    },
+    "Companionship.PanelTexts.Page.stat.Morale": {
+      "en": "Morale",
+      "zh": "心态",
+      "text": "Moral"
+    },
+    "Companionship.PanelTexts.Page.stat.Life": {
+      "en": "Life",
+      "zh": "生命",
+      "text": "Vida"
+    },
+    "Companionship.PanelTexts.Page.herNote": {
+      "en": "She eats when Satiety drops below {0} and naps when Stamina drops below {1}. She can't be hurt.",
+      "zh": "饱腹低于{0}时她会吃东西，精力低于{1}时会小睡。她不会受伤。",
+      "text": "Come cuando su saciedad baja de {0} y duerme una siesta cuando su energía baja de {1}. No puede sufrir daño."
+    },
+    "Companionship.PanelTexts.Page.pauseTitle": {
+      "en": "Pause chores",
+      "zh": "暂停家务",
+      "text": "Pausar tareas"
+    },
+    "Companionship.PanelTexts.Page.paused": {
+      "en": "Chores paused {0}. She still eats and sleeps.",
+      "zh": "家务已暂停（{0}）。她照常吃饭睡觉。",
+      "text": "Tareas en pausa {0}. Sigue comiendo y durmiendo."
+    },
+    "Companionship.PanelTexts.Page.pauseNote": {
+      "en": "She stops every chore. She still eats and sleeps.",
+      "zh": "她会停下所有家务，但照常吃饭睡觉。",
+      "text": "Deja todas las tareas. Sigue comiendo y durmiendo."
+    },
+    "Companionship.PanelTexts.Page.resume": {
+      "en": "Resume",
+      "zh": "继续",
+      "text": "Reanudar"
+    },
+    "Companionship.PanelTexts.Page.pause.TwoHours": {
+      "en": "For 2 hours",
+      "zh": "2小时",
+      "text": "2 horas"
+    },
+    "Companionship.PanelTexts.Page.pause.Tomorrow": {
+      "en": "Until tomorrow",
+      "zh": "到明天",
+      "text": "Hasta mañana"
+    },
+    "Companionship.PanelTexts.Page.pause.UntilISay": {
+      "en": "Until I say",
+      "zh": "直到我说",
+      "text": "Hasta que yo diga"
+    },
+    "Companionship.PanelTexts.Page.choresTitle": {
+      "en": "Chores",
+      "zh": "家务",
+      "text": "Tareas"
+    },
+    "Companionship.PanelTexts.Page.jobsOn": {
+      "en": "{0} of {1} jobs on",
+      "zh": "已开启 {0}/{1} 项",
+      "text": "{0} de {1} tareas activadas"
+    },
+    "Companionship.PanelTexts.Page.upNext": {
+      "en": "Up next",
+      "zh": "接下来",
+      "text": "A continuación"
+    },
+    "Companionship.PanelTexts.Page.upNextNote": {
+      "en": "What's due now, in the order she'll do it: what you asked for first, then tab priority, then the order of jobs on a tab.",
+      "zh": "现在要做的事，按她做的顺序排列：先做你吩咐的，再看分页的优先级，最后按分页里的顺序。",
+      "text": "Lo que está pendiente ahora, en el orden en que lo hará: primero lo que le pediste, luego la prioridad de cada pestaña y luego el orden de las tareas de la pestaña."
+    },
+    "Companionship.PanelTexts.Page.upNextPaused": {
+      "en": "Paused {0}. Nothing here runs until then, except eating and sleep.",
+      "zh": "已暂停（{0}）。在那之前，除了吃饭和睡觉，这里的事都不会做。",
+      "text": "En pausa {0}. Hasta entonces no hace nada de esto, salvo comer y dormir."
+    },
+    "Companionship.PanelTexts.Page.upNextEmpty": {
+      "en": "Nothing is due. She rests until something comes up.",
+      "zh": "没有要做的事。她会休息，直到有事可做。",
+      "text": "No hay nada pendiente. Descansa hasta que surja algo."
+    },
+    "Companionship.PanelTexts.Page.pill.now": {
+      "en": "Doing now",
+      "zh": "正在做",
+      "text": "En ello"
+    },
+    "Companionship.PanelTexts.Page.pill.skip": {
+      "en": "Skipped today",
+      "zh": "今天跳过",
+      "text": "Saltada hoy"
+    },
+    "Companionship.PanelTexts.Page.pill.wait": {
+      "en": "Waiting",
+      "zh": "等待中",
+      "text": "En espera"
+    },
+    "Companionship.PanelTexts.Page.pill.asked": {
+      "en": "You asked",
+      "zh": "你吩咐的",
+      "text": "Lo pediste"
+    },
+    "Companionship.PanelTexts.Page.doNext": {
+      "en": "Do it next",
+      "zh": "下一个做",
+      "text": "Hacer a continuación"
+    },
+    "Companionship.PanelTexts.Page.skipToday": {
+      "en": "Skip today",
+      "zh": "今天跳过",
+      "text": "Saltar hoy"
+    },
+    "Companionship.PanelTexts.Page.undo": {
+      "en": "Undo",
+      "zh": "撤销",
+      "text": "Deshacer"
+    },
+    "Companionship.PanelTexts.Page.needsTitle": {
+      "en": "Needs you",
+      "zh": "需要你处理",
+      "text": "Te necesita"
+    },
+    "Companionship.PanelTexts.Page.needsNone": {
+      "en": "Nothing needs you right now.",
+      "zh": "现在没有要你处理的事。",
+      "text": "Ahora mismo nada te necesita."
+    },
+    "Companionship.PanelTexts.Page.wentTitle": {
+      "en": "Where things went",
+      "zh": "东西去哪了",
+      "text": "Dónde fueron las cosas"
+    },
+    "Companionship.PanelTexts.Page.wentNone": {
+      "en": "Nothing yet today.",
+      "zh": "今天还没有。",
+      "text": "Hoy aún nada."
+    },
+    "Companionship.PanelTexts.Page.did": {
+      "en": "Did: ",
+      "zh": "做了：",
+      "text": "Hecho: "
+    },
+    "Companionship.PanelTexts.Page.toBag": {
+      "en": "to a shopping bag",
+      "zh": "放进了购物袋",
+      "text": "a una bolsa de compras"
+    },
+    "Companionship.PanelTexts.Page.toStorage": {
+      "en": "to {0}",
+      "zh": "放到了{0}",
+      "text": "a {0}"
+    },
+    "Companionship.PanelTexts.Page.prio": {
+      "en": "Priority",
+      "zh": "优先级",
+      "text": "Prioridad"
+    },
+    "Companionship.PanelTexts.Page.ch.prio.High": {
+      "en": "High",
+      "zh": "高",
+      "text": "Alta"
+    },
+    "Companionship.PanelTexts.Page.ch.prio.Normal": {
+      "en": "Normal",
+      "zh": "中",
+      "text": "Normal"
+    },
+    "Companionship.PanelTexts.Page.ch.prio.Low": {
+      "en": "Low",
+      "zh": "低",
+      "text": "Baja"
+    },
+    "Companionship.PanelTexts.Page.prioNote.High": {
+      "en": "Its jobs go before Normal and Low tabs.",
+      "zh": "这里的活排在「中」和「低」分页之前。",
+      "text": "Sus tareas van antes que las de las pestañas Normal y Baja."
+    },
+    "Companionship.PanelTexts.Page.prioNote.Normal": {
+      "en": "Its jobs go after High tabs and before Low ones.",
+      "zh": "这里的活排在「高」分页之后，「低」分页之前。",
+      "text": "Sus tareas van después de las pestañas Alta y antes de las Baja."
+    },
+    "Companionship.PanelTexts.Page.prioNote.Low": {
+      "en": "Its jobs wait while High and Normal tabs have work.",
+      "zh": "「高」和「中」分页有活时，这里的活要等。",
+      "text": "Sus tareas esperan mientras las pestañas Alta y Normal tengan trabajo."
+    },
+    "Companionship.PanelTexts.Page.tabWhat.farm": {
+      "en": "farm jobs",
+      "zh": "种田的活",
+      "text": "tareas de cultivo"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.repairs": {
+      "en": "repair jobs",
+      "zh": "维修的活",
+      "text": "reparaciones"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.house": {
+      "en": "housework",
+      "zh": "家务",
+      "text": "tareas de casa"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.kitchen": {
+      "en": "kitchen jobs",
+      "zh": "厨房的活",
+      "text": "tareas de cocina"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.workshop": {
+      "en": "workshop jobs",
+      "zh": "工坊的活",
+      "text": "tareas de taller"
+    },
+    "Companionship.PanelTexts.Page.tabWhat.animals": {
+      "en": "animal jobs",
+      "zh": "照顾动物的活",
+      "text": "tareas con animales"
+    },
+    "Companionship.PanelTexts.Page.tabSumOff": {
+      "en": "Off. She does no {0}. Your settings are kept for when you turn it back on.",
+      "zh": "已关闭。她不做{0}。你的设置会保留，重新打开时照旧。",
+      "text": "Desactivado. No hace {0}. Tus ajustes se conservan para cuando lo vuelvas a activar."
+    },
+    "Companionship.PanelTexts.Page.tabSumNone": {
+      "en": "Every job on this tab is off.",
+      "zh": "这个分页的活都关了。",
+      "text": "Todas las tareas de esta pestaña están desactivadas."
+    },
+    "Companionship.PanelTexts.Page.tabSum": {
+      "en": "She {0}.",
+      "zh": "她会{0}。",
+      "text": "Ella {0}."
+    },
+    "Companionship.PanelTexts.Page.last": {
+      "en": "Last: {0}",
+      "zh": "上次：{0}",
+      "text": "Última vez: {0}"
+    },
+    "Companionship.PanelTexts.Page.gameTip": {
+      "en": "Game tip:",
+      "zh": "游戏提示：",
+      "text": "Consejo del juego:"
+    },
+    "Companionship.PanelTexts.Page.details": {
+      "en": "Details",
+      "zh": "详情",
+      "text": "Detalles"
+    },
+    "Companionship.PanelTexts.Page.fUses": {
+      "en": "Uses",
+      "zh": "消耗",
+      "text": "Usa"
+    },
+    "Companionship.PanelTexts.Page.fTo": {
+      "en": "Results go to",
+      "zh": "放到",
+      "text": "El resultado va a"
+    },
+    "Companionship.PanelTexts.Page.fNoRoom": {
+      "en": "When there's no room",
+      "zh": "没地方时",
+      "text": "Cuando no hay sitio"
+    },
+    "Companionship.PanelTexts.Page.fLimit": {
+      "en": "Limit",
+      "zh": "限制",
+      "text": "Límite"
+    },
+    "Companionship.PanelTexts.Page.fLast": {
+      "en": "Last done",
+      "zh": "上次完成",
+      "text": "Última vez"
+    },
+    "Companionship.PanelTexts.Page.never": {
+      "en": "Never",
+      "zh": "从未",
+      "text": "Nunca"
+    },
+    "Companionship.PanelTexts.Page.noRoom.ShoppingBag": {
+      "en": "A shopping bag by the front door.",
+      "zh": "放进门口的购物袋。",
+      "text": "Una bolsa de compras junto a la puerta principal."
+    },
+    "Companionship.PanelTexts.Page.noRoom.WaitForRoom": {
+      "en": "She waits until there's room.",
+      "zh": "她会等到有地方再做。",
+      "text": "Espera hasta que haya sitio."
+    },
+    "Companionship.PanelTexts.Page.change": {
+      "en": "Change",
+      "zh": "更改",
+      "text": "Cambiar"
+    },
+    "Companionship.PanelTexts.Page.destNoStorage": {
+      "en": "No storage has this tag, so it goes in a shopping bag.",
+      "zh": "没有储物柜贴了这个标签，所以会放进购物袋。",
+      "text": "Ningún almacenamiento tiene esta etiqueta, así que va a una bolsa de compras."
+    },
+    "Companionship.PanelTexts.Page.destNoStorageWait": {
+      "en": "No storage has this tag, so she waits until one does.",
+      "zh": "没有储物柜贴了这个标签，她会等到有了再做。",
+      "text": "Ningún almacenamiento tiene esta etiqueta, así que espera hasta que lo haya."
+    },
+    "Companionship.PanelTexts.Page.keepInStockNote": {
+      "en": "She crafts more when you have fewer than this",
+      "zh": "少于这个数时她会再做",
+      "text": "Fabrica más cuando tienes menos de esta cantidad"
+    },
+    "Companionship.PanelTexts.Page.colItem": {
+      "en": "Item",
+      "zh": "物品",
+      "text": "Objeto"
+    },
+    "Companionship.PanelTexts.Page.colKeep": {
+      "en": "Keep",
+      "zh": "保持",
+      "text": "Mantener"
+    },
+    "Companionship.PanelTexts.Page.colNow": {
+      "en": "Have",
+      "zh": "现有",
+      "text": "Tienes"
+    },
+    "Companionship.PanelTexts.Page.colGoes": {
+      "en": "Goes to",
+      "zh": "放到",
+      "text": "Va a"
+    },
+    "Companionship.PanelTexts.Page.have": {
+      "en": "Have {0}",
+      "zh": "有 {0}",
+      "text": "Tienes {0}"
+    },
+    "Companionship.PanelTexts.Page.makes": {
+      "en": "Makes {0}",
+      "zh": "做 {0}",
+      "text": "Produce {0}"
+    },
+    "Companionship.PanelTexts.Page.shoppingBag": {
+      "en": "Shopping bag",
+      "zh": "购物袋",
+      "text": "Bolsa de compras"
+    },
+    "Companionship.PanelTexts.Page.noTagStorage": {
+      "en": "(no {0} storage)",
+      "zh": "（没有「{0}」储物柜）",
+      "text": "(sin almacenamiento de {0})"
+    },
+    "Companionship.PanelTexts.Page.stockEmpty": {
+      "en": "Nothing to keep in stock yet.",
+      "zh": "还没有要保持库存的东西。",
+      "text": "Aún no hay nada que mantener en reserva."
+    },
+    "Companionship.PanelTexts.Page.add.seeds": {
+      "en": "+ Add a seed",
+      "zh": "+ 添加种子",
+      "text": "+ Añadir una semilla"
+    },
+    "Companionship.PanelTexts.Page.add.craftable": {
+      "en": "+ Add something to keep in stock",
+      "zh": "+ 添加要保持库存的东西",
+      "text": "+ Añadir algo que mantener en reserva"
+    },
+    "Companionship.PanelTexts.Page.add.foods": {
+      "en": "+ Add",
+      "zh": "+ 添加",
+      "text": "+ Añadir"
+    },
+    "Companionship.PanelTexts.Page.listEmpty": {
+      "en": "Your list is empty.",
+      "zh": "列表是空的。",
+      "text": "Tu lista está vacía."
+    },
+    "Companionship.PanelTexts.Page.eachFix": {
+      "en": "Each fix",
+      "zh": "每项修理",
+      "text": "Cada arreglo"
+    },
+    "Companionship.PanelTexts.Page.cookNow": {
+      "en": "Right now that's {0}, +{1} {2}, from {3}. {4} on the {5}.",
+      "zh": "现在是{0}，{2}+{1}，用{3}。在{5}上要{4}。",
+      "text": "Ahora mismo es {0}, +{1} {2}, con {3}. {4} en {5}."
+    },
+    "Companionship.PanelTexts.Page.cookNowHere": {
+      "en": "Right now that's {0}, +{1} {2}. {3} on the {4}.",
+      "zh": "现在是{0}，{2}+{1}。在{4}上要{3}。",
+      "text": "Ahora mismo es {0}, +{1} {2}. {3} en {4}."
+    },
+    "Companionship.PanelTexts.Page.cookNone": {
+      "en": "Right now she can't cook anything for {0} with what's in storage.",
+      "zh": "现在用储物柜里的东西，做不出补{0}的料理。",
+      "text": "Ahora mismo no puede cocinar nada para {0} con lo que hay en el almacenamiento."
+    },
+    "Companionship.PanelTexts.Page.desc.1615": {
+      "en": "Waters every planter that hasn't been watered today.",
+      "zh": "给今天还没浇过水的种植盆浇水。",
+      "text": "Riega todas las macetas que no se han regado hoy."
+    },
+    "Companionship.PanelTexts.Page.uses.1615": {
+      "en": "Her Stamina",
+      "zh": "她的精力",
+      "text": "Su energía"
+    },
+    "Companionship.PanelTexts.Page.limit.1615": {
+      "en": "Once a day for each planter.",
+      "zh": "每个种植盆每天一次。",
+      "text": "Una vez al día por maceta."
+    },
+    "Companionship.PanelTexts.Page.desc.1614": {
+      "en": "Pulls weeds out of a planter.",
+      "zh": "拔掉种植盆里的杂草。",
+      "text": "Quita la maleza de una maceta."
+    },
+    "Companionship.PanelTexts.Page.desc.1613": {
+      "en": "Gets rid of pests on a plant.",
+      "zh": "清除植物上的虫害。",
+      "text": "Elimina las plagas de una planta."
+    },
+    "Companionship.PanelTexts.Page.desc.1617": {
+      "en": "Picks a ripe crop. When you harvest, the crop comes to you. When she does, it goes to storage.",
+      "zh": "收获成熟的作物。你收获时作物归你，她收获时作物放进储物柜。",
+      "text": "Recoge un cultivo maduro. Cuando cosechas tú, el cultivo va a ti. Cuando lo hace ella, va al almacenamiento."
+    },
+    "Companionship.PanelTexts.Page.desc.1610": {
+      "en": "Plants a seed in an empty planter.",
+      "zh": "在空的种植盆里播种。",
+      "text": "Planta una semilla en una maceta vacía."
+    },
+    "Companionship.PanelTexts.Page.uses.1610": {
+      "en": "Seeds from tagged storage",
+      "zh": "有标签的储物柜里的种子",
+      "text": "Semillas del almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.desc.1611": {
+      "en": "Puts fertilizer on a planter.",
+      "zh": "给种植盆施肥。",
+      "text": "Echa abono en una maceta."
+    },
+    "Companionship.PanelTexts.Page.uses.1611": {
+      "en": "Fertilizer from tagged storage",
+      "zh": "有标签的储物柜里的肥料",
+      "text": "Abono del almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.why.1618": {
+      "en": "Off at first because it resets a planter and can't be undone.",
+      "zh": "默认关闭，因为它会重置种植盆，而且无法撤销。",
+      "text": "Empieza desactivado porque restablece una maceta y no se puede deshacer."
+    },
+    "Companionship.PanelTexts.Page.desc.1618": {
+      "en": "Resets a planter's soil.",
+      "zh": "重置种植盆的土壤。",
+      "text": "Restablece la tierra de una maceta."
+    },
+    "Companionship.PanelTexts.Page.desc.1704": {
+      "en": "Fills the compost bin and takes out the fertilizer.",
+      "zh": "往堆肥箱里放东西，再把做好的肥料取出来。",
+      "text": "Llena el compostador y saca el abono."
+    },
+    "Companionship.PanelTexts.Page.uses.1704": {
+      "en": "Spoiled food",
+      "zh": "腐败的食物",
+      "text": "Comida podrida"
+    },
+    "Companionship.PanelTexts.Page.desc.30": {
+      "en": "Fixes a door.",
+      "zh": "修理门。",
+      "text": "Repara una puerta."
+    },
+    "Companionship.PanelTexts.Page.desc.44": {
+      "en": "Repairs a window.",
+      "zh": "修理窗户。",
+      "text": "Repara una ventana."
+    },
+    "Companionship.PanelTexts.Page.desc.9121": {
+      "en": "Repairs traps and barriers.",
+      "zh": "修理陷阱和路障。",
+      "text": "Repara trampas y barreras."
+    },
+    "Companionship.PanelTexts.Page.uses.9121": {
+      "en": "Materials from your home, more for more damage",
+      "zh": "家里的材料，损坏越多用得越多",
+      "text": "Materiales de tu casa, más cuanto mayor es el daño"
+    },
+    "Companionship.PanelTexts.Page.desc.221": {
+      "en": "Uses a Door Repair Kit or a Window Repair Kit to restore durability.",
+      "zh": "用门板修补材料或窗户修补材料恢复耐久。",
+      "text": "Usa Material para reparar puertas o Material para reparar ventanas para recuperar durabilidad."
+    },
+    "Companionship.PanelTexts.Page.uses.221": {
+      "en": "Door Repair Kit or Window Repair Kit from your home",
+      "zh": "家里的门板修补材料或窗户修补材料",
+      "text": "Material para reparar puertas o Material para reparar ventanas de tu casa"
+    },
+    "Companionship.PanelTexts.Page.desc.220": {
+      "en": "Fixes the workbench, the stairs and the entrance once each, when she has what each fix needs.",
+      "zh": "材料够的时候，把工作台、楼梯和入口各修一次。",
+      "text": "Arregla el banco de trabajo, las escaleras y la entrada una vez cada uno, cuando tiene lo que necesita cada arreglo."
+    },
+    "Companionship.PanelTexts.Page.uses.220": {
+      "en": "What each fix asks for",
+      "zh": "每项修理要的东西",
+      "text": "Lo que pide cada arreglo"
+    },
+    "Companionship.PanelTexts.Page.limit.220": {
+      "en": "Once for each fix.",
+      "zh": "每项只修一次。",
+      "text": "Una vez por arreglo."
+    },
+    "Companionship.PanelTexts.Page.why.218": {
+      "en": "Off at first because it uses up Scrap Metal.",
+      "zh": "默认关闭，因为它会消耗铁皮。",
+      "text": "Empieza desactivado porque gasta Chapa de hierro."
+    },
+    "Companionship.PanelTexts.Page.desc.218": {
+      "en": "Uses 1 Scrap Metal for 50 more max durability on a door.",
+      "zh": "用 1 块铁皮让门的耐久上限加 50。",
+      "text": "Usa 1 Chapa de hierro para dar 50 más de durabilidad máxima a una puerta."
+    },
+    "Companionship.PanelTexts.Page.uses.218": {
+      "en": "Scrap Metal from your home",
+      "zh": "家里的铁皮",
+      "text": "Chapa de hierro de tu casa"
+    },
+    "Companionship.PanelTexts.Page.why.2126": {
+      "en": "Off at first because it uses up Broken Glass.",
+      "zh": "默认关闭，因为它会消耗碎玻璃。",
+      "text": "Empieza desactivado porque gasta Vidrio roto."
+    },
+    "Companionship.PanelTexts.Page.desc.2126": {
+      "en": "Uses 1 Broken Glass for 50 more max durability on a window.",
+      "zh": "用 1 块碎玻璃让窗户的耐久上限加 50。",
+      "text": "Usa 1 Vidrio roto para dar 50 más de durabilidad máxima a una ventana."
+    },
+    "Companionship.PanelTexts.Page.uses.2126": {
+      "en": "Broken Glass from your home",
+      "zh": "家里的碎玻璃",
+      "text": "Vidrio roto de tu casa"
+    },
+    "Companionship.PanelTexts.Page.desc.1654": {
+      "en": "Puts what's in the shopping bags by the front door into storage. She uses tagged storage only, so anything with no tagged storage stays in the bag.",
+      "zh": "把门口购物袋里的东西放进储物柜。她只用有标签的储物柜，所以没有对应储物柜的东西会留在袋子里。",
+      "text": "Guarda en el almacenamiento lo que hay en las bolsas de compras junto a la puerta principal. Solo usa el almacenamiento con etiqueta, así que lo que no tenga uno se queda en la bolsa."
+    },
+    "Companionship.PanelTexts.Page.uses.1654": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Nada"
+    },
+    "Companionship.PanelTexts.Page.desc.217": {
+      "en": "Tidies the magazines.",
+      "zh": "整理杂志。",
+      "text": "Ordena las revistas."
+    },
+    "Companionship.PanelTexts.Page.limit.217": {
+      "en": "Once a day. The game allows no more.",
+      "zh": "每天一次，游戏只允许这么多。",
+      "text": "Una vez al día. El juego no permite más."
+    },
+    "Companionship.PanelTexts.Page.desc.1776": {
+      "en": "Lights the heating stove when the room is colder than the word you pick. These are the words the game shows for how warm a room is.",
+      "zh": "房间比你选的那一档冷时，她会点燃暖炉。这些是游戏里显示房间冷暖用的词。",
+      "text": "Enciende la estufa cuando la habitación está más fría que la palabra que elijas. Son las palabras que usa el juego para decir cuánto calor hace en una habitación."
+    },
+    "Companionship.PanelTexts.Page.uses.1776": {
+      "en": "Fuel from tagged storage",
+      "zh": "有标签的储物柜里的燃料",
+      "text": "Combustible del almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.why.1755": {
+      "en": "Off at first because fuel in a generator burns whenever it runs.",
+      "zh": "默认关闭，因为发电机运行时会一直烧燃料。",
+      "text": "Empieza desactivado porque el combustible de un generador se quema siempre que está en marcha."
+    },
+    "Companionship.PanelTexts.Page.desc.1755": {
+      "en": "Adds fuel to each generator that's running low. She takes fuel from tagged storage only, so books and notes never get burned. With a battery, the generator's Auto Start turns it on and off.",
+      "zh": "给燃料不多的发电机加燃料。她只从有标签的储物柜拿燃料，所以书和笔记不会被烧掉。有电池时，发电机的「自动开启」会自己开关。",
+      "text": "Añade combustible a cada generador al que le queda poco. Solo usa combustible del almacenamiento con etiqueta, así que nunca se queman libros ni notas. Con una batería, el Arranque automático del generador lo enciende y lo apaga."
+    },
+    "Companionship.PanelTexts.Page.why.1703": {
+      "en": "Off at first because it costs her Stamina and Satiety.",
+      "zh": "默认关闭，因为它会消耗她的精力和饱腹。",
+      "text": "Empieza desactivado porque le cuesta energía y saciedad."
+    },
+    "Companionship.PanelTexts.Page.desc.1703": {
+      "en": "Makes power by hand.",
+      "zh": "手动发电。",
+      "text": "Genera electricidad a mano."
+    },
+    "Companionship.PanelTexts.Page.uses.1703": {
+      "en": "Her Stamina and Satiety",
+      "zh": "她的精力和饱腹",
+      "text": "Su energía y su saciedad"
+    },
+    "Companionship.PanelTexts.Page.why.1790": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "Empieza desactivado porque gasta comida."
+    },
+    "Companionship.PanelTexts.Page.desc.1790": {
+      "en": "Keeps food in every rat cage so the rats keep making power. The cage panel shows how many days of power its food is good for, and she keeps it at least this high.",
+      "zh": "给每个老鼠笼放食物，让老鼠一直发电。笼子的面板会显示食物还够发几天电，她会让它至少保持这么多天。",
+      "text": "Mantiene comida en todas las jaulas para ratas para que sigan generando electricidad. El panel de la jaula muestra para cuántos días de electricidad alcanza la comida, y ella la mantiene al menos en este nivel."
+    },
+    "Companionship.PanelTexts.Page.uses.1790": {
+      "en": "Food from tagged food storage, and live rats",
+      "zh": "有标签的食物储物柜里的食物，还有活老鼠",
+      "text": "Comida del almacenamiento con etiqueta de comida, y ratas vivas"
+    },
+    "Companionship.PanelTexts.Page.desc.1753": {
+      "en": "Empties the drone hub's cargo bay into tagged storage. A drone back from a trip only unloads into the bay when its load fits, and it can't trade again until it has.",
+      "zh": "把无人机货舱里的东西放进有标签的储物柜。无人机回来时，货装得下才会卸进货舱，卸完之前它不能再去交易。",
+      "text": "Vacía la bodega de la consola de drones en el almacenamiento con etiqueta. Un dron que vuelve de un viaje solo descarga en la bodega cuando cabe su carga, y no puede volver a comerciar hasta que lo haga."
+    },
+    "Companionship.PanelTexts.Page.desc.1700": {
+      "en": "Cooks on a stove whenever the storage for dishes has fewer dishes than you set. She picks the dish the same way Cook a Meal does.",
+      "zh": "放料理的储物柜里少于你设的数量时，她会用灶台做饭。选料理的方法和「做一顿饭」一样。",
+      "text": "Cocina cuando el almacenamiento para platos tiene menos platos de los que fijaste. Elige el plato igual que en Cocinar una comida."
+    },
+    "Companionship.PanelTexts.Page.uses.1700": {
+      "en": "Ingredients from tagged food storage",
+      "zh": "有标签的食物储物柜里的食材",
+      "text": "Ingredientes del almacenamiento con etiqueta de comida"
+    },
+    "Companionship.PanelTexts.Page.why.2123": {
+      "en": "Off at first because it uses a lot of ingredients.",
+      "zh": "默认关闭，因为它会用掉很多食材。",
+      "text": "Empieza desactivado porque usa muchos ingredientes."
+    },
+    "Companionship.PanelTexts.Page.desc.2123": {
+      "en": "Cooks food in the hot pot. You both eat from it one serving at a time until it's empty.",
+      "zh": "在火锅里做饭。你们俩一次吃一份，直到吃完。",
+      "text": "Cocina en la olla eléctrica. Es para ti y para ella, una ración cada vez, hasta que se vacía."
+    },
+    "Companionship.PanelTexts.Page.uses.2123": {
+      "en": "Ingredients from tagged food storage, and power while there's food in the pot",
+      "zh": "有标签的食物储物柜里的食材，锅里有吃的时还要用电",
+      "text": "Ingredientes del almacenamiento con etiqueta de comida, y electricidad mientras haya comida en la olla"
+    },
+    "Companionship.PanelTexts.Page.why.1706": {
+      "en": "Off at first because it ties up ingredients for days.",
+      "zh": "默认关闭，因为它会占用食材好几天。",
+      "text": "Empieza desactivado porque ocupa ingredientes durante días."
+    },
+    "Companionship.PanelTexts.Page.desc.1706": {
+      "en": "Starts a brew in the brewing barrel and bottles it when it's done.",
+      "zh": "在酿酒桶里开始酿造，酿好后装瓶。",
+      "text": "Empieza una fermentación en el barril de fermentación y la embotella cuando termina."
+    },
+    "Companionship.PanelTexts.Page.why.2006": {
+      "en": "Off at first because it uses up disinfectant.",
+      "zh": "默认关闭，因为它会消耗消毒剂。",
+      "text": "Empieza desactivado porque gasta desinfectante."
+    },
+    "Companionship.PanelTexts.Page.why.7762001": {
+      "en": "Off at first so nothing changes until you turn it on.",
+      "zh": "默认关闭，你打开之前什么都不会变。",
+      "text": "Empieza desactivado para que nada cambie hasta que lo actives."
+    },
+    "Companionship.PanelTexts.Page.why.7762002": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "Empieza desactivado porque gasta comida."
+    },
+    "Companionship.PanelTexts.Page.why.7762003": {
+      "en": "Off at first because eggs you want to hatch would be taken too.",
+      "zh": "默认关闭，因为想孵化的蛋也会被收走。",
+      "text": "Empieza desactivado porque también se llevaría los huevos que quieras incubar."
+    },
+    "Companionship.PanelTexts.Page.why.7762004": {
+      "en": "Off at first because it uses up medicine.",
+      "zh": "默认关闭，因为它会消耗药品。",
+      "text": "Empieza desactivado porque gasta medicinas."
+    },
+    "Companionship.PanelTexts.Page.why.7762005": {
+      "en": "Off at first because it uses up disinfectant.",
+      "zh": "默认关闭，因为它会消耗消毒剂。",
+      "text": "Empieza desactivado porque gasta desinfectante."
+    },
+    "Companionship.PanelTexts.Page.why.7762006": {
+      "en": "Off at first so nothing changes until you turn it on.",
+      "zh": "默认关闭，你打开之前什么都不会变。",
+      "text": "Empieza desactivado para que nada cambie hasta que lo actives."
+    },
+    "Companionship.PanelTexts.Page.why.7762007": {
+      "en": "Off at first because it takes animals out of your pens.",
+      "zh": "默认关闭，因为它会把动物从养殖舍里取走。",
+      "text": "Empieza desactivado porque saca animales de tus corrales."
+    },
+    "Companionship.PanelTexts.Page.why.80061": {
+      "en": "Off at first because it uses up food.",
+      "zh": "默认关闭，因为它会消耗食物。",
+      "text": "Empieza desactivado porque gasta comida."
+    },
+    "Companionship.PanelTexts.Page.desc.2006": {
+      "en": "Only during the mold crisis. She moves clean food off moldy spots and sprays the spots, then cleans the moldy food and moves it to storage with no mold.",
+      "zh": "只在霉菌危机期间做。她会把干净的食物从发霉的格子挪走并喷消毒剂，再清理发霉的食物，放到没有霉菌的储物柜。",
+      "text": "Solo durante la crisis del moho. Aparta la comida limpia de los sitios con moho y los rocía, luego limpia la comida con moho y la lleva a un almacenamiento sin moho."
+    },
+    "Companionship.PanelTexts.Page.uses.2006": {
+      "en": "Disinfectant from tagged storage",
+      "zh": "有标签的储物柜里的消毒剂",
+      "text": "Desinfectante del almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.desc.37": {
+      "en": "Crafts at the workbench to keep things in stock. Each thing goes to storage tagged for it.",
+      "zh": "在工作台制作东西，保持库存。做好的东西放进对应标签的储物柜。",
+      "text": "Fabrica en el banco de trabajo para mantener cosas en stock. Cada cosa va al almacenamiento con su etiqueta."
+    },
+    "Companionship.PanelTexts.Page.desc.7762001": {
+      "en": "Cleans the manure out of every animal pen and empties its Manure Trough. Each pile of manure becomes one Basic Fertilizer in tagged storage. What doesn't fit stays in the pen.",
+      "zh": "清掉每个养殖舍里的粪肥，再清空集粪槽。每份粪肥变成一份基础肥料，放进有标签的储物柜。放不下的留在养殖舍里。",
+      "text": "Limpia los excrementos de todos los corrales y vacía su bandeja de excrementos. Cada montón se convierte en un Abono básico en el almacenamiento con etiqueta. Lo que no cabe se queda en el corral."
+    },
+    "Companionship.PanelTexts.Page.desc.7762002": {
+      "en": "Puts food in the Feeding Trough of every pen that's running low. She only gives animals food they can eat, and never spoiled food, polluted food or dishes.",
+      "zh": "给快没食物的养殖舍的食槽添食物。她只给动物能吃的，不会放腐败的、被污染的食物和料理。",
+      "text": "Pone comida en el comedero de cada corral al que le queda poca. Solo da a los animales comida que pueden comer, y nunca comida podrida, comida contaminada ni platos."
+    },
+    "Companionship.PanelTexts.Page.desc.7762003": {
+      "en": "Takes eggs and down out of the pens and puts them in tagged storage. Set how many eggs to leave if you want some to hatch.",
+      "zh": "把养殖舍里的蛋和羽绒收进有标签的储物柜。想孵化的话，设一下要留几个蛋。",
+      "text": "Recoge los huevos y el plumón de los corrales y los pone en el almacenamiento con etiqueta. Fija cuántos huevos dejar si quieres que algunos eclosionen."
+    },
+    "Companionship.PanelTexts.Page.desc.7762004": {
+      "en": "Gives sick animals the medicine for what they have. She uses the medicine made for that sickness first, and Veterinary Medicine if there's none.",
+      "zh": "给生病的动物用对症的药。先用专治这种病的药，没有的话用兽药。",
+      "text": "Da a los animales enfermos la medicina para lo que tienen. Usa primero la medicina propia de esa enfermedad, y Medicamento veterinario si no hay."
+    },
+    "Companionship.PanelTexts.Page.desc.7762005": {
+      "en": "Sprays a pen with Disinfectant Spray. One use keeps the pen disinfected for 3 days.",
+      "zh": "用消毒喷雾给养殖舍消毒。用一次，效果保持 3 天。",
+      "text": "Rocía un corral con Desinfectante en aerosol. Cada uso mantiene el corral desinfectado 3 días."
+    },
+    "Companionship.PanelTexts.Page.desc.7762006": {
+      "en": "Takes dead animals out of the pens and puts them in storage tagged for them. They keep going bad there, so use them soon.",
+      "zh": "把死掉的动物从养殖舍里取出来，放进对应标签的储物柜。放在那里还是会慢慢腐败，要尽快用掉。",
+      "text": "Saca de los corrales a los animales muertos y los pone en el almacenamiento con su etiqueta. Allí se siguen estropeando, así que úsalos pronto."
+    },
+    "Companionship.PanelTexts.Page.desc.7762007": {
+      "en": "Takes grown animals out alive and puts them in storage tagged for them. She takes the oldest first, and never one you marked Keep or a sick one.",
+      "zh": "把成年动物活着取出来，放进对应标签的储物柜。先取最老的，不会动你标了「留种」的和生病的。",
+      "text": "Saca vivos a los animales adultos y los pone en el almacenamiento con su etiqueta. Empieza por los más viejos, y nunca saca uno que hayas marcado con «Reservar para cría» ni uno enfermo."
+    },
+    "Companionship.PanelTexts.Page.desc.80061": {
+      "en": "Grinds animal feed in the Feed Grinder until storage has as many as you set. She puts the finished feed in tagged storage. The grinder needs power.",
+      "zh": "用饲料研磨机磨饲料，直到储物柜里有你设的数量。磨好的饲料放进有标签的储物柜。研磨机要用电。",
+      "text": "Muele alimento para animales en el molino hasta que el almacenamiento tenga la cantidad que fijaste. Pone el alimento terminado en el almacenamiento con etiqueta. El molino necesita electricidad."
+    },
+    "Companionship.PanelTexts.Page.uses.37": {
+      "en": "Materials from tagged storage",
+      "zh": "有标签的储物柜里的材料",
+      "text": "Materiales del almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.uses.7762001": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Nada"
+    },
+    "Companionship.PanelTexts.Page.uses.7762002": {
+      "en": "Animal feed from tagged storage, and food from tagged food storage",
+      "zh": "有标签的储物柜里的饲料，和有标签的食物储物柜里的食物",
+      "text": "Alimento para animales del almacenamiento con etiqueta, y comida del almacenamiento con etiqueta de comida"
+    },
+    "Companionship.PanelTexts.Page.uses.7762003": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Nada"
+    },
+    "Companionship.PanelTexts.Page.uses.7762004": {
+      "en": "Medicine from tagged storage",
+      "zh": "有标签的储物柜里的药品",
+      "text": "Medicinas del almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.uses.7762005": {
+      "en": "Disinfectant from tagged storage",
+      "zh": "有标签的储物柜里的消毒剂",
+      "text": "Desinfectante del almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.uses.7762006": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Nada"
+    },
+    "Companionship.PanelTexts.Page.uses.7762007": {
+      "en": "Nothing",
+      "zh": "无",
+      "text": "Nada"
+    },
+    "Companionship.PanelTexts.Page.uses.80061": {
+      "en": "Ingredients from tagged food storage",
+      "zh": "有标签的食物储物柜里的食材",
+      "text": "Ingredientes del almacenamiento con etiqueta de comida"
+    },
+    "Companionship.PanelTexts.Page.sum.1615": {
+      "en": "waters dry planters",
+      "zh": "给缺水的种植盆浇水",
+      "text": "riega las macetas secas"
+    },
+    "Companionship.PanelTexts.Page.sum.1614": {
+      "en": "pulls weeds",
+      "zh": "除草",
+      "text": "quita la maleza"
+    },
+    "Companionship.PanelTexts.Page.sum.1613": {
+      "en": "gets rid of pests",
+      "zh": "除虫",
+      "text": "elimina las plagas"
+    },
+    "Companionship.PanelTexts.Page.sum.1617": {
+      "en": "picks ripe crops",
+      "zh": "收获成熟的作物",
+      "text": "recoge los cultivos maduros"
+    },
+    "Companionship.PanelTexts.Page.sum.1610.SameCropAgain": {
+      "en": "replants the same crop",
+      "zh": "重新种原来的作物",
+      "text": "vuelve a plantar el mismo cultivo"
+    },
+    "Companionship.PanelTexts.Page.sum.1610.FromMyList": {
+      "en": "plants seeds from your list",
+      "zh": "按你的列表播种",
+      "text": "planta semillas de tu lista"
+    },
+    "Companionship.PanelTexts.Page.sum.1611": {
+      "en": "fertilizes new plants",
+      "zh": "给新种的作物施肥",
+      "text": "abona las plantas nuevas"
+    },
+    "Companionship.PanelTexts.Page.sum.1618.OnlyEmptyOnes": {
+      "en": "tills empty planters",
+      "zh": "翻整空的种植盆",
+      "text": "labra las macetas vacías"
+    },
+    "Companionship.PanelTexts.Page.sum.1618.OnlyOnesIPick": {
+      "en": "tills the planters you pick",
+      "zh": "翻整你选的种植盆",
+      "text": "labra las macetas que elijas"
+    },
+    "Companionship.PanelTexts.Page.sum.1704": {
+      "en": "turns spoiled food into fertilizer",
+      "zh": "把腐败的食物做成肥料",
+      "text": "convierte la comida podrida en abono"
+    },
+    "Companionship.PanelTexts.Page.sum.30": {
+      "en": "fixes doors below {0}%",
+      "zh": "修理耐久低于{0}%的门",
+      "text": "repara las puertas por debajo del {0}%"
+    },
+    "Companionship.PanelTexts.Page.sum.44": {
+      "en": "repairs windows below {0}%",
+      "zh": "修理耐久低于{0}%的窗户",
+      "text": "repara las ventanas por debajo del {0}%"
+    },
+    "Companionship.PanelTexts.Page.sum.9121": {
+      "en": "repairs traps and barriers below {0}%",
+      "zh": "修理耐久低于{0}%的陷阱和路障",
+      "text": "repara las trampas y barreras por debajo del {0}%"
+    },
+    "Companionship.PanelTexts.Page.sum.221": {
+      "en": "uses repair materials on anything below {0}%",
+      "zh": "给耐久低于{0}%的东西用维修耗材",
+      "text": "usa materiales de reparación en todo lo que esté por debajo del {0}%"
+    },
+    "Companionship.PanelTexts.Page.sum.220": {
+      "en": "fixes the workbench, stairs and entrance",
+      "zh": "修好工作台、楼梯和入口",
+      "text": "arregla el banco de trabajo, las escaleras y la entrada"
+    },
+    "Companionship.PanelTexts.Page.sum.218": {
+      "en": "reinforces doors",
+      "zh": "加固房门",
+      "text": "refuerza las puertas"
+    },
+    "Companionship.PanelTexts.Page.sum.2126": {
+      "en": "reinforces windows",
+      "zh": "加固窗户",
+      "text": "refuerza las ventanas"
+    },
+    "Companionship.PanelTexts.Page.sum.1654": {
+      "en": "puts the shopping bags away",
+      "zh": "把购物袋收好",
+      "text": "guarda lo que hay en las bolsas de compras"
+    },
+    "Companionship.PanelTexts.Page.sum.217": {
+      "en": "tidies the magazines",
+      "zh": "整理杂志",
+      "text": "ordena las revistas"
+    },
+    "Companionship.PanelTexts.Page.sum.1776": {
+      "en": "lights the stove when the room is colder than {0}",
+      "zh": "房间比「{0}」冷时点燃暖炉",
+      "text": "enciende la estufa cuando la habitación está más fría que «{0}»"
+    },
+    "Companionship.PanelTexts.Page.sum.1755": {
+      "en": "keeps the generators fueled",
+      "zh": "给发电机加燃料",
+      "text": "mantiene los generadores con combustible"
+    },
+    "Companionship.PanelTexts.Page.sum.1703": {
+      "en": "makes power by hand when it runs low",
+      "zh": "电量不足时手动发电",
+      "text": "genera electricidad a mano cuando queda poca"
+    },
+    "Companionship.PanelTexts.Page.sum.1753": {
+      "en": "empties the drone bay when a drone is back",
+      "zh": "无人机回来时清空货舱",
+      "text": "vacía la bodega cuando vuelve un dron"
+    },
+    "Companionship.PanelTexts.Page.sum.2123": {
+      "en": "keeps food in the hot pot",
+      "zh": "让火锅里一直有吃的",
+      "text": "mantiene comida en la olla"
+    },
+    "Companionship.PanelTexts.Page.sum.1706": {
+      "en": "keeps the brewing barrel going",
+      "zh": "让酿酒桶一直在酿",
+      "text": "mantiene en marcha el barril de fermentación"
+    },
+    "Companionship.PanelTexts.Page.sum.2006": {
+      "en": "cleans up mold during the mold crisis",
+      "zh": "在霉菌危机期间清理霉菌",
+      "text": "limpia el moho durante la crisis del moho"
+    },
+    "Companionship.PanelTexts.Page.sum.7762001": {
+      "en": "cleans dirty pens",
+      "zh": "清理脏了的养殖舍",
+      "text": "limpia los corrales sucios"
+    },
+    "Companionship.PanelTexts.Page.sum.7762003": {
+      "en": "collects eggs from the pens",
+      "zh": "收养殖舍里的蛋",
+      "text": "recoge los huevos de los corrales"
+    },
+    "Companionship.PanelTexts.Page.sum.7762005": {
+      "en": "disinfects the pens",
+      "zh": "给养殖舍消毒",
+      "text": "desinfecta los corrales"
+    },
+    "Companionship.PanelTexts.Page.sum.7762006": {
+      "en": "takes dead animals out of the pens",
+      "zh": "把死掉的动物清出养殖舍",
+      "text": "saca de los corrales a los animales muertos"
+    },
+    "Companionship.PanelTexts.Page.sum.80061": {
+      "en": "keeps {1} {0} in storage",
+      "zh": "在储物柜里备好{1}份{0}",
+      "text": "mantiene {1} de {0} en el almacenamiento"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Plant.What": {
+      "en": "What to plant",
+      "zh": "种什么",
+      "text": "Qué plantar"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Plant.What.SameCropAgain": {
+      "en": "The same crop again",
+      "zh": "原来那种",
+      "text": "El mismo cultivo otra vez"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Plant.What.FromMyList": {
+      "en": "From my list",
+      "zh": "从我的列表里选",
+      "text": "De mi lista"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Plant.List": {
+      "en": "My list",
+      "zh": "我的列表",
+      "text": "Mi lista"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Plant.KeepAtLeast": {
+      "en": "Keep at least",
+      "zh": "至少留下",
+      "text": "Conservar al menos"
+    },
+    "Companionship.PanelTexts.Page.unit.Farm.Plant.KeepAtLeast": {
+      "en": "of each seed in storage",
+      "zh": "颗每种种子在储物柜里",
+      "text": "de cada semilla en el almacenamiento"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Fertilize.Which": {
+      "en": "Which fertilizer",
+      "zh": "用哪种肥料",
+      "text": "Qué abono"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Fertilize.Which.CheapestFirst": {
+      "en": "Cheapest first",
+      "zh": "最便宜的先用",
+      "text": "Primero el más barato"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.Fertilize.Which.BestFirst": {
+      "en": "Best first",
+      "zh": "最好的先用",
+      "text": "Primero el mejor"
+    },
+    "Companionship.PanelTexts.Page.unit.Farm.Fertilize.KeepAtLeast": {
+      "en": "in storage",
+      "zh": "份在储物柜里",
+      "text": "en el almacenamiento"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.TillSoil.Which": {
+      "en": "Which planters",
+      "zh": "哪些种植盆",
+      "text": "Qué macetas"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.TillSoil.Which.OnlyEmptyOnes": {
+      "en": "Only empty ones",
+      "zh": "只翻空的",
+      "text": "Solo las vacías"
+    },
+    "Companionship.PanelTexts.Page.ch.Farm.TillSoil.Which.OnlyOnesIPick": {
+      "en": "Only ones I pick",
+      "zh": "只翻我选的",
+      "text": "Solo las que elija"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Compost.UseSpoiled": {
+      "en": "Use spoiled food",
+      "zh": "用腐败的食物",
+      "text": "Usar comida podrida"
+    },
+    "Companionship.PanelTexts.Page.row.Farm.Compost.UseFresh": {
+      "en": "Use fresh produce too",
+      "zh": "也用新鲜的农产品",
+      "text": "Usar también productos frescos"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.FixDoor.Below": {
+      "en": "Fix doors below",
+      "zh": "门的耐久低于这个值时修",
+      "text": "Reparar puertas por debajo de"
+    },
+    "Companionship.PanelTexts.Page.unit.Repairs.FixDoor.Below": {
+      "en": "% durability",
+      "zh": "% 耐久",
+      "text": "% de durabilidad"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.RepairWindow.Below": {
+      "en": "Repair windows below",
+      "zh": "窗户的耐久低于这个值时修",
+      "text": "Reparar ventanas por debajo de"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.Repair.Below": {
+      "en": "Repair below",
+      "zh": "耐久低于这个值时修",
+      "text": "Reparar por debajo de"
+    },
+    "Companionship.PanelTexts.Page.row.Repairs.AdvancedRepair.Below": {
+      "en": "Use it below",
+      "zh": "耐久低于这个值时使用",
+      "text": "Usarla por debajo de"
+    },
+    "Companionship.PanelTexts.Page.unit.Repairs.AdvancedRepair.KeepAtLeast": {
+      "en": "repair materials in storage",
+      "zh": "份维修耗材在储物柜里",
+      "text": "materiales de reparación en el almacenamiento"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.LightStove.KeepAtLeast": {
+      "en": "Keep the room at least",
+      "zh": "房间至少保持",
+      "text": "Mantener la habitación al menos en"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.LightStove.KeepAtLeast.SlightChill": {
+      "en": "Slight Chill",
+      "zh": "微寒",
+      "text": "Frío leve"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.LightStove.KeepAtLeast.Warm": {
+      "en": "Warm",
+      "zh": "温暖",
+      "text": "Tibio"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.LightStove.KeepAtLeast.Comfortable": {
+      "en": "Comfortable",
+      "zh": "舒适",
+      "text": "Comodidad"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FuelGenerators.HoursLeft": {
+      "en": "Add fuel when it has less than",
+      "zh": "燃料少于这个时长时加",
+      "text": "Añadir combustible cuando queden menos de"
+    },
+    "Companionship.PanelTexts.Page.unit.Housework.FuelGenerators.HoursLeft": {
+      "en": "hours left",
+      "zh": "小时",
+      "text": "horas"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FuelGenerators.Which": {
+      "en": "Which fuel",
+      "zh": "用哪种燃料",
+      "text": "Qué combustible"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.FuelGenerators.Which.MostHeatFirst": {
+      "en": "Most heat first",
+      "zh": "最耐烧的先用",
+      "text": "Primero el que más dura"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.ManualPower.Below": {
+      "en": "Only when stored power is below",
+      "zh": "只在储存的电量低于这个值时",
+      "text": "Solo cuando la electricidad almacenada baje de"
+    },
+    "Companionship.PanelTexts.Page.unit.Housework.ManualPower.Below": {
+      "en": "%",
+      "zh": "%",
+      "text": "%"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FeedRatCages.Days": {
+      "en": "Keep food for at least",
+      "zh": "食物至少够",
+      "text": "Mantener comida para al menos"
+    },
+    "Companionship.PanelTexts.Page.unit.Housework.FeedRatCages.Days": {
+      "en": "days of power",
+      "zh": "天的电",
+      "text": "días de electricidad"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FeedRatCages.Food": {
+      "en": "Which food",
+      "zh": "用哪种食物",
+      "text": "Qué comida"
+    },
+    "Companionship.PanelTexts.Page.ch.Housework.FeedRatCages.Food.SpoilsSoonestFirst": {
+      "en": "Spoils soonest first",
+      "zh": "最快腐败的先用",
+      "text": "Primero la que se pudre antes"
+    },
+    "Companionship.PanelTexts.Page.row.Housework.FeedRatCages.AddRats": {
+      "en": "Put live rats in empty spots",
+      "zh": "把活老鼠放进空位",
+      "text": "Poner ratas vivas en los espacios libres"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Cooking.KeepReady": {
+      "en": "Keep ready",
+      "zh": "准备好",
+      "text": "Tener listos"
+    },
+    "Companionship.PanelTexts.Page.unit.Kitchen.Cooking.KeepReady": {
+      "en": "dishes in storage",
+      "zh": "份料理在储物柜里",
+      "text": "platos en el almacenamiento"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Cooking.BestFor": {
+      "en": "Cook the best for",
+      "zh": "做最补哪项的",
+      "text": "Cocinar lo mejor para"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Cooking.SpoilsSoonestFirst": {
+      "en": "Use what spoils soonest first",
+      "zh": "先用最快腐败的",
+      "text": "Usar primero lo que se pudre antes"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Brewing.BottleWhenDone": {
+      "en": "Bottle it as soon as it's done",
+      "zh": "一酿好就装瓶",
+      "text": "Embotellar en cuanto termine"
+    },
+    "Companionship.PanelTexts.Page.row.Kitchen.Disinfect.CleanFood": {
+      "en": "Clean moldy food too",
+      "zh": "也清理发霉的食物",
+      "text": "Limpiar también la comida con moho"
+    },
+    "Companionship.PanelTexts.Page.herLook": {
+      "en": "Her look",
+      "zh": "她的外貌",
+      "text": "Su aspecto"
+    },
+    "Companionship.PanelTexts.Page.lookDefault": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "Por defecto"
+    },
+    "Companionship.PanelTexts.Page.lookNote": {
+      "en": "She starts as the partner from the ending she moved in with. Changing her look takes her out of the house for a moment and brings her back.",
+      "zh": "她一开始是她搬进来时那个结局里的伴侣。换外貌时她会出门一下，再回来。",
+      "text": "Empieza con el aspecto de la pareja del final con el que se mudó. Cambiar su aspecto la saca de la casa un momento y la trae de vuelta."
+    },
+    "Companionship.PanelTexts.Page.moreLooks": {
+      "en": "More looks, not tried yet",
+      "zh": "更多外貌，还没试过",
+      "text": "Más aspectos, aún sin probar"
+    },
+    "Companionship.PanelTexts.Page.moreNote": {
+      "en": "These might be missing the animations for chores at home. We'll only keep the ones that look right.",
+      "zh": "这些可能缺少在家做家务的动作。我们只会留下看起来正常的。",
+      "text": "Puede que a estos les falten las animaciones de las tareas de casa. Solo nos quedaremos con los que se vean bien."
+    },
+    "Companionship.PanelTexts.Page.safe": {
+      "en": "Safe",
+      "zh": "可用",
+      "text": "Sin riesgo"
+    },
+    "Companionship.PanelTexts.Page.notTried": {
+      "en": "Not tried yet",
+      "zh": "还没试过",
+      "text": "Aún sin probar"
+    },
+    "Companionship.PanelTexts.Page.eating": {
+      "en": "Eating",
+      "zh": "吃饭",
+      "text": "Comida"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Below": {
+      "en": "Eat when her Satiety drops below",
+      "zh": "饱腹低于这个值时吃东西",
+      "text": "Comer cuando su saciedad baje de"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Order": {
+      "en": "Which food first",
+      "zh": "先吃哪种",
+      "text": "Qué comida primero"
+    },
+    "Companionship.PanelTexts.Page.ch.Eating.Order.CheapestFirst": {
+      "en": "Cheapest food",
+      "zh": "最便宜的先吃",
+      "text": "La más barata"
+    },
+    "Companionship.PanelTexts.Page.ch.Eating.Order.SpoilsSoonestFirst": {
+      "en": "Spoils soonest",
+      "zh": "最快腐败的先吃",
+      "text": "La que se pudre antes"
+    },
+    "Companionship.PanelTexts.Page.ch.Eating.Order.MostFillingFirst": {
+      "en": "Most filling food",
+      "zh": "最顶饱的先吃",
+      "text": "La que más llena"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Tags": {
+      "en": "Food she may eat",
+      "zh": "她可以吃的食物",
+      "text": "Comida que puede comer"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.Never": {
+      "en": "Never eat",
+      "zh": "不要吃",
+      "text": "No comer nunca"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.LeaveDishes": {
+      "en": "Leave at least",
+      "zh": "至少留下",
+      "text": "Dejar al menos"
+    },
+    "Companionship.PanelTexts.Page.unit.Eating.LeaveDishes": {
+      "en": "dishes for you",
+      "zh": "份料理给你",
+      "text": "platos para ti"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.HotPot": {
+      "en": "Eat from the hot pot first when it has food",
+      "zh": "火锅里有吃的时先吃火锅",
+      "text": "Comer primero de la olla cuando tenga comida"
+    },
+    "Companionship.PanelTexts.Page.row.Eating.CookForHerself": {
+      "en": "Cook for herself when there's nothing she may eat",
+      "zh": "没有可吃的东西时自己做饭",
+      "text": "Cocinar para ella cuando no haya nada que pueda comer"
+    },
+    "Companionship.PanelTexts.Page.rightNow": {
+      "en": "Right now",
+      "zh": "现在",
+      "text": "Ahora mismo"
+    },
+    "Companionship.PanelTexts.Page.mealNext": {
+      "en": "Next time she eats: {0} from the {1}",
+      "zh": "她下次吃：{1}里的{0}",
+      "text": "La próxima vez que coma: {0} de {1}"
+    },
+    "Companionship.PanelTexts.Page.mealGain": {
+      "en": "+{0} Satiety, worth {1}",
+      "zh": "饱腹+{0}，价值{1}",
+      "text": "+{0} de saciedad, valor: {1}"
+    },
+    "Companionship.PanelTexts.Page.mealNone": {
+      "en": "Nothing she may eat is in storage.",
+      "zh": "储物柜里没有她可以吃的东西。",
+      "text": "En el almacenamiento no hay nada que pueda comer."
+    },
+    "Companionship.PanelTexts.Page.mealCookOwn": {
+      "en": "She'll cook something for herself.",
+      "zh": "她会自己做点吃的。",
+      "text": "Se cocinará algo."
+    },
+    "Companionship.PanelTexts.Page.mealWait": {
+      "en": "She won't eat until there is.",
+      "zh": "有了之前她不会吃东西。",
+      "text": "No comerá hasta que haya algo."
+    },
+    "Companionship.PanelTexts.Page.eatNote": {
+      "en": "She only takes food from storage tagged for it, the same rule as everything else. The food tags above match your storage tags.",
+      "zh": "她只从有对应标签的储物柜里拿食物，和其他东西一样。上面的食物标签就是你储物柜用的标签。",
+      "text": "Solo toma comida del almacenamiento con su etiqueta, la misma regla que para todo lo demás. Las etiquetas de comida de arriba son las de tu almacenamiento."
+    },
+    "Companionship.PanelTexts.Page.sleep": {
+      "en": "Sleep",
+      "zh": "睡觉",
+      "text": "Dormir"
+    },
+    "Companionship.PanelTexts.Page.row.Sleep.ShareBed": {
+      "en": "Share your double bed",
+      "zh": "和你睡双人床",
+      "text": "Compartir tu cama doble"
+    },
+    "Companionship.PanelTexts.Page.row.Sleep.NapBelow": {
+      "en": "Nap when her Stamina drops below",
+      "zh": "精力低于这个值时小睡",
+      "text": "Dormir una siesta cuando su energía baje de"
+    },
+    "Companionship.PanelTexts.Page.sleepNote": {
+      "en": "No double bed? She sleeps in any free bed, or wherever she can.",
+      "zh": "没有双人床？她会睡任意空床，或者找个地方睡。",
+      "text": "¿No hay cama doble? Duerme en cualquier cama libre, o donde pueda."
+    },
+    "Companionship.PanelTexts.Page.pastimes": {
+      "en": "When she's free",
+      "zh": "闲下来时",
+      "text": "Cuando está libre"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Enabled": {
+      "en": "Find something to do",
+      "zh": "找点事做",
+      "text": "Buscar algo que hacer"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Chance": {
+      "en": "How often",
+      "zh": "频率",
+      "text": "Con qué frecuencia"
+    },
+    "Companionship.PanelTexts.Page.unit.Pastimes.Chance": {
+      "en": "% of the time",
+      "zh": "% 的时候",
+      "text": "% de las veces"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Walk": {
+      "en": "Walk around the house",
+      "zh": "在屋里走走",
+      "text": "Pasear por la casa"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Rest": {
+      "en": "Nap on a free sofa",
+      "zh": "在空沙发上小睡",
+      "text": "Dormir una siesta en un sofá libre"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Window": {
+      "en": "Look out a window",
+      "zh": "到窗边看看",
+      "text": "Mirar por una ventana"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Read": {
+      "en": "Read a book at a bookshelf",
+      "zh": "在书架前看会儿书",
+      "text": "Leer un libro junto a una estantería"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Sit": {
+      "en": "Sit on a free sofa, chair or stool",
+      "zh": "坐在空着的沙发、椅子或凳子上",
+      "text": "Sentarse en un sofá, silla o taburete libre"
+    },
+    "Companionship.PanelTexts.Page.pastimesNote": {
+      "en": "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.",
+      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的沙发、椅子或书架时，她会让给你。",
+      "text": "Comer, dormir, las tareas y lo que le pidas van primero. Cuando quieras el sofá, la silla o la estantería que está usando, se aparta."
+    },
+    "Companionship.PanelTexts.Page.moveIn": {
+      "en": "When she moves in",
+      "zh": "她什么时候搬进来",
+      "text": "Cuándo se muda"
+    },
+    "Companionship.PanelTexts.Page.ch.MoveIn.When.AfterEnding": {
+      "en": "After an ending",
+      "zh": "达成结局后",
+      "text": "Después de un final"
+    },
+    "Companionship.PanelTexts.Page.ch.MoveIn.When.FromStart": {
+      "en": "From the start of a run",
+      "zh": "从开局起",
+      "text": "Desde el inicio de la partida"
+    },
+    "Companionship.PanelTexts.Page.moveInAfter": {
+      "en": "She moves in when you pick casual play after the {0} or {1} ending. Later runs don't get her.",
+      "zh": "达成「{0}」或「{1}」结局后，选择继续休闲游玩时她会搬进来。之后的新一轮不会有她。",
+      "text": "Se muda cuando eliges el modo hogar después del final {0} o {1}. No aparece en las partidas siguientes."
+    },
+    "Companionship.PanelTexts.Page.endingGirl": {
+      "en": "Girl Next Door",
+      "zh": "女孩",
+      "text": "Vecina joven"
+    },
+    "Companionship.PanelTexts.Page.moveInStart": {
+      "en": "She moves in on day 1 of every new run, as your character's neighbor.",
+      "zh": "每一轮新游戏的第1天，她会以你邻居的身份搬进来。",
+      "text": "Se muda el día 1 de cada partida nueva, como la persona que vive enfrente de tu personaje."
+    },
+    "Companionship.PanelTexts.Page.thisSave": {
+      "en": "This save:",
+      "zh": "这个存档：",
+      "text": "Esta partida guardada:"
+    },
+    "Companionship.PanelTexts.Page.whereTitle": {
+      "en": "Where things go",
+      "zh": "东西放哪",
+      "text": "Dónde van las cosas"
+    },
+    "Companionship.PanelTexts.Page.whereRule": {
+      "en": "She puts things only in storage {0} for them. Storage with no tags or other tags is never used, so nothing ends up forgotten in a box you don't open.",
+      "zh": "她只把东西放进{0}的储物柜。没有标签或标签不对的储物柜她从不用，所以东西不会被忘在你不开的箱子里。",
+      "text": "Solo pone las cosas en almacenamiento {0} para ellas. Nunca usa almacenamiento sin etiquetas o con otras etiquetas, así que nada acaba olvidado en una caja que no abres."
+    },
+    "Companionship.PanelTexts.Page.tagged": {
+      "en": "tagged",
+      "zh": "贴了对应标签",
+      "text": "etiquetado"
+    },
+    "Companionship.PanelTexts.Page.row.Storage.NoRoom": {
+      "en": "When no tagged storage has room",
+      "zh": "有标签的储物柜都满了时",
+      "text": "Cuando no hay sitio en el almacenamiento con etiqueta"
+    },
+    "Companionship.PanelTexts.Page.ch.Storage.NoRoom.WaitForRoom": {
+      "en": "Wait for room",
+      "zh": "等有地方",
+      "text": "Esperar a que haya sitio"
+    },
+    "Companionship.PanelTexts.Page.noRoomNote.ShoppingBag": {
+      "en": "It goes in a shopping bag by the front door, where your deliveries land. {0} puts it away later.",
+      "zh": "东西会放进门口的购物袋，就是快递送到的地方。之后「{0}」会把它收好。",
+      "text": "Va a una bolsa de compras junto a la puerta principal, donde llegan tus entregas. La tarea {0} lo guarda más tarde."
+    },
+    "Companionship.PanelTexts.Page.noRoomNote.WaitForRoom": {
+      "en": "She leaves that job until a tagged storage has room. Nothing she makes or picks gets left lying around.",
+      "zh": "她会先不做那件事，等有标签的储物柜有地方再做。她做出或收获的东西不会随手乱放。",
+      "text": "Deja esa tarea hasta que haya sitio en un almacenamiento con etiqueta. Nada de lo que hace o recoge se queda tirado por ahí."
+    },
+    "Companionship.PanelTexts.Page.covTitle": {
+      "en": "Storage tags her jobs use",
+      "zh": "她的活用到的储物标签",
+      "text": "Etiquetas de almacenamiento que usan sus tareas"
+    },
+    "Companionship.PanelTexts.Page.covWho": {
+      "en": "Filled by",
+      "zh": "谁放进去",
+      "text": "Lo llenan"
+    },
+    "Companionship.PanelTexts.Page.cov.ok": {
+      "en": "OK",
+      "zh": "正常",
+      "text": "Aceptar"
+    },
+    "Companionship.PanelTexts.Page.cov.full": {
+      "en": "Almost full",
+      "zh": "快满了",
+      "text": "Casi lleno"
+    },
+    "Companionship.PanelTexts.Page.cov.none": {
+      "en": "No storage",
+      "zh": "没有储物柜",
+      "text": "Sin almacenamiento"
+    },
+    "Companionship.PanelTexts.Page.covNote": {
+      "en": "Tag storage the usual way, from the storage's menu.",
+      "zh": "像平常一样，在储物柜的菜单里贴标签。",
+      "text": "Pon etiquetas como siempre, desde el menú del almacenamiento."
+    },
+    "Companionship.PanelTexts.Page.bagsTitle": {
+      "en": "Shopping bags now",
+      "zh": "现在的购物袋",
+      "text": "Bolsas de compras ahora"
+    },
+    "Companionship.PanelTexts.Page.bagsWhere": {
+      "en": "by the front door",
+      "zh": "在门口",
+      "text": "junto a la puerta principal"
+    },
+    "Companionship.PanelTexts.Page.bagsNone": {
+      "en": "The shopping bags are empty.",
+      "zh": "购物袋是空的。",
+      "text": "Las bolsas de compras están vacías."
+    },
+    "Companionship.PanelTexts.Page.box": {
+      "en": "box {0}",
+      "zh": "第{0}个箱子",
+      "text": "caja {0}"
+    },
+    "Companionship.PanelTexts.Page.bagGoes": {
+      "en": "Goes to {0}",
+      "zh": "会放到{0}",
+      "text": "Va a {0}"
+    },
+    "Companionship.PanelTexts.Page.bagStays": {
+      "en": "Stays: no {0} storage",
+      "zh": "留着：没有「{0}」储物柜",
+      "text": "Se queda: no hay almacenamiento de {0}"
+    },
+    "Companionship.PanelTexts.Page.bagStaysHere": {
+      "en": "Stays in the bag",
+      "zh": "留在购物袋里",
+      "text": "Se queda en la bolsa"
+    },
+    "Companionship.PanelTexts.Page.bagsAsk": {
+      "en": "Ask her to put them away",
+      "zh": "让她收好",
+      "text": "Pedirle que las guarde"
+    },
+    "Companionship.PanelTexts.Page.toastsTitle": {
+      "en": "Toasts",
+      "zh": "提示",
+      "text": "Avisos"
+    },
+    "Companionship.PanelTexts.Page.row.Toasts.Bag": {
+      "en": "When something goes in a shopping bag",
+      "zh": "有东西放进购物袋时",
+      "text": "Cuando algo va a una bolsa de compras"
+    },
+    "Companionship.PanelTexts.Page.row.Toasts.NeedsYou": {
+      "en": "When she needs something from you",
+      "zh": "她需要你帮忙时",
+      "text": "Cuando necesita algo de ti"
+    },
+    "Companionship.PanelTexts.Page.row.Toasts.JobDone": {
+      "en": "When she finishes a job",
+      "zh": "她做完一件事时",
+      "text": "Cuando termina una tarea"
+    },
+    "Companionship.PanelTexts.Page.panelTitle": {
+      "en": "Panel",
+      "zh": "面板",
+      "text": "Panel"
+    },
+    "Companionship.PanelTexts.Page.row.Panel.Hotkey": {
+      "en": "Hotkey to open this panel",
+      "zh": "打开面板的快捷键",
+      "text": "Atajo de teclado para abrir este panel"
+    },
+    "Companionship.PanelTexts.Page.pressKey": {
+      "en": "Press a key",
+      "zh": "按一个键",
+      "text": "Pulsa una tecla"
+    },
+    "Companionship.PanelTexts.Page.notSet": {
+      "en": "Not set",
+      "zh": "未设置",
+      "text": "Sin asignar"
+    },
+    "Companionship.PanelTexts.Page.setKey": {
+      "en": "Set",
+      "zh": "设置",
+      "text": "Fijar"
+    },
+    "Companionship.PanelTexts.Page.clearKey": {
+      "en": "Clear",
+      "zh": "清除",
+      "text": "Borrar"
+    },
+    "Companionship.PanelTexts.Page.row.Panel.ShowButton": {
+      "en": "Show the button on screen",
+      "zh": "在屏幕上显示按钮",
+      "text": "Mostrar el botón en pantalla"
+    },
+    "Companionship.PanelTexts.Page.row.Panel.ShowBadge": {
+      "en": "Show a count on it when she needs you",
+      "zh": "她需要你时在按钮上显示数字",
+      "text": "Mostrar un número en él cuando te necesite"
+    },
+    "Companionship.PanelTexts.Page.panelNote": {
+      "en": "The hotkey is ignored while you type.",
+      "zh": "打字时快捷键不会生效。",
+      "text": "El atajo de teclado no funciona mientras escribes."
+    },
+    "Companionship.PanelTexts.Page.uninstallTitle": {
+      "en": "Uninstall",
+      "zh": "卸载",
+      "text": "Desinstalar"
+    },
+    "Companionship.PanelTexts.Page.row.Uninstall.UninstallPrep": {
+      "en": "Get the save ready to remove the mod",
+      "zh": "准备好存档，以便移除模组",
+      "text": "Preparar la partida guardada para quitar el mod"
+    },
+    "Companionship.PanelTexts.Page.uninstallOn": {
+      "en": "On.",
+      "zh": "已开启。",
+      "text": "Activado."
+    },
+    "Companionship.PanelTexts.Page.uninstallHow": {
+      "en": "To remove the mod:",
+      "zh": "移除模组的步骤：",
+      "text": "Para quitar el mod:"
+    },
+    "Companionship.PanelTexts.Page.twoSentences": {
+      "en": "{0} {1}",
+      "zh": "{0}{1}",
+      "text": "{0} {1}"
+    },
+    "Companionship.PanelTexts.Page.uninstall1": {
+      "en": "Turn this on while you're at home.",
+      "zh": "在家时打开这一项。",
+      "text": "Activa esto mientras estás en casa."
+    },
+    "Companionship.PanelTexts.Page.uninstall2": {
+      "en": "Save, then quit to the menu.",
+      "zh": "存档，然后退回主菜单。",
+      "text": "Guarda y sal al menú."
+    },
+    "Companionship.PanelTexts.Page.uninstall3": {
+      "en": "Delete Companionship.dll from BepInEx/plugins.",
+      "zh": "从 BepInEx/plugins 删除 Companionship.dll。",
+      "text": "Borra Companionship.dll de BepInEx/plugins."
+    },
+    "Companionship.PanelTexts.Page.uninstallKeep": {
+      "en": "Anything she made stays in your storage.",
+      "zh": "她做的东西都会留在你的储物柜里。",
+      "text": "Todo lo que haya hecho se queda en tu almacenamiento."
+    },
+    "Companionship.PanelTexts.Page.cookMeal": {
+      "en": "Cook a Meal",
+      "zh": "做一顿饭",
+      "text": "Cocinar una comida"
+    },
+    "Companionship.PanelTexts.Page.cookMealSub": {
+      "en": "Pick what it should be best for",
+      "zh": "选这顿饭最该补什么",
+      "text": "Elige para qué debe ser mejor"
+    },
+    "Companionship.PanelTexts.Page.repairNow": {
+      "en": "Repair now",
+      "zh": "马上维修",
+      "text": "Reparar ahora"
+    },
+    "Companionship.PanelTexts.Page.harvestNow": {
+      "en": "Harvest now",
+      "zh": "马上收获",
+      "text": "Cosechar ahora"
+    },
+    "Companionship.PanelTexts.Page.craftLow": {
+      "en": "Craft what's low",
+      "zh": "补做缺的东西",
+      "text": "Fabricar lo que falta"
+    },
+    "Companionship.PanelTexts.Page.craftLowSub": {
+      "en": "Short on {0}",
+      "zh": "缺{0}",
+      "text": "Queda poco de {0}"
+    },
+    "Companionship.PanelTexts.Page.bagsAway": {
+      "en": "Put the shopping bags away",
+      "zh": "把购物袋收好",
+      "text": "Guardar lo de las bolsas de compras"
+    },
+    "Companionship.PanelTexts.Page.backToWork": {
+      "en": "Back to work",
+      "zh": "回去干活",
+      "text": "Volver al trabajo"
+    },
+    "Companionship.PanelTexts.Page.backSub": {
+      "en": "Chores are paused",
+      "zh": "家务已暂停",
+      "text": "Las tareas están en pausa"
+    },
+    "Companionship.PanelTexts.Page.takeBreak": {
+      "en": "Take a break",
+      "zh": "休息一下",
+      "text": "Tomar un descanso"
+    },
+    "Companionship.PanelTexts.Page.breakSub": {
+      "en": "She stops chores until you say",
+      "zh": "她会停下家务，直到你让她继续",
+      "text": "Deja las tareas hasta que tú digas"
+    },
+    "Companionship.PanelTexts.Page.openPanel": {
+      "en": "Open Companionship",
+      "zh": "打开陪伴",
+      "text": "Abrir Companionship"
+    },
+    "Companionship.PanelTexts.Page.openSub": {
+      "en": "All chores and settings",
+      "zh": "所有家务和设置",
+      "text": "Todas las tareas y ajustes"
+    },
+    "Companionship.PanelTexts.Page.cookSub": {
+      "en": "She cooks the best dish she can for what you pick. It goes to the {0} ({1}).",
+      "zh": "她会按你选的，做出能做的最好的料理，放到{0}（{1}）。",
+      "text": "Cocina el mejor plato que pueda para lo que elijas. Va a: {0} ({1})."
+    },
+    "Companionship.PanelTexts.Page.cookSubBag": {
+      "en": "She cooks the best dish she can for what you pick. It goes in a shopping bag.",
+      "zh": "她会按你选的，做出能做的最好的料理，放进购物袋。",
+      "text": "Cocina el mejor plato que pueda para lo que elijas. Va a una bolsa de compras."
+    },
+    "Companionship.PanelTexts.Page.kind.Satiety": {
+      "en": "Most filling",
+      "zh": "最顶饱",
+      "text": "Lo que más llena"
+    },
+    "Companionship.PanelTexts.Page.kind.Stamina": {
+      "en": "Best for Stamina",
+      "zh": "最补精力",
+      "text": "Lo mejor para la energía"
+    },
+    "Companionship.PanelTexts.Page.kind.Morale": {
+      "en": "Best for Morale",
+      "zh": "最提心态",
+      "text": "Lo mejor para la moral"
+    },
+    "Companionship.PanelTexts.Page.kind.Life": {
+      "en": "Best for Life",
+      "zh": "最补生命",
+      "text": "Lo mejor para la vida"
+    },
+    "Companionship.PanelTexts.Page.onThe": {
+      "en": "{0} on the {1}",
+      "zh": "在{1}上要{0}",
+      "text": "{0} en {1}"
+    },
+    "Companionship.PanelTexts.Page.nothingElse": {
+      "en": "Nothing else",
+      "zh": "没有别的",
+      "text": "Nada más"
+    },
+    "Companionship.PanelTexts.Page.oneShort": {
+      "en": "One short of {0} (+{1}): needs {2}",
+      "zh": "差一样就能做{0}（+{1}）：还要{2}",
+      "text": "Falta un ingrediente para {0} (+{1}): {2}"
+    },
+    "Companionship.PanelTexts.Page.cookNothing": {
+      "en": "Nothing she can cook with what's in storage.",
+      "zh": "用储物柜里的东西做不出料理。",
+      "text": "No puede cocinar nada con lo que hay en el almacenamiento."
+    },
+    "Companionship.PanelTexts.Page.cookFoot": {
+      "en": "Uses your Cooking level ({0}), your stoves and what's in tagged food storage. Dishes show Good quality.",
+      "zh": "按你的烹饪等级（{0}）、你的灶台和有标签的食物储物柜来做。料理显示为优良品质。",
+      "text": "Usa tu nivel de Cocina ({0}), tus cocinas y lo que hay en el almacenamiento con etiqueta de comida. Los platos se muestran con Buena calidad."
+    },
+    "Companionship.PanelTexts.Page.tiesCheaper": {
+      "en": "Ties go to the cheaper ingredients.",
+      "zh": "效果一样时用更便宜的食材。",
+      "text": "En caso de empate, usa los ingredientes más baratos."
+    },
+    "Companionship.PanelTexts.Page.pick.seeds": {
+      "en": "Add a seed",
+      "zh": "添加种子",
+      "text": "Añadir una semilla"
+    },
+    "Companionship.PanelTexts.Page.pick.craftable": {
+      "en": "Add something to keep in stock",
+      "zh": "添加要保持库存的东西",
+      "text": "Añadir algo que mantener en reserva"
+    },
+    "Companionship.PanelTexts.Page.pick.foods": {
+      "en": "Add a food she never eats",
+      "zh": "添加她不吃的食物",
+      "text": "Añadir una comida que nunca come"
+    },
+    "Companionship.PanelTexts.Page.search": {
+      "en": "Search",
+      "zh": "搜索",
+      "text": "Buscar"
+    },
+    "Companionship.PanelTexts.Page.pickLoading": {
+      "en": "Loading the list",
+      "zh": "正在载入列表",
+      "text": "Cargando la lista"
+    },
+    "Companionship.PanelTexts.Page.pickNone": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配的。",
+      "text": "Sin coincidencias."
+    },
+    "Companionship.PanelTexts.Page.pickHave": {
+      "en": "In your list",
+      "zh": "已在列表里",
+      "text": "En tu lista"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1790.One": {
+      "en": "keeps {0} day of food in the rat cages",
+      "zh": "让老鼠笼里的食物够{0}天",
+      "text": "mantiene comida para {0} día en las jaulas para ratas"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1790.Many": {
+      "en": "keeps {0} days of food in the rat cages",
+      "zh": "让老鼠笼里的食物够{0}天",
+      "text": "mantiene comida para {0} días en las jaulas para ratas",
+      "counts": {
+        "one": "mantiene comida para {0} día en las jaulas para ratas",
+        "other": "mantiene comida para {0} días en las jaulas para ratas"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1700.One": {
+      "en": "keeps {0} dish best for {1} ready",
+      "zh": "准备好{0}份最补{1}的料理",
+      "text": "tiene listo {0} plato ideal para {1}"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.1700.Many": {
+      "en": "keeps {0} dishes best for {1} ready",
+      "zh": "准备好{0}份最补{1}的料理",
+      "text": "tiene listos {0} platos ideales para {1}",
+      "counts": {
+        "one": "tiene listo {0} plato ideal para {1}",
+        "other": "tiene listos {0} platos ideales para {1}"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.37.One": {
+      "en": "crafts to keep {0} thing in stock",
+      "zh": "制作东西，保持{0}样的库存",
+      "text": "fabrica para mantener {0} cosa en stock"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.37.Many": {
+      "en": "crafts to keep {0} things in stock",
+      "zh": "制作东西，保持{0}样的库存",
+      "text": "fabrica para mantener {0} cosas en stock",
+      "counts": {
+        "one": "fabrica para mantener {0} cosa en stock",
+        "other": "fabrica para mantener {0} cosas en stock"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762002.One": {
+      "en": "keeps {0} day of food in the pens",
+      "zh": "让养殖舍里的食物够{0}天",
+      "text": "mantiene comida para {0} día en los corrales"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762002.Many": {
+      "en": "keeps {0} days of food in the pens",
+      "zh": "让养殖舍里的食物够{0}天",
+      "text": "mantiene comida para {0} días en los corrales",
+      "counts": {
+        "one": "mantiene comida para {0} día en los corrales",
+        "other": "mantiene comida para {0} días en los corrales"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762007.One": {
+      "en": "takes out grown animals but leaves {0} of each kind",
+      "zh": "取出成年动物，每种留{0}只",
+      "text": "saca a los animales adultos, pero deja {0} de cada tipo"
+    },
+    "Companionship.PanelTexts.PageCounts.sum.7762007.Many": {
+      "en": "takes out grown animals but leaves {0} of each kind",
+      "zh": "取出成年动物，每种留{0}只",
+      "text": "saca a los animales adultos, pero deja {0} de cada tipo",
+      "counts": {
+        "one": "saca a los animales adultos, pero deja {0} de cada tipo",
+        "other": "saca a los animales adultos, pero deja {0} de cada tipo"
+      }
+    },
+    "Companionship.PanelTexts.PageCounts.bagsCount.One": {
+      "en": "{0} thing in the bags",
+      "zh": "购物袋里有{0}样东西",
+      "text": "{0} cosa en las bolsas"
+    },
+    "Companionship.PanelTexts.PageCounts.bagsCount.Many": {
+      "en": "{0} things in the bags",
+      "zh": "购物袋里有{0}样东西",
+      "text": "{0} cosas en las bolsas",
+      "counts": {
+        "one": "{0} cosa en las bolsas",
+        "other": "{0} cosas en las bolsas"
+      }
+    },
+    "Companionship.PickerTexts.InBagTitle": {
+      "en": "{0} is in a shopping bag",
+      "zh": "{0} 在购物袋里",
+      "text": "En una bolsa de compras: {0}"
+    },
+    "Companionship.PickerTexts.InBagText": {
+      "en": "No storage is tagged {0}, so she can't put it away. Tag a storage {0} and she will.",
+      "zh": "没有储物家具贴着「{0}」标签，所以她没法收起来。给一个储物家具贴上「{0}」标签，她就会放过去。",
+      "text": "Ningún almacenamiento tiene la etiqueta {0}, así que no puede guardarlo. Pon la etiqueta {0} a un almacenamiento y lo hará."
+    },
+    "Companionship.PickerTexts.FullTitle": {
+      "en": "{0}: {1} of {2} full",
+      "zh": "{0}：已放 {1}/{2}",
+      "text": "{0}: {1} de {2} ocupados"
+    },
+    "Companionship.PickerTexts.FullText": {
+      "en": "{0} put {1} here. Once it's full, new {1} goes in a shopping bag.",
+      "zh": "{0} 用来放「{1}」。放满后，新的「{1}」会放进购物袋。",
+      "text": "Aquí va {1}, de estas tareas: {0}. Cuando esté lleno, lo nuevo de {1} irá a una bolsa de compras."
+    },
+    "Companionship.PickerTexts.SeeStorageTags": {
+      "en": "See storage tags",
+      "zh": "查看储物标签",
+      "text": "Ver etiquetas de almacenamiento"
+    },
+    "Companionship.PickerTexts.OpenTab": {
+      "en": "Open {0}",
+      "zh": "打开「{0}」",
+      "text": "Abrir {0}"
+    },
+    "Companionship.PickerTexts.WhereAndWhy": {
+      "en": "{0}. {1}.",
+      "zh": "{0}。{1}。",
+      "text": "{0}. {1}."
+    },
+    "Companionship.PickerTexts.WentTo": {
+      "en": "{0}: {1} to {2}",
+      "zh": "{0}：{1} 放到了 {2}",
+      "text": "{0}: {1} a {2}"
+    },
+    "Companionship.PickerTexts.WentToBag": {
+      "en": "{0}: {1} to a shopping bag ({2})",
+      "zh": "{0}：{1} 放进了购物袋（{2}）",
+      "text": "{0}: {1} a una bolsa de compras ({2})"
+    },
+    "Companionship.PickerTexts.BagToast": {
+      "en": "{0} went in a shopping bag",
+      "zh": "{0} 放进了购物袋",
+      "text": "A una bolsa de compras: {0}"
+    },
+    "Companionship.PickerTexts.JobDoneToast": {
+      "en": "She finished {0}",
+      "zh": "她做完了{0}",
+      "text": "Ha terminado: {0}"
+    },
+    "Companionship.PickerTexts.AskedNextToast": {
+      "en": "She'll do {0} next.",
+      "zh": "她接下来会做{0}。",
+      "text": "Lo próximo que hará: {0}."
+    },
+    "Companionship.PickerTexts.Floor": {
+      "en": "the floor where she stood",
+      "zh": "她站的地上",
+      "text": "el suelo donde estaba"
+    },
+    "Companionship.RepairTexts.Worn": {
+      "en": "It's at {0}%.",
+      "zh": "耐久剩 {0}%。",
+      "text": "Está al {0}%."
+    },
+    "Companionship.RepairTexts.AboveLine": {
+      "en": "It's at {0}%. She fixes it below {1}%.",
+      "zh": "耐久 {0}%，低于 {1}% 时她才修。",
+      "text": "Está al {0}%. Lo repara por debajo del {1}%."
+    },
+    "Companionship.RepairTexts.Needs": {
+      "en": "Needs {0} x{1}.",
+      "zh": "需要「{0}」x{1}。",
+      "text": "Necesita {0} x{1}."
+    },
+    "Companionship.RepairTexts.NeedsMaterials": {
+      "en": "Not enough materials.",
+      "zh": "材料不够。",
+      "text": "No hay suficientes materiales."
+    },
+    "Companionship.RepairTexts.KeepingSome": {
+      "en": "Keeping at least {1} {0}.",
+      "zh": "至少留 {1} 个「{0}」。",
+      "text": "Conserva al menos {1} de {0}."
+    },
+    "Companionship.RepairTexts.CanReinforce": {
+      "en": "It can be reinforced.",
+      "zh": "可以加固。",
+      "text": "Se puede reforzar."
+    },
+    "Companionship.RepairTexts.Broken": {
+      "en": "It's broken.",
+      "zh": "坏了。",
+      "text": "Está roto."
+    },
+    "Companionship.RepairTexts.DoneOnDay": {
+      "en": "Done Day {0}",
+      "zh": "第 {0} 天修好",
+      "text": "Hecho el día {0}"
+    },
+    "Companionship.RepairTexts.Done": {
+      "en": "Done",
+      "zh": "已修好",
+      "text": "Listo"
+    },
+    "Companionship.RepairTexts.NotFixedYet": {
+      "en": "Not fixed yet",
+      "zh": "还没修",
+      "text": "Aún sin arreglar"
+    },
+    "Companionship.RepairTexts.Fixed": {
+      "en": "{0} {1}% to {2}%",
+      "zh": "{0} {1}% 到 {2}%",
+      "text": "{0}: de {1}% a {2}%"
+    },
+    "Companionship.RepairTexts.Reinforced": {
+      "en": "{0} max {1} to {2}",
+      "zh": "{0} 上限 {1} 到 {2}",
+      "text": "{0}: máximo de {1} a {2}"
+    },
+    "Companionship.RepairTexts.FixedThing": {
+      "en": "{0} fixed",
+      "zh": "{0} 已修好",
+      "text": "Arreglado: {0}"
+    },
+    "Companionship.RepairTexts.DidNotTake": {
+      "en": "The repair didn't take.",
+      "zh": "没修上。",
+      "text": "La reparación no funcionó."
+    },
+    "Companionship.about.Name": {
+      "en": "Companionship",
+      "zh": "陪伴",
+      "text": "Companionship"
+    },
+    "Companionship.about.Description": {
+      "en": "A companion moves into your home. She eats, sleeps and looks after herself, and does the chores on her own: the farm, repairs, housework, cooking and crafting. Everything she makes or picks goes into storage tagged for it. Open her panel with the heart button in the HUD to turn each chore on or off and set how she does it. Click her for jobs on demand, like Cook a Meal.",
+      "zh": "一位伙伴搬进你的家。她自己吃饭、睡觉、照顾自己，还会主动做家务：种田、维修、打理家里、做饭和制作。她做出或收获的东西都会放进对应标签的储物柜。点 HUD 中的爱心按钮打开她的面板，可以开关每项家务并设置做法。点她可以让她马上做事，比如「做一顿饭」。",
+      "text": "Una compañera se muda a tu casa. Come, duerme y cuida de sí misma, y hace las tareas por su cuenta: el cultivo, las reparaciones, las tareas de casa, la cocina y la fabricación. Todo lo que hace o recoge va al almacenamiento etiquetado para ello. Abre su panel con el botón del corazón del HUD para activar o desactivar cada tarea y ajustar cómo la hace. Haz clic en ella para pedirle tareas en el momento, como Cocinar una comida."
+    },
+    "Companionship.config.Diagnostics.LogToFile": {
+      "en": "When true, what Companionship does is also written to BepInEx\\companionship.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，Companionship 的操作也会写入 BepInEx\\companionship.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "Si está activado, lo que hace Companionship también se anota en BepInEx\\companionship.log, que se conserva entre un inicio del juego y otro. Actívalo para informar de un problema."
+    },
+    "Companionship.config.Eating.Below": {
+      "en": "She eats when her Satiety drops below this number.",
+      "zh": "她的饱腹低于这个数值时去吃东西。",
+      "text": "Come cuando su saciedad baja de este número."
+    },
+    "Companionship.config.Eating.Order": {
+      "en": "Which food she eats first. CheapestFirst: the food with the lowest trade value. SpoilsSoonestFirst: the food that will spoil first. MostFillingFirst: the food that gives the most Satiety.",
+      "zh": "她先吃哪种食物。CheapestFirst：交易价值最低的。SpoilsSoonestFirst：最快腐败的。MostFillingFirst：饱腹最多的。",
+      "text": "Qué comida come primero. CheapestFirst: la comida con el valor de intercambio más bajo. SpoilsSoonestFirst: la comida que se pudrirá antes. MostFillingFirst: la comida que da más saciedad."
+    },
+    "Companionship.config.Eating.Tags": {
+      "en": "The storage tags she may take food from, as tag ids split by commas. She only eats food from storage with one of these tags. 1020 is Ready-to-Eat, 1027 is Snacks and 1002 is Dishes. She eats a cooked dish before anything else.",
+      "zh": "她可以从哪些储物标签里拿食物，填标签编号，用逗号隔开。她只吃贴着这些标签的储物家具里的食物。1020 是「即食」，1027 是「零食」，1002 是「菜品」。她会先吃做好的菜，再吃别的。",
+      "text": "Las etiquetas de almacenamiento de las que puede tomar comida, como ids de etiqueta separados por comas. Solo come comida de almacenamiento con una de estas etiquetas. 1020 es Listo para comer, 1027 es Aperitivos y 1002 es Platos. Come un plato cocinado antes que cualquier otra cosa."
+    },
+    "Companionship.config.Eating.Never": {
+      "en": "Foods she never eats, even when they are in storage she may eat from.",
+      "zh": "她绝不吃的食物，就算放在她可以拿食物的储物家具里也不吃。",
+      "text": "Comidas que nunca come, aunque estén en un almacenamiento del que puede comer."
+    },
+    "Companionship.config.Eating.LeaveDishes": {
+      "en": "How many dishes she leaves for you. She won't eat a dish from storage when it would leave fewer than this.",
+      "zh": "给你留几份菜。如果吃掉一份会让储物里的菜少于这个数，她就不吃。",
+      "text": "Cuántos platos deja para ti. No come un plato del almacenamiento si van a quedar menos de estos."
+    },
+    "Companionship.config.Eating.HotPot": {
+      "en": "When true, she eats from the hot pot first when it has food in it.",
+      "zh": "设为 true 时，火锅里有吃的，她会先吃火锅。",
+      "text": "Si está activado, come primero de la olla cuando tiene comida."
+    },
+    "Companionship.config.Eating.CookForHerself": {
+      "en": "When true, she cooks something for herself when there is nothing she may eat. When false, she waits until there is.",
+      "zh": "设为 true 时，没有她能吃的东西时，她会给自己做点吃的。设为 false 时，她会等到有吃的再吃。",
+      "text": "Si está activado, se cocina algo cuando no hay nada que pueda comer. Si está desactivado, espera hasta que haya algo."
+    },
+    "Companionship.config.Farm.Enabled": {
+      "en": "When true, she does the jobs on the Farm tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「种田」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "Si está activado, hace las tareas de la pestaña Cultivo que estén activadas. Si está desactivado, no hace ninguna a menos que se la pidas."
+    },
+    "Companionship.config.Farm.Priority": {
+      "en": "How soon the Farm tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「种田」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Qué prioridad tienen las tareas de la pestaña Cultivo frente a las de otras pestañas. High: van antes que las pestañas Normal y Low. Normal: van después de las pestañas High y antes que las Low. Low: esperan mientras las pestañas High y Normal tengan trabajo."
+    },
+    "Companionship.config.Farm.Water.Enabled": {
+      "en": "When true, she waters every planter that hasn't been watered today. The game allows one watering a day for each planter.",
+      "zh": "设为 true 时，她会给今天还没浇水的种植盆浇水。游戏里每个种植盆每天只能浇一次水。",
+      "text": "Si está activado, riega todas las macetas que no se han regado hoy. El juego permite un riego al día por maceta."
+    },
+    "Companionship.config.Farm.RemoveWeeds.Enabled": {
+      "en": "When true, she pulls the weeds out of a planter.",
+      "zh": "设为 true 时，她会给种植盆除草。",
+      "text": "Si está activado, quita la maleza de las macetas."
+    },
+    "Companionship.config.Farm.RemovePests.Enabled": {
+      "en": "When true, she gets rid of the pests on a plant.",
+      "zh": "设为 true 时，她会给作物除虫。",
+      "text": "Si está activado, elimina las plagas de las plantas."
+    },
+    "Companionship.config.Farm.Harvest.Enabled": {
+      "en": "When true, she picks ripe crops. What she picks goes to storage tagged for it.",
+      "zh": "设为 true 时，她会收获成熟的作物。收获的东西放进贴着对应标签的储物家具。",
+      "text": "Si está activado, recoge los cultivos maduros. Lo que recoge va al almacenamiento etiquetado para ello."
+    },
+    "Companionship.config.Farm.Plant.Enabled": {
+      "en": "When true, she plants a seed in an empty planter. She takes seeds from storage tagged for them.",
+      "zh": "设为 true 时，她会在空的种植盆里种下种子。种子从贴着对应标签的储物家具里拿。",
+      "text": "Si está activado, planta una semilla en una maceta vacía. Toma las semillas del almacenamiento etiquetado para ellas."
+    },
+    "Companionship.config.Farm.Plant.What": {
+      "en": "What she plants. SameCropAgain: the crop the planter had last. FromMyList: the first seed from Plant.List that she has.",
+      "zh": "她种什么。SameCropAgain：种植盆上次种的作物。FromMyList：从 Plant.List 里按顺序种她有的第一种种子。",
+      "text": "Qué planta. SameCropAgain: el último cultivo que tuvo la maceta. FromMyList: la primera semilla de Plant.List que tenga."
+    },
+    "Companionship.config.Farm.Plant.List": {
+      "en": "The seeds she plants when Plant.What is FromMyList, in order.",
+      "zh": "Plant.What 设为 FromMyList 时她种的种子，按顺序来。",
+      "text": "Las semillas que planta cuando Plant.What es FromMyList, en orden."
+    },
+    "Companionship.config.Farm.Plant.KeepAtLeast": {
+      "en": "She doesn't plant a seed when it would leave fewer than this many of it in storage.",
+      "zh": "如果种下会让储物里的这种种子少于这个数，她就不种。",
+      "text": "No planta una semilla si van a quedar menos de estas en el almacenamiento."
+    },
+    "Companionship.config.Farm.Fertilize.Enabled": {
+      "en": "When true, she puts fertilizer on a planter. She takes fertilizer from storage tagged for it.",
+      "zh": "设为 true 时，她会给种植盆追肥。肥料从贴着对应标签的储物家具里拿。",
+      "text": "Si está activado, echa abono en las macetas. Toma el abono del almacenamiento etiquetado para ello."
+    },
+    "Companionship.config.Farm.Fertilize.Which": {
+      "en": "Which fertilizer she uses. CheapestFirst: the one with the lowest trade value. BestFirst: the best one she has.",
+      "zh": "她用哪种肥料。CheapestFirst：交易价值最低的。BestFirst：她有的最好的。",
+      "text": "Qué abono usa. CheapestFirst: el que tiene el valor de intercambio más bajo. BestFirst: el mejor que tenga."
+    },
+    "Companionship.config.Farm.Fertilize.KeepAtLeast": {
+      "en": "She doesn't use a fertilizer when it would leave fewer than this many of it in storage.",
+      "zh": "如果用掉会让储物里的这种肥料少于这个数，她就不用。",
+      "text": "No usa un abono si va a quedar menos de esta cantidad en el almacenamiento."
+    },
+    "Companionship.config.Farm.TillSoil.Enabled": {
+      "en": "When true, she resets a planter's soil. Off by default because it can't be undone.",
+      "zh": "设为 true 时，她会给种植盆翻土重置。默认关闭，因为翻土后不能撤销。",
+      "text": "Si está activado, restablece la tierra de las macetas. Desactivado de forma predeterminada porque no se puede deshacer."
+    },
+    "Companionship.config.Farm.TillSoil.Which": {
+      "en": "Which planters she resets. OnlyEmptyOnes: planters with nothing growing. OnlyOnesIPick: only the planters you pick in her panel.",
+      "zh": "她给哪些种植盆翻土。OnlyEmptyOnes：没有种东西的种植盆。OnlyOnesIPick：只翻你在她的面板上选的种植盆。",
+      "text": "Qué macetas restablece. OnlyEmptyOnes: las macetas en las que no crece nada. OnlyOnesIPick: solo las macetas que elijas en su panel."
+    },
+    "Companionship.config.Farm.Compost.Enabled": {
+      "en": "When true, she fills the Compost Bin and takes out the fertilizer. The fertilizer goes to storage tagged for it.",
+      "zh": "设为 true 时，她会往堆肥箱里放东西，再把肥料取出来。肥料放进贴着对应标签的储物家具。",
+      "text": "Si está activado, llena el compostador y saca el abono. El abono va al almacenamiento etiquetado para ello."
+    },
+    "Companionship.config.Farm.Compost.UseSpoiled": {
+      "en": "When true, she puts spoiled food in the Compost Bin.",
+      "zh": "设为 true 时，她会把已腐败的食物放进堆肥箱。",
+      "text": "Si está activado, pone comida podrida en el compostador."
+    },
+    "Companionship.config.Farm.Compost.UseFresh": {
+      "en": "When true, she puts fresh produce in the Compost Bin too.",
+      "zh": "设为 true 时，她也会把新鲜的农作物放进堆肥箱。",
+      "text": "Si está activado, también pone productos frescos en el compostador."
+    },
+    "Companionship.config.Housework.Enabled": {
+      "en": "When true, she does the jobs on the Housework tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「家务」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "Si está activado, hace las tareas de la pestaña Tareas de casa que estén activadas. Si está desactivado, no hace ninguna a menos que se la pidas."
+    },
+    "Companionship.config.Housework.Priority": {
+      "en": "How soon the Housework tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「家务」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Qué prioridad tienen las tareas de la pestaña Tareas de casa frente a las de otras pestañas. High: van antes que las pestañas Normal y Low. Normal: van después de las pestañas High y antes que las Low. Low: esperan mientras las pestañas High y Normal tengan trabajo."
+    },
+    "Companionship.config.Housework.OrganizeBags.Enabled": {
+      "en": "When true, she puts what's in the shopping bags by the front door into storage. She only uses storage tagged for each item, so anything with no tagged storage stays in the bag.",
+      "zh": "设为 true 时，她会把门口购物袋里的东西收进储物。她只用贴着对应标签的储物家具，没有对应标签的东西会留在袋子里。",
+      "text": "Si está activado, guarda en el almacenamiento lo que hay en las bolsas de compras junto a la puerta principal. Solo usa el almacenamiento etiquetado para cada objeto, así que lo que no tenga uno se queda en la bolsa."
+    },
+    "Companionship.config.Housework.TidyMagazines.Enabled": {
+      "en": "When true, she tidies the Pile of Books. The game allows it once a day.",
+      "zh": "设为 true 时，她会整理书堆。游戏里每天只能整理一次。",
+      "text": "Si está activado, ordena la Pila de libros. El juego lo permite una vez al día."
+    },
+    "Companionship.config.Housework.LightStove.Enabled": {
+      "en": "When true, she lights the Heating Stove when the room gets cold.",
+      "zh": "设为 true 时，房间冷了她会点燃暖炉。",
+      "text": "Si está activado, enciende la estufa cuando la habitación se enfría."
+    },
+    "Companionship.config.Housework.LightStove.KeepAtLeast": {
+      "en": "She lights the stove when the room is colder than this. These are the words the game shows for a room, from cold to warm: SlightChill, Warm, Comfortable.",
+      "zh": "房间比这个更冷时，她去生火。这是游戏显示的房间冷暖，从冷到暖：SlightChill 是「微寒」，Warm 是「温暖」，Comfortable 是「舒适」。",
+      "text": "Enciende la estufa cuando la habitación está más fría que esto. Son las palabras que muestra el juego para una habitación, de frío a calor: SlightChill (Frío leve), Warm (Tibio), Comfortable (Comodidad)."
+    },
+    "Companionship.config.Housework.FuelGenerators.Enabled": {
+      "en": "When true, she adds fuel to each generator that's running low. She only takes fuel from storage tagged Fuel, so books and notes never get burned. Off by default because fuel in a generator burns whenever it runs.",
+      "zh": "设为 true 时，她会给快没油的发电机加燃料。她只从贴着「燃料」标签的储物家具里拿燃料，所以书和笔记不会被烧掉。默认关闭，因为发电机运转时会一直烧燃料。",
+      "text": "Si está activado, añade combustible a cada generador al que le queda poco. Solo toma combustible del almacenamiento con la etiqueta Combustible, así que nunca se queman libros ni notas. Desactivado de forma predeterminada porque el combustible de un generador se quema siempre que está en marcha."
+    },
+    "Companionship.config.Housework.FuelGenerators.HoursLeft": {
+      "en": "She adds fuel when a generator has less than this many hours left.",
+      "zh": "发电机剩余时间少于这么多小时时，她去加燃料。",
+      "text": "Añade combustible cuando a un generador le quedan menos horas que estas."
+    },
+    "Companionship.config.Housework.FuelGenerators.Which": {
+      "en": "Which fuel she uses. CheapestFirst: the one with the lowest trade value. MostHeatFirst: the one that burns longest.",
+      "zh": "她用哪种燃料。CheapestFirst：交易价值最低的。MostHeatFirst：烧得最久的。",
+      "text": "Qué combustible usa. CheapestFirst: el que tiene el valor de intercambio más bajo. MostHeatFirst: el que más dura encendido."
+    },
+    "Companionship.config.Housework.ManualPower.Enabled": {
+      "en": "When true, she makes power on the manual generator. Off by default because it costs her Stamina and Satiety.",
+      "zh": "设为 true 时，她会手动发电。默认关闭，因为会消耗她的精力和饱腹。",
+      "text": "Si está activado, genera electricidad con el generador manual. Desactivado de forma predeterminada porque le cuesta energía y saciedad."
+    },
+    "Companionship.config.Housework.ManualPower.Below": {
+      "en": "She only makes power by hand when the stored power is below this percent.",
+      "zh": "储存的电量低于这个百分比时，她才手动发电。",
+      "text": "Solo genera electricidad a mano cuando la electricidad almacenada está por debajo de este porcentaje."
+    },
+    "Companionship.config.Housework.FeedRatCages.Enabled": {
+      "en": "When true, she keeps food in every rat cage so the rats keep making power. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会给每个老鼠笼添食物，让老鼠一直发电。默认关闭，因为会用掉食物。",
+      "text": "Si está activado, mantiene comida en todas las jaulas para ratas para que sigan generando electricidad. Desactivado de forma predeterminada porque gasta comida."
+    },
+    "Companionship.config.Housework.FeedRatCages.Days": {
+      "en": "She adds food when a cage has food for fewer days of power than this. The cage panel shows the days.",
+      "zh": "老鼠笼里的食物够发电的天数少于这个数时，她去添食物。老鼠笼面板上能看到天数。",
+      "text": "Añade comida cuando la de una jaula alcanza para menos días de electricidad que estos. El panel de la jaula muestra los días."
+    },
+    "Companionship.config.Housework.FeedRatCages.Food": {
+      "en": "Which food she puts in the cages. SpoilsSoonestFirst: the food that will spoil first. CheapestFirst: the food with the lowest trade value.",
+      "zh": "她往老鼠笼里放哪种食物。SpoilsSoonestFirst：最快腐败的。CheapestFirst：交易价值最低的。",
+      "text": "Qué comida pone en las jaulas. SpoilsSoonestFirst: la comida que se pudrirá antes. CheapestFirst: la comida con el valor de intercambio más bajo."
+    },
+    "Companionship.config.Housework.FeedRatCages.AddRats": {
+      "en": "When true, she puts live rats in a cage's empty spots.",
+      "zh": "设为 true 时，她会把活老鼠放进老鼠笼的空位。",
+      "text": "Si está activado, pone ratas vivas en los espacios libres de las jaulas."
+    },
+    "Companionship.config.Housework.UnloadDrones.Enabled": {
+      "en": "When true, she empties the Drone Control Hub's cargo bay into tagged storage. A drone back from a trip only unloads into the bay when its load fits, and it can't trade again until it has.",
+      "zh": "设为 true 时，她会把无人机中控台货仓里的东西放进对应标签的储物家具。无人机回来后，货仓放得下才会卸货，卸货前不能再去交易。",
+      "text": "Si está activado, vacía la bodega de la consola de drones en el almacenamiento etiquetado. Un dron que vuelve de un viaje solo descarga en la bodega cuando cabe su carga, y no puede volver a comerciar hasta que lo haga."
+    },
+    "Companionship.config.Kitchen.Enabled": {
+      "en": "When true, she does the jobs on the Kitchen tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「厨房」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "Si está activado, hace las tareas de la pestaña Cocina que estén activadas. Si está desactivado, no hace ninguna a menos que se la pidas."
+    },
+    "Companionship.config.Kitchen.Priority": {
+      "en": "How soon the Kitchen tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「厨房」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Qué prioridad tienen las tareas de la pestaña Cocina frente a las de otras pestañas. High: van antes que las pestañas Normal y Low. Normal: van después de las pestañas High y antes que las Low. Low: esperan mientras las pestañas High y Normal tengan trabajo."
+    },
+    "Companionship.config.Kitchen.Cooking.Enabled": {
+      "en": "When true, she cooks on a stove whenever storage tagged Dishes has fewer dishes than you set. She takes the ingredients from tagged food storage, and the dish goes to storage tagged Dishes.",
+      "zh": "设为 true 时，贴着「菜品」标签的储物家具里的菜少于你设的数量，她就去灶台做饭。食材从对应标签的储物家具里拿，做好的菜放进贴着「菜品」标签的储物家具。",
+      "text": "Si está activado, cocina cuando el almacenamiento con la etiqueta Platos tiene menos platos de los que fijaste. Toma los ingredientes del almacenamiento etiquetado para comida, y el plato va al almacenamiento con la etiqueta Platos."
+    },
+    "Companionship.config.Kitchen.Cooking.KeepReady": {
+      "en": "How many dishes she keeps ready in storage tagged Dishes.",
+      "zh": "她在贴着「菜品」标签的储物家具里备好几份菜。",
+      "text": "Cuántos platos tiene listos en el almacenamiento con la etiqueta Platos."
+    },
+    "Companionship.config.Kitchen.Cooking.BestFor": {
+      "en": "Which dish she cooks: the best one she can make for this stat. Satiety, Stamina, Morale or Life.",
+      "zh": "她做哪道菜：她能做的对这项属性最好的菜。Satiety 是饱腹，Stamina 是精力，Morale 是心态，Life 是生命。",
+      "text": "Qué plato cocina: el mejor que pueda hacer para esta estadística. Satiety (Saciedad), Stamina (Energía), Morale (Moral) o Life (Vida)."
+    },
+    "Companionship.config.Kitchen.Cooking.SpoilsSoonestFirst": {
+      "en": "When true, she uses the ingredients that will spoil soonest first.",
+      "zh": "设为 true 时，她先用最快腐败的食材。",
+      "text": "Si está activado, usa primero los ingredientes que se pudrirán antes."
+    },
+    "Companionship.config.Kitchen.CookHotPot.Enabled": {
+      "en": "When true, she cooks a hot pot in the Electric Hot Pot. You both eat from it, a serving at a time, until it's empty. Off by default because it uses a lot of ingredients.",
+      "zh": "设为 true 时，她会用电火锅煮火锅。你们俩一次吃一份，直到吃完。默认关闭，因为会用掉很多食材。",
+      "text": "Si está activado, cocina en la olla eléctrica. Es para ti y para ella, una ración cada vez, hasta que se vacía. Desactivado de forma predeterminada porque usa muchos ingredientes."
+    },
+    "Companionship.config.Kitchen.Brewing.Enabled": {
+      "en": "When true, she starts a brew in the Brewing Barrel. Off by default because it uses up ingredients for days.",
+      "zh": "设为 true 时，她会用酿酒桶酿造。默认关闭，因为会占用食材好几天。",
+      "text": "Si está activado, empieza una fermentación en el barril de fermentación. Desactivado de forma predeterminada porque ocupa ingredientes durante días."
+    },
+    "Companionship.config.Kitchen.Brewing.BottleWhenDone": {
+      "en": "When true, she bottles a brew as soon as it's done. What she bottles goes to storage tagged for it.",
+      "zh": "设为 true 时，酿好后她马上装瓶。装好的放进贴着对应标签的储物家具。",
+      "text": "Si está activado, embotella la bebida en cuanto está lista. Lo que embotella va al almacenamiento etiquetado para ello."
+    },
+    "Companionship.config.Kitchen.Disinfect.Enabled": {
+      "en": "When true, during the mold crisis she moves clean food off moldy spots and sprays the spots with Disinfectant Spray. Off by default because it uses up Disinfectant Spray.",
+      "zh": "设为 true 时，霉菌危机期间她会把干净的食物从长霉的格子移开，再用消毒喷雾消毒。默认关闭，因为会用掉消毒喷雾。",
+      "text": "Si está activado, durante la crisis del moho aparta la comida limpia de los sitios con moho y los rocía con desinfectante en aerosol. Desactivado de forma predeterminada porque gasta desinfectante en aerosol."
+    },
+    "Companionship.config.Kitchen.Disinfect.CleanFood": {
+      "en": "When true, she cleans the moldy food too and moves it to storage with no mold.",
+      "zh": "设为 true 时，她也会清理发霉的食物，再把它放进没有霉菌的储物家具。",
+      "text": "Si está activado, también limpia la comida con moho y la lleva a un almacenamiento sin moho."
+    },
+    "Companionship.config.Model.Model": {
+      "en": "Which model she uses. Auto: the partner from the ending she moved in after, or your character's neighbor when she moves in before that. GirlNextDoor and WageSlave are made for people who live at home. Student, WarehouseManager and Veteran are the player models. Town1 to Town12 are people you meet outside, and they might be missing some animations at home.",
+      "zh": "她用哪个模型。Auto：她搬进来时那个结局里的伴侣；如果在那之前就搬进来，就是你角色的邻居。GirlNextDoor 和 WageSlave 是给住在家里的人物做的模型。Student、WarehouseManager 和 Veteran 是玩家角色的模型。Town1 到 Town12 是在外面遇到的人，在家里可能缺少一些动作。",
+      "text": "Qué modelo usa. Auto: la pareja del final tras el que se mudó, o la persona que vive enfrente de tu personaje si se muda antes. GirlNextDoor y WageSlave están hechos para gente que vive en casa. Student, WarehouseManager y Veteran son los modelos de jugador. Town1 a Town12 son personas que encuentras fuera, y puede que les falten algunas animaciones en casa."
+    },
+    "Companionship.config.MoveIn.When": {
+      "en": "When she moves in. AfterNeighborQuest: once you've helped your neighbor get back on their feet (day 35 or later), a popup asks if they can move in. If you say yes, their storyline ends in that run. If you say no, they still move in after the ending, as with AfterEnding. AfterEnding: she moves in when you pick casual play after the Girl Next Door or Companionship ending, and later runs don't get her. FromStart: she moves in on day 1 of every new run, as your character's neighbor.",
+      "zh": "她什么时候搬进来。AfterNeighborQuest：帮邻居重新站稳脚跟后（第 35 天或更晚），会弹出窗口问你要不要让对方搬进来。同意的话，这一局的邻居故事线就此结束。不同意的话，会像 AfterEnding 那样在结局后搬进来。AfterEnding：在邻居女孩或陪伴结局后选择休闲模式时搬进来，之后的新周目不会有她。FromStart：每个新周目的第 1 天就搬进来，作为你角色的邻居。",
+      "text": "Cuándo se muda. AfterNeighborQuest: cuando hayas ayudado a la persona de enfrente a salir adelante (día 35 o después), una ventana te pregunta si puede mudarse. Si dices que sí, su historia termina en esa partida. Si dices que no, se muda igualmente después del final, como con AfterEnding. AfterEnding: se muda cuando eliges el modo hogar después del final Vecina joven o Compañía, y no aparece en las partidas siguientes. FromStart: se muda el día 1 de cada partida nueva, como la persona que vive enfrente de tu personaje."
+    },
+    "Companionship.config.Panel.Hotkey": {
+      "en": "Key that opens and closes the Companionship panel. Unbound by default: the heart button in the HUD's tool column opens it. Set a key here to open it from the keyboard too. The key does nothing while you type.",
+      "zh": "打开和关闭陪伴面板的按键。默认不绑定：HUD 工具栏中的爱心按钮可以打开面板。在这里设置按键后，也可以用键盘打开。打字时按键不起作用。",
+      "text": "Tecla que abre y cierra el panel de Companionship. Sin asignar de forma predeterminada: lo abre el botón del corazón de la columna de herramientas del HUD. Pon aquí una tecla para abrirlo también desde el teclado. La tecla no hace nada mientras escribes."
+    },
+    "Companionship.config.Panel.ShowButton": {
+      "en": "When true, the heart button that opens the panel is in the HUD's tool column. Turn it off and set a hotkey to open the panel with a key only.",
+      "zh": "设为 true 时，HUD 工具栏中有打开面板的爱心按钮。关掉它并设置按键，就只用按键打开面板。",
+      "text": "Si está activado, el botón del corazón que abre el panel está en la columna de herramientas del HUD. Desactívalo y asigna un atajo de teclado para abrir el panel solo con una tecla."
+    },
+    "Companionship.config.Panel.ShowBadge": {
+      "en": "When true, the heart button shows a count when she needs something from you.",
+      "zh": "设为 true 时，她需要你帮忙时，爱心按钮上会显示数量。",
+      "text": "Si está activado, el botón del corazón muestra un número cuando ella necesita algo de ti."
+    },
+    "Companionship.config.Repairs.Enabled": {
+      "en": "When true, she does the jobs on the Repairs tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「维修」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "Si está activado, hace las tareas de la pestaña Reparaciones que estén activadas. Si está desactivado, no hace ninguna a menos que se la pidas."
+    },
+    "Companionship.config.Repairs.Priority": {
+      "en": "How soon the Repairs tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「维修」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Qué prioridad tienen las tareas de la pestaña Reparaciones frente a las de otras pestañas. High: van antes que las pestañas Normal y Low. Normal: van después de las pestañas High y antes que las Low. Low: esperan mientras las pestañas High y Normal tengan trabajo."
+    },
+    "Companionship.config.Repairs.FixDoor.Enabled": {
+      "en": "When true, she fixes doors, using her Stamina.",
+      "zh": "设为 true 时，她会消耗精力修补房门。",
+      "text": "Si está activado, repara las puertas con su energía."
+    },
+    "Companionship.config.Repairs.FixDoor.Below": {
+      "en": "She fixes a door when its durability drops below this percent.",
+      "zh": "房门耐久低于这个百分比时，她去修补。",
+      "text": "Repara una puerta cuando su durabilidad baja de este porcentaje."
+    },
+    "Companionship.config.Repairs.RepairWindow.Enabled": {
+      "en": "When true, she repairs windows. It costs her Stamina.",
+      "zh": "设为 true 时，她会修复窗户。会消耗她的精力。",
+      "text": "Si está activado, repara las ventanas. Le cuesta energía."
+    },
+    "Companionship.config.Repairs.RepairWindow.Below": {
+      "en": "She repairs a window when its durability drops below this percent.",
+      "zh": "窗户耐久低于这个百分比时，她去修复。",
+      "text": "Repara una ventana cuando su durabilidad baja de este porcentaje."
+    },
+    "Companionship.config.Repairs.Repair.Enabled": {
+      "en": "When true, she repairs traps and barriers, like the Electric Trap, Mechanical Chainsaw, Sandbags and Spike Barrier. The game takes the materials from your home, the same as when you repair it.",
+      "zh": "设为 true 时，她会修理陷阱和路障，比如电击陷阱、机械电锯、沙袋和尖刺路障。游戏会从家里拿材料，和你自己修的时候一样。",
+      "text": "Si está activado, repara trampas y barreras, como la Valla eléctrica, la Sierra circular mecánica, los Sacos de arena y la Barrera de pinchos. El juego toma los materiales de tu casa, igual que cuando las reparas tú."
+    },
+    "Companionship.config.Repairs.Repair.Below": {
+      "en": "She repairs a trap or barrier when its durability drops below this percent.",
+      "zh": "陷阱或路障耐久低于这个百分比时，她去修理。",
+      "text": "Repara una trampa o barrera cuando su durabilidad baja de este porcentaje."
+    },
+    "Companionship.config.Repairs.AdvancedRepair.Enabled": {
+      "en": "When true, she uses Advanced Repair on badly damaged doors and windows. It uses a Door Repair Kit or a Window Repair Kit from your home.",
+      "zh": "设为 true 时，她会对损坏严重的门窗进行高级修理。会用掉家里的门板修补材料或窗户修补材料。",
+      "text": "Si está activado, usa Reparación avanzada en puertas y ventanas muy dañadas. Gasta un Material para reparar puertas o un Material para reparar ventanas de tu casa."
+    },
+    "Companionship.config.Repairs.AdvancedRepair.Below": {
+      "en": "She uses Advanced Repair when the durability drops below this percent.",
+      "zh": "耐久低于这个百分比时，她进行高级修理。",
+      "text": "Usa Reparación avanzada cuando la durabilidad baja de este porcentaje."
+    },
+    "Companionship.config.Repairs.AdvancedRepair.KeepAtLeast": {
+      "en": "She doesn't use Advanced Repair when it would leave your home with fewer than this many of that repair kit.",
+      "zh": "如果修理会让家里的这种修补材料少于这个数，她就不进行高级修理。",
+      "text": "No usa Reparación avanzada si en tu casa van a quedar menos de estos materiales de reparación."
+    },
+    "Companionship.config.Repairs.RepairFixtures.Enabled": {
+      "en": "When true, she fixes the workbench, the stairs and the entrance, once each, when she has what each fix needs.",
+      "zh": "设为 true 时，她会修好工作台、楼梯和入口，每样修一次，前提是她有修理需要的东西。",
+      "text": "Si está activado, arregla el banco de trabajo, las escaleras y la entrada, una vez cada uno, cuando tiene lo que necesita cada arreglo."
+    },
+    "Companionship.config.Repairs.ReinforceDoor.Enabled": {
+      "en": "When true, she reinforces doors, using 1 Scrap Metal for +50 max durability on a door. Off by default because it uses up Scrap Metal.",
+      "zh": "设为 true 时，她会加固房门，每次用 1 块铁皮让房门最大耐久 +50。默认关闭，因为会用掉铁皮。",
+      "text": "Si está activado, refuerza las puertas: usa 1 Chapa de hierro para dar +50 de durabilidad máxima a una puerta. Desactivado de forma predeterminada porque gasta Chapa de hierro."
+    },
+    "Companionship.config.Repairs.ReinforceDoor.KeepAtLeast": {
+      "en": "She doesn't reinforce a door when it would leave your home with fewer than this much Scrap Metal.",
+      "zh": "如果加固会让家里的铁皮少于这个数，她就不加固房门。",
+      "text": "No refuerza una puerta si en tu casa va a quedar menos Chapa de hierro que esta."
+    },
+    "Companionship.config.Repairs.ReinforceWindow.Enabled": {
+      "en": "When true, she reinforces windows, using 1 Broken Glass for +50 max durability on a window. Off by default because it uses up Broken Glass.",
+      "zh": "设为 true 时，她会加固窗户，每次用 1 块碎玻璃让窗户最大耐久 +50。默认关闭，因为会用掉碎玻璃。",
+      "text": "Si está activado, refuerza las ventanas: usa 1 Vidrio roto para dar +50 de durabilidad máxima a una ventana. Desactivado de forma predeterminada porque gasta Vidrio roto."
+    },
+    "Companionship.config.Repairs.ReinforceWindow.KeepAtLeast": {
+      "en": "She doesn't reinforce a window when it would leave your home with fewer than this much Broken Glass.",
+      "zh": "如果加固会让家里的碎玻璃少于这个数，她就不加固窗户。",
+      "text": "No refuerza una ventana si en tu casa va a quedar menos Vidrio roto que este."
+    },
+    "Companionship.config.Sleep.ShareBed": {
+      "en": "When true, she sleeps on the other side of the double bed you use. With no double bed, she sleeps in any free bed, or wherever she can.",
+      "zh": "设为 true 时，她睡在你用的双人床的另一边。没有双人床时，她会睡任何空着的床，实在没有就找地方睡。",
+      "text": "Si está activado, duerme al otro lado de la cama doble que usas. Si no hay cama doble, duerme en cualquier cama libre, o donde pueda."
+    },
+    "Companionship.config.Sleep.NapBelow": {
+      "en": "She takes a nap when her Stamina drops below this number.",
+      "zh": "她的精力低于这个数值时去小睡一会儿。",
+      "text": "Duerme una siesta cuando su energía baja de este número."
+    },
+    "Companionship.config.Pastimes.Enabled": {
+      "en": "When true, she finds something to do when no meal, sleep or chore is due, instead of standing still.",
+      "zh": "设为 true 时，没有饭要吃、没有觉要睡、也没有活要干时，她会找点事做，不会一直站着不动。",
+      "text": "Si está activado, busca algo que hacer cuando no le toca comer, dormir ni hacer una tarea, en lugar de quedarse quieta."
+    },
+    "Companionship.config.Pastimes.Chance": {
+      "en": "How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more.",
+      "zh": "她每次闲下来时起身找事做的几率，按百分比算。数值越低，她站着不动的时候越多。",
+      "text": "La probabilidad de que se levante y haga algo cada vez que está libre, en porcentaje. Cuanto más bajo, más tiempo pasa quieta."
+    },
+    "Companionship.config.Pastimes.Walk": {
+      "en": "When true, she walks around the house. She keeps away from doors, beds and stairs.",
+      "zh": "设为 true 时，她会在屋里走走。她不会停在门、床和楼梯旁边。",
+      "text": "Si está activado, pasea por la casa. No se acerca a puertas, camas ni escaleras."
+    },
+    "Companionship.config.Pastimes.Rest": {
+      "en": "When true, she takes a short nap on a free sofa or lounge chair. She never takes one you are using, and gets up when you want it.",
+      "zh": "设为 true 时，她会在空着的沙发或躺椅上小睡一会儿。她不会占你在用的，你要用时她会起来让给你。",
+      "text": "Si está activado, duerme una siesta corta en un sofá o tumbona libre. Nunca ocupa uno que estés usando, y se levanta cuando lo quieres."
+    },
+    "Companionship.config.Pastimes.Window": {
+      "en": "When true, she goes and looks out a window.",
+      "zh": "设为 true 时，她会走到窗边往外看看。",
+      "text": "Si está activado, va a mirar por una ventana."
+    },
+    "Companionship.config.Pastimes.Read": {
+      "en": "When true, she reads a book at a bookshelf. It gives her nothing and doesn't use up your reads for the day. She steps aside when you want the shelf.",
+      "zh": "设为 true 时，她会到书架前看会儿书。她不会因此得到任何东西，也不占你每天看书的次数。你要用书架时她会让开。",
+      "text": "Si está activado, lee un libro junto a una estantería. No le da nada y no gasta tus lecturas del día. Se aparta cuando quieres usar la estantería."
+    },
+    "Companionship.config.Pastimes.Sit": {
+      "en": "When true, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it.",
+      "zh": "设为 true 时，她会坐到同一层空着的沙发、椅子或凳子上。她不会占你在用的，你要用时她会起来让给你。",
+      "text": "Si está activado, se sienta en un sofá, silla o taburete libre de su planta. Nunca ocupa uno que estés usando, y se levanta cuando lo quieres."
+    },
+    "Companionship.config.Storage.NoRoom": {
+      "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",
+      "zh": "当贴着对应标签的储物家具都放不下她做出或收获的东西时怎么办。她只把东西放进贴着对应标签的储物家具。ShoppingBag：放进门口的购物袋。WaitForRoom：这项工作先放着，等有对应标签的储物家具有空位再做。",
+      "text": "Qué pasa con algo que hace o recoge cuando no hay sitio en ningún almacenamiento etiquetado para ello. Solo pone las cosas en almacenamiento etiquetado para ellas. ShoppingBag: va a una bolsa de compras junto a la puerta principal. WaitForRoom: deja esa tarea hasta que haya sitio en un almacenamiento etiquetado."
+    },
+    "Companionship.config.Toasts.Bag": {
+      "en": "When true, a toast tells you when something she made or picked goes in a shopping bag, and why.",
+      "zh": "设为 true 时，她做出或收获的东西放进购物袋时会弹出提示，并说明原因。",
+      "text": "Si está activado, un aviso te dice cuándo algo que ha hecho o recogido va a una bolsa de compras, y por qué."
+    },
+    "Companionship.config.Toasts.NeedsYou": {
+      "en": "When true, a toast tells you when she needs something from you, once for each thing.",
+      "zh": "设为 true 时，她需要你帮忙时会弹出提示，每件事只提示一次。",
+      "text": "Si está activado, un aviso te dice cuándo necesita algo de ti, una vez por cada cosa."
+    },
+    "Companionship.config.Toasts.JobDone": {
+      "en": "When true, a toast tells you each time she finishes a job.",
+      "zh": "设为 true 时，她每做完一项工作都会弹出提示。",
+      "text": "Si está activado, un aviso te lo dice cada vez que termina una tarea."
+    },
+    "Companionship.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on at home before you remove Companionship. She leaves the house and is taken out of the loaded save. Then save the game, quit to the menu, and delete Companionship.dll from BepInEx/plugins.",
+      "zh": "移除陪伴模组之前，请在家时打开此项。她会离开家，并从当前存档中移除。然后存档、退出到主菜单，再从 BepInEx/plugins 删除 Companionship.dll。",
+      "text": "Activa esto en casa antes de quitar Companionship. Ella se va de la casa y se elimina de la partida cargada. Después guarda la partida, sal al menú y borra Companionship.dll de BepInEx/plugins."
+    },
+    "Companionship.config.Workshop.Enabled": {
+      "en": "When true, she does the jobs on the Workshop tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「工坊」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "Si está activado, hace las tareas de la pestaña Taller que estén activadas. Si está desactivado, no hace ninguna a menos que se la pidas."
+    },
+    "Companionship.config.Workshop.Priority": {
+      "en": "How soon the Workshop tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「工坊」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Qué prioridad tienen las tareas de la pestaña Taller frente a las de otras pestañas. High: van antes que las pestañas Normal y Low. Normal: van después de las pestañas High y antes que las Low. Low: esperan mientras las pestañas High y Normal tengan trabajo."
+    },
+    "Companionship.config.Workshop.Craft.Enabled": {
+      "en": "When true, she crafts at the Workbench or Tool Bench to keep things in stock. She takes the materials from storage tagged for them, and each thing she makes goes to storage tagged for it.",
+      "zh": "设为 true 时，她会在工作台或工具台制作东西，保持库存。材料从贴着对应标签的储物家具里拿，做好的东西放进贴着对应标签的储物家具。",
+      "text": "Si está activado, fabrica en el banco de trabajo o en la mesa de herramientas para mantener cosas en stock. Toma los materiales del almacenamiento etiquetado para ellos, y cada cosa que hace va al almacenamiento etiquetado para ella."
+    },
+    "Companionship.config.Workshop.Craft.KeepInStock": {
+      "en": "What she keeps in stock and how many of each. She crafts one when storage has fewer than that.",
+      "zh": "她要保持库存的东西和每样的数量。储物里少于这个数时，她就做一个。",
+      "text": "Qué mantiene en stock y cuántos de cada cosa. Fabrica más cuando en el almacenamiento hay menos."
+    },
+    "Companionship.CraftTexts.ClearBench": {
+      "en": "Clear the workbench",
+      "zh": "清空工作台",
+      "text": "Vaciar el banco de trabajo"
+    },
+    "Companionship.CraftTexts.Stopped": {
+      "en": "Loading a save or taking a trip stops her craft. She puts her things on the bench back in storage.",
+      "zh": "读取存档或外出会中断她的制作。她会把工作台上属于她的东西放回储物柜。",
+      "text": "Cargar una partida o salir de viaje detiene su fabricación. Ella devuelve al almacenamiento sus cosas del banco."
+    },
+    "Companionship.OfferTexts.GirlTitle": {
+      "en": "Room for one more?",
+      "zh": "多一个人一起住？",
+      "text": "¿Hay sitio para alguien más?"
+    },
+    "Companionship.OfferTexts.GirlQuestion": {
+      "en": "She's doing fine on her own now, but it's lonely over there. She asks if she can move in with you.\n\nIf she moves in, her storyline ends here. You won't build the bridge, and you can't get the Girl Next Door ending in this run.\n\nIf she stays next door, her storyline goes on. You can still ask her to move in from the Companionship panel until the bridge starts, on day 76 or later.",
+      "zh": "她现在一个人也过得不错，只是那边太冷清了。她问能不能搬来和你一起住。\n\n如果她搬进来，她的故事线就到此结束。你们不会再搭桥，这一局也无法达成「女孩」结局。\n\n如果她留在对面，故事线会继续。开始搭桥之前（第 76 天或更晚），你还可以在本模组的面板里请她搬进来。",
+      "text": "Ahora se las arregla bien por su cuenta, pero allí se siente sola. Pregunta si puede mudarse contigo.\n\nSi se muda, su historia termina aquí. No construirás el puente y no podrás conseguir el final Vecina joven en esta partida.\n\nSi se queda enfrente, su historia sigue. Aún puedes pedirle que se mude desde el panel de Companionship hasta que empiece el puente, el día 76 o después."
+    },
+    "Companionship.OfferTexts.GuyQuestion": {
+      "en": "He's doing fine on his own now, but it's lonely over there. He asks if he can move in with you.\n\nIf he moves in, his storyline ends here. You won't build the bridge, and you can't get the Companionship ending in this run.\n\nIf he stays next door, his storyline goes on. You can still ask him to move in from the Companionship panel until the bridge starts, on day 76 or later.",
+      "zh": "他现在一个人也过得不错，只是那边太冷清了。他问能不能搬来和你一起住。\n\n如果他搬进来，他的故事线就到此结束。你们不会再搭桥，这一局也无法达成「陪伴」结局。\n\n如果他留在对面，故事线会继续。开始搭桥之前（第 76 天或更晚），你还可以在本模组的面板里请他搬进来。",
+      "text": "Ahora se las arregla bien por su cuenta, pero allí se siente solo. Pregunta si puede mudarse contigo.\n\nSi se muda, su historia termina aquí. No construirás el puente y no podrás conseguir el final Compañía en esta partida.\n\nSi se queda enfrente, su historia sigue. Aún puedes pedirle que se mude desde el panel de Companionship hasta que empiece el puente, el día 76 o después."
+    },
+    "Companionship.OfferTexts.MoveIn": {
+      "en": "Move in (ends the storyline)",
+      "zh": "搬进来（故事线结束）",
+      "text": "Mudarse (termina la historia)"
+    },
+    "Companionship.OfferTexts.Stay": {
+      "en": "Stay next door (storyline goes on)",
+      "zh": "留在对面（故事线继续）",
+      "text": "Quedarse enfrente (la historia sigue)"
+    },
+    "Companionship.HerTexts.CanAsk": {
+      "en": "Your neighbor can move in now.",
+      "zh": "你的邻居现在可以搬进来了。",
+      "text": "La persona de enfrente ya puede mudarse contigo."
+    },
+    "Companionship.HerTexts.StaysNextDoor": {
+      "en": "Your neighbor is staying next door for now.",
+      "zh": "你的邻居暂时留在对面。",
+      "text": "La persona de enfrente se queda allí por ahora."
+    },
+    "Companionship.HerTexts.WaitsForQuest": {
+      "en": "Your neighbor can move in once you've helped them get back on their feet.",
+      "zh": "等你帮邻居重新站稳脚跟，对方就可以搬进来。",
+      "text": "La persona de enfrente podrá mudarse cuando la hayas ayudado a salir adelante."
+    },
+    "Companionship.HerTexts.AfterBridge": {
+      "en": "You've started the bridge, so your neighbor moves in after that ending.",
+      "zh": "你们已经开始搭桥，邻居会在那个结局之后搬进来。",
+      "text": "Has empezado el puente, así que la persona de enfrente se muda después de ese final."
+    },
+    "Companionship.PanelTexts.Page.ch.MoveIn.When.AfterNeighborQuest": {
+      "en": "After helping your neighbor",
+      "zh": "帮助邻居之后",
+      "text": "Después de ayudar a la persona de enfrente"
+    },
+    "Companionship.PanelTexts.Page.askMoveIn": {
+      "en": "Ask your neighbor to move in",
+      "zh": "请邻居搬进来",
+      "text": "Pedir a la persona de enfrente que se mude"
+    },
+    "Companionship.PanelTexts.Page.moveInQuest": {
+      "en": "Once you've helped your neighbor get back on their feet (day 35 or later), you're asked if they can move in. If you say yes, their storyline ends in that run, with no bridge and no {0} or {1} ending. If you say no, they still move in when you pick casual play after that ending. If your character has no neighbor to help, pick From the start of a run.",
+      "zh": "帮邻居重新站稳脚跟后（第 35 天或更晚），会问你要不要让对方搬进来。同意的话，这一局的邻居故事线就此结束，不会搭桥，也没有「{0}」或「{1}」结局。不同意的话，达成那个结局后选择休闲模式时，对方仍会搬进来。如果你的角色没有可以帮助的邻居，请选「从开局起」。",
+      "text": "Cuando hayas ayudado a la persona de enfrente a salir adelante (día 35 o después), se te pregunta si puede mudarse. Si dices que sí, su historia termina en esa partida, sin puente y sin el final {0} o {1}. Si dices que no, se muda igualmente cuando eliges el modo hogar después de ese final. Si tu personaje no tiene a nadie enfrente a quien ayudar, elige «Desde el inicio de la partida»."
+    },
+    "Companionship.OfferTexts.GuyTitle": {
+      "en": "Room for one more?",
+      "zh": "多一个人一起住？",
+      "text": "¿Hay sitio para alguien más?"
+    },
+    "Companionship.PanelTexts.Page.row.Workshop.Craft.KeepInStock": {
+      "en": "Keep in stock",
+      "zh": "保持库存",
+      "text": "Mantener en reserva"
+    },
+    "Companionship.PenTexts.CleanPens": {
+      "en": "Clean the Pens",
+      "zh": "清理养殖舍",
+      "text": "Limpiar los corrales"
+    },
+    "Companionship.PenTexts.FeedPens": {
+      "en": "Feed the Animals",
+      "zh": "喂养动物",
+      "text": "Alimentar a los animales"
+    },
+    "Companionship.PenTexts.CollectEggs": {
+      "en": "Collect Eggs and Down",
+      "zh": "收蛋和羽绒",
+      "text": "Recoger huevos y plumón"
+    },
+    "Companionship.PenTexts.TreatSick": {
+      "en": "Treat Sick Animals",
+      "zh": "给动物治病",
+      "text": "Tratar a los animales enfermos"
+    },
+    "Companionship.PenTexts.DisinfectPens": {
+      "en": "Disinfect the Pens",
+      "zh": "给养殖舍消毒",
+      "text": "Desinfectar los corrales"
+    },
+    "Companionship.PenTexts.RemoveDead": {
+      "en": "Remove Dead Animals",
+      "zh": "清走死掉的动物",
+      "text": "Retirar animales muertos"
+    },
+    "Companionship.PenTexts.TakeOutGrown": {
+      "en": "Take Out Grown Animals",
+      "zh": "取出成年动物",
+      "text": "Sacar animales adultos"
+    },
+    "Companionship.PenTexts.GrindFeed": {
+      "en": "Grind Animal Feed",
+      "zh": "研磨饲料",
+      "text": "Moler alimento para animales"
+    },
+    "Companionship.PenTexts.Manure": {
+      "en": "Manure in the pen: {0}.",
+      "zh": "养殖舍里的粪肥：{0}。",
+      "text": "Excrementos en el corral: {0}."
+    },
+    "Companionship.PenTexts.Trough": {
+      "en": "The Manure Trough is at {0} of {1}.",
+      "zh": "集粪槽 {0}/{1}。",
+      "text": "La bandeja de excrementos está a {0} de {1}."
+    },
+    "Companionship.PenTexts.Clean": {
+      "en": "The pen is clean.",
+      "zh": "养殖舍很干净。",
+      "text": "El corral está limpio."
+    },
+    "Companionship.PenTexts.NoAnimals": {
+      "en": "There are no animals in it.",
+      "zh": "里面没有动物。",
+      "text": "No hay animales dentro."
+    },
+    "Companionship.PenTexts.NoFood": {
+      "en": "No food in tagged storage that these animals can eat.",
+      "zh": "贴了标签的储物柜里没有这些动物能吃的食物。",
+      "text": "En el almacenamiento con etiqueta no hay comida que estos animales puedan comer."
+    },
+    "Companionship.PenTexts.NoFeed": {
+      "en": "No animal feed in tagged storage that these animals can eat.",
+      "zh": "贴了标签的储物柜里没有这些动物能吃的饲料。",
+      "text": "En el almacenamiento con etiqueta no hay alimento para animales que estos puedan comer."
+    },
+    "Companionship.PenTexts.Fed": {
+      "en": "{0} {1} to {2} days of food",
+      "zh": "{0} 食物 {1} 天到 {2} 天",
+      "text": "{0}: comida para {2} días (antes {1})"
+    },
+    "Companionship.PenTexts.DownReady": {
+      "en": "{0} to collect: {1}.",
+      "zh": "可以收取{0}：{1}。",
+      "text": "{0} para recoger: {1}."
+    },
+    "Companionship.PenTexts.NothingToCollect": {
+      "en": "Nothing to collect.",
+      "zh": "没有东西可以收。",
+      "text": "Nada que recoger."
+    },
+    "Companionship.PenTexts.NoneSick": {
+      "en": "No sick animals.",
+      "zh": "没有生病的动物。",
+      "text": "No hay animales enfermos."
+    },
+    "Companionship.PenTexts.NoMedicine": {
+      "en": "No medicine for it in storage tagged for medicine.",
+      "zh": "贴了药品标签的储物柜里没有对症的药。",
+      "text": "No hay medicina para eso en el almacenamiento con etiqueta de medicinas."
+    },
+    "Companionship.PenTexts.NotDisinfected": {
+      "en": "The pen isn't disinfected.",
+      "zh": "养殖舍没有消毒。",
+      "text": "El corral no está desinfectado."
+    },
+    "Companionship.PenTexts.NoRisk": {
+      "en": "The pen is clean and nothing is sick.",
+      "zh": "养殖舍很干净，也没有动物生病。",
+      "text": "El corral está limpio y no hay animales enfermos."
+    },
+    "Companionship.PenTexts.NoSpray": {
+      "en": "No {0} to spare in tagged storage.",
+      "zh": "贴了标签的储物柜里没有多余的{0}。",
+      "text": "En el almacenamiento con etiqueta no sobra {0}."
+    },
+    "Companionship.PenTexts.Disinfected": {
+      "en": "{0} disinfected",
+      "zh": "{0}已消毒",
+      "text": "Desinfectado: {0}"
+    },
+    "Companionship.PenTexts.NoDead": {
+      "en": "No dead animals.",
+      "zh": "没有死掉的动物。",
+      "text": "No hay animales muertos."
+    },
+    "Companionship.PenTexts.NoGrown": {
+      "en": "No grown animals to take out.",
+      "zh": "没有可以取出的成年动物。",
+      "text": "No hay animales adultos que sacar."
+    },
+    "Companionship.PenTexts.FeedReady": {
+      "en": "The feed is ready.",
+      "zh": "饲料磨好了。",
+      "text": "El alimento está listo."
+    },
+    "Companionship.PenTexts.Grinding": {
+      "en": "It's grinding now.",
+      "zh": "正在研磨。",
+      "text": "Está moliendo."
+    },
+    "Companionship.PenTexts.FeedLow": {
+      "en": "{0} in storage: {1}. You want {2}.",
+      "zh": "储物柜里的{0}：{1}，你想要 {2}。",
+      "text": "{0} en el almacenamiento: {1}. Quieres {2}."
+    },
+    "Companionship.PenTexts.FeedFine": {
+      "en": "{0} in storage: {1}.",
+      "zh": "储物柜里的{0}：{1}。",
+      "text": "{0} en el almacenamiento: {1}."
+    },
+    "Companionship.PenTexts.NoIngredients": {
+      "en": "Not all the ingredients for {0} are in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里，{0}的原料不齐。",
+      "text": "En el almacenamiento con etiqueta de comida no están todos los ingredientes para {0}."
+    },
+    "Companionship.PenTexts.PenFeedLow": {
+      "en": "Feed for {0} in storage: {1}. You want {2}.",
+      "zh": "储物柜里给{0}的饲料：{1}，你想要 {2}。",
+      "text": "Alimento para {0} en el almacenamiento: {1}. Quieres {2}."
+    },
+    "Companionship.PenTexts.PenFeedFine": {
+      "en": "There's enough feed in storage for every pen.",
+      "zh": "储物柜里的饲料够每个养殖舍用。",
+      "text": "Hay suficiente alimento en el almacenamiento para todos los corrales."
+    },
+    "Companionship.PenTexts.NoPenIngredients": {
+      "en": "Not all the ingredients for {0}'s feed are in storage tagged for food.",
+      "zh": "贴了食物标签的储物柜里，{0}的饲料原料不齐。",
+      "text": "En el almacenamiento con etiqueta de comida no están todos los ingredientes del alimento para {0}."
+    },
+    "Companionship.PenTexts.NoPower": {
+      "en": "The power is off.",
+      "zh": "停电了。",
+      "text": "No hay electricidad."
+    },
+    "Companionship.PenTexts.NotStarted": {
+      "en": "The grinder didn't start.",
+      "zh": "研磨机没有启动。",
+      "text": "El molino no se puso en marcha."
+    },
+    "Companionship.PenTexts.Started": {
+      "en": "Grinding {0}",
+      "zh": "正在研磨{0}",
+      "text": "Moliendo {0}"
+    },
+    "Companionship.PenTexts.FoodLow.One": {
+      "en": "Food for only {0} day.",
+      "zh": "食物只够 {0} 天。",
+      "text": "Solo hay comida para {0} día."
+    },
+    "Companionship.PenTexts.FoodLow.Many": {
+      "en": "Food for only {0} days.",
+      "zh": "食物只够 {0} 天。",
+      "text": "Solo hay comida para {0} días.",
+      "counts": {
+        "one": "Solo hay comida para {0} día.",
+        "other": "Solo hay comida para {0} días."
+      }
+    },
+    "Companionship.PenTexts.FoodFine.One": {
+      "en": "Food for {0} day.",
+      "zh": "食物还够 {0} 天。",
+      "text": "Hay comida para {0} día."
+    },
+    "Companionship.PenTexts.FoodFine.Many": {
+      "en": "Food for {0} days.",
+      "zh": "食物还够 {0} 天。",
+      "text": "Hay comida para {0} días.",
+      "counts": {
+        "one": "Hay comida para {0} día.",
+        "other": "Hay comida para {0} días."
+      }
+    },
+    "Companionship.PenTexts.EggsReady.One": {
+      "en": "{0} egg to collect.",
+      "zh": "有 {0} 个蛋可以收。",
+      "text": "{0} huevo para recoger."
+    },
+    "Companionship.PenTexts.EggsReady.Many": {
+      "en": "{0} eggs to collect.",
+      "zh": "有 {0} 个蛋可以收。",
+      "text": "{0} huevos para recoger.",
+      "counts": {
+        "one": "{0} huevo para recoger.",
+        "other": "{0} huevos para recoger."
+      }
+    },
+    "Companionship.PenTexts.SickNow.One": {
+      "en": "{0} sick animal.",
+      "zh": "{0} 只动物生病了。",
+      "text": "{0} animal enfermo."
+    },
+    "Companionship.PenTexts.SickNow.Many": {
+      "en": "{0} sick animals.",
+      "zh": "{0} 只动物生病了。",
+      "text": "{0} animales enfermos.",
+      "counts": {
+        "one": "{0} animal enfermo.",
+        "other": "{0} animales enfermos."
+      }
+    },
+    "Companionship.PenTexts.Treated.One": {
+      "en": "{1}: {0} animal treated",
+      "zh": "{1}：治好了 {0} 只动物",
+      "text": "{1}: {0} animal tratado"
+    },
+    "Companionship.PenTexts.Treated.Many": {
+      "en": "{1}: {0} animals treated",
+      "zh": "{1}：治好了 {0} 只动物",
+      "text": "{1}: {0} animales tratados",
+      "counts": {
+        "one": "{1}: {0} animal tratado",
+        "other": "{1}: {0} animales tratados"
+      }
+    },
+    "Companionship.PenTexts.DisinfectedFor.One": {
+      "en": "Disinfected for {0} more day.",
+      "zh": "消毒效果还有 {0} 天。",
+      "text": "Desinfectado {0} día más."
+    },
+    "Companionship.PenTexts.DisinfectedFor.Many": {
+      "en": "Disinfected for {0} more days.",
+      "zh": "消毒效果还有 {0} 天。",
+      "text": "Desinfectado {0} días más.",
+      "counts": {
+        "one": "Desinfectado {0} día más.",
+        "other": "Desinfectado {0} días más."
+      }
+    },
+    "Companionship.PenTexts.DeadIn.One": {
+      "en": "{0} dead animal.",
+      "zh": "有 {0} 只死掉的动物。",
+      "text": "{0} animal muerto."
+    },
+    "Companionship.PenTexts.DeadIn.Many": {
+      "en": "{0} dead animals.",
+      "zh": "有 {0} 只死掉的动物。",
+      "text": "{0} animales muertos.",
+      "counts": {
+        "one": "{0} animal muerto.",
+        "other": "{0} animales muertos."
+      }
+    },
+    "Companionship.PenTexts.GrownReady.One": {
+      "en": "{0} grown animal to take out.",
+      "zh": "有 {0} 只成年动物可以取出。",
+      "text": "{0} animal adulto para sacar."
+    },
+    "Companionship.PenTexts.GrownReady.Many": {
+      "en": "{0} grown animals to take out.",
+      "zh": "有 {0} 只成年动物可以取出。",
+      "text": "{0} animales adultos para sacar.",
+      "counts": {
+        "one": "{0} animal adulto para sacar.",
+        "other": "{0} animales adultos para sacar."
+      }
+    },
+    "Companionship.PenTexts.YoungWaiting.One": {
+      "en": "{0} newborn has no room in the pen.",
+      "zh": "有 {0} 只幼崽在养殖舍里放不下。",
+      "text": "{0} cría recién nacida no cabe en el corral."
+    },
+    "Companionship.PenTexts.YoungWaiting.Many": {
+      "en": "{0} newborns have no room in the pen.",
+      "zh": "有 {0} 只幼崽在养殖舍里放不下。",
+      "text": "{0} crías recién nacidas no caben en el corral.",
+      "counts": {
+        "one": "{0} cría recién nacida no cabe en el corral.",
+        "other": "{0} crías recién nacidas no caben en el corral."
+      }
+    },
+    "Companionship.PanelTexts.Page.sum.7762004.AllSickness": {
+      "en": "treats sick animals",
+      "zh": "给生病的动物治病",
+      "text": "trata a los animales enfermos"
+    },
+    "Companionship.PanelTexts.Page.sum.7762004.PlagueOnly": {
+      "en": "treats animals with the plague",
+      "zh": "给得了瘟病的动物治病",
+      "text": "trata a los animales con peste"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CleanPens.When": {
+      "en": "When to clean",
+      "zh": "什么时候清理",
+      "text": "Cuándo limpiar"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CleanPens.TroughAt": {
+      "en": "Empty the Manure Trough at",
+      "zh": "集粪槽满到多少时清空",
+      "text": "Vaciar la bandeja de excrementos al"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.AnyDung": {
+      "en": "Any manure",
+      "zh": "有粪肥就清",
+      "text": "Con cualquier excremento"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.SlightlyDirty": {
+      "en": "Slightly Dirty",
+      "zh": "偏脏",
+      "text": "Algo sucio"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.CleanPens.When.VeryDirty": {
+      "en": "Very Dirty",
+      "zh": "很脏",
+      "text": "Muy sucio"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.Days": {
+      "en": "Keep food for at least",
+      "zh": "食物至少够",
+      "text": "Mantener comida para al menos"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.Food": {
+      "en": "Which food",
+      "zh": "用哪种食物",
+      "text": "Qué comida"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.FeedPens.FeedOnly": {
+      "en": "Use only animal feed",
+      "zh": "只用饲料",
+      "text": "Usar solo alimento para animales"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.FeedPens.Food.SpoilsSoonestFirst": {
+      "en": "Spoils soonest first",
+      "zh": "最快腐败的先用",
+      "text": "Primero la que se pudre antes"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.FeedPens.Food.CheapestFirst": {
+      "en": "Cheapest first",
+      "zh": "最便宜的先用",
+      "text": "Primero el más barato"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CollectEggs.Down": {
+      "en": "Collect down too",
+      "zh": "也收羽绒",
+      "text": "Recoger también plumón"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.CollectEggs.Leave": {
+      "en": "Leave in each pen",
+      "zh": "每个养殖舍留下",
+      "text": "Dejar en cada corral"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.TreatSick.Which.AllSickness": {
+      "en": "All sickness",
+      "zh": "所有病",
+      "text": "Todas las enfermedades"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.TreatSick.Which.PlagueOnly": {
+      "en": "Plague only",
+      "zh": "只治瘟病",
+      "text": "Solo la peste"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.DisinfectPens.When": {
+      "en": "When to disinfect",
+      "zh": "什么时候消毒",
+      "text": "Cuándo desinfectar"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "Keep at least",
+      "zh": "至少留下",
+      "text": "Conservar al menos"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.DisinfectPens.When.DirtyOrSick": {
+      "en": "Dirty pen or sick animal",
+      "zh": "养殖舍脏了或有动物生病",
+      "text": "Corral sucio o animal enfermo"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.DisinfectPens.When.Always": {
+      "en": "Always",
+      "zh": "一直保持",
+      "text": "Siempre"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TakeOutGrown.Leave": {
+      "en": "Leave in each pen",
+      "zh": "每个养殖舍留下",
+      "text": "Dejar en cada corral"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TakeOutGrown.Newborns": {
+      "en": "Take out newborns that have no room",
+      "zh": "也取出放不下的幼崽",
+      "text": "Sacar a las crías recién nacidas que no caben"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.Feed": {
+      "en": "Which feed",
+      "zh": "磨哪种饲料",
+      "text": "Qué alimento"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.KeepReady": {
+      "en": "Keep ready",
+      "zh": "准备好",
+      "text": "Tener listos"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.GrindFeed.Ingredients": {
+      "en": "Put in at most",
+      "zh": "一次最多放",
+      "text": "Poner como máximo"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.PoultryFeed": {
+      "en": "Poultry Feed",
+      "zh": "禽粮",
+      "text": "Alimento para aves de corral"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.CrackedSeedMix": {
+      "en": "Cracked Seed Mix",
+      "zh": "碎籽鸟食",
+      "text": "Semillas trituradas para aves"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.QuailFeed": {
+      "en": "Quail Feed",
+      "zh": "鹑粮",
+      "text": "Alimento para codornices"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.RabbitGrassCake": {
+      "en": "Rabbit Grass Cake",
+      "zh": "兔草饼",
+      "text": "Galleta de heno para conejos"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.RodentChowCake": {
+      "en": "Rodent Chow Cake",
+      "zh": "鼠粮饼",
+      "text": "Galleta para roedores"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.OmnivoreBaitBall": {
+      "en": "Omnivore Bait Ball",
+      "zh": "杂食饵团",
+      "text": "Bola de alimento para omnívoros"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.FruityBait": {
+      "en": "Fruity Bait",
+      "zh": "果香饵",
+      "text": "Alimento afrutado"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.FishFeed": {
+      "en": "Fish Feed",
+      "zh": "鱼饲料",
+      "text": "Alimento para peces"
+    },
+    "Companionship.PanelTexts.Page.ch.Animals.GrindFeed.Feed.MyAnimals": {
+      "en": "What my animals eat",
+      "zh": "我的动物吃的",
+      "text": "Lo que comen mis animales"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.GrindFeed.KeepReady": {
+      "en": "feed in storage",
+      "zh": "份在储物柜里",
+      "text": "de alimento en el almacenamiento"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.GrindFeed.Ingredients": {
+      "en": "ingredients at a time",
+      "zh": "份原料",
+      "text": "ingredientes a la vez"
+    },
+    "Companionship.config.Animals.CleanPens.Enabled": {
+      "en": "When true, she cleans the manure out of the animal pens and empties the Manure Trough. Each pile of manure becomes one Basic Fertilizer in storage tagged for it. Off by default.",
+      "zh": "设为 true 时，她会清理养殖舍里的粪肥，并清空集粪槽。每份粪肥变成一份基础肥料，放进贴着对应标签的储物家具。默认关闭。",
+      "text": "Si está activado, limpia los excrementos de los corrales y vacía la bandeja de excrementos. Cada montón se convierte en un Abono básico en el almacenamiento etiquetado para ello. Desactivado de forma predeterminada."
+    },
+    "Companionship.config.Animals.CleanPens.When": {
+      "en": "When she cleans a pen. AnyDung: as soon as there is any manure. SlightlyDirty: when the pen's panel says Slightly Dirty. VeryDirty: when it says Very Dirty.",
+      "zh": "她什么时候清理养殖舍。AnyDung：有粪肥就清。SlightlyDirty：养殖面板显示「偏脏」时。VeryDirty：显示「很脏」时。",
+      "text": "Cuándo limpia un corral. AnyDung: en cuanto haya excrementos. SlightlyDirty: cuando el panel del corral diga Algo sucio. VeryDirty: cuando diga Muy sucio."
+    },
+    "Companionship.config.Animals.CleanPens.TroughAt": {
+      "en": "She also empties a pen's Manure Trough when it is this percent full.",
+      "zh": "集粪槽满到这个百分比时，她也会去清空。",
+      "text": "También vacía la bandeja de excrementos de un corral cuando está llena a este porcentaje."
+    },
+    "Companionship.config.Animals.FeedPens.Enabled": {
+      "en": "When true, she puts food in the Feeding Trough of the animal pens. She takes it from tagged storage and never uses spoiled food, polluted food or dishes. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会给养殖舍的食槽添食物。食物从贴着标签的储物家具里拿，不会用腐败的、被污染的食物和菜品。默认关闭，因为会用掉食物。",
+      "text": "Si está activado, ella pone comida en el comedero de los corrales. La saca del almacenamiento etiquetado y nunca usa comida podrida, comida contaminada ni platos. Desactivado de forma predeterminada porque gasta comida."
+    },
+    "Companionship.config.Animals.FeedPens.Days": {
+      "en": "She adds food when a pen has food for fewer days than this.",
+      "zh": "养殖舍里的食物不够这么多天时，她去添食物。",
+      "text": "Añade comida cuando a un corral le queda comida para menos días que estos."
+    },
+    "Companionship.config.Animals.FeedPens.Food": {
+      "en": "Which food she gives the animals. SpoilsSoonestFirst: the food that will spoil first. CheapestFirst: the food with the lowest trade value.",
+      "zh": "她给动物喂哪种食物。SpoilsSoonestFirst：最快腐败的。CheapestFirst：交易价值最低的。",
+      "text": "Qué comida les da a los animales. SpoilsSoonestFirst: la comida que se pudrirá antes. CheapestFirst: la comida con el valor de intercambio más bajo."
+    },
+    "Companionship.config.Animals.FeedPens.FeedOnly": {
+      "en": "When true, she only gives the animals feed made in the Feed Grinder, never other food.",
+      "zh": "设为 true 时，她只喂饲料研磨机磨出来的饲料，不喂别的食物。",
+      "text": "Si está activado, solo les da a los animales alimento hecho en el molino de alimento para animales, nunca otra comida."
+    },
+    "Companionship.config.Animals.CollectEggs.Enabled": {
+      "en": "When true, she collects the eggs from the animal pens and puts them in tagged storage. Off by default because eggs you want to hatch would be taken too.",
+      "zh": "设为 true 时，她会把养殖舍里的蛋收进贴着标签的储物家具。默认关闭，因为想孵化的蛋也会被收走。",
+      "text": "Si está activado, recoge los huevos de los corrales y los pone en el almacenamiento etiquetado. Desactivado de forma predeterminada porque también se llevaría los huevos que quieras incubar."
+    },
+    "Companionship.config.Animals.CollectEggs.Down": {
+      "en": "When true, she collects down from the pens too.",
+      "zh": "设为 true 时，她也会收养殖舍里的羽绒。",
+      "text": "Si está activado, también recoge el plumón de los corrales."
+    },
+    "Companionship.config.Animals.CollectEggs.Leave": {
+      "en": "How many eggs she leaves in each pen, so they can hatch.",
+      "zh": "她在每个养殖舍里留几个蛋，好让它们孵化。",
+      "text": "Cuántos huevos deja en cada corral para que puedan eclosionar."
+    },
+    "Companionship.config.Animals.TreatSick.Enabled": {
+      "en": "When true, she gives sick animals medicine from tagged storage. Off by default because it uses up medicine.",
+      "zh": "设为 true 时，她会用贴着标签的储物家具里的药给生病的动物治病。默认关闭，因为会用掉药品。",
+      "text": "Si está activado, les da a los animales enfermos medicinas del almacenamiento etiquetado. Desactivado de forma predeterminada porque gasta medicinas."
+    },
+    "Companionship.config.Animals.TreatSick.Which": {
+      "en": "Which sickness she treats. AllSickness: Cold, Diarrhea and Plague. PlagueOnly: only Plague.",
+      "zh": "她治哪些病。AllSickness：感冒、腹泻和瘟病。PlagueOnly：只治瘟病。",
+      "text": "Qué enfermedades trata. AllSickness: resfriado, diarrea y peste. PlagueOnly: solo la peste."
+    },
+    "Companionship.config.Animals.DisinfectPens.Enabled": {
+      "en": "When true, she disinfects the animal pens with Disinfectant Spray. One use lasts 3 days. Off by default because it uses up disinfectant.",
+      "zh": "设为 true 时，她会用消毒喷雾给养殖舍消毒。用一次保持 3 天。默认关闭，因为会用掉消毒剂。",
+      "text": "Si está activado, desinfecta los corrales con desinfectante en aerosol. Cada uso dura 3 días. Desactivado de forma predeterminada porque gasta desinfectante."
+    },
+    "Companionship.config.Animals.DisinfectPens.When": {
+      "en": "When she disinfects a pen. DirtyOrSick: when the pen is dirty or an animal in it is sick. Always: every time the last spray wears off.",
+      "zh": "她什么时候给养殖舍消毒。DirtyOrSick：养殖舍脏了，或里面有动物生病时。Always：上次的消毒效果一过就再消毒。",
+      "text": "Cuándo desinfecta un corral. DirtyOrSick: cuando el corral está sucio o tiene un animal enfermo. Always: cada vez que se pasa el efecto del último uso."
+    },
+    "Companionship.config.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "She doesn't spray a pen when storage has this many cans of Disinfectant Spray or fewer.",
+      "zh": "储物里的消毒喷雾只剩这么多瓶或更少时，她不会给养殖舍消毒。",
+      "text": "No desinfecta ningún corral cuando en el almacenamiento queda este número de botes de desinfectante en aerosol o menos."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Enabled": {
+      "en": "When true, she takes grown animals out of the pens alive and puts them in storage tagged for them. She never takes a sick animal or one you marked Keep. Off by default because it takes animals out of your pens.",
+      "zh": "设为 true 时，她会把成年动物活着从养殖舍里取出来，放进贴着对应标签的储物家具。她不会取生病的和你标了「留种」的动物。默认关闭，因为会把动物从养殖舍里取走。",
+      "text": "Si está activado, saca vivos de los corrales a los animales adultos y los pone en el almacenamiento etiquetado para ellos. Nunca saca un animal enfermo ni uno que hayas marcado con «Reservar para cría». Desactivado de forma predeterminada porque saca animales de tus corrales."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Leave": {
+      "en": "How many grown animals of each kind she leaves in a pen. Animals you marked Keep count too.",
+      "zh": "她在每个养殖舍里每种成年动物留几只。标了「留种」的也算在内。",
+      "text": "Cuántos animales adultos de cada tipo deja en un corral. Los que hayas marcado con «Reservar para cría» también cuentan."
+    },
+    "Companionship.config.Animals.TakeOutGrown.Newborns": {
+      "en": "When true, she also takes out newborns the pen has no room for. They don't live long in storage, so put them in another pen soon.",
+      "zh": "设为 true 时，养殖舍放不下的幼崽她也会取出来。幼崽在储物里活不久，要尽快放进别的养殖舍。",
+      "text": "Si está activado, también saca a las crías recién nacidas que no caben en el corral. No viven mucho tiempo en el almacenamiento, así que ponlas pronto en otro corral."
+    },
+    "Companionship.config.Animals.GrindFeed.Enabled": {
+      "en": "When true, she grinds animal feed in the Feed Grinder and puts it in tagged storage. The ingredients come from storage tagged for food. Off by default because it uses up food.",
+      "zh": "设为 true 时，她会用饲料研磨机磨饲料，放进贴着标签的储物家具。原料从贴着食物标签的储物家具里拿。默认关闭，因为会用掉食物。",
+      "text": "Si está activado, muele alimento para animales en el molino y lo pone en el almacenamiento etiquetado. Los ingredientes salen del almacenamiento etiquetado para comida. Desactivado de forma predeterminada porque gasta comida."
+    },
+    "Companionship.config.Animals.GrindFeed.Feed": {
+      "en": "Which feed she makes in the Feed Grinder: MyAnimals (what the animals in your pens eat), PoultryFeed (Poultry Feed), CrackedSeedMix (Cracked Seed Mix), QuailFeed (Quail Feed), RabbitGrassCake (Rabbit Grass Cake), RodentChowCake (Rodent Chow Cake), OmnivoreBaitBall (Omnivore Bait Ball), FruityBait (Fruity Bait), FishFeed (Fish Feed).",
+      "zh": "她用饲料研磨机做哪种饲料：MyAnimals（养殖舍里的动物吃的饲料）、PoultryFeed（禽粮）、CrackedSeedMix（碎籽鸟食）、QuailFeed（鹑粮）、RabbitGrassCake（兔草饼）、RodentChowCake（鼠粮饼）、OmnivoreBaitBall（杂食饵团）、FruityBait（果香饵）、FishFeed（鱼饲料）。",
+      "text": "Qué alimento hace en el molino de alimento para animales: MyAnimals (lo que comen los animales de tus corrales), PoultryFeed (Alimento para aves de corral), CrackedSeedMix (Semillas trituradas para aves), QuailFeed (Alimento para codornices), RabbitGrassCake (Galleta de heno para conejos), RodentChowCake (Galleta para roedores), OmnivoreBaitBall (Bola de alimento para omnívoros), FruityBait (Alimento afrutado), FishFeed (Alimento para peces)."
+    },
+    "Companionship.config.Animals.GrindFeed.KeepReady": {
+      "en": "She grinds more when tagged storage has less feed than this. With MyAnimals, she counts the feed for each pen.",
+      "zh": "贴着标签的储物家具里，饲料少于这个数时，她就再磨。选 MyAnimals 时，每个养殖舍的饲料分开算。",
+      "text": "Muele más cuando en el almacenamiento etiquetado hay menos alimento que esto. Con MyAnimals, cuenta el alimento para cada corral."
+    },
+    "Companionship.config.Animals.GrindFeed.Ingredients": {
+      "en": "The most ingredients she puts in the Feed Grinder at a time. With more ingredients the feed is more filling, but it takes longer to grind.",
+      "zh": "她一次最多往饲料研磨机里放几份原料。原料越多，饲料越顶饱，研磨也越久。",
+      "text": "El máximo de ingredientes que pone a la vez en el molino de alimento para animales. Con más ingredientes el alimento llena más, pero tarda más en molerse."
+    },
+    "Companionship.config.Animals.Enabled": {
+      "en": "When true, she does the jobs on the Animals tab that are turned on. When false, she does none of them unless you ask for one.",
+      "zh": "设为 true 时，她会做「动物」页里已打开的工作。设为 false 时，她一项都不做，除非你让她做某一项。",
+      "text": "Si está activado, hace las tareas de la pestaña Animales que estén activadas. Si está desactivado, no hace ninguna a menos que se la pidas."
+    },
+    "Companionship.config.Animals.Priority": {
+      "en": "How soon the Animals tab's jobs go, against the other tabs. High: they go before Normal and Low tabs. Normal: they go after High tabs and before Low ones. Low: they wait while High and Normal tabs have work.",
+      "zh": "「动物」页的工作和其他页比谁先做。High：排在 Normal 和 Low 页之前。Normal：排在 High 页之后、Low 页之前。Low：High 和 Normal 页还有工作时先等着。",
+      "text": "Qué prioridad tienen las tareas de la pestaña Animales frente a las de otras pestañas. High: van antes que las pestañas Normal y Low. Normal: van después de las pestañas High y antes que las Low. Low: esperan mientras las pestañas High y Normal tengan trabajo."
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.CleanPens.TroughAt": {
+      "en": "% full",
+      "zh": "% 满",
+      "text": "% lleno"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.FeedPens.Days": {
+      "en": "days for the animals",
+      "zh": "天",
+      "text": "días para los animales"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.CollectEggs.Leave": {
+      "en": "eggs",
+      "zh": "个蛋",
+      "text": "huevos"
+    },
+    "Companionship.PanelTexts.Page.row.Animals.TreatSick.Which": {
+      "en": "Which sickness",
+      "zh": "治哪些病",
+      "text": "Qué enfermedades"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.DisinfectPens.KeepAtLeast": {
+      "en": "spray cans in storage",
+      "zh": "瓶在储物柜里",
+      "text": "botes de aerosol guardados"
+    },
+    "Companionship.PanelTexts.Page.unit.Animals.TakeOutGrown.Leave": {
+      "en": "grown animals of each kind",
+      "zh": "只每种成年动物",
+      "text": "animales adultos de cada tipo"
+    },
+    "Companionship.PanelTexts.Page.sum.80061.MyAnimals": {
+      "en": "keeps {1} feed in storage for each pen",
+      "zh": "在储物柜里给每个养殖舍备好{1}份饲料",
+      "text": "mantiene {1} de alimento en el almacenamiento para cada corral"
+    },
+    "Companionship.config.Animals.RemoveDead.Enabled": {
+      "en": "When true, she takes dead animals out of the pens and puts them in storage tagged for them. Off by default.",
+      "zh": "设为 true 时，她会把死掉的动物从养殖舍里取出来，放进贴着对应标签的储物家具。默认关闭。",
+      "text": "Si está activado, saca de los corrales a los animales muertos y los pone en el almacenamiento etiquetado para ellos. Desactivado de forma predeterminada."
+    }
+  }
+}

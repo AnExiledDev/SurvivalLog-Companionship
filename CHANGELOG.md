@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.3.1
 
 - She can now look after your animals. There's a new Animals tab in her panel with eight jobs, and each one has its own switch and settings.
