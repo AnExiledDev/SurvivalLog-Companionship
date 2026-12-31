@@ -142,7 +142,7 @@ internal sealed class Sleep
         return new NeedPlan(Label(kind) + " where she stands", 0, 0) { Work = new[] { (action, 0L) } };
     }
 
-    /// <summary>The bed's button. On a double bed she lies to one side of the spot the game gives a sleeper.</summary>
+    /// <summary>The bed's button. On a double bed she stands to one side of the spot the game gives a sleeper.</summary>
     private static NeedPlan InBed(BattleLogicWorld world, ConfigManager config, AgentManager agents, Bed bed, SleepKind kind)
     {
         var plan = new NeedPlan(Label(kind) + " in bed " + bed.Spot.Id, bed.Spot.Id, bed.Button(kind));

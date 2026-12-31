@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- Fixed you and her sleeping on top of each other when you share a double bed. You now each sleep on your own side.
+
 ## 0.3.2
 
 - Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
