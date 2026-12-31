@@ -156,7 +156,7 @@ internal sealed class Brewing : IChoreJob
             return false;
         }
 
-        var maxBottles = (int)Furniture.GetBrewSetting("Brew_MaxBottle", ShippedMaxBottles);
+        var maxBottles = StandBottles.Most((int)Furniture.GetBrewSetting("Brew_MaxBottle", ShippedMaxBottles), BrewingStands.BottlesOf(furniture.AgentConfigId));
         var food = Brewable().Where(stack => furniture.CanAcceptBrewItem(stack.ItemId)).OrderBy(stack => stack.DaysLeft).ToList();
 
         _kitchen.FillBarrel(barrelId, food, () => Bottles(furniture) >= maxBottles);

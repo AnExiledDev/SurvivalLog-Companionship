@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- She now fills the Small and Large Brewing Stands from my new Brewing Expanded mod with the right amount of food. Before, she would put all your brewing food into a small one.
+
 ## 0.4.0
 
 - She has a lot more to do when she's free, so she no longer stands around. She now waters and tends the plants, looks at pictures, cleans around the furniture, stretches or does yoga, dances, and sits down on the floor.
