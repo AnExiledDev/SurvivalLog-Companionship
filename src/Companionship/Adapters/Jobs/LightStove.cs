@@ -20,14 +20,14 @@ internal sealed class LightStove : IChoreJob
     /// <summary>The most items she puts in one go. The tray is full long before this.</summary>
     private const int MaxAdds = 60;
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly Dictionary<int, int> _added = new();
     private string _stoveName = "";
     private bool _isLit;
     private bool _hasFuel;
     private bool _hadFuelToAdd;
 
-    public LightStove(TaggedStorage storage) => _storage = storage;
+    public LightStove(HomeStock storage) => _storage = storage;
 
     public int ActionId => Job;
 

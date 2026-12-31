@@ -32,13 +32,13 @@ internal static class FarmHooks
     private static readonly HerBenches _herBenches = new();
 
     private static PatchKit? _hooks;
-    private static TaggedStorage? _storage;
+    private static HomeStock? _storage;
     private static bool _wasPaused;
 
     public static FarmStaminaMark Mark { get; } = new();
 
     /// <summary>The session's one tagged storage. Until it is set, the hooks leave the game alone.</summary>
-    public static void Use(TaggedStorage storage) => _storage = storage;
+    public static void Use(HomeStock storage) => _storage = storage;
 
     public static void Apply(PatchKit hooks, ModLog log)
     {
@@ -261,7 +261,7 @@ internal static class FarmHooks
     }
 
     /// <summary>How many of the item had no room. All of them when storing it fails, so the game delivers them.</summary>
-    private static int StoreOne(TaggedStorage storage, int itemId, int count)
+    private static int StoreOne(HomeStock storage, int itemId, int count)
     {
         if (count <= 0) return 0;
 
@@ -305,7 +305,7 @@ internal static class FarmHooks
     }
 
     /// <summary>Puts something she picked into tagged storage, then a shopping bag, and notes where it went. Returns how many had no room in either.</summary>
-    private static int PutAway(TaggedStorage storage, int itemId, int count)
+    private static int PutAway(HomeStock storage, int itemId, int count)
     {
         var result = storage.Add(itemId, count, TaggedPut.NoRoom.ShoppingBag);
 

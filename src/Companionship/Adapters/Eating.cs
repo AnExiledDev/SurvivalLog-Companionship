@@ -47,7 +47,7 @@ internal sealed class Eating
 
             if (OwnDishPlan(out var own)) return own != null && JobRunner.StartNeed(own);
 
-            if (FoodPick.Pick(_kitchen.EatStock(), _settings) is { } food) return JobRunner.StartNeed(StoragePlan(food));
+            if (FoodPick.Pick(Stock(), _settings) is { } food) return JobRunner.StartNeed(StoragePlan(food));
 
             return _settings.IsOn(Settings.EatCookForHerself) && CookForHerself();
         }
@@ -60,7 +60,10 @@ internal sealed class Eating
     }
 
     /// <summary>What she eats next from storage, for the panel. Null when there is nothing she may eat.</summary>
-    public MealView? NextMeal(bool isChinese) => FoodPick.Pick(_kitchen.EatStock(), _settings) is { } food ? FoodPick.ViewOf(food) : null;
+    public MealView? NextMeal(bool isChinese) => FoodPick.Pick(Stock(), _settings) is { } food ? FoodPick.ViewOf(food) : null;
+
+    /// <summary>The food in storage she may take, without the storages she can't get to right now.</summary>
+    private List<EatFood> Stock() => _kitchen.EatStock().Where(food => !JobRunner.IsBlocked(food.OwnerId)).ToList();
 
     private bool IsHungry()
     {
@@ -87,7 +90,7 @@ internal sealed class Eating
     {
         if (!_settings.IsOn(Settings.EatHotPot)) return null;
 
-        var pot = _kitchen.HotPots().FirstOrDefault(found => found.IsFull);
+        var pot = _kitchen.HotPots().FirstOrDefault(found => found.IsFull && !JobRunner.IsBlocked(found.Id));
 
         return pot == null ? null : new NeedPlan("a meal from hot pot " + pot.Id, pot.Id, EnjoyHotPotButton);
     }
@@ -111,6 +114,9 @@ internal sealed class Eating
         {
             case OwnDishStep.Wait:
                 return true;
+            // She can't get to it right now, so she looks for something else. It stays hers for later.
+            case OwnDishStep.Eat when look.Food is { } food && JobRunner.IsBlocked(food.OwnerId):
+                return false;
             case OwnDishStep.Eat when look.Food is { } food:
                 plan = OwnMealPlan(food, stoveId);
 
@@ -194,7 +200,7 @@ internal sealed class Eating
             return false;
         }
 
-        if (_kitchen.Best(CookStat.Satiety, MayCook) is not { } choice)
+        if (_kitchen.Best(CookStat.Satiety, MayCook, stoveId => !JobRunner.IsBlocked(stoveId)) is not { } choice)
         {
             if (!_hasSaidNothing) _log("she is hungry and has nothing she may eat or cook");
 

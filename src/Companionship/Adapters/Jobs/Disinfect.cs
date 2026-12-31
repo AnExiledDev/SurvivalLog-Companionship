@@ -24,13 +24,13 @@ internal sealed class Disinfect : IChoreJob
     private const int SprayItem = 2164;
     private const string StorageStart = "2006:mold:";
 
-    private readonly TaggedStorage _tagged;
+    private readonly HomeStock _tagged;
     private readonly GameKitchen _kitchen;
     private readonly Action<string> _log;
     private readonly Dictionary<string, Result> _results = new();
     private readonly HashSet<string> _reported = new();
 
-    public Disinfect(TaggedStorage tagged, GameKitchen kitchen, Action<string> log)
+    public Disinfect(HomeStock tagged, GameKitchen kitchen, Action<string> log)
     {
         _tagged = tagged;
         _kitchen = kitchen;

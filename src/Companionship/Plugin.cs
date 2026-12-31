@@ -16,7 +16,7 @@ namespace Companionship;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.companionship";
-    private const string Version = "0.3.3";
+    private const string Version = "0.4.0";
 
     /// <summary>Exiled's Toolkit: tagged storage, toasts, live settings, the page API and the typing check come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -37,7 +37,7 @@ public sealed class Plugin : BasePlugin
         log.Write($"===== Companionship {Version} started");
 
         var hooks = new PatchKit(new Harmony(Guid), log.Write);
-        var storage = new TaggedStorage(log.Write);
+        var storage = new HomeStock(log.Write);
 
         GameCompanion.Apply(hooks, log, settings);
         NeighborOffer.Apply(hooks, log);
@@ -107,7 +107,7 @@ public sealed class Plugin : BasePlugin
     }
 
     /// <summary>Every chore, tab by tab. Jobs that move things share the one tagged storage the panel reads.</summary>
-    private static IChoreJob[] Jobs(TaggedStorage storage, GameKitchen kitchen, RepairFixtures fixtures, Craft craft, ModLog log) =>
+    private static IChoreJob[] Jobs(HomeStock storage, GameKitchen kitchen, RepairFixtures fixtures, Craft craft, ModLog log) =>
         new IChoreJob[]
         {
             new Water(storage), new RemoveWeeds(storage), new RemovePests(storage), new Harvest(storage),

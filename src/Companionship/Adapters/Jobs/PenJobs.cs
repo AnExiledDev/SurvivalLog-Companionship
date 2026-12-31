@@ -16,7 +16,7 @@ namespace Companionship.Adapters.Jobs;
 /// </summary>
 internal sealed class CleanPens : PenJob
 {
-    public CleanPens(TaggedStorage storage) : base(storage) { }
+    public CleanPens(HomeStock storage) : base(storage) { }
 
     public override int ActionId => OwnJobs.CleanPens;
 
@@ -57,7 +57,7 @@ internal sealed class CleanPens : PenJob
 /// </summary>
 internal sealed class FeedPens : PenJob
 {
-    public FeedPens(TaggedStorage storage) : base(storage) { }
+    public FeedPens(HomeStock storage) : base(storage) { }
 
     public override int ActionId => OwnJobs.FeedPens;
 
@@ -137,7 +137,7 @@ internal sealed class FeedPens : PenJob
 /// <summary>Collect Eggs and Down. Down is made straight in tagged storage, since the game only gives it to the player.</summary>
 internal sealed class CollectEggs : PenJob
 {
-    public CollectEggs(TaggedStorage storage) : base(storage) { }
+    public CollectEggs(HomeStock storage) : base(storage) { }
 
     public override int ActionId => OwnJobs.CollectEggs;
 
@@ -197,7 +197,7 @@ internal sealed class CollectEggs : PenJob
 /// <summary>Treat Sick Animals, with the medicine for each sickness or Veterinary Medicine, one use for each animal.</summary>
 internal sealed class TreatSick : PenJob
 {
-    public TreatSick(TaggedStorage storage) : base(storage) { }
+    public TreatSick(HomeStock storage) : base(storage) { }
 
     public override int ActionId => OwnJobs.TreatSick;
 
@@ -261,7 +261,7 @@ internal sealed class DisinfectPens : PenJob
 {
     private const int DirtyTier = 1;
 
-    public DisinfectPens(TaggedStorage storage) : base(storage) { }
+    public DisinfectPens(HomeStock storage) : base(storage) { }
 
     public override int ActionId => OwnJobs.DisinfectPens;
 
@@ -318,7 +318,7 @@ internal sealed class DisinfectPens : PenJob
 /// <summary>Remove Dead Animals. The bodies keep the freshness they have, and go to storage tagged for meat or fish.</summary>
 internal sealed class RemoveDead : PenJob
 {
-    public RemoveDead(TaggedStorage storage) : base(storage) { }
+    public RemoveDead(HomeStock storage) : base(storage) { }
 
     public override int ActionId => OwnJobs.RemoveDead;
 
@@ -338,7 +338,7 @@ internal sealed class RemoveDead : PenJob
 /// <summary>Take Out Grown Animals, alive, down to the number to leave of each kind. One marked Keep never leaves.</summary>
 internal sealed class TakeOutGrown : PenJob
 {
-    public TakeOutGrown(TaggedStorage storage) : base(storage) { }
+    public TakeOutGrown(HomeStock storage) : base(storage) { }
 
     public override int ActionId => OwnJobs.TakeOutGrown;
 

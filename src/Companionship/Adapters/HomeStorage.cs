@@ -13,11 +13,11 @@ namespace Companionship.Adapters;
 /// </summary>
 internal sealed class HomeStorage
 {
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly SettingsBinding _settings;
     private readonly WentLog _went;
 
-    public HomeStorage(TaggedStorage storage, SettingsBinding settings, WentLog went)
+    public HomeStorage(HomeStock storage, SettingsBinding settings, WentLog went)
     {
         _storage = storage;
         _settings = settings;

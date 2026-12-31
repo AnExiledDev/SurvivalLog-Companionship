@@ -46,11 +46,13 @@ internal sealed record HomeSpots(Vector3 Her, FloorSpot? You, IReadOnlyList<Home
         var open = new List<HomePlace>();
         var windows = new List<HomePlace>();
         var avoid = new List<FloorSpot>();
-        var all = agents.GetAllFurnitures();
+        var all = HomePass.Furniture(agents);
 
-        for (var i = 0; all != null && i < all.Count; i++)
+        for (var i = 0; i < all.Count; i++)
         {
-            if (all[i] is not { } furniture || !furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
+            var furniture = all[i];
+
+            if (!furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
 
             if (agents.GetAgentFloor(furniture.InstanceId) != herFloor) continue;
 
@@ -112,7 +114,7 @@ internal sealed record HomeSpots(Vector3 Her, FloorSpot? You, IReadOnlyList<Home
         return false;
     }
 
-    private static bool IsOutside(Vector3 position) => EnvAreaHelper.IsOutdoorArea(EnvAreaHelper.GetAreaId(position));
+    public static bool IsOutside(Vector3 position) => EnvAreaHelper.IsOutdoorArea(EnvAreaHelper.GetAreaId(position));
 
     /// <summary>Where you stand, when you are on her floor.</summary>
     private static FloorSpot? YourSpot(AgentManager agents, int herFloor)

@@ -1,8 +1,17 @@
 # Changelog
 
-## 0.3.3
+## 0.4.0
 
+- She has a lot more to do when she's free, so she no longer stands around. She now waters and tends the plants, looks at pictures, cleans around the furniture, stretches or does yoga, dances, and sits down on the floor.
+- These are only for show. They don't water your crops, clean anything or use anything up.
+- Each new pastime has its own switch under Pastimes in her panel: `Plants`, `Art`, `Tidy`, `Stretch`, `Dance` and `SitOnFloor`. They all start on.
+- Changed: she now waits only a few game minutes between pastimes. Before, it was 10 to 40.
+- Changed: `Chance` under Pastimes is now how often she walks somewhere for a pastime. The rest of the time she does one right where she is. Before, she stood still.
+- Fixed a possible cause of constant lag: when furniture blocked her way to food, a bed or a chore, she tried again on every frame. She now waits a little longer after each failed try, and tries another place first.
+- Less work for the game when she decides what to do next. It used to check the same storages and furniture many times over, which could cause stutters in a big home.
 - Fixed you and her sleeping on top of each other when you share a double bed. You now each sleep on your own side.
+- Fixed her skipping a chore for a game hour after you stopped it yourself.
+- Fixed the Repairs tab showing repairs from another save after you loaded a different one.
 
 ## 0.3.2
 

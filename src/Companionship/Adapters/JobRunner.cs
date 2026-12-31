@@ -27,7 +27,7 @@ internal sealed record NeedPlan(string Label, long FurnitureId, int Button)
     /// </summary>
     public (Vector3 Position, Quaternion Facing)? StandAt { get; init; }
 
-    /// <summary>A spot to walk to, with no furniture. Used with no button and no work.</summary>
+    /// <summary>A spot to walk to, with no furniture and no button. Work runs there when she arrives.</summary>
     public Vector3? WalkTo { get; init; }
 
     /// <summary>Which way she faces at the end of the walk.</summary>
@@ -43,6 +43,9 @@ internal sealed record NeedPlan(string Label, long FurnitureId, int Button)
     public Func<bool>? OnArrive { get; init; }
 
     public Action<bool>? OnEnd { get; init; }
+
+    /// <summary>Called before OnEnd when it ended with her never getting to the furniture.</summary>
+    public Action? OnNeverArrived { get; init; }
 }
 
 /// <summary>
@@ -69,6 +72,9 @@ internal static class JobRunner
     private static Running? _need;
     private static NeedPlan? _needPlan;
 
+    private static readonly BlockedPlaces Blocked = new();
+    private static readonly RetryPace Pace = new();
+
     /// <summary>Whether a chore or need was being followed when the action now ending began to end.</summary>
     private static bool _wasFollowing;
 
@@ -83,6 +89,9 @@ internal static class JobRunner
 
     /// <summary>The furniture her pastime is at, 0 for none.</summary>
     public static long PastimeFurnitureId => _needPlan is { IsPastime: true } plan ? plan.FurnitureId : 0;
+
+    /// <summary>True while she leaves this furniture alone because she keeps failing to get to it.</summary>
+    public static bool IsBlocked(long furnitureId) => GameTime.Read() is { } clock && Blocked.IsBlocked(furnitureId, clock.Now);
 
     /// <summary>A chore ended, done or not. The outcome's FailWhy says why not.</summary>
     public static event Action<IChoreJob, JobCheck, JobOutcome>? Ended;
@@ -144,7 +153,7 @@ internal static class JobRunner
 
         try
         {
-            var run = plan.WalkTo is { } spot ? QueueWalk(spot, plan.Facing) : Queue(plan.FurnitureId, plan.Button, plan.Work, plan.Offset, plan.StandAt, plan.OnArrive != null);
+            var run = plan.WalkTo is { } spot ? QueueWalk(spot, plan.Facing, plan.Work) : Queue(plan.FurnitureId, plan.Button, plan.Work, plan.Offset, plan.StandAt, plan.OnArrive != null);
 
             if (run == null)
             {
@@ -172,6 +181,7 @@ internal static class JobRunner
     {
         if (_need is not { } need) return;
 
+        need.WasStopped = true;
         RemoveList(need, "stopping her meal or sleep");
 
         // The list hook ends it; this covers a list the game had already dropped.
@@ -201,8 +211,20 @@ internal static class JobRunner
     /// </summary>
     internal static void EndLeftovers()
     {
+        if (_need != null) _need.WasStopped = true;
+
         End(false, HerTexts.Interrupted);
         EndNeed(false);
+        Blocked.Clear();
+        Pace.Worked();
+    }
+
+    /// <summary>Makes her think after a chore: right away, or a little later when one after another fails.</summary>
+    internal static void ThinkAfterChore(bool isDone, bool wasStopped)
+    {
+        if (isDone) Pace.Worked();
+
+        HerBrain.ThinkAfter(isDone || wasStopped ? 0 : Pace.Failed(RetryPace.LongestChoreWait));
     }
 
     /// <summary>What the game has her on and queued. Empty when the game has made no action source for her yet.</summary>
@@ -291,8 +313,9 @@ internal static class JobRunner
     /// <summary>
     /// Queues a plain walk to a spot, the way a click on the ground or the player stepping back from a blast does
     /// (InputPositionComponent.SetInputPosition, Furniture.RetreatLeaderFromBlast): the move action with no target.
+    /// The work, when there is any, runs on that spot when she gets there.
     /// </summary>
-    private static HerRun? QueueWalk(Vector3 spot, Quaternion facing)
+    private static HerRun? QueueWalk(Vector3 spot, Quaternion facing, IReadOnlyList<(int ActionId, long TargetId)>? work)
     {
         var her = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(GameCompanion.HerId);
         var cache = her == null ? null : AgentTools.GetAgentComponent<ActionCacheComponent>(her);
@@ -307,9 +330,17 @@ internal static class JobRunner
             cache.InitMode(ActionMode.Default);
             cache.AddAction(HerQueue.Move, -1, spot, facing);
 
+            var workIds = new List<int>();
+
+            foreach (var step in work ?? Array.Empty<(int ActionId, long TargetId)>())
+            {
+                cache.AddAction(step.ActionId, step.TargetId, spot, facing);
+                workIds.Add(step.ActionId);
+            }
+
             var listId = cache.DoActionCache(ActionSourceType.AIDriven);
 
-            return listId > 0 ? new HerRun(listId, HerQueue.Move, Array.Empty<int>()) : null;
+            return listId > 0 ? new HerRun(listId, HerQueue.Move, workIds) : null;
         }
         catch (Exception)
         {
@@ -388,13 +419,16 @@ internal static class JobRunner
     {
         try
         {
+            // Removing one agent's action can remove another's inside it, so a call for anyone else must leave hers alone.
+            if (__0 != GameCompanion.HerId) return;
+
             if (_chore != null) _chore.Step = RunStep.None;
 
             if (_need != null) _need.Step = RunStep.None;
 
             _wasFollowing = _chore != null || _need != null;
 
-            if (__0 != GameCompanion.HerId || !_wasFollowing) return;
+            if (!_wasFollowing) return;
 
             var source = __instance.GetActionSource(__0);
 
@@ -410,7 +444,7 @@ internal static class JobRunner
         }
     }
 
-    private static void AfterActionEnds(long __0)
+    private static void AfterActionEnds(long __0, bool __2)
     {
         try
         {
@@ -419,9 +453,12 @@ internal static class JobRunner
             // An action of hers ended that none of our runs follow, like the rest of a list we took out (HerQueue's
             // leftover). Nothing else makes her think when it clears, so she would stand there until her next think.
             // The game can end our list inside RemoveAction, so this asks whether a run was followed when it began.
+            // One that was broken off may break again as soon as it is queued, so those get slower and slower.
             if (!_wasFollowing)
             {
-                HerBrain.ThinkSoon();
+                if (!__2) Pace.Worked();
+
+                HerBrain.ThinkAfter(__2 ? Pace.Failed() : 0);
 
                 return;
             }
@@ -518,11 +555,16 @@ internal static class JobRunner
     {
         if (_needPlan is not { } plan) return;
 
+        var hasFailed = _need is { } need && NoteHowItWent(need, plan, ranToEnd);
+        var neverArrived = _need is { Run.HasArrived: false };
+
         _need = null;
         _needPlan = null;
 
         try
         {
+            if (neverArrived) plan.OnNeverArrived?.Invoke();
+
             plan.OnEnd?.Invoke(ranToEnd);
         }
         catch (Exception ex)
@@ -532,7 +574,28 @@ internal static class JobRunner
 
         _log?.Write(ranToEnd ? $"she finished {plan.Label}" : $"she stopped {plan.Label}");
 
-        if (!plan.IsPastime) HerBrain.ThinkSoon();
+        if (!plan.IsPastime) HerBrain.ThinkAfter(hasFailed ? Pace.Failed() : 0);
+    }
+
+    /// <summary>
+    /// Remembers whether she could get to the furniture and use it. When she can't, the game drops the walk right
+    /// away, so picking the same place again at once would do that on every frame. True when it failed by itself.
+    /// </summary>
+    private static bool NoteHowItWent(Running need, NeedPlan plan, bool ranToEnd)
+    {
+        if (ranToEnd)
+        {
+            Blocked.Reached(plan.FurnitureId);
+            Pace.Worked();
+
+            return false;
+        }
+
+        if (need.WasStopped && !need.ArriveFailed) return false;
+
+        if ((need.ArriveFailed || !need.Run.HasArrived) && GameTime.Read() is { } clock) Blocked.Missed(plan.FurnitureId, clock.Now);
+
+        return true;
     }
 
     private static JobOutcome Finish(IChoreJob job, JobCheck check, bool ranToEnd, Phrase why)
@@ -545,7 +608,7 @@ internal static class JobRunner
                 ? job.Finish(check, ranToEnd, settings)
                 : new JobOutcome(false, Array.Empty<WentEntry>(), "");
 
-            return outcome.IsDone || outcome.FailWhy != "" ? outcome : outcome with { FailWhy = why.Pick(isChinese) };
+            return outcome.EndedBecause(why.Pick(isChinese), why == HerTexts.Stopped);
         }
         catch (Exception ex)
         {
@@ -569,6 +632,9 @@ internal static class JobRunner
         public Func<bool>? OnArrive { get; }
 
         public bool ArriveFailed { get; set; }
+
+        /// <summary>We ended it on purpose, so it says nothing about the furniture.</summary>
+        public bool WasStopped { get; set; }
 
         public Phrase? StopWhy { get; set; }
 

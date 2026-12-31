@@ -13,8 +13,8 @@ using Vector3 = UnityEngine.Vector3;
 namespace Companionship.Adapters;
 
 /// <summary>
-/// The bookshelves and seats she can use for a pastime, and her two action rows for them (PastimeRows). The rows are
-/// written the first time she wants one, not at load. Main thread only.
+/// The furniture she can use for a pastime, and her own action rows for them (PastimeRows). A row is
+/// written the first time she wants it, not at load. Main thread only.
 /// </summary>
 internal static class PastimeFurniture
 {
@@ -24,7 +24,7 @@ internal static class PastimeFurniture
     private static readonly HashSet<IntPtr> _ourRows = new();
 
     /// <summary>The bookshelves in the house that you aren't using or heading to, on any floor.</summary>
-    public static List<long> FreeShelves() => Free(onHerFloor: false, (row, furniture, shows) => shows != null && PastimeRows.IsShelf(shows));
+    public static List<long> FreeShelves() => Free(onHerFloor: false, (row, furniture, shows) => shows() is { } buttons && PastimeRows.IsShelf(buttons));
 
     /// <summary>
     /// The sofas, armchairs, chairs and stools on her floor that you aren't on or heading to. A chair counts with no
@@ -32,7 +32,7 @@ internal static class PastimeFurniture
     /// </summary>
     public static List<long> FreeSeats() =>
         Free(onHerFloor: true, (row, furniture, shows) =>
-            PastimeRows.IsChair(row.ResName) || (shows != null && PastimeRows.IsSeat(row.ResName, shows, () => HasSeatPoint(furniture.InstanceId))));
+            PastimeRows.IsChair(row.ResName) || (shows() is { } buttons && PastimeRows.IsSeat(row.ResName, buttons, () => HasSeatPoint(furniture.InstanceId))));
 
     /// <summary>
     /// Where she stands to sit on a plain chair or stool (ChairSeats), in front of the seat, and the way she faces
@@ -62,48 +62,71 @@ internal static class PastimeFurniture
         return true;
     }
 
+    /// <summary>The potted plants and growing planters inside on her floor.</summary>
+    public static List<long> FreePlants() =>
+        Free(onHerFloor: true, (row, furniture, shows) =>
+            PastimeRows.IsPlant(row.ResName, () => row.PlantFurnitureID > 0 && IsGrowing(furniture)) && IsInside(furniture));
+
+    /// <summary>The pictures and drawing boards inside on her floor.</summary>
+    public static List<long> FreeArt() =>
+        Free(onHerFloor: true, (row, furniture, shows) =>
+            PastimeRows.IsArt(row.ResName, !string.IsNullOrEmpty(row.ActionPos), row.SlotType == 0) && IsInside(furniture));
+
+    /// <summary>The storages, sinks, baths and toilets inside on her floor.</summary>
+    public static List<long> FreeToTidy() =>
+        Free(onHerFloor: true, (row, furniture, shows) => shows() is { } buttons && PastimeRows.IsTidied(row.ResName, buttons) && IsInside(furniture));
+
+    /// <summary>The yoga mats inside on her floor.</summary>
+    public static List<long> FreeMats() =>
+        Free(onHerFloor: true, (row, furniture, shows) => PastimeRows.IsYogaMat(row.ResName) && IsInside(furniture));
+
     /// <summary>
-    /// Writes her reading or sitting row into Config_Action if it isn't there yet: a copy of the stock row with the
-    /// do-nothing effect, and no change to the furniture's look when it starts or ends. False when the stock row or the
-    /// effect is missing, or another mod has the id.
+    /// Writes one of her pastime rows into Config_Action if it isn't there yet: a copy of the stock row with the
+    /// do-nothing effect, no hold on her stats, and no change to the furniture's look when it starts or ends. False
+    /// when the stock row or the effect is missing, or another mod has the id.
     /// </summary>
-    public static bool EnsureRow(PastimeKind kind)
+    public static bool EnsureRow(PastimeRow wanted)
     {
         var config = GameSingleton.Existing<ConfigManager>();
         var table = config?._Config_Action_Dict;
-        var (id, copyFrom, during) = kind == PastimeKind.Read
-            ? (PastimeRows.ReadId, PastimeRows.ReadFrom, PastimeRows.ReadFor)
-            : (PastimeRows.SitId, PastimeRows.SitFrom, PastimeRows.SitFor);
 
         if (config == null || table == null || config._Config_Effect_Dict?.ContainsKey(PastimeRows.NothingEffect) != true) return false;
 
-        if (!table.ContainsKey(copyFrom) || table[copyFrom] is not { } stock) return false;
+        if (!table.ContainsKey(wanted.CopyFrom) || table[wanted.CopyFrom] is not { } stock) return false;
 
-        if (table.ContainsKey(id) && table[id] is { } existing) return _ourRows.Contains(existing.Pointer);
+        if (table.ContainsKey(wanted.Id) && table[wanted.Id] is { } existing) return _ourRows.Contains(existing.Pointer);
 
         var row = new Config_Action();
 
         HerRow.CopyAll(stock, row);
-        row._ID_k__BackingField = id;
+        row._ID_k__BackingField = wanted.Id;
         row._EffectConfigID_k__BackingField = PastimeRows.NothingEffect;
         row._StartSetState_k__BackingField = "";
         row._EndSetState_k__BackingField = "";
-        row._During_k__BackingField = during;
+        row._AttributeHold_k__BackingField = new Il2CppSystem.Collections.Generic.List<int>();
+        row._During_k__BackingField = wanted.During;
 
-        if (kind == PastimeKind.Sit) row._NameDoing_k__BackingField = PastimeRows.SittingName;
+        if (wanted.Doing != null) row._NameDoing_k__BackingField = wanted.Doing;
 
-        table[id] = row;
+        table[wanted.Id] = row;
         _ourRows.Add(row.Pointer);
-        Claims.AddedRows(ModGuid, nameof(Config_Action), new[] { id });
+        Claims.AddedRows(ModGuid, nameof(Config_Action), new[] { wanted.Id });
 
         return true;
     }
 
+    private static bool IsGrowing(Furniture furniture) =>
+        AgentTools.GetAgentComponent<PlantComponent>(furniture) is { } plant && plant.State != PlantState.Idle;
+
+    private static bool IsInside(Furniture furniture) =>
+        AgentTools.GetAgentComponent<TransformComponent>(furniture) is { } place && !HomeSpots.IsOutside(place.Position);
+
     /// <summary>
-    /// Shown furniture on the home map that passes the test, isn't a target of yours and, when asked, is on her floor.
-    /// The test gets the furniture's row and the poses its buttons play, or null when it has no buttons.
+    /// Shown furniture on the home map that passes the test, isn't a target of yours, isn't somewhere she just couldn't
+    /// get to and, when asked, is on her floor.
+    /// The test gets the furniture's row and a way to read the poses its buttons play, null when it has no buttons.
     /// </summary>
-    private static List<long> Free(bool onHerFloor, Func<Config_Furniture, Furniture, List<int>?, bool> isWanted)
+    private static List<long> Free(bool onHerFloor, Func<Config_Furniture, Furniture, Func<List<int>?>, bool> isWanted)
     {
         var found = new List<long>();
         var world = GameSingleton.Existing<BattleLogicWorld>();
@@ -112,21 +135,23 @@ internal static class PastimeFurniture
 
         if (world == null || config == null || agents == null || GameCompanion.HerId == 0) return found;
 
-        var all = agents.GetAllFurnitures();
+        var all = HomePass.Furniture(agents);
         var herFloor = agents.GetAgentFloor(GameCompanion.HerId);
         var yours = Sleep.YourTargets(world, agents);
 
-        for (var i = 0; all != null && i < all.Count; i++)
+        for (var i = 0; i < all.Count; i++)
         {
-            if (all[i] is not { } furniture || !furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
+            var furniture = all[i];
+
+            if (!furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
 
             if (yours.Contains(furniture.InstanceId) || (onHerFloor && agents.GetAgentFloor(furniture.InstanceId) != herFloor)) continue;
 
             if (!config._Config_Furniture_Dict.TryGetValue(furniture.AgentConfigId, out var row) || row == null) continue;
 
-            var shows = row.FurnitureFunc is { Count: > 0 } funcs ? ButtonShows(config, funcs) : null;
+            List<int>? Shows() => row.FurnitureFunc is { Count: > 0 } funcs ? ButtonShows(config, funcs) : null;
 
-            if (isWanted(row, furniture, shows)) found.Add(furniture.InstanceId);
+            if (isWanted(row, furniture, Shows) && !JobRunner.IsBlocked(furniture.InstanceId)) found.Add(furniture.InstanceId);
         }
 
         return found;

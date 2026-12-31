@@ -17,9 +17,11 @@ internal sealed class Plant : ConfirmPotJob
 {
     private readonly Dictionary<long, int> _lastCrop = new();
 
-    public Plant(TaggedStorage storage) : base(GameFarm.PlantAction, storage)
+    public Plant(HomeStock storage) : base(GameFarm.PlantAction, storage)
     {
     }
+
+    public override void OnSaveChanged() => _lastCrop.Clear();
 
     protected override bool Needs(Pot pot)
     {

@@ -31,11 +31,11 @@ internal sealed class UninstallPrep
 {
     private readonly ModLog _log;
     private readonly SettingsBinding _settings;
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly CompanionWork _work;
     private readonly WentLogOnDisk _disk;
 
-    private UninstallPrep(ModLog log, SettingsBinding settings, TaggedStorage storage, CompanionWork work, WentLogOnDisk disk)
+    private UninstallPrep(ModLog log, SettingsBinding settings, HomeStock storage, CompanionWork work, WentLogOnDisk disk)
     {
         _log = log;
         _settings = settings;
@@ -45,7 +45,7 @@ internal sealed class UninstallPrep
     }
 
     /// <summary>Call after CompanionWork.Hook, so a home load has read Where things went from disk before the sweep adds to it.</summary>
-    public static void Apply(ModLog log, SettingsBinding settings, TaggedStorage storage, CompanionWork work, WentLogOnDisk disk)
+    public static void Apply(ModLog log, SettingsBinding settings, HomeStock storage, CompanionWork work, WentLogOnDisk disk)
     {
         var prep = new UninstallPrep(log, settings, storage, work, disk);
 

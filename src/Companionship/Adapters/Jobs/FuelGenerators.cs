@@ -21,13 +21,13 @@ internal sealed class FuelGenerators : IChoreJob
     /// <summary>The most items she puts in one go. The tray is full long before this.</summary>
     private const int MaxAdds = 60;
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly Dictionary<int, int> _added = new();
     private string _name = "";
     private float _secondsBefore;
     private float _secondsAfter;
 
-    public FuelGenerators(TaggedStorage storage) => _storage = storage;
+    public FuelGenerators(HomeStock storage) => _storage = storage;
 
     public int ActionId => Job;
 

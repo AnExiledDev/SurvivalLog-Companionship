@@ -75,7 +75,7 @@ internal sealed class Sleep
             var spot = SleepRule.Bed(beds.Select(bed => bed.Spot).ToList(), _settings);
             var plan = spot == null ? WhereSheStands(kind) : InBed(world, config, agents, beds.First(bed => bed.Spot == spot), kind);
 
-            if (!JobRunner.StartNeed(plan with { OnEnd = _ => GotUp(plan.FurnitureId) })) return false;
+            if (!JobRunner.StartNeed(plan with { OnEnd = _ => GotUp(plan.FurnitureId), OnNeverArrived = NeverGotToBed })) return false;
 
             _bedId = spot?.Id ?? 0;
             _isForTheNight = kind == SleepKind.Sleep;
@@ -135,6 +135,12 @@ internal sealed class Sleep
         if (bedId > 0) _stepAway.From(bedId);
     }
 
+    /// <summary>She never got to the bed, so the night's sleep is still to come: in another bed, or where she stands.</summary>
+    private void NeverGotToBed()
+    {
+        if (_isForTheNight) _wentToBedAt = null;
+    }
+
     private static NeedPlan WhereSheStands(SleepKind kind)
     {
         var action = kind == SleepKind.Nap ? NapAction : SleepAction;
@@ -164,13 +170,15 @@ internal sealed class Sleep
     private static List<Bed> Beds(BattleLogicWorld world, ConfigManager config, AgentManager agents)
     {
         var beds = new List<Bed>();
-        var all = agents.GetAllFurnitures();
+        var all = HomePass.Furniture(agents);
         var herFloor = agents.GetAgentFloor(GameCompanion.HerId);
         var yours = YourTargets(world, agents);
 
-        for (var i = 0; all != null && i < all.Count; i++)
+        for (var i = 0; i < all.Count; i++)
         {
-            if (all[i] is not { } furniture || !furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
+            var furniture = all[i];
+
+            if (!furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
 
             if (!config._Config_Furniture_Dict.TryGetValue(furniture.AgentConfigId, out var row) || row?.FurnitureFunc is not { Count: > 0 } funcs) continue;
 
@@ -179,6 +187,9 @@ internal sealed class Sleep
             if (sleepButton == 0 && napButton == 0) continue;
 
             var id = furniture.InstanceId;
+
+            if (JobRunner.IsBlocked(id)) continue;
+
             var spot = new BedSpot(id, SharedBed.IsDouble(furniture.AgentConfigId), !yours.Contains(id), agents.GetAgentFloor(id) == herFloor);
 
             beds.Add(new Bed(spot, sleepButton, napButton));

@@ -69,8 +69,8 @@ public static class SettingText
             "When true, she finds something to do when no meal, sleep or chore is due, instead of standing still.",
             "设为 true 时，没有饭要吃、没有觉要睡、也没有活要干时，她会找点事做，不会一直站着不动。");
         Add(Settings.PastimeChance,
-            "How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more.",
-            "她每次闲下来时起身找事做的几率，按百分比算。数值越低，她站着不动的时候越多。");
+            "How often she walks somewhere to do something when she's free, in percent. The rest of the time she stretches, dances or sits on the floor right where she is, if those are on.",
+            "她闲下来时走到别处找事做的几率，按百分比算。其余时候，她会在原地伸懒腰、跳舞或坐在地上（前提是这些选项开着）。");
         Add(Settings.PastimeWalk,
             "When true, she walks around the house. She keeps away from doors, beds and stairs.",
             "设为 true 时，她会在屋里走走。她不会停在门、床和楼梯旁边。");
@@ -86,6 +86,24 @@ public static class SettingText
         Add(Settings.PastimeSit,
             "When true, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it.",
             "设为 true 时，她会坐到同一层空着的沙发、椅子或凳子上。她不会占你在用的，你要用时她会起来让给你。");
+        Add(Settings.PastimePlants,
+            "When true, she waters or picks at a plant or planter. It's only for show: your crops don't get watered or harvested.",
+            "设为 true 时，她会给花草或种植箱浇浇水、摘一摘。这只是做做样子，不会真的给你的作物浇水或收获。");
+        Add(Settings.PastimeArt,
+            "When true, she looks at a picture or a drawing board.",
+            "设为 true 时，她会去看看画或画板。");
+        Add(Settings.PastimeTidy,
+            "When true, she cleans around cabinets, shelves, sinks and baths. It's only for show: nothing is moved or cleaned.",
+            "设为 true 时，她会在柜子、架子、水槽和浴缸旁边打扫。这只是做做样子，不会移动或清洁任何东西。");
+        Add(Settings.PastimeStretch,
+            "When true, she stretches, or does yoga when there's a free yoga mat.",
+            "设为 true 时，她会伸伸懒腰。有空着的瑜伽垫时，她也会做瑜伽。");
+        Add(Settings.PastimeDance,
+            "When true, she dances for a bit.",
+            "设为 true 时，她会跳一会儿舞。");
+        Add(Settings.PastimeSitOnFloor,
+            "When true, she sits down on the floor for a while.",
+            "设为 true 时，她会在地上坐一会儿。");
 
         // Where things go, toasts, the panel
         Add(Settings.StorageNoRoom,

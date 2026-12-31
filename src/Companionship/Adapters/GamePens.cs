@@ -76,7 +76,7 @@ internal static class GamePens
     /// The storages she takes animal food from: any with tags that isn't a pen, a rat cage or a grinder. IsFood says it
     /// has a tag for raw food. Dishes stay for people.
     /// </summary>
-    public static IEnumerable<(long OwnerId, bool IsFood)> FoodStorages(HomeScene scene, TaggedStorage storage)
+    public static IEnumerable<(long OwnerId, bool IsFood)> FoodStorages(HomeScene scene, HomeStock storage)
     {
         foreach (var home in storage.Storages())
         {
@@ -108,7 +108,7 @@ internal static class GamePens
     public static bool IsFeed(Config_Item row) => row.Category == FeedCategory;
 
     /// <summary>How much of a feed Feed the Animals could use now. Spoiled and polluted feed doesn't count.</summary>
-    public static int FeedCount(HomeScene scene, TaggedStorage storage, int feed)
+    public static int FeedCount(HomeScene scene, HomeStock storage, int feed)
     {
         if (GameFarm.ItemRow(scene.Config, feed) is not { } row) return 0;
 
@@ -150,7 +150,7 @@ internal static class GamePens
     /// Null when nothing takes it, and why says so. The game shows the player a message when a take fails, so room is
     /// checked before each one.
     /// </summary>
-    public static PenTarget? Target(HomeScene scene, TaggedStorage storage, int itemId, ISettings settings, out string why)
+    public static PenTarget? Target(HomeScene scene, HomeStock storage, int itemId, ISettings settings, out string why)
     {
         why = "";
 

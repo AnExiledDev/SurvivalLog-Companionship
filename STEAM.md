@@ -24,6 +24,7 @@ Once you've helped the neighbor across the street get back on their feet (day 35
 [h2]Features[/h2]
 [list]
 [*][b]She lives with you:[/b] She eats, naps and sleeps on her own. She can't be hurt.[/*]
+[*][b]Always up to something:[/b] When nothing needs doing, she reads, sits down, fusses over the plants, dances and more. You can turn each one off.[/*]
 [*][b]Chores on her own:[/b] The farm, the animals, repairs, housework, cooking and crafting. Every job has its own on/off and settings.[/*]
 [*][b]Looks after your animals:[/b] She can clean the pens, feed and treat the animals, collect eggs and more. These jobs start off, so turn on the ones you want in the Animals tab.[/*]
 [*][b]Tagged storage:[/b] Everything she makes or picks goes into the storage tagged for it.[/*]

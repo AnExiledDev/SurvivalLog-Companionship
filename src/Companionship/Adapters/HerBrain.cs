@@ -173,7 +173,7 @@ internal static class HerBrain
 
         // A pastime is ours, so what she is on doesn't count as busy. A meal, sleep or chore takes over from it.
         if (!JobRunner.IsPastimeRunning && queue.IsBusy) return (ThinkResult.GameBusy, queue.Why);
-        if (StepAway?.Invoke() == true || Eat?.Invoke() == true || Sleep?.Invoke() == true) return (ThinkResult.StartedNeed, null);
+        if (StartNeed()) return (ThinkResult.StartedNeed, null);
 
         if (NextJob?.Invoke() is { } next)
         {
@@ -184,7 +184,17 @@ internal static class HerBrain
 
         if (JobRunner.IsPastimeRunning) return (ThinkResult.OnOurWork, null);
 
+        using var pass = HomePass.Open();
+
         return Pastime?.Invoke() == true ? (ThinkResult.StartedPastime, null) : (ThinkResult.NothingDue, null);
+    }
+
+    /// <summary>These only read the house and queue her actions, so they share one look over it.</summary>
+    private static bool StartNeed()
+    {
+        using var pass = HomePass.Open();
+
+        return StepAway?.Invoke() == true || Eat?.Invoke() == true || Sleep?.Invoke() == true;
     }
 }
 

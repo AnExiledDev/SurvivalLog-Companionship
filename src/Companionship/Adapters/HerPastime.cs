@@ -9,12 +9,11 @@ namespace Companionship.Adapters;
 
 /// <summary>
 /// What she does when no meal, sleep or chore is due, from the [Pastimes] settings. HerBrain asks last. Pastimes
-/// (Core) picks the kind; this finds where. A walk and a look out a window are the plain move action to a spot (the
-/// way a click on the ground walks you), so they touch nothing. A rest is a sofa or lounge chair's own Nap button,
-/// which has no daily limit, no cooldown and no reward, and only changes her Stamina. Reading and sitting are the
-/// mod's own action rows (PastimeRows), run on a shelf or seat whose buttons don't hold them, so nothing is given or
-/// counted. Afterwards she stays put for a bit (Pastimes.PauseAfter) before she thinks again. Main thread only. Fails
-/// soft: a failure is logged once and she stands where she is.
+/// (Core) picks the kind; this finds where. A walk is the plain move action to a spot (the way a click on the ground
+/// walks you). A rest is a sofa or lounge chair's own Nap button, which has no daily limit, no cooldown and no reward,
+/// and only changes her Stamina. Everything else is one of the mod's own action rows (PastimeRows), so nothing is
+/// given or counted and nothing she touches changes. Afterwards she waits a moment (Pastimes.PauseAfter) before she
+/// thinks again. Main thread only. Fails soft: a failure is logged once and she stands where she is.
 /// </summary>
 internal sealed class HerPastime
 {
@@ -26,14 +25,12 @@ internal sealed class HerPastime
     private readonly Action<string> _log;
     private readonly HashSet<string> _reported = new();
     private readonly PastimeTurns _turns = new();
+    private readonly RetryPace _pace = new();
+    private readonly Dictionary<PastimeKind, long> _lastUsed = new();
     private readonly Random _random = new();
 
     private PastimeKind? _running;
     private FloorSpot? _lastSpot;
-    private long _lastSeat;
-    private long _lastWindow;
-    private long _lastShelf;
-    private long _lastChair;
 
     public HerPastime(ISettings settings, StepAway stepAway, Action<string> log)
     {
@@ -49,34 +46,11 @@ internal sealed class HerPastime
         {
             if (!_settings.IsOn(Settings.PastimesOn) || HomeSpots.Read() is not { } home) return false;
 
-            var seats = Sleep.FreeSeats();
-            var shelves = IsOn(PastimeKind.Read) ? PastimeFurniture.FreeShelves() : new List<long>();
-            var chairs = IsOn(PastimeKind.Sit) ? PastimeFurniture.FreeSeats() : new List<long>();
-            var possible = Possible(home, seats, shelves, chairs);
+            _running = _turns.Next(_settings, _random.Next, (kind, staysPut) => Start(kind, home, staysPut));
 
-            bool Start(PastimeKind kind)
-            {
-                var plan = kind switch
-                {
-                    PastimeKind.Walk => WalkPlan(home),
-                    PastimeKind.Rest => RestPlan(seats),
-                    PastimeKind.Window => WindowPlan(home),
-                    PastimeKind.Read => ActionPlan(PastimeKind.Read, home, shelves, ref _lastShelf),
-                    PastimeKind.Sit => ActionPlan(PastimeKind.Sit, home, chairs, ref _lastChair),
-                    _ => null,
-                };
+            if (_running == null && Pastimes.Kinds.Any(kind => Pastimes.IsAllowed(kind, _settings))) HerBrain.ThinkAfter(Pastimes.StandFor(_random.Next));
 
-                return plan != null && JobRunner.StartNeed(plan with { IsPastime = true, OnEnd = _ => Ended() });
-            }
-
-            _running = _turns.Next(_settings, possible, _random.Next, Start);
-
-            if (_running != null) return true;
-
-            // She stands still this turn. With nowhere at all to go, the game's hour between thinks is soon enough.
-            if (possible.Count > 0) HerBrain.ThinkAfter(Pastimes.PauseAfter(_random.Next));
-
-            return false;
+            return _running != null;
         }
         catch (Exception ex)
         {
@@ -84,6 +58,28 @@ internal sealed class HerPastime
 
             return false;
         }
+    }
+
+    private bool Start(PastimeKind kind, HomeSpots home, bool staysPut)
+    {
+        var plan = kind switch
+        {
+            PastimeKind.Walk => WalkPlan(home),
+            PastimeKind.Rest => RestPlan(),
+            PastimeKind.Window => WindowPlan(home),
+            PastimeKind.Read => FurniturePlan(kind, PastimeRows.Read, "reading at", PastimeFurniture.FreeShelves()),
+            PastimeKind.Sit => SitPlan(home),
+            PastimeKind.Plants => FurniturePlan(kind, _random.Next(2) == 0 ? PastimeRows.Water : PastimeRows.Tend, "fussing over plant", PastimeFurniture.FreePlants()),
+            PastimeKind.Art => FurniturePlan(kind, PastimeRows.Art, "a look at picture", PastimeFurniture.FreeArt()),
+            PastimeKind.Tidy => FurniturePlan(kind, PastimeRows.Tidy, "cleaning around", PastimeFurniture.FreeToTidy()),
+            PastimeKind.Stretch => (staysPut ? null : FurniturePlan(kind, PastimeRows.Yoga, "yoga on", PastimeFurniture.FreeMats()))
+                ?? FloorPlan(home, PastimeRows.Stretch, "a stretch", staysPut),
+            PastimeKind.Dance => FloorPlan(home, PastimeRows.Dance, "a dance", staysPut),
+            PastimeKind.SitOnFloor => FloorPlan(home, PastimeRows.SitOnFloor, "a sit on the floor", staysPut),
+            _ => null,
+        };
+
+        return plan != null && JobRunner.StartNeed(plan with { IsPastime = true, OnEnd = Ended });
     }
 
     /// <summary>
@@ -108,49 +104,53 @@ internal sealed class HerPastime
         HerBrain.ThinkSoon();
     }
 
-    /// <summary>The kinds there is somewhere for right now. Every kind but reading stays on her floor.</summary>
-    private static List<PastimeKind> Possible(
-        HomeSpots home, IReadOnlyList<(long Id, int NapButton)> seats, IReadOnlyList<long> shelves, IReadOnlyList<long> chairs)
+    /// <summary>
+    /// One of her own actions on a piece of furniture, after the walk there a click on it gives you. Never the one she
+    /// used last when there is another. Null when there is none, or its row can't be added.
+    /// </summary>
+    private NeedPlan? FurniturePlan(PastimeKind kind, PastimeRow row, string label, IReadOnlyList<long> free)
     {
-        var possible = new List<PastimeKind>();
+        if (Pastimes.PickFurniture(free, _lastUsed.GetValueOrDefault(kind), _random.Next) is not { } id || !HasRow(row)) return null;
 
-        if (home.Open.Count > 0) possible.Add(PastimeKind.Walk);
-        if (seats.Count > 0) possible.Add(PastimeKind.Rest);
-        if (home.Windows.Count > 0) possible.Add(PastimeKind.Window);
-        if (shelves.Count > 0) possible.Add(PastimeKind.Read);
-        if (chairs.Count > 0) possible.Add(PastimeKind.Sit);
+        _lastUsed[kind] = id;
 
-        return possible;
+        return new NeedPlan($"{label} {id}", id, 0) { Work = new[] { (row.Id, id) } };
     }
 
-    /// <summary>Whether a kind may run now, so furniture is only looked over for kinds that are on.</summary>
-    private bool IsOn(PastimeKind kind) => Pastimes.IsAllowed(kind, _settings);
+    /// <summary>
+    /// A seat. A plain chair has no spot of its own to walk to, so she goes to the front of its seat, and it gets a
+    /// SitPoint first (PastimeFurniture.GiveSeatPoint).
+    /// </summary>
+    private NeedPlan? SitPlan(HomeSpots home)
+    {
+        if (FurniturePlan(PastimeKind.Sit, PastimeRows.Sit, "a sit on", PastimeFurniture.FreeSeats()) is not { } plan) return null;
+
+        if (PastimeFurniture.ChairStand(plan.FurnitureId) is not { } chair) return plan;
+
+        return PastimeFurniture.GiveSeatPoint(plan.FurnitureId) ? plan with { StandAt = InFrontOf(home, chair) } : null;
+    }
 
     /// <summary>
-    /// Reading at a shelf or sitting in a seat: the walk there the way a click on it walks you, then her own action
-    /// on it. Never the one she used last when there is another. A plain chair has no spot of its own to walk to, so
-    /// she goes to the front of its seat, and it gets a SitPoint first (PastimeFurniture.GiveSeatPoint).
+    /// Something that needs no furniture. She walks to another spot in the house for it, or does it where she is when
+    /// she stays put or has nowhere to walk to. The game only plays a pose on a target that is there, so it is herself.
     /// </summary>
-    private NeedPlan? ActionPlan(PastimeKind kind, HomeSpots home, IReadOnlyList<long> free, ref long lastUsed)
+    private NeedPlan? FloorPlan(HomeSpots home, PastimeRow row, string label, bool staysPut)
     {
-        if (Pastimes.PickFurniture(free, lastUsed, _random.Next) is not { } id) return null;
+        if (!HasRow(row)) return null;
 
-        if (!PastimeFurniture.EnsureRow(kind))
-        {
-            if (_reported.Add("row " + kind)) _log($"her {kind} pastime is off: its action row could not be added");
+        var plan = staysPut ? null : WalkPlan(home);
 
-            return null;
-        }
+        return (plan ?? new NeedPlan("", 0, 0)) with { Label = label, Work = new[] { (row.Id, GameCompanion.HerId) } };
+    }
 
-        var (action, label) = kind == PastimeKind.Read ? (PastimeRows.ReadId, "reading at") : (PastimeRows.SitId, "a sit on");
-        var plan = new NeedPlan($"{label} {id}", id, 0) { Work = new[] { (action, id) } };
-        var chair = kind == PastimeKind.Sit ? PastimeFurniture.ChairStand(id) : null;
+    /// <summary>Whether her action row is there. One that can't be added is logged once.</summary>
+    private bool HasRow(PastimeRow row)
+    {
+        if (PastimeFurniture.EnsureRow(row)) return true;
 
-        if (chair != null && !PastimeFurniture.GiveSeatPoint(id)) return null;
+        if (_reported.Add("row " + row.Id)) _log($"one of her pastimes is off: action row {row.Id} could not be added");
 
-        lastUsed = id;
-
-        return chair is { } at ? plan with { StandAt = InFrontOf(home, at) } : plan;
+        return false;
     }
 
     /// <summary>
@@ -177,11 +177,13 @@ internal sealed class HerPastime
         return null;
     }
 
-    private NeedPlan? RestPlan(IReadOnlyList<(long Id, int NapButton)> seats)
+    private NeedPlan? RestPlan()
     {
-        if (Pastimes.PickFurniture(seats.Select(seat => seat.Id).ToList(), _lastSeat, _random.Next) is not { } id) return null;
+        var seats = Sleep.FreeSeats();
 
-        _lastSeat = id;
+        if (Pastimes.PickFurniture(seats.Select(seat => seat.Id).ToList(), _lastUsed.GetValueOrDefault(PastimeKind.Rest), _random.Next) is not { } id) return null;
+
+        _lastUsed[PastimeKind.Rest] = id;
 
         return new NeedPlan($"a rest on {id}", id, seats.First(seat => seat.Id == id).NapButton);
     }
@@ -193,21 +195,32 @@ internal sealed class HerPastime
             .Where(window => home.You is not { } you || HomeSpots.Flat(window.Position).DistanceTo(you) >= Pastimes.GiveYouRoom)
             .ToList();
 
-        if (Pastimes.PickFurniture(free.ConvertAll(window => window.FurnitureId), _lastWindow, _random.Next) is not { } id) return null;
+        if (Pastimes.PickFurniture(free.ConvertAll(window => window.FurnitureId), _lastUsed.GetValueOrDefault(PastimeKind.Window), _random.Next) is not { } id) return null;
 
         var window = free.First(place => place.FurnitureId == id);
 
-        if (home.Reachable(window.Position) is not { } spot) return null;
+        _lastUsed[PastimeKind.Window] = id;
 
-        _lastWindow = id;
+        if (home.Reachable(window.Position) is not { } spot || !HasRow(PastimeRows.Window)) return null;
 
-        return new NeedPlan($"a look out of window {id}", 0, 0) { WalkTo = spot, Facing = window.Facing };
+        return new NeedPlan($"a look out of window {id}", 0, 0)
+        {
+            WalkTo = spot,
+            Facing = window.Facing,
+            Work = new[] { (PastimeRows.Window.Id, GameCompanion.HerId) },
+        };
     }
 
-    /// <summary>However it ended, she stays put for a bit before she thinks again.</summary>
-    private void Ended()
+    /// <summary>
+    /// She waits a moment before she thinks again. One that was broken off may break again as soon as it starts, so
+    /// those make her wait longer and longer.
+    /// </summary>
+    private void Ended(bool ranToEnd)
     {
         _running = null;
-        HerBrain.ThinkAfter(Pastimes.PauseAfter(_random.Next));
+
+        if (ranToEnd) _pace.Worked();
+
+        HerBrain.ThinkAfter(Math.Max(Pastimes.PauseAfter(_random.Next), ranToEnd ? 0 : _pace.Failed()));
     }
 }

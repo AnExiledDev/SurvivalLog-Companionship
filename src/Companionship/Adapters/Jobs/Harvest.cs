@@ -13,9 +13,9 @@ namespace Companionship.Adapters.Jobs;
 /// </summary>
 internal sealed class Harvest : PotButtonJob
 {
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
 
-    public Harvest(TaggedStorage storage) : base(1617, storage) => _storage = storage;
+    public Harvest(HomeStock storage) : base(1617, storage) => _storage = storage;
 
     protected override bool Needs(Pot pot) => pot.Plant.State == PlantState.Mature;
 

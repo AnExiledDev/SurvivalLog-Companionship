@@ -25,12 +25,12 @@ internal sealed class UnloadDrones : IChoreJob
     /// <summary>Retrieve Supplies, the action events such as "Conduct Drone trade and retrieve supplies" wait for.</summary>
     private const int RetrieveSuppliesAction = 9010;
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly Action<string> _log;
     private readonly List<WentEntry> _went = new();
     private TaggedPut.Reason _why = TaggedPut.Reason.None;
 
-    public UnloadDrones(TaggedStorage storage, Action<string> log)
+    public UnloadDrones(HomeStock storage, Action<string> log)
     {
         _storage = storage;
         _log = log;

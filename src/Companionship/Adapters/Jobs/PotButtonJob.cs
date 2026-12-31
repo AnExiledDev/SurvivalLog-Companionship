@@ -19,10 +19,10 @@ internal abstract class PotButtonJob : IChoreJob
     private const string PotWord = "pot";
 
     private readonly int _button;
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly FarmTally _tally = new();
 
-    protected PotButtonJob(int button, TaggedStorage storage)
+    protected PotButtonJob(int button, HomeStock storage)
     {
         _button = button;
         _storage = storage;

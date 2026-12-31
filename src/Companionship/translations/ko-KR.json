@@ -2178,9 +2178,9 @@
       "text": "할 일 찾기"
     },
     "Companionship.PanelTexts.Page.row.Pastimes.Chance": {
-      "en": "How often",
-      "zh": "频率",
-      "text": "얼마나 자주"
+      "en": "Walk somewhere for it",
+      "zh": "走到别处去做",
+      "text": "다른 곳으로 가서 하기"
     },
     "Companionship.PanelTexts.Page.unit.Pastimes.Chance": {
       "en": "% of the time",
@@ -2212,10 +2212,40 @@
       "zh": "坐在空着的沙发、椅子或凳子上",
       "text": "빈 소파나 의자, 스툴에 앉기"
     },
+    "Companionship.PanelTexts.Page.row.Pastimes.Plants": {
+      "en": "Fuss over the plants",
+      "zh": "照看花草",
+      "text": "식물 돌보기"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Art": {
+      "en": "Look at pictures on the walls",
+      "zh": "看看墙上的画",
+      "text": "벽에 걸린 그림 보기"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Tidy": {
+      "en": "Clean around the house",
+      "zh": "在屋里打扫打扫",
+      "text": "집 안 청소하기"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Stretch": {
+      "en": "Stretch or do yoga",
+      "zh": "伸懒腰或做瑜伽",
+      "text": "기지개 켜기나 요가 하기"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Dance": {
+      "en": "Dance",
+      "zh": "跳舞",
+      "text": "춤추기"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.SitOnFloor": {
+      "en": "Sit on the floor",
+      "zh": "坐在地上",
+      "text": "바닥에 앉기"
+    },
     "Companionship.PanelTexts.Page.pastimesNote": {
-      "en": "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.",
-      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的沙发、椅子或书架时，她会让给你。",
-      "text": "식사, 잠, 집안일, 플레이어가 시킨 일이 먼저입니다. 그녀가 쓰는 소파, 의자, 책장을 플레이어가 쓰려고 하면 비켜 줍니다."
+      "en": "A meal, sleep, a chore or anything you ask for comes first. When you want something she's using, she gets out of your way.",
+      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的东西时，她会让给你。",
+      "text": "식사, 잠, 집안일, 플레이어가 시킨 일이 먼저입니다. 그녀가 쓰는 것을 플레이어가 쓰려고 하면 비켜 줍니다."
     },
     "Companionship.PanelTexts.Page.moveIn": {
       "en": "When she moves in",
@@ -3236,9 +3266,9 @@
       "text": "true면 식사, 잠, 집안일이 없을 때 가만히 서 있지 않고 할 일을 찾습니다."
     },
     "Companionship.config.Pastimes.Chance": {
-      "en": "How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more.",
-      "zh": "她每次闲下来时起身找事做的几率，按百分比算。数值越低，她站着不动的时候越多。",
-      "text": "한가할 때마다 일어나서 뭔가 할 확률(퍼센트)입니다. 낮을수록 가만히 서 있는 때가 많아집니다."
+      "en": "How often she walks somewhere to do something when she's free, in percent. The rest of the time she stretches, dances or sits on the floor right where she is, if those are on.",
+      "zh": "她闲下来时走到别处找事做的几率，按百分比算。其余时候，她会在原地伸懒腰、跳舞或坐在地上（前提是这些选项开着）。",
+      "text": "한가할 때 다른 곳으로 가서 뭔가 할 확률(퍼센트)입니다. 나머지 때는 해당 설정이 켜져 있으면 제자리에서 기지개를 켜거나, 춤추거나, 바닥에 앉습니다."
     },
     "Companionship.config.Pastimes.Walk": {
       "en": "When true, she walks around the house. She keeps away from doors, beds and stairs.",
@@ -3264,6 +3294,36 @@
       "en": "When true, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it.",
       "zh": "设为 true 时，她会坐到同一层空着的沙发、椅子或凳子上。她不会占你在用的，你要用时她会起来让给你。",
       "text": "true면 같은 층의 비어 있는 소파나 의자, 스툴에 앉습니다. 플레이어가 쓰는 것은 쓰지 않고, 플레이어가 쓰려고 하면 일어납니다."
+    },
+    "Companionship.config.Pastimes.Plants": {
+      "en": "When true, she waters or picks at a plant or planter. It's only for show: your crops don't get watered or harvested.",
+      "zh": "设为 true 时，她会给花草或种植箱浇浇水、摘一摘。这只是做做样子，不会真的给你的作物浇水或收获。",
+      "text": "true면 식물이나 화분에 물을 주거나 손질합니다. 보여 주기용이라 작물에 실제로 물을 주거나 수확하지는 않습니다."
+    },
+    "Companionship.config.Pastimes.Art": {
+      "en": "When true, she looks at a picture or a drawing board.",
+      "zh": "设为 true 时，她会去看看画或画板。",
+      "text": "true면 그림이나 화판을 구경합니다."
+    },
+    "Companionship.config.Pastimes.Tidy": {
+      "en": "When true, she cleans around cabinets, shelves, sinks and baths. It's only for show: nothing is moved or cleaned.",
+      "zh": "设为 true 时，她会在柜子、架子、水槽和浴缸旁边打扫。这只是做做样子，不会移动或清洁任何东西。",
+      "text": "true면 수납장, 선반, 싱크대, 욕조 주변을 청소합니다. 보여 주기용이라 물건을 옮기거나 실제로 깨끗하게 하지는 않습니다."
+    },
+    "Companionship.config.Pastimes.Stretch": {
+      "en": "When true, she stretches, or does yoga when there's a free yoga mat.",
+      "zh": "设为 true 时，她会伸伸懒腰。有空着的瑜伽垫时，她也会做瑜伽。",
+      "text": "true면 기지개를 켜거나, 비어 있는 요가 매트가 있으면 요가를 합니다."
+    },
+    "Companionship.config.Pastimes.Dance": {
+      "en": "When true, she dances for a bit.",
+      "zh": "设为 true 时，她会跳一会儿舞。",
+      "text": "true면 잠깐 춤을 춥니다."
+    },
+    "Companionship.config.Pastimes.SitOnFloor": {
+      "en": "When true, she sits down on the floor for a while.",
+      "zh": "设为 true 时，她会在地上坐一会儿。",
+      "text": "true면 바닥에 잠시 앉습니다."
     },
     "Companionship.config.Storage.NoRoom": {
       "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",

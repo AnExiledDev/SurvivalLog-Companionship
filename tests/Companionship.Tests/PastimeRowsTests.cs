@@ -73,11 +73,47 @@ public sealed class PastimeRowsTests
     }
 
     [Fact]
-    public void RowsTakeNewIdsAndTheEffectThatDoesNothing()
+    public void EveryRowHasItsOwnNewId()
     {
-        Assert.NotEqual(PastimeRows.ReadId, PastimeRows.SitId);
-        Assert.NotEqual(PastimeRows.ReadFrom, PastimeRows.ReadId);
-        Assert.NotEqual(PastimeRows.SitFrom, PastimeRows.SitId);
+        // The game's actions stop at 6979 in this range. A row on a stock id would change what your actions do.
+        Assert.Equal(PastimeRows.All.Count, PastimeRows.All.Select(row => row.Id).Distinct().Count());
+        Assert.All(PastimeRows.All, row => Assert.InRange(row.Id, 6980, 6999));
+        Assert.All(PastimeRows.All, row => Assert.DoesNotContain(row.CopyFrom, PastimeRows.All.Select(other => other.Id)));
         Assert.Equal(8011, PastimeRows.NothingEffect);
+    }
+
+    [Fact]
+    public void PlantsArePottedPlantsAndPlantersWithSomethingGrowing()
+    {
+        Assert.True(PastimeRows.IsPlant("P_Plant_004_S1_M01", () => false));
+        Assert.True(PastimeRows.IsPlant("P_PlantPot_001", () => true));
+        Assert.False(PastimeRows.IsPlant("P_PlantPot_001", () => false));
+        Assert.False(PastimeRows.IsPlant(null, () => false));
+    }
+
+    [Fact]
+    public void PicturesNeedSomewhereToStand()
+    {
+        Assert.True(PastimeRows.IsArt("P_HangingPictures_001", hasSpot: true, isOnFloor: false));
+        Assert.True(PastimeRows.IsArt("P_DrawingBoard_001", hasSpot: false, isOnFloor: true));
+        Assert.False(PastimeRows.IsArt("P_WallPictures_001", hasSpot: false, isOnFloor: false));
+        Assert.False(PastimeRows.IsArt("P_Table_001", hasSpot: true, isOnFloor: true));
+    }
+
+    [Fact]
+    public void CleansAroundStoragesAndSinksButNotDoors()
+    {
+        Assert.True(PastimeRows.IsTidied("P_Cabinet_001", new[] { PastimeRows.OpeningShow }));
+        Assert.True(PastimeRows.IsTidied("P_Sink_001", new[] { PastimeRows.CleaningShow }));
+        Assert.False(PastimeRows.IsTidied("P_Door_001", new[] { PastimeRows.OpeningShow }));
+        Assert.False(PastimeRows.IsTidied("P_Cabinet_001", new[] { 5 }));
+        Assert.False(PastimeRows.IsTidied(null, new int[0]));
+    }
+
+    [Fact]
+    public void YogaMatIsAYogaMat()
+    {
+        Assert.True(PastimeRows.IsYogaMat("P_YogaMat_001_S1_M03"));
+        Assert.False(PastimeRows.IsYogaMat("P_Mat_001"));
     }
 }

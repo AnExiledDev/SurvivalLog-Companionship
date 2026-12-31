@@ -25,10 +25,10 @@ internal sealed class TidyMagazines : IChoreJob
         var world = GameSingleton.Existing<BattleLogicWorld>();
         var config = GameSingleton.Existing<ConfigManager>();
         var agents = world?._AgentManager;
-        var furnitures = agents?.GetAllFurnitures();
 
-        if (world == null || config == null || agents == null || furnitures == null) return checks;
+        if (world == null || config == null || agents == null) return checks;
 
+        var furnitures = HomePass.Furniture(agents);
         var isChinese = GameLanguage.IsChinese();
         var chapter = world._GameTimeManager?.WorldStateType ?? WorldStateType.PostDisaster;
         var now = world._GameTimeManager?.GetTotalSeconds() ?? 0;
@@ -36,7 +36,9 @@ internal sealed class TidyMagazines : IChoreJob
 
         for (var i = 0; i < furnitures.Count; i++)
         {
-            if (furnitures[i] is not { } pile || !IsHomePile(pile, agents, config)) continue;
+            var pile = furnitures[i];
+
+            if (!IsHomePile(pile, agents, config)) continue;
 
             if (CheckPile(pile, config, chapter, now, what, isChinese) is { } check) checks.Add(check);
         }

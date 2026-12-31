@@ -28,7 +28,7 @@ internal sealed class Brewing : IChoreJob
     /// <summary>The Brew_MaxBottle setting's default, what the game uses when the row is missing.</summary>
     private const int ShippedMaxBottles = 9;
 
-    private readonly TaggedStorage _tagged;
+    private readonly HomeStock _tagged;
     private readonly GameKitchen _kitchen;
     private readonly Action<string> _log;
     private readonly Dictionary<string, Result> _results = new();
@@ -36,7 +36,7 @@ internal sealed class Brewing : IChoreJob
 
     private static Il2CppSystem.Type? _brewScreen;
 
-    public Brewing(TaggedStorage tagged, GameKitchen kitchen, Action<string> log)
+    public Brewing(HomeStock tagged, GameKitchen kitchen, Action<string> log)
     {
         _tagged = tagged;
         _kitchen = kitchen;
@@ -229,15 +229,17 @@ internal sealed class Brewing : IChoreJob
         var config = GameSingleton.Existing<ConfigManager>();
         var agents = world?._AgentManager;
         var items = world?._ItemManager;
-        var all = agents?.GetAllFurnitures();
 
-        if (config == null || agents == null || items == null || all == null) return barrels;
+        if (config == null || agents == null || items == null) return barrels;
 
+        var all = HomePass.Furniture(agents);
         var nowHour = Furniture.GetBrewNowHour();
 
         for (var i = 0; i < all.Count; i++)
         {
-            if (all[i] is not { } furniture || !furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
+            var furniture = all[i];
+
+            if (!furniture._IsShow_k__BackingField || !agents.IsHomeMap(furniture._MapConfigId_k__BackingField)) continue;
 
             if (!furniture.IsBrewFurniture() || furniture.IsBrewLocked() || AgentTools.GetAgentComponent<BrewComponent>(furniture) is not { } brew) continue;
 

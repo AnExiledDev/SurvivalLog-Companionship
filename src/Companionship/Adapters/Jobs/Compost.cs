@@ -23,9 +23,9 @@ internal sealed class Compost : IChoreJob
     private const int DoNothing = 2;
     private const string BinWord = "bin";
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
 
-    public Compost(TaggedStorage storage) => _storage = storage;
+    public Compost(HomeStock storage) => _storage = storage;
 
     public int ActionId => Button;
 

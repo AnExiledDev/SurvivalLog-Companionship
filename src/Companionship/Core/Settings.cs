@@ -91,6 +91,12 @@ public static class Settings
     public static readonly Setting PastimeWindow = OnOff("Pastimes", "Window", true);
     public static readonly Setting PastimeRead = OnOff("Pastimes", "Read", true);
     public static readonly Setting PastimeSit = OnOff("Pastimes", "Sit", true);
+    public static readonly Setting PastimePlants = OnOff("Pastimes", "Plants", true);
+    public static readonly Setting PastimeArt = OnOff("Pastimes", "Art", true);
+    public static readonly Setting PastimeTidy = OnOff("Pastimes", "Tidy", true);
+    public static readonly Setting PastimeStretch = OnOff("Pastimes", "Stretch", true);
+    public static readonly Setting PastimeDance = OnOff("Pastimes", "Dance", true);
+    public static readonly Setting PastimeSitOnFloor = OnOff("Pastimes", "SitOnFloor", true);
 
     // Where things go, toasts, the panel
     public static readonly Setting StorageNoRoom = Choice("Storage", "NoRoom", "ShoppingBag", "ShoppingBag", "WaitForRoom");

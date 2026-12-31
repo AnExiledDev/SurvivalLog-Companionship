@@ -17,7 +17,7 @@ namespace Companionship.Adapters.Jobs;
 /// </summary>
 internal sealed class Fertilize : ConfirmPotJob
 {
-    public Fertilize(TaggedStorage storage) : base(1611, storage)
+    public Fertilize(HomeStock storage) : base(1611, storage)
     {
     }
 

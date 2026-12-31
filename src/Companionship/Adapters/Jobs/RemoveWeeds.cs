@@ -8,7 +8,7 @@ namespace Companionship.Adapters.Jobs;
 /// <summary>Remove Weeds, button 1614. The game shows it on a planter with the Weed anomaly and its action cures it.</summary>
 internal sealed class RemoveWeeds : PotButtonJob
 {
-    public RemoveWeeds(TaggedStorage storage) : base(1614, storage)
+    public RemoveWeeds(HomeStock storage) : base(1614, storage)
     {
     }
 

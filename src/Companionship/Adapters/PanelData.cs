@@ -109,6 +109,8 @@ internal sealed class PanelData
 
     private SlowParts ReadSlow(bool isChinese, string language)
     {
+        using var pass = HomePass.Open();
+
         var bags = Read("the shopping bags", _home.Bags, Array.Empty<BagItem>());
         var menu = Read("the click menu", _work.Menu, NoMenu);
 

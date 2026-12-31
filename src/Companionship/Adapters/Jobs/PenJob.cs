@@ -14,7 +14,7 @@ internal abstract class PenJob : IChoreJob
 {
     private const string Kind = "pen";
 
-    protected readonly TaggedStorage Storage;
+    protected readonly HomeStock Storage;
     protected readonly List<WentEntry> WentWhere = new();
 
     /// <summary>What the card says after the job. A job that moves nothing sets it when it worked.</summary>
@@ -23,7 +23,7 @@ internal abstract class PenJob : IChoreJob
     /// <summary>Why something couldn't be done, "" when nothing got in the way.</summary>
     protected string Why = "";
 
-    protected PenJob(TaggedStorage storage) => Storage = storage;
+    protected PenJob(HomeStock storage) => Storage = storage;
 
     public abstract int ActionId { get; }
 

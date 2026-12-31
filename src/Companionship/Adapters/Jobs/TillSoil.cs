@@ -17,7 +17,7 @@ internal sealed class TillSoil : PotButtonJob
 {
     private const string OnlyEmptyOnes = "OnlyEmptyOnes";
 
-    public TillSoil(TaggedStorage storage) : base(1618, storage)
+    public TillSoil(HomeStock storage) : base(1618, storage)
     {
     }
 

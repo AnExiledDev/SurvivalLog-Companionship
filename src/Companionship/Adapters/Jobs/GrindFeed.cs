@@ -19,12 +19,12 @@ internal sealed class GrindFeed : IChoreJob
     private const int Job = OwnJobs.GrindFeed;
     private const string Kind = "grinder";
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly List<WentEntry> _went = new();
     private string _detail = "";
     private string _why = "";
 
-    public GrindFeed(TaggedStorage storage) => _storage = storage;
+    public GrindFeed(HomeStock storage) => _storage = storage;
 
     public int ActionId => Job;
 

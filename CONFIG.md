@@ -40,12 +40,18 @@ Lists of items are item ids split by commas, like `15026,15030`. Lists with amou
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `Enabled` | `true` | When `true`, she finds something to do when no meal, sleep or chore is due, instead of standing still. |
-| `Chance` | `70` | How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more. |
+| `Chance` | `70` | How often she walks somewhere to do something when she's free, in percent. The rest of the time she stretches, dances or sits on the floor right where she is, if those are on. |
 | `Walk` | `true` | When `true`, she walks around the house. She keeps away from doors, beds and stairs. |
 | `Rest` | `true` | When `true`, she takes a short nap on a free sofa or lounge chair. She never takes one you are using, and gets up when you want it. |
 | `Window` | `true` | When `true`, she goes and looks out a window. |
 | `Read` | `true` | When `true`, she reads a book at a bookshelf. It gives her nothing and doesn't use up your reads for the day. She steps aside when you want the shelf. |
 | `Sit` | `true` | When `true`, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it. |
+| `Plants` | `true` | When `true`, she waters or picks at a plant or planter. It's only for show: your crops don't get watered or harvested. |
+| `Art` | `true` | When `true`, she looks at a picture or a drawing board. |
+| `Tidy` | `true` | When `true`, she cleans around cabinets, shelves, sinks and baths. It's only for show: nothing is moved or cleaned. |
+| `Stretch` | `true` | When `true`, she stretches, or does yoga when there's a free yoga mat. |
+| `Dance` | `true` | When `true`, she dances for a bit. |
+| `SitOnFloor` | `true` | When `true`, she sits down on the floor for a while. |
 
 ## Storage
 

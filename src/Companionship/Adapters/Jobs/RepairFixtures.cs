@@ -72,6 +72,8 @@ internal sealed class RepairFixtures : IChoreJob
         return fixes;
     }
 
+    public void OnSaveChanged() => _done.Clear();
+
     private static IReadOnlyList<JobCheck> Rows(HomeScene scene)
     {
         var rows = new List<JobCheck>();

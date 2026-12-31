@@ -79,6 +79,8 @@ internal sealed class CompanionWork
 
         try
         {
+            using var pass = HomePass.Open();
+
             Check(clock.Day);
         }
         catch (Exception ex)
@@ -253,7 +255,7 @@ internal sealed class CompanionWork
         }
 
         Changed?.Invoke();
-        HerBrain.ThinkSoon();
+        JobRunner.ThinkAfterChore(outcome.IsDone, outcome.WasStopped);
     }
 
     /// <summary>
@@ -269,7 +271,7 @@ internal sealed class CompanionWork
         _asks.Ended(check.Key);
 
         if (outcome.IsDone) _failed.Done(check.Key);
-        else if (!IsOnPurpose(outcome.FailWhy)) _failed.Failed(check.Key, clock.Now);
+        else if (!outcome.WasStopped) _failed.Failed(check.Key, clock.Now);
 
         foreach (var entry in outcome.Went.Select(entry => entry with { Day = clock.Day, Time = time, ActionId = job.ActionId }))
         {
@@ -297,6 +299,8 @@ internal sealed class CompanionWork
             _saveKey = key;
             _asks = new AskBook();
             _pause.Resume();
+
+            foreach (var job in _jobs.Values) job.OnSaveChanged();
         }
 
         _failed.Clear();
@@ -327,10 +331,6 @@ internal sealed class CompanionWork
             return fallback;
         }
     }
-
-    private static bool IsOnPurpose(string why) => Is(why, HerTexts.Stopped);
-
-    private static bool Is(string why, Phrase phrase) => why == phrase.En || why == phrase.Zh;
 
     private static string ItemText(WentEntry entry, bool isChinese) =>
         entry.ItemId == 0 ? entry.What : PickerTexts.ItemCount.Say(isChinese, entry.What, entry.Count);

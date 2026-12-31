@@ -27,7 +27,7 @@ internal sealed class Craft : IChoreJob
     private const string ItemWord = "item";
     private const string BenchWord = "bench";
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly ISettings _settings;
     private readonly Action<string> _log;
     private readonly Dictionary<long, int> _making = new();
@@ -38,7 +38,7 @@ internal sealed class Craft : IChoreJob
     private readonly Dictionary<string, CraftStart> _planned = new();
     private readonly Dictionary<IntPtr, IReadOnlyList<RecipeRow>> _recipes = new();
 
-    public Craft(TaggedStorage storage, ISettings settings, Action<string> log)
+    public Craft(HomeStock storage, ISettings settings, Action<string> log)
     {
         _storage = storage;
         _settings = settings;
@@ -114,6 +114,8 @@ internal sealed class Craft : IChoreJob
     /// <summary>What Keep in stock is short of now, in the list's order. The click menu's Craft what's low reads it.</summary>
     public IReadOnlyList<ItemCount> Low()
     {
+        using var pass = HomePass.Open();
+
         if (GameFarm.Scene() is not { } scene) return Array.Empty<ItemCount>();
 
         return LowIn(scene, StorageCounts(scene));
@@ -213,7 +215,7 @@ internal sealed class Craft : IChoreJob
         var isChinese = scene.IsChinese;
         var key = GameFarm.Key(Button, ItemWord, item.Id);
         var name = GameFarm.ItemName(item.Id);
-        var stored = Count(have, item.Id) + InBags(item.Id);
+        var stored = Count(have, item.Id) + Count(InBags(), item.Id);
         var recipe = Recipe(scene, tables, item.Id, have);
         var what = CraftTexts.What.Say(isChinese, name, recipe?.Makes ?? 1);
         var where = free == null ? "" : Where(scene, free, item.Id);
@@ -478,14 +480,19 @@ internal sealed class Craft : IChoreJob
 
     // Shared reads
 
-    private IReadOnlyList<ItemCount> LowIn(FarmScene scene, IReadOnlyDictionary<int, int> have) =>
-        StockCheck.Low(_settings.Counts(Settings.CraftKeepInStock), id => Count(have, id) + InBags(id));
+    private IReadOnlyList<ItemCount> LowIn(FarmScene scene, IReadOnlyDictionary<int, int> have)
+    {
+        var bags = InBags();
+
+        return StockCheck.Low(_settings.Counts(Settings.CraftKeepInStock), id => Count(have, id) + Count(bags, id));
+    }
 
     /// <summary>
     /// How many are in the shopping bags. She puts a craft there when no tagged storage has room, so without them she
     /// would make more every time. Only the stock counts them, since she takes materials from tagged storage alone.
     /// </summary>
-    private int InBags(int itemId) => _storage.ShoppingBagStacks().Where(stack => stack.ItemConfigId == itemId).Sum(stack => stack.Count);
+    private Dictionary<int, int> InBags() =>
+        _storage.ShoppingBagStacks().GroupBy(stack => stack.ItemConfigId).ToDictionary(stacks => stacks.Key, stacks => stacks.Sum(stack => stack.Count));
 
     /// <summary>What tagged storage holds of every item Keep in stock or a recipe for it needs. Read once per call.</summary>
     private Dictionary<int, int> StorageCounts(FarmScene scene)

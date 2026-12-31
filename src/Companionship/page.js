@@ -39,7 +39,8 @@
 
   var EATING = ['Eating.Below', 'Eating.Order', 'Eating.Never', 'Eating.LeaveDishes', 'Eating.HotPot', 'Eating.CookForHerself'];
   var SLEEP = ['Sleep.ShareBed', 'Sleep.NapBelow'];
-  var PASTIMES = ['Pastimes.Enabled', 'Pastimes.Chance', 'Pastimes.Walk', 'Pastimes.Rest', 'Pastimes.Window', 'Pastimes.Read', 'Pastimes.Sit'];
+  var PASTIMES = ['Pastimes.Enabled', 'Pastimes.Chance', 'Pastimes.Walk', 'Pastimes.Rest', 'Pastimes.Window', 'Pastimes.Read', 'Pastimes.Sit',
+    'Pastimes.Plants', 'Pastimes.Art', 'Pastimes.Tidy', 'Pastimes.Stretch', 'Pastimes.Dance', 'Pastimes.SitOnFloor'];
   var TOASTS = ['Toasts.Bag', 'Toasts.NeedsYou', 'Toasts.JobDone'];
   var PANEL = ['Panel.ShowButton', 'Panel.ShowBadge'];
 

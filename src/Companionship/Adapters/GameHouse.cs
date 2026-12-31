@@ -41,11 +41,13 @@ internal static class GameHouse
     public static IReadOnlyList<Furniture> WithButton(HomeScene scene, params int[] buttons)
     {
         var found = new List<Furniture>();
-        var furnitures = scene.Agents.GetAllFurnitures();
+        var furnitures = HomePass.Furniture(scene.Agents);
 
-        for (var i = 0; furnitures != null && i < furnitures.Count; i++)
+        for (var i = 0; i < furnitures.Count; i++)
         {
-            if (furnitures[i] is { } furniture && buttons.Any(button => IsHome(scene, furniture, button))) found.Add(furniture);
+            var furniture = furnitures[i];
+
+            if (buttons.Any(button => IsHome(scene, furniture, button))) found.Add(furniture);
         }
 
         return found;
@@ -126,14 +128,14 @@ internal static class GameHouse
     }
 
     /// <summary>The home storages with the tag, by owner id.</summary>
-    public static IReadOnlyList<long> StoragesTagged(TaggedStorage storage, int tagId) =>
+    public static IReadOnlyList<long> StoragesTagged(HomeStock storage, int tagId) =>
         storage.Storages().Where(home => home.Tags.Contains(tagId)).Select(home => home.OwnerId).ToList();
 
     /// <summary>
     /// Fuel the way the stove and generator panels take it (Furniture.OnFuelGeneratorFuelAdd): burnable, burns for some
     /// time, and not an item a trade task asks for.
     /// </summary>
-    public static IReadOnlyList<FuelStack> Fuel(HomeScene scene, TaggedStorage storage)
+    public static IReadOnlyList<FuelStack> Fuel(HomeScene scene, HomeStock storage)
     {
         var stacks = new List<FuelStack>();
 
@@ -183,8 +185,8 @@ internal static class GameHouse
 
     /// <summary>A furniture out in the home with the button on its furniture row.</summary>
     private static bool IsHome(HomeScene scene, Furniture furniture, int button) =>
-        furniture.IsShow && !furniture.IsDead && scene.Agents.IsHomeMap(furniture.MapConfigId) && HasButton(scene, furniture, button);
+        HasButton(scene, furniture, button) && furniture.IsShow && !furniture.IsDead && scene.Agents.IsHomeMap(furniture.MapConfigId);
 
     private static bool HasButton(HomeScene scene, Furniture furniture, int button) =>
-        scene.Config.Get_Config_Furniture(furniture.AgentConfigId)?.FurnitureFunc is { } buttons && buttons.Contains(button);
+        HomePass.HasButton(scene.Config, furniture.AgentConfigId, button);
 }

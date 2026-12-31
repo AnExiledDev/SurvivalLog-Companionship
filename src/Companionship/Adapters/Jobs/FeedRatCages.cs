@@ -28,13 +28,13 @@ internal sealed class FeedRatCages : IChoreJob
 
     private const int MaxRatAdds = 20;
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly List<WentEntry> _went = new();
     private string _cageName = "";
     private float _daysBefore;
     private float _daysAfter;
 
-    public FeedRatCages(TaggedStorage storage) => _storage = storage;
+    public FeedRatCages(HomeStock storage) => _storage = storage;
 
     public int ActionId => Job;
 

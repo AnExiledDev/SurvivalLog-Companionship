@@ -11,9 +11,9 @@ namespace Companionship.Adapters;
 /// </summary>
 internal sealed class ItemPlaces
 {
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
 
-    public ItemPlaces(TaggedStorage storage) => _storage = storage;
+    public ItemPlaces(HomeStock storage) => _storage = storage;
 
     public IReadOnlyDictionary<int, ItemPlace> For(IReadOnlyCollection<int> itemIds)
     {

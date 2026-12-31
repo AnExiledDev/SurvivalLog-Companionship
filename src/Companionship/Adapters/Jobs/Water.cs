@@ -10,7 +10,7 @@ namespace Companionship.Adapters.Jobs;
 /// </summary>
 internal sealed class Water : PotButtonJob
 {
-    public Water(TaggedStorage storage) : base(1615, storage)
+    public Water(HomeStock storage) : base(1615, storage)
     {
     }
 

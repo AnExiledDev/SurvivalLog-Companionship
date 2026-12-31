@@ -26,7 +26,7 @@ internal abstract class ConfirmPotJob : IChoreJob
     private readonly int _button;
     private readonly Dictionary<long, PotPick> _picked = new();
 
-    protected ConfirmPotJob(int button, TaggedStorage storage)
+    protected ConfirmPotJob(int button, HomeStock storage)
     {
         _button = button;
         Storage = storage;
@@ -34,7 +34,11 @@ internal abstract class ConfirmPotJob : IChoreJob
 
     public int ActionId => _button;
 
-    protected TaggedStorage Storage { get; }
+    public virtual void OnSaveChanged()
+    {
+    }
+
+    protected HomeStock Storage { get; }
 
     /// <summary>The planter needs this job now. Called for every planter on every Check, so it also sees the crops.</summary>
     protected abstract bool Needs(Pot pot);

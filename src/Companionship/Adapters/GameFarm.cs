@@ -37,6 +37,7 @@ internal static class GameFarm
 
     private static readonly HashSet<IntPtr> _ourRows = new();
     private static readonly Dictionary<(IntPtr Table, int Category), IReadOnlyList<Config_Item>> _categories = new();
+    private static (IntPtr Table, HashSet<int> Ids)? _crops;
 
     public static FarmScene? Scene()
     {
@@ -55,17 +56,17 @@ internal static class GameFarm
     public static List<Pot> Pots(FarmScene scene)
     {
         var pots = new List<Pot>();
-        var furnitures = scene.Agents.GetAllFurnitures();
+        var furnitures = HomePass.Furniture(scene.Agents);
         var tags = scene.World._TagManager;
         var potRows = scene.Config._Config_FurniturePlant_Dict;
 
-        for (var i = 0; furnitures != null && i < furnitures.Count; i++)
+        for (var i = 0; i < furnitures.Count; i++)
         {
-            if (furnitures[i] is not { } furniture || !IsHome(tags, scene.Agents, furniture)) continue;
+            var furniture = furnitures[i];
 
-            var row = scene.Config.Get_Config_Furniture(furniture.AgentConfigId);
+            if (!scene.Config._Config_Furniture_Dict.TryGetValue(furniture.AgentConfigId, out var row) || row == null || row.PlantFurnitureID <= 0) continue;
 
-            if (row == null || row.PlantFurnitureID <= 0) continue;
+            if (!IsHome(tags, scene.Agents, furniture)) continue;
 
             if (AgentTools.GetAgentComponent<PlantComponent>(furniture) is not { } plant) continue;
 
@@ -132,7 +133,7 @@ internal static class GameFarm
     /// The storages tagged for an item that she may take it from. Stoves and barrels are left out, since taking food out
     /// of one stops what is cooking or brewing in it.
     /// </summary>
-    public static IEnumerable<TaggedPut.Place> PlacesWith(TaggedStorage storage, int itemConfigId)
+    public static IEnumerable<TaggedPut.Place> PlacesWith(HomeStock storage, int itemConfigId)
     {
         if (GameSingleton.Existing<BattleLogicWorld>()?._AgentManager is not { } agents) yield break;
 
@@ -143,9 +144,9 @@ internal static class GameFarm
     }
 
     /// <summary>How many of an item sit in the storages tagged for it.</summary>
-    public static int Tagged(TaggedStorage storage, ItemManager items, int itemConfigId)
+    public static int Tagged(HomeStock storage, ItemManager items, int itemConfigId)
     {
-        if (itemConfigId <= 0) return 0;
+        if (itemConfigId <= 0 || !storage.MayHold(items, itemConfigId)) return 0;
 
         var total = 0;
         var seen = new HashSet<long>();
@@ -159,7 +160,7 @@ internal static class GameFarm
     }
 
     /// <summary>Takes up to count of an item out of the storages tagged for it, best storage first. Returns how many it took.</summary>
-    public static int Take(TaggedStorage storage, ItemManager items, int itemConfigId, int count)
+    public static int Take(HomeStock storage, ItemManager items, int itemConfigId, int count)
     {
         var taken = 0;
 
@@ -257,14 +258,14 @@ internal static class GameFarm
     public static List<Furniture> HomeWith(FarmScene scene, int button)
     {
         var found = new List<Furniture>();
-        var furnitures = scene.Agents.GetAllFurnitures();
+        var furnitures = HomePass.Furniture(scene.Agents);
         var tags = scene.World._TagManager;
 
-        for (var i = 0; furnitures != null && i < furnitures.Count; i++)
+        for (var i = 0; i < furnitures.Count; i++)
         {
-            if (furnitures[i] is not { } furniture || !IsHome(tags, scene.Agents, furniture)) continue;
+            var furniture = furnitures[i];
 
-            if (scene.Config.Get_Config_Furniture(furniture.AgentConfigId)?.FurnitureFunc is { } buttons && buttons.Contains(button)) found.Add(furniture);
+            if (HomePass.HasButton(scene.Config, furniture.AgentConfigId, button) && IsHome(tags, scene.Agents, furniture)) found.Add(furniture);
         }
 
         return found;
@@ -295,14 +296,18 @@ internal static class GameFarm
     /// <summary>Everything the plants give when they are picked.</summary>
     public static HashSet<int> Crops(ConfigManager config)
     {
-        var crops = new HashSet<int>();
+        if (config._Config_Plant_Dict is not { } plants) return new HashSet<int>();
 
-        if (config._Config_Plant_Dict is not { } plants) return crops;
+        if (_crops is { } known && known.Table == plants.Pointer) return known.Ids;
+
+        var crops = new HashSet<int>();
 
         foreach (var pair in plants)
         {
             if (pair.Value is { } plant) crops.UnionWith(CropsOf(plant));
         }
+
+        _crops = (plants.Pointer, crops);
 
         return crops;
     }
@@ -320,9 +325,9 @@ internal static class GameFarm
     }
 
     /// <summary>Whether a storage tagged for the item looks like it has room for one more (StorageRoom says how).</summary>
-    public static bool HasRoom(TaggedStorage storage, FarmScene scene, int itemConfigId) => HasRoom(storage, scene.Config, scene.Items, itemConfigId);
+    public static bool HasRoom(HomeStock storage, FarmScene scene, int itemConfigId) => HasRoom(storage, scene.Config, scene.Items, itemConfigId);
 
-    public static bool HasRoom(TaggedStorage storage, ConfigManager config, ItemManager items, int itemConfigId)
+    public static bool HasRoom(HomeStock storage, ConfigManager config, ItemManager items, int itemConfigId)
     {
         var tagged = storage.Rank(itemConfigId).Select(place => place.OwnerId).ToHashSet();
         var limit = ItemRow(config, itemConfigId)?.StackLimit ?? 1;
@@ -353,7 +358,7 @@ internal static class GameFarm
     /// Moves a whole stack into tagged storage and says where it went. What no storage takes goes to a shopping bag or
     /// stays put, as the Storage setting says. Left is how many stayed.
     /// </summary>
-    public static (IReadOnlyList<WentEntry> Went, int Left) Store(TaggedStorage storage, long stackId, int itemId, long fromOwnerId, ISettings settings)
+    public static (IReadOnlyList<WentEntry> Went, int Left) Store(HomeStock storage, long stackId, int itemId, long fromOwnerId, ISettings settings)
     {
         var result = storage.Move(stackId, fromOwnerId, StockWent.NoRoom(settings.Choice(Settings.StorageNoRoom)));
         var look = GameLooks.Item(itemId);

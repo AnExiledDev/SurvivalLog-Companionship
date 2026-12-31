@@ -43,7 +43,7 @@ internal sealed class GameKitchen
     /// <summary>The GameCounter that holds the player's dish mode: 0 Mix, 1 Individual.</summary>
     private const string DishPriorityCounter = "cooking.dishPriority";
 
-    private readonly TaggedStorage _tagged;
+    private readonly HomeStock _tagged;
     private readonly ISettings _settings;
     private readonly Action<string> _log;
     private readonly HashSet<string> _reported = new();
@@ -52,7 +52,7 @@ internal sealed class GameKitchen
     private (IntPtr Config, string Language) _bookKey;
     private List<BookRecipe> _book = new();
 
-    public GameKitchen(TaggedStorage tagged, ISettings settings, Action<string> log)
+    public GameKitchen(HomeStock tagged, ISettings settings, Action<string> log)
     {
         _tagged = tagged;
         _settings = settings;
@@ -71,8 +71,14 @@ internal sealed class GameKitchen
         Kitchen(isChinese) is { } kitchen ? CookPicker.Options(kitchen, SpoilsFirst) : (IReadOnlyList<CookOption>)Array.Empty<CookOption>(), Array.Empty<CookOption>());
 
     /// <summary>The dish she would cook now for this stat, or null. Keep, when given, says which recipes she may pick.</summary>
-    public CookChoice? Best(CookStat stat, Func<CookRecipe, bool>? keep = null) => Safe("pick a dish", () =>
-        Kitchen(GameLanguage.IsChinese()) is { } kitchen ? CookPicker.Best(stat, Only(kitchen, keep), SpoilsFirst) : null, null);
+    public CookChoice? Best(CookStat stat, Func<CookRecipe, bool>? keep = null, Func<long, bool>? keepStove = null) => Safe("pick a dish", () =>
+    {
+        if (Kitchen(GameLanguage.IsChinese()) is not { } kitchen) return null;
+
+        var stoves = keepStove == null ? kitchen.Stoves : kitchen.Stoves.Where(stove => keepStove(stove.Id)).ToList();
+
+        return CookPicker.Best(stat, Only(kitchen, keep) with { Stoves = stoves }, SpoilsFirst);
+    }, null);
 
     /// <summary>The dish she would cook now for this stat on one stove, or null. Used when she gets to the stove, since the food may have moved.</summary>
     public CookChoice? BestOn(CookStat stat, long stoveId, Func<CookRecipe, bool>? keep = null) => Safe("pick a dish", () =>

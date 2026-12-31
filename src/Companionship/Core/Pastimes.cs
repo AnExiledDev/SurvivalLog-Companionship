@@ -13,7 +13,7 @@ public enum PastimeKind
     /// <summary>A rest on a free sofa or lounge chair, with its Nap button.</summary>
     Rest,
 
-    /// <summary>She goes and stands at a window.</summary>
+    /// <summary>She goes to a window and looks out.</summary>
     Window,
 
     /// <summary>She reads a book at a bookshelf.</summary>
@@ -21,6 +21,24 @@ public enum PastimeKind
 
     /// <summary>She sits on a free sofa, armchair, chair or stool on her floor.</summary>
     Sit,
+
+    /// <summary>She waters or picks at a plant. The plant doesn't change.</summary>
+    Plants,
+
+    /// <summary>She looks at a picture or a drawing board.</summary>
+    Art,
+
+    /// <summary>She cleans around a cabinet, shelf, sink or bath.</summary>
+    Tidy,
+
+    /// <summary>Yoga on a free mat, or a stretch when there is none.</summary>
+    Stretch,
+
+    /// <summary>She dances for a bit.</summary>
+    Dance,
+
+    /// <summary>She sits down on the floor.</summary>
+    SitOnFloor,
 }
 
 /// <summary>A spot on the floor, seen from above, in metres.</summary>
@@ -36,10 +54,10 @@ public readonly record struct FloorSpot(float X, float Z)
 }
 
 /// <summary>
-/// How she picks a pastime and where to go for it. She picks one only when nothing else is due, and not every time:
-/// Chance is the percent of her free thinks she gets up for something. She never does the same kind twice in a row,
-/// so with only one kind on she stands still for a turn between them (PastimeTurns). Roll(n) gives a whole number from
-/// 0 to n - 1; the game uses a random one, tests a fixed one.
+/// How she picks a pastime and where to go for it. She picks one only when nothing else is due. Chance is the percent
+/// of her free thinks she goes somewhere for it. The rest of the time she does one that needs no furniture, right where
+/// she is (IsInPlace), so she doesn't just stand there. She does a kind twice in a row only when no other one works.
+/// Roll(n) gives a whole number from 0 to n - 1; the game uses a random one, tests a fixed one.
 /// </summary>
 public static class Pastimes
 {
@@ -56,14 +74,34 @@ public static class Pastimes
     public const float WalkAtLeast = 2.5f;
 
     /// <summary>
-    /// How long she stays put after a pastime before she thinks again, in game seconds: 10 to 40 game minutes, a few
-    /// seconds to half a minute of real time.
+    /// How long she waits after a pastime before she thinks again, in game seconds: 1 to 5 game minutes, half a second
+    /// to two and a half seconds of real time.
     /// </summary>
-    public const int ShortestPause = 600;
-    public const int LongestPause = 2400;
+    public const int ShortestPause = 60;
+    public const int LongestPause = 300;
+
+    /// <summary>
+    /// How long she stands still when no pastime started, in game seconds: 10 to 40 game minutes, 5 to 20 seconds of
+    /// real time.
+    /// </summary>
+    public const int ShortestStand = 600;
+    public const int LongestStand = 2400;
+
+    /// <summary>
+    /// The shortest wait in real seconds. Time runs much faster while you sleep, and a few game minutes would then be
+    /// over within a frame.
+    /// </summary>
+    public const float ShortestRealWait = 0.5f;
 
     public static readonly IReadOnlyList<PastimeKind> Kinds =
-        new[] { PastimeKind.Walk, PastimeKind.Rest, PastimeKind.Window, PastimeKind.Read, PastimeKind.Sit };
+        new[]
+        {
+            PastimeKind.Walk, PastimeKind.Rest, PastimeKind.Window, PastimeKind.Read, PastimeKind.Sit, PastimeKind.Plants,
+            PastimeKind.Art, PastimeKind.Tidy, PastimeKind.Stretch, PastimeKind.Dance, PastimeKind.SitOnFloor,
+        };
+
+    /// <summary>The kinds that need no furniture, so she can do them wherever she is.</summary>
+    public static bool IsInPlace(PastimeKind kind) => kind is PastimeKind.Stretch or PastimeKind.Dance or PastimeKind.SitOnFloor;
 
     public static Setting SettingOf(PastimeKind kind) => kind switch
     {
@@ -72,6 +110,12 @@ public static class Pastimes
         PastimeKind.Window => Settings.PastimeWindow,
         PastimeKind.Read => Settings.PastimeRead,
         PastimeKind.Sit => Settings.PastimeSit,
+        PastimeKind.Plants => Settings.PastimePlants,
+        PastimeKind.Art => Settings.PastimeArt,
+        PastimeKind.Tidy => Settings.PastimeTidy,
+        PastimeKind.Stretch => Settings.PastimeStretch,
+        PastimeKind.Dance => Settings.PastimeDance,
+        PastimeKind.SitOnFloor => Settings.PastimeSitOnFloor,
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 
@@ -82,28 +126,24 @@ public static class Pastimes
     public static bool IsAllowed(PastimeKind kind, ISettings settings) => settings.IsOn(Settings.PastimesOn) && settings.IsOn(SettingOf(kind));
 
     /// <summary>
-    /// The kinds of pastime to try now, in a random order, or none to stay where she is this time. Kinds that have
-    /// somewhere to do them are in Possible. The one she did last is left out.
+    /// What she tries now: the kinds in a random order, and whether she stays where she is for it. The one
+    /// she did last comes at the end, for when nothing else works. No kinds means she stands where she is.
     /// </summary>
-    public static IReadOnlyList<PastimeKind> Order(ISettings settings, IReadOnlyCollection<PastimeKind> possible, PastimeKind? last, Func<int, int> roll)
+    public static PastimeOrder Order(ISettings settings, PastimeKind? last, Func<int, int> roll)
     {
-        var order = new List<PastimeKind>();
+        var kinds = Kinds.Where(kind => IsAllowed(kind, settings)).ToList();
 
-        if (!settings.IsOn(Settings.PastimesOn)) return order;
+        if (kinds.Count == 0) return new PastimeOrder(kinds, false);
 
-        var kinds = Kinds.Where(kind => kind != last && possible.Contains(kind) && settings.IsOn(SettingOf(kind))).ToList();
+        var staysPut = roll(100) >= settings.Number(Settings.PastimeChance);
 
-        if (kinds.Count == 0 || roll(100) >= settings.Number(Settings.PastimeChance)) return order;
+        if (staysPut) kinds.RemoveAll(kind => !IsInPlace(kind));
 
-        while (kinds.Count > 0)
-        {
-            var next = roll(kinds.Count);
+        var order = Shuffle(kinds.Where(kind => kind != last).ToList(), roll);
 
-            order.Add(kinds[next]);
-            kinds.RemoveAt(next);
-        }
+        if (last is { } again && kinds.Contains(again)) order.Add(again);
 
-        return order;
+        return new PastimeOrder(order, staysPut);
     }
 
     /// <summary>
@@ -155,20 +195,23 @@ public static class Pastimes
         return choices.Count == 0 ? null : choices[roll(choices.Count)];
     }
 
-    /// <summary>How long she stays put after a pastime, or after a turn standing still, in game seconds, picked fresh each time.</summary>
+    /// <summary>How long she waits after a pastime, in game seconds, picked fresh each time.</summary>
     public static int PauseAfter(Func<int, int> roll) => ShortestPause + roll(LongestPause - ShortestPause + 1);
+
+    /// <summary>How long she stands still when no pastime started, in game seconds, picked fresh each time.</summary>
+    public static int StandFor(Func<int, int> roll) => ShortestStand + roll(LongestStand - ShortestStand + 1);
 
     /// <summary>
     /// Where her think timer has to be so she thinks in this many game seconds, unless she was going to sooner. The
     /// timer counts real seconds at normal speed: the game divides its hour between thinks by TimeScale (30 seconds at
-    /// 120, 15 at 240), so the wait is divided by it too.
+    /// 120, 15 at 240), so the wait is divided by it too. Any wait at all is at least ShortestRealWait.
     /// </summary>
     public static float TimerFor(float current, float thinkTime, int gameSeconds, int timeScale) =>
-        Math.Max(current, thinkTime - gameSeconds / (float)Math.Max(1, timeScale));
+        Math.Max(current, thinkTime - (gameSeconds <= 0 ? 0f : Math.Max(ShortestRealWait, gameSeconds / (float)Math.Max(1, timeScale))));
 
     private static bool IsNear(FloorSpot spot, FloorSpot? other, float distance) => other is { } place && spot.DistanceTo(place) < distance;
 
-    private static List<int> Shuffle(List<int> items, Func<int, int> roll)
+    private static List<T> Shuffle<T>(List<T> items, Func<int, int> roll)
     {
         for (var i = items.Count - 1; i > 0; i--)
         {
@@ -181,27 +224,27 @@ public static class Pastimes
     }
 }
 
-/// <summary>
-/// Her turns at a pastime, remembering the last one so she doesn't do it twice in a row. A turn where she stands still
-/// clears it, so with only one kind on she does it every other turn.
-/// </summary>
+/// <summary>The kinds of pastime to try, first one first, and whether she stays where she is for it.</summary>
+public sealed record PastimeOrder(IReadOnlyList<PastimeKind> Kinds, bool StaysPut);
+
+/// <summary>Her turns at a pastime, remembering the last one so she does something else next.</summary>
 public sealed class PastimeTurns
 {
     public PastimeKind? Last { get; private set; }
 
     /// <summary>
-    /// Starts a pastime for this turn, or gives null when she stands still. Start is asked for one kind after another
-    /// until one starts, so a walk with nowhere to go doesn't cost her the turn.
+    /// Starts a pastime for this turn, or gives null when none started. Start is asked for one kind after another
+    /// until one starts, so the house is only looked over for kinds she gets to. It also gets whether she stays put.
     /// </summary>
-    public PastimeKind? Next(ISettings settings, IReadOnlyCollection<PastimeKind> possible, Func<int, int> roll, Func<PastimeKind, bool> start)
+    public PastimeKind? Next(ISettings settings, Func<int, int> roll, Func<PastimeKind, bool, bool> start)
     {
-        var order = Pastimes.Order(settings, possible, Last, roll);
+        var order = Pastimes.Order(settings, Last, roll);
 
         Last = null;
 
-        foreach (var kind in order)
+        foreach (var kind in order.Kinds)
         {
-            if (!start(kind)) continue;
+            if (!start(kind, order.StaysPut)) continue;
 
             Last = kind;
 

@@ -21,11 +21,11 @@ internal sealed class OrganizeBags : IChoreJob
     private const int SearchButton = 1721;
     private const string Key = "1654:bags";
 
-    private readonly TaggedStorage _storage;
+    private readonly HomeStock _storage;
     private readonly List<WentEntry> _went = new();
     private TaggedPut.Reason _why = TaggedPut.Reason.None;
 
-    public OrganizeBags(TaggedStorage storage) => _storage = storage;
+    public OrganizeBags(HomeStock storage) => _storage = storage;
 
     public int ActionId => Job;
 

@@ -2187,9 +2187,9 @@
       "text": "Buscar algo que hacer"
     },
     "Companionship.PanelTexts.Page.row.Pastimes.Chance": {
-      "en": "How often",
-      "zh": "频率",
-      "text": "Con qué frecuencia"
+      "en": "Walk somewhere for it",
+      "zh": "走到别处去做",
+      "text": "Ir a otro sitio para hacerlo"
     },
     "Companionship.PanelTexts.Page.unit.Pastimes.Chance": {
       "en": "% of the time",
@@ -2221,10 +2221,40 @@
       "zh": "坐在空着的沙发、椅子或凳子上",
       "text": "Sentarse en un sofá, silla o taburete libre"
     },
+    "Companionship.PanelTexts.Page.row.Pastimes.Plants": {
+      "en": "Fuss over the plants",
+      "zh": "照看花草",
+      "text": "Cuidar de las plantas"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Art": {
+      "en": "Look at pictures on the walls",
+      "zh": "看看墙上的画",
+      "text": "Mirar los cuadros"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Tidy": {
+      "en": "Clean around the house",
+      "zh": "在屋里打扫打扫",
+      "text": "Limpiar un poco la casa"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Stretch": {
+      "en": "Stretch or do yoga",
+      "zh": "伸懒腰或做瑜伽",
+      "text": "Estirarse o hacer yoga"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.Dance": {
+      "en": "Dance",
+      "zh": "跳舞",
+      "text": "Bailar"
+    },
+    "Companionship.PanelTexts.Page.row.Pastimes.SitOnFloor": {
+      "en": "Sit on the floor",
+      "zh": "坐在地上",
+      "text": "Sentarse en el suelo"
+    },
     "Companionship.PanelTexts.Page.pastimesNote": {
-      "en": "A meal, sleep, a chore or anything you ask for comes first. When you want the sofa, chair or shelf she's using, she gets out of your way.",
-      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的沙发、椅子或书架时，她会让给你。",
-      "text": "Comer, dormir, las tareas y lo que le pidas van primero. Cuando quieras el sofá, la silla o la estantería que está usando, se aparta."
+      "en": "A meal, sleep, a chore or anything you ask for comes first. When you want something she's using, she gets out of your way.",
+      "zh": "吃饭、睡觉、干活和你交代的事都排在前面。你要用她正在用的东西时，她会让给你。",
+      "text": "Comer, dormir, las tareas y lo que le pidas van primero. Cuando quieras usar algo que ella está usando, se aparta."
     },
     "Companionship.PanelTexts.Page.moveIn": {
       "en": "When she moves in",
@@ -3251,9 +3281,9 @@
       "text": "Si está activado, busca algo que hacer cuando no le toca comer, dormir ni hacer una tarea, en lugar de quedarse quieta."
     },
     "Companionship.config.Pastimes.Chance": {
-      "en": "How likely she is to get up and do something each time she is free, in percent. Lower means she stands around more.",
-      "zh": "她每次闲下来时起身找事做的几率，按百分比算。数值越低，她站着不动的时候越多。",
-      "text": "La probabilidad de que se levante y haga algo cada vez que está libre, en porcentaje. Cuanto más bajo, más tiempo pasa quieta."
+      "en": "How often she walks somewhere to do something when she's free, in percent. The rest of the time she stretches, dances or sits on the floor right where she is, if those are on.",
+      "zh": "她闲下来时走到别处找事做的几率，按百分比算。其余时候，她会在原地伸懒腰、跳舞或坐在地上（前提是这些选项开着）。",
+      "text": "Con qué frecuencia va a algún sitio a hacer algo cuando está libre, en porcentaje. El resto del tiempo se estira, baila o se sienta en el suelo donde está, si esas opciones están activadas."
     },
     "Companionship.config.Pastimes.Walk": {
       "en": "When true, she walks around the house. She keeps away from doors, beds and stairs.",
@@ -3279,6 +3309,36 @@
       "en": "When true, she sits on a free sofa, chair or stool on her floor. She never takes one you are using, and gets up when you want it.",
       "zh": "设为 true 时，她会坐到同一层空着的沙发、椅子或凳子上。她不会占你在用的，你要用时她会起来让给你。",
       "text": "Si está activado, se sienta en un sofá, silla o taburete libre de su planta. Nunca ocupa uno que estés usando, y se levanta cuando lo quieres."
+    },
+    "Companionship.config.Pastimes.Plants": {
+      "en": "When true, she waters or picks at a plant or planter. It's only for show: your crops don't get watered or harvested.",
+      "zh": "设为 true 时，她会给花草或种植箱浇浇水、摘一摘。这只是做做样子，不会真的给你的作物浇水或收获。",
+      "text": "Si está activado, riega o arregla una planta o una maceta. Es solo de adorno: tus cultivos no se riegan ni se cosechan."
+    },
+    "Companionship.config.Pastimes.Art": {
+      "en": "When true, she looks at a picture or a drawing board.",
+      "zh": "设为 true 时，她会去看看画或画板。",
+      "text": "Si está activado, mira un cuadro o un tablero de dibujo."
+    },
+    "Companionship.config.Pastimes.Tidy": {
+      "en": "When true, she cleans around cabinets, shelves, sinks and baths. It's only for show: nothing is moved or cleaned.",
+      "zh": "设为 true 时，她会在柜子、架子、水槽和浴缸旁边打扫。这只是做做样子，不会移动或清洁任何东西。",
+      "text": "Si está activado, limpia alrededor de armarios, estantes, lavabos y bañeras. Es solo de adorno: no mueve ni limpia nada."
+    },
+    "Companionship.config.Pastimes.Stretch": {
+      "en": "When true, she stretches, or does yoga when there's a free yoga mat.",
+      "zh": "设为 true 时，她会伸伸懒腰。有空着的瑜伽垫时，她也会做瑜伽。",
+      "text": "Si está activado, se estira, o hace yoga si hay una esterilla libre."
+    },
+    "Companionship.config.Pastimes.Dance": {
+      "en": "When true, she dances for a bit.",
+      "zh": "设为 true 时，她会跳一会儿舞。",
+      "text": "Si está activado, baila un rato."
+    },
+    "Companionship.config.Pastimes.SitOnFloor": {
+      "en": "When true, she sits down on the floor for a while.",
+      "zh": "设为 true 时，她会在地上坐一会儿。",
+      "text": "Si está activado, se sienta un rato en el suelo."
     },
     "Companionship.config.Storage.NoRoom": {
       "en": "What happens to something she makes or picks when no storage tagged for it has room. She only puts things in storage tagged for them. ShoppingBag: it goes in a shopping bag by the front door. WaitForRoom: she leaves that job until a tagged storage has room.",
