@@ -14,6 +14,7 @@ internal static class HomePass
 {
     private static int _depth;
     private static List<Furniture>? _furniture;
+    private static List<Furniture>? _withBag;
     private static readonly Dictionary<int, HashSet<int>> _buttons = new();
 
     /// <summary>The last pass is over, or something was moved, so what was kept may be wrong.</summary>
@@ -33,6 +34,7 @@ internal static class HomePass
     public static void Drop()
     {
         _furniture = null;
+        _withBag = null;
         _buttons.Clear();
         Dropped?.Invoke();
     }
@@ -51,6 +53,27 @@ internal static class HomePass
         }
 
         if (IsOpen) _furniture = found;
+
+        return found;
+    }
+
+    /// <summary>
+    /// The shown furniture at home that holds items, as AgentManager.GetFurnituresWithBag gives it for the home map.
+    /// The game walks everything in the world for it, and the kitchen jobs ask for it several times a think.
+    /// </summary>
+    public static IReadOnlyList<Furniture> WithBag(AgentManager agents)
+    {
+        if (IsOpen && _withBag != null) return _withBag;
+
+        var found = new List<Furniture>();
+        var all = agents.GetFurnituresWithBag(agents.GetHomeMapId(), true, true);
+
+        for (var i = 0; all != null && i < all.Count; i++)
+        {
+            if (all[i] is { } furniture) found.Add(furniture);
+        }
+
+        if (IsOpen) _withBag = found;
 
         return found;
     }

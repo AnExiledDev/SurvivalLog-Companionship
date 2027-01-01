@@ -45,12 +45,21 @@ internal static class GameHouse
 
         for (var i = 0; i < furnitures.Count; i++)
         {
-            var furniture = furnitures[i];
-
-            if (buttons.Any(button => IsHome(scene, furniture, button))) found.Add(furniture);
+            if (HasAny(scene, furnitures[i], buttons)) found.Add(furnitures[i]);
         }
 
         return found;
+    }
+
+    /// <summary>A plain loop, since this runs for every furniture in the world on every think.</summary>
+    private static bool HasAny(HomeScene scene, Furniture furniture, int[] buttons)
+    {
+        foreach (var button in buttons)
+        {
+            if (IsHome(scene, furniture, button)) return true;
+        }
+
+        return false;
     }
 
     /// <summary>The furniture with this id while it is still out in the home with the button, else null.</summary>

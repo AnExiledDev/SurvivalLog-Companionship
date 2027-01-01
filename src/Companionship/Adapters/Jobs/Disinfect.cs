@@ -181,11 +181,13 @@ internal sealed class Disinfect : IChoreJob
     private static List<MoldyStorage> Storages(Scene game, bool isCleaning)
     {
         var storages = new List<MoldyStorage>();
-        var found = game.Agents.GetFurnituresWithBag(game.Agents.GetHomeMapId(), true, true);
+        var found = HomePass.WithBag(game.Agents);
 
-        for (var i = 0; found != null && i < found.Count; i++)
+        for (var i = 0; i < found.Count; i++)
         {
-            if (found[i] is not { } furniture || FoodPollutionManager.IsSprayOwnerLocked(furniture.InstanceId)) continue;
+            var furniture = found[i];
+
+            if (FoodPollutionManager.IsSprayOwnerLocked(furniture.InstanceId)) continue;
 
             var id = furniture.InstanceId;
             var size = game.Items.GetOwnerBagSize(id);

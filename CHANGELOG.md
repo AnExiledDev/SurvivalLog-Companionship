@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.4.1
+## 0.4.2
 
 - She now fills the Small and Large Brewing Stands from my new Brewing Expanded mod with the right amount of food. Before, she would put all your brewing food into a small one.
+- Less work for the game each time she decides what to do. She used to look over your whole home up to four times per decision and read your kitchen and food storage several more times, which could cause stutters in a big home. Now she looks once.
 
 ## 0.4.0
 

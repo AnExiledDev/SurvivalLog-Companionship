@@ -161,10 +161,15 @@ internal static class HerBrain
     /// One think: check Up next, then a meal, sleep or the next chore if the game has her idle. Why is the reason she
     /// waits, for GameBusy. Zombie waves don't stop her: zombies stay outside and only damage furniture, and a casual
     /// run has a wave open most of every day.
+    /// After the first line everything here only reads the house and queues her actions, so it all shares one look
+    /// over the house instead of reading it again for the chores, a meal or sleep, the chore's plan and a pastime.
     /// </summary>
     private static (ThinkResult Result, string? Why) Think(BattleLogicWorld world)
     {
         JobRunner.CheckStillQueued(JobRunner.ReadQueue(world));
+
+        using var pass = HomePass.Open();
+
         Thought?.Invoke();
 
         if (JobRunner.Current != null || (JobRunner.IsNeedRunning && !JobRunner.IsPastimeRunning)) return (ThinkResult.OnOurWork, null);
@@ -184,18 +189,10 @@ internal static class HerBrain
 
         if (JobRunner.IsPastimeRunning) return (ThinkResult.OnOurWork, null);
 
-        using var pass = HomePass.Open();
-
         return Pastime?.Invoke() == true ? (ThinkResult.StartedPastime, null) : (ThinkResult.NothingDue, null);
     }
 
-    /// <summary>These only read the house and queue her actions, so they share one look over it.</summary>
-    private static bool StartNeed()
-    {
-        using var pass = HomePass.Open();
-
-        return StepAway?.Invoke() == true || Eat?.Invoke() == true || Sleep?.Invoke() == true;
-    }
+    private static bool StartNeed() => StepAway?.Invoke() == true || Eat?.Invoke() == true || Sleep?.Invoke() == true;
 }
 
 /// <summary>

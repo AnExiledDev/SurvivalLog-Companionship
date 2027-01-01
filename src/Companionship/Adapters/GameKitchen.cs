@@ -51,12 +51,14 @@ internal sealed class GameKitchen
 
     private (IntPtr Config, string Language) _bookKey;
     private List<BookRecipe> _book = new();
+    private (bool IsChinese, CookKitchen Kitchen)? _kept;
 
     public GameKitchen(HomeStock tagged, ISettings settings, Action<string> log)
     {
         _tagged = tagged;
         _settings = settings;
         _log = log;
+        HomePass.Dropped += () => _kept = null;
     }
 
     /// <summary>One row of the recipe table, as much of it as she needs. CraftLevel 0 means the recipe is learned by cooking it.</summary>
@@ -159,7 +161,22 @@ internal sealed class GameKitchen
     /// <summary>A storage tag's name, as the game shows it.</summary>
     public string TagName(int tagId) => Safe("tag name", () => _tagged.TagName(tagId), "");
 
+    /// <summary>
+    /// The kitchen, kept while a HomePass is open. Checking the chores, her meal and the chore's plan each ask for it,
+    /// and reading it walks every item in the tagged storages.
+    /// </summary>
     private CookKitchen? Kitchen(bool isChinese)
+    {
+        if (HomePass.IsOpen && _kept is { } kept && kept.IsChinese == isChinese) return kept.Kitchen;
+
+        var kitchen = ReadKitchen(isChinese);
+
+        if (HomePass.IsOpen && kitchen != null) _kept = (isChinese, kitchen);
+
+        return kitchen;
+    }
+
+    private CookKitchen? ReadKitchen(bool isChinese)
     {
         if (Game() is not { } game) return null;
 
@@ -717,13 +734,13 @@ internal sealed class GameKitchen
     /// <summary>The home furniture with a bag, minus the neighbor's basket.</summary>
     private static List<Furniture> HomeBagFurnitures(AgentManager agents)
     {
-        var found = agents.GetFurnituresWithBag(agents.GetHomeMapId(), true, true);
+        var found = HomePass.WithBag(agents);
         var basketId = NeighborRules.GetBasketFurnitureId();
         var homes = new List<Furniture>();
 
-        for (var i = 0; found != null && i < found.Count; i++)
+        for (var i = 0; i < found.Count; i++)
         {
-            if (found[i] is { } furniture && (basketId <= 0 || furniture.AgentConfigId != basketId)) homes.Add(furniture);
+            if (basketId <= 0 || found[i].AgentConfigId != basketId) homes.Add(found[i]);
         }
 
         return homes;

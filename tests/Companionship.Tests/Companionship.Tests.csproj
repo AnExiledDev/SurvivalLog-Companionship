@@ -39,6 +39,12 @@
     <EmbeddedResource Include="..\..\src\Companionship\Adapters\Jobs\FeedRatCages.cs" LogicalName="Companionship.FeedRatCages.cs" Link="Adapters\FeedRatCages.cs" />
     <EmbeddedResource Include="..\..\src\Companionship\Adapters\Jobs\Fertilize.cs" LogicalName="Companionship.Fertilize.cs" Link="Adapters\Fertilize.cs" />
   </ItemGroup>
+  <!-- The code that reads the house on each think. ThinkPassTests checks it reads it once per think. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\src\Companionship\Adapters\HerBrain.cs" LogicalName="Companionship.HerBrain.cs" Link="Adapters\HerBrain.cs" />
+    <EmbeddedResource Include="..\..\src\Companionship\Adapters\GameKitchen.cs" LogicalName="Companionship.GameKitchen.cs" Link="Adapters\GameKitchen.cs" />
+    <EmbeddedResource Include="..\..\src\Companionship\Adapters\Jobs\Disinfect.cs" LogicalName="Companionship.Disinfect.cs" Link="Adapters\Disinfect.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Jint" Version="4.17.0" />
